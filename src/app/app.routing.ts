@@ -4,11 +4,17 @@ import { HomeComponent } from './home/index';
 import { LoginComponent } from './login/index';
 import { RegisterComponent } from './register/index';
 import { AuthGuard } from './_guards/index';
+import { IntroductionComponent } from './introduction/introduction.component';
+import { OverviewComponent } from './overview/overview.component';
+import { SummaryComponent } from './summary/summary.component';
 
 const appRoutes: Routes = [
     { path: '', component: HomeComponent, canActivate: [AuthGuard] },
     { path: 'login', component: LoginComponent },
     { path: 'register', component: RegisterComponent },
+    { path: 'introduction', component: IntroductionComponent },
+    { path: 'overview', component: OverviewComponent },
+    { path: 'summary', component: SummaryComponent },
 
     // otherwise redirect to home
     { path: '**', redirectTo: '' }

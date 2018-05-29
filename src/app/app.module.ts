@@ -7,7 +7,7 @@ import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { fakeBackendProvider } from './_helpers/index';
 
 import { AppComponent }  from './app.component';
-import { routing }        from './app.routing';
+import { routing }  from './app.routing';
 
 import { AlertComponent } from './_directives/index';
 import { AuthGuard } from './_guards/index';
@@ -17,6 +17,9 @@ import { HomeComponent } from './home/index';
 import { LoginComponent } from './login/index';
 import { RegisterComponent } from './register/index';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import { IntroductionComponent } from './introduction/introduction.component';
+import { OverviewComponent } from './overview/overview.component';
+import { SummaryComponent } from './summary/summary.component';
     
 @NgModule({
     imports: [
@@ -32,7 +35,10 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
         AlertComponent,
         HomeComponent,
         LoginComponent,
-        RegisterComponent
+        RegisterComponent,
+        IntroductionComponent,
+        OverviewComponent,
+        SummaryComponent
     ],
     providers: [
         AuthGuard,
