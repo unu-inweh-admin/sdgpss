@@ -16,13 +16,16 @@ import { AlertService, AuthenticationService, UserService } from './_services/in
 import { HomeComponent } from './home/index';
 import { LoginComponent } from './login/index';
 import { RegisterComponent } from './register/index';
-
+import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+    
 @NgModule({
     imports: [
         BrowserModule,
         FormsModule,
         HttpClientModule,
-        routing
+        routing,
+        BrowserAnimationsModule,
+    
     ],
     declarations: [
         AppComponent,
