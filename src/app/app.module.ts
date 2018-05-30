@@ -20,6 +20,11 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import { IntroductionComponent } from './introduction/introduction.component';
 import { OverviewComponent } from './overview/overview.component';
 import { SummaryComponent } from './summary/summary.component';
+import { HeaderComponent } from './header/header.component';
+import { ResourceElementComponent } from './resource-element/resource-element.component';
+import { QuestionnaireElementComponent } from './questionnaire-element/questionnaire-element.component';
+import { DataElementComponent } from './data-element/data-element.component';
+import { ReportingComponent } from './reporting/reporting.component';
     
 @NgModule({
     imports: [
@@ -38,7 +43,12 @@ import { SummaryComponent } from './summary/summary.component';
         RegisterComponent,
         IntroductionComponent,
         OverviewComponent,
-        SummaryComponent
+        SummaryComponent,
+        HeaderComponent,
+        ResourceElementComponent,
+        QuestionnaireElementComponent,
+        DataElementComponent,
+        ReportingComponent
     ],
     providers: [
         AuthGuard,

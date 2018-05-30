@@ -1,0 +1,38 @@
+
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-custom " role="navigation">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-main-collapse">
+                    Menu <i class="fa fa-bars"></i>
+                </button>
+            </div>
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse navbar-main-collapse">
+                <ul class="nav navbar-nav">
+                    <!-- Hidden li included to remove active class from introduction link when scrolled up past introduction section -->
+                    <li class="hidden">
+                        <a href="#page-top"></a>
+                    </li>
+                    <li>
+                        <a class="page-scroll" (click) = "introButtonClick()">Introduction</a>
+                    </li>
+                    <li>
+                        <a class="page-scroll" (click) = "overviewButtonClick()">Overview</a>
+                    </li>
+                    <li>
+                        <a class="page-scroll" (click) = "summaryButtonClick()">Summary View</a>
+                    </li>
+                     <li>
+                        <a class="page-scroll" (click) = "fourElementButtonClick()">Four Elements</a>
+                    </li>
+                     <li>
+                        <a class="page-scroll" (click) = "homeButtonClick()">Home</a>
+                    </li>
+                </ul>
+            </div>
+            <!-- /.navbar-collapse -->
+        </div>
+        <!-- /.container -->
+    </nav>

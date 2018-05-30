@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>SDG - Policy Support System</title>
+
+    <!-- Bootstrap Core CSS -->
+    <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom Fonts -->
+    <link href="/assets/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Raleway" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet">
+    <!-- Theme CSS -->
+    <link href="/assets/css/style.css" rel="stylesheet">
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+<app-header></app-header>
+<!-- introduction Section -->
+<section id="introduction" class="container content-section">
+    <div class="row">
+        <div class="col-lg-12">
+            <h2 class="heading">4. Reporting </h2>
+            <p>In discussion with participating countries, the SDG PSS will have automatic reporting added. This has only been partially completed for this release as each country needs to determine what they want reported, and how reports should look for national and international reporting cycles. </p>
+            <p>With this caveat, this version has a very simple reporting element attached to each component. The reporting in this version is a simple series, graphs, charts or diagrams that represent selected data. There are typically four to five charts for each component. Each chart can be used to compliment the Summary View; it either shows evidence in more detail, or it shows additional evidence that has not been represented in the Summary View. </p>
+            <p>These charts can be cut and pasted into other software, for example documents in Word, for easy use. </p>
+            <p>If a user wished to add a chart or graph to the reporting element, they can either request a password and add the chart themselves; or they can request <a href="#">UNU-INWEH</a> to add the graph for them.</p>
+        </div>
+        <div class="col-lg-12" style="margin-top: 60px;">
+            <a class="btn-lg btn btn-info" style="margin: 15px 0; min-width: 150px;" (click) = "backButtonClick()"> Back
+            </a>
+            <a class="btn-lg btn btn-primary" style="margin: 15px 0; min-width: 150px" (click) = "nextBtnClick()"> Next
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- jQuery -->
+<script src="/assets/vendor/jquery/jquery.js"></script>
+
+<!-- Bootstrap Core JavaScript -->
+<script src="/assets/vendor/bootstrap/js/bootstrap.min.js"></script>
+
+<!-- Plugin JavaScript -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.3/jquery.easing.min.js"></script>
+
+<!-- Google Maps API Key - Use your own API key to enable the map feature. More information on the Google Maps API can be found at https://developers.google.com/maps/ -->
+<script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCRngKslUGJTlibkQ3FkfTxj3Xss1UlZDA&sensor=false"></script>
+
+<!-- Theme JavaScript -->
+<script src="/assets/js/grayscale.min.js"></script>
+
+</body>
+
+</html>
