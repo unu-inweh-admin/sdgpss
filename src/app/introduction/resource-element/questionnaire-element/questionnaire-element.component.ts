@@ -13,9 +13,9 @@ export class QuestionnaireElementComponent implements OnInit {
   ngOnInit() {
   }
   nextBtnClick(){
-    this.router.navigateByUrl('/data')
+    this.router.navigateByUrl('/introduction/resource/data')
   }
   backButtonClick(){
-  	this.router.navigateByUrl('/resource')
+  	this.router.navigateByUrl('/introduction/resource')
   }
 }

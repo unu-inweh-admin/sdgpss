@@ -14,7 +14,7 @@ export class OverviewComponent implements OnInit {
   }
 
   nextBtnClick(){
-    this.router.navigateByUrl('/summary')
+    this.router.navigateByUrl('/introduction/summary')
   }
   backButtonClick(){
   	this.router.navigateByUrl('/introduction')

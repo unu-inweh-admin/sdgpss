@@ -18,13 +18,13 @@ import { LoginComponent } from './login/index';
 import { RegisterComponent } from './register/index';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import { IntroductionComponent } from './introduction/introduction.component';
-import { OverviewComponent } from './overview/overview.component';
-import { SummaryComponent } from './summary/summary.component';
+import { OverviewComponent } from './introduction/overview/overview.component';
+import { SummaryComponent } from './introduction/summary/summary.component';
 import { HeaderComponent } from './header/header.component';
-import { ResourceElementComponent } from './resource-element/resource-element.component';
-import { QuestionnaireElementComponent } from './questionnaire-element/questionnaire-element.component';
-import { DataElementComponent } from './data-element/data-element.component';
-import { ReportingComponent } from './reporting/reporting.component';
+import { ResourceElementComponent } from './introduction/resource-element/resource-element.component';
+import { QuestionnaireElementComponent } from './introduction/resource-element/questionnaire-element/questionnaire-element.component';
+import { DataElementComponent } from './introduction/resource-element/data-element/data-element.component';
+import { ReportingComponent } from './introduction/resource-element/reporting/reporting.component';
     
 @NgModule({
     imports: [
