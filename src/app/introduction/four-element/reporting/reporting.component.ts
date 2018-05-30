@@ -13,9 +13,9 @@ export class ReportingComponent implements OnInit {
   ngOnInit() {
   }
   nextBtnClick(){
-    this.router.navigateByUrl('/')
+    this.router.navigateByUrl('/introduction/four-element/')
   }
   backButtonClick(){
-  	this.router.navigateByUrl('/data')
+  	this.router.navigateByUrl('/introduction/four-element/data')
   }
 }

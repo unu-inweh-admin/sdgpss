@@ -13,9 +13,9 @@ export class DataElementComponent implements OnInit {
   ngOnInit() {
   }
   nextBtnClick(){
-    this.router.navigateByUrl('/introduction/resource/reporting')
+    this.router.navigateByUrl('/introduction/four-element/reporting')
   }
   backButtonClick(){
-  	this.router.navigateByUrl('/introduction/resource/questionnaire')
+  	this.router.navigateByUrl('/introduction/four-element/questionnaire')
   }
 }

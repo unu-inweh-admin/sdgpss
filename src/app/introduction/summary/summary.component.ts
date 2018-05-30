@@ -14,9 +14,9 @@ export class SummaryComponent implements OnInit {
   }
 
   nextBtnClick(){
-    this.router.navigateByUrl('/resource')
+    this.router.navigateByUrl('/introduction/four-element/resource')
   }
   backButtonClick(){
-  	this.router.navigateByUrl('/overview')
+  	this.router.navigateByUrl('/introduction/overview')
   }
 }

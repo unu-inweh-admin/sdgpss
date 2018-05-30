@@ -18,13 +18,15 @@ import { LoginComponent } from './login/index';
 import { RegisterComponent } from './register/index';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import { IntroductionComponent } from './introduction/introduction.component';
+import { IntroHomeComponent } from './introduction/intro-home/intro-home.component';
 import { OverviewComponent } from './introduction/overview/overview.component';
 import { SummaryComponent } from './introduction/summary/summary.component';
 import { HeaderComponent } from './header/header.component';
-import { ResourceElementComponent } from './introduction/resource-element/resource-element.component';
-import { QuestionnaireElementComponent } from './introduction/resource-element/questionnaire-element/questionnaire-element.component';
-import { DataElementComponent } from './introduction/resource-element/data-element/data-element.component';
-import { ReportingComponent } from './introduction/resource-element/reporting/reporting.component';
+import { FourElementComponent } from './introduction/four-element/four-element.component';
+import { ResourceElementComponent } from './introduction/four-element/resource-element/resource-element.component';
+import { QuestionnaireElementComponent } from './introduction/four-element/questionnaire-element/questionnaire-element.component';
+import { DataElementComponent } from './introduction/four-element/data-element/data-element.component';
+import { ReportingComponent } from './introduction/four-element/reporting/reporting.component';
     
 @NgModule({
     imports: [
@@ -48,7 +50,9 @@ import { ReportingComponent } from './introduction/resource-element/reporting/re
         ResourceElementComponent,
         QuestionnaireElementComponent,
         DataElementComponent,
-        ReportingComponent
+        ReportingComponent,
+        IntroHomeComponent,
+        FourElementComponent
     ],
     providers: [
         AuthGuard,

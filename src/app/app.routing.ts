@@ -5,12 +5,14 @@ import { LoginComponent } from './login/index';
 import { RegisterComponent } from './register/index';
 import { AuthGuard } from './_guards/index';
 import { IntroductionComponent } from './introduction/introduction.component';
+import { IntroHomeComponent } from './introduction/intro-home/intro-home.component';
 import { OverviewComponent } from './introduction/overview/overview.component';
 import { SummaryComponent } from './introduction/summary/summary.component';
-import { ResourceElementComponent } from './introduction/resource-element/resource-element.component';
-import { QuestionnaireElementComponent } from './introduction/resource-element/questionnaire-element/questionnaire-element.component';
-import { DataElementComponent } from './introduction/resource-element/data-element/data-element.component';
-import { ReportingComponent } from './introduction/resource-element/reporting/reporting.component';
+import { FourElementComponent } from './introduction/four-element/four-element.component';
+import { ResourceElementComponent } from './introduction/four-element/resource-element/resource-element.component';
+import { QuestionnaireElementComponent } from './introduction/four-element/questionnaire-element/questionnaire-element.component';
+import { DataElementComponent } from './introduction/four-element/data-element/data-element.component';
+import { ReportingComponent } from './introduction/four-element/reporting/reporting.component';
 
 const appRoutes: Routes = [
     { path: '', component: HomeComponent, canActivate: [AuthGuard] },
@@ -18,10 +20,12 @@ const appRoutes: Routes = [
     { path: 'register', component: RegisterComponent },
     { path: 'introduction', component: IntroductionComponent,
     children: [
+    { path: 'intro-home', component: IntroHomeComponent },
     { path: 'overview', component: OverviewComponent },
     { path: 'summary', component: SummaryComponent },
-    { path: 'resource', component: ResourceElementComponent,
+    { path: 'four-element', component: FourElementComponent,
     children: [
+        { path: 'resource', component: ResourceElementComponent },
         { path: 'questionnaire', component: QuestionnaireElementComponent },
         { path: 'data', component: DataElementComponent },
         { path: 'reporting', component: ReportingComponent }

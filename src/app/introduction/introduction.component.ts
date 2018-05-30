@@ -14,10 +14,4 @@ export class IntroductionComponent implements OnInit {
   ngOnInit() {
   }
 
-  nextBtnClick(){
-    this.router.navigateByUrl('/overview')
-  }
-  homeButtonClick(){
-  	this.router.navigateByUrl('/')
-  }  
 }

@@ -13,7 +13,7 @@ export class ResourceElementComponent implements OnInit {
   ngOnInit() {
   }
   nextBtnClick(){
-    this.router.navigateByUrl('/introduction/resource/questionnaire')
+    this.router.navigateByUrl('/introduction/four-element/questionnaire')
   }
   backButtonClick(){
   	this.router.navigateByUrl('/introduction/summary')
