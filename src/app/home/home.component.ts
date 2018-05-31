@@ -29,7 +29,10 @@ export class HomeComponent implements OnInit {
         this.userService.getAll().subscribe(users => { this.users = users; });
     }
 
-    btn_click(){
+    introBtnClick(){
         this.router.navigateByUrl('/introduction/intro-home')
+    }
+    compBtnClick(){
+        this.router.navigateByUrl('/sdg-home')
     }
 }

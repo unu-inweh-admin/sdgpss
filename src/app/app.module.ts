@@ -27,6 +27,8 @@ import { ResourceElementComponent } from './introduction/four-element/resource-e
 import { QuestionnaireElementComponent } from './introduction/four-element/questionnaire-element/questionnaire-element.component';
 import { DataElementComponent } from './introduction/four-element/data-element/data-element.component';
 import { ReportingComponent } from './introduction/four-element/reporting/reporting.component';
+import { SdgHomeComponent } from './sdg-home/sdg-home.component';
+import { AdminComponent } from './admin/admin.component';
     
 @NgModule({
     imports: [
@@ -52,7 +54,9 @@ import { ReportingComponent } from './introduction/four-element/reporting/report
         DataElementComponent,
         ReportingComponent,
         IntroHomeComponent,
-        FourElementComponent
+        FourElementComponent,
+        SdgHomeComponent,
+        AdminComponent
     ],
     providers: [
         AuthGuard,

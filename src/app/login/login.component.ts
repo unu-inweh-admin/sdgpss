@@ -32,7 +32,12 @@ export class LoginComponent implements OnInit {
         this.authenticationService.login(this.model.username, this.model.password)
             .subscribe(
                 data => {
+                if (this.model.username == 'admin'){
+                    this.router.navigateByUrl('/admin');
+                }else{
                     this.router.navigate([this.returnUrl]);
+                }
+                
                 },
                 error => {
                     this.alertService.error(error);

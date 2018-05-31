@@ -1,0 +1,18 @@
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-sdg-home',
+  templateUrl: './sdg-home.component.html',
+  styleUrls: ['./sdg-home.component.css']
+})
+export class SdgHomeComponent implements OnInit {
+
+  constructor(private router: Router) { }
+
+  ngOnInit() {
+  }
+    homeBtnClick(){
+        this.router.navigateByUrl('/')
+    }
+}

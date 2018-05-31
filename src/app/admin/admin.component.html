@@ -1,0 +1,15 @@
+<h2>Admin Portal</h2>
+
+<div>
+  <a [routerLink]="['/register']" class="btn btn-link">Register</a>
+</div>
+
+<ul class="users">
+  <li *ngFor="let user of users">
+    <!-- <a routerLink="/detail/{{user.id}}"> -->
+      <span class="badge">{{user.id}}</span> {{user.username}}
+    <!-- </a> -->
+    <button class="delete" title="delete user"
+    (click)="deleteUser(user.id)">x</button>
+  </li>
+</ul>
