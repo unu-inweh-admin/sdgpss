@@ -22,6 +22,7 @@ export class RegisterComponent {
         this.userService.create(this.model)
             .subscribe(
                 data => {
+                    console.log(this.model);
                     this.alertService.success('Registration successful', true);
                     this.router.navigate(['/login']);
                 },
