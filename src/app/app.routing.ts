@@ -18,7 +18,7 @@ const appRoutes: Routes = [
     { path: '', component: HomeComponent, canActivate: [AuthGuard] },
     { path: 'login', component: LoginComponent },
     { path: 'register', component: RegisterComponent },
-    { path: 'introduction', component: IntroductionComponent,
+    { path: 'introduction', component: IntroductionComponent, canActivate: [AuthGuard],
     children: [
     { path: 'intro-home', component: IntroHomeComponent },
     { path: 'overview', component: OverviewComponent },
