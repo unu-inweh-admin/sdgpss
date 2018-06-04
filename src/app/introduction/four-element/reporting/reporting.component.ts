@@ -13,7 +13,7 @@ export class ReportingComponent implements OnInit {
   ngOnInit() {
   }
   nextBtnClick(){
-    this.router.navigateByUrl('/sdg-home')
+    this.router.navigateByUrl('/sdg/sdg-home')
   }
   backButtonClick(){
   	this.router.navigateByUrl('/introduction/four-element/data')

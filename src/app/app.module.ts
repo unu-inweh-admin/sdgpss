@@ -27,8 +27,11 @@ import { ResourceElementComponent } from './introduction/four-element/resource-e
 import { QuestionnaireElementComponent } from './introduction/four-element/questionnaire-element/questionnaire-element.component';
 import { DataElementComponent } from './introduction/four-element/data-element/data-element.component';
 import { ReportingComponent } from './introduction/four-element/reporting/reporting.component';
-import { SdgHomeComponent } from './sdg-home/sdg-home.component';
 import { AdminComponent } from './admin/admin.component';
+import { SdgComponent } from './sdg/sdg.component';
+import { SdgHomeComponent } from './sdg/sdg-home/sdg-home.component';
+import { CapacityResourceComponent } from './sdg/capacity-resource/capacity-resource.component';
+import { CapacityQuestComponent } from './sdg/capacity-quest/capacity-quest.component';
     
 @NgModule({
     imports: [
@@ -56,7 +59,10 @@ import { AdminComponent } from './admin/admin.component';
         IntroHomeComponent,
         FourElementComponent,
         SdgHomeComponent,
-        AdminComponent
+        AdminComponent,
+        CapacityResourceComponent,
+        SdgComponent,
+        CapacityQuestComponent
     ],
     providers: [
         AuthGuard,

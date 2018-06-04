@@ -13,8 +13,11 @@ import { ResourceElementComponent } from './introduction/four-element/resource-e
 import { QuestionnaireElementComponent } from './introduction/four-element/questionnaire-element/questionnaire-element.component';
 import { DataElementComponent } from './introduction/four-element/data-element/data-element.component';
 import { ReportingComponent } from './introduction/four-element/reporting/reporting.component';
-import { SdgHomeComponent } from './sdg-home/sdg-home.component';
+import { SdgHomeComponent } from './sdg/sdg-home/sdg-home.component';
 import { AdminComponent } from './admin/admin.component';
+import { CapacityResourceComponent } from './sdg/capacity-resource/capacity-resource.component';
+import { SdgComponent } from './sdg/sdg.component';
+import { CapacityQuestComponent } from './sdg/capacity-quest/capacity-quest.component';
 
 const appRoutes: Routes = [
     { path: 'admin', component: AdminComponent },
@@ -34,7 +37,14 @@ const appRoutes: Routes = [
         { path: 'reporting', component: ReportingComponent }
     ]},
     ]},
-    { path: 'sdg-home', component: SdgHomeComponent },
+    { path: 'sdg', component: SdgComponent,
+    children: [
+        { path: 'sdg-home', component: SdgHomeComponent },
+        { path: 'capacity-quest', component: CapacityQuestComponent },
+        { path: 'capacity-resource', component: CapacityResourceComponent }
+
+    ]
+     },
     // otherwise redirect to home
     { path: '**', redirectTo: '' }
 ];

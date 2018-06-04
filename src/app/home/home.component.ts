@@ -33,6 +33,6 @@ export class HomeComponent implements OnInit {
         this.router.navigateByUrl('/introduction/intro-home')
     }
     compBtnClick(){
-        this.router.navigateByUrl('/sdg-home')
+        this.router.navigateByUrl('/sdg/sdg-home')
     }
 }

@@ -32,6 +32,7 @@
 </head>
 
 <body>
+    <router-outlet></router-outlet>
     <!-- Navigation -->
     <nav class="navbar navbar-custom" role="navigation">
         <div class="container">
@@ -54,7 +55,7 @@
                     <a class="page-scroll" href="status">Status</a>
                 </li>
                 <li>
-                    <a class="page-scroll" href="capacity">Capacity</a>
+                    <a class="page-scroll" (click) = "capacityBtnClick()">Capacity</a>
                 </li>
                 <li>
                     <a class="page-scroll" href="finance.html">Finance</a>
@@ -90,7 +91,7 @@
                         <a href="#" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle " style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px; ">
                             <i class="fa fa-line-chart animated" aria-hidden="true"></i>
                         </a>
-                        <a href="introduction.html" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle " style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px; ">
+                        <a (click) = "capacityBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle " style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px; ">
                             <i class="fa fa-tachometer animated" aria-hidden="true"></i>
                         </a>
                         <a href="#" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle " style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px; ">
