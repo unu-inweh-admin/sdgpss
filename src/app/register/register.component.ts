@@ -27,7 +27,7 @@ export class RegisterComponent {
                     this.router.navigate(['/login']);
                 },
                 error => {
-                    this.alertService.error(error);
+                    this.alertService.error(JSON.stringify(error.error));
                     this.loading = false;
                 });
     }
