@@ -18,12 +18,15 @@ import { AdminComponent } from './admin/admin.component';
 import { CapacityResourceComponent } from './sdg/capacity-resource/capacity-resource.component';
 import { SdgComponent } from './sdg/sdg.component';
 import { CapacityQuestComponent } from './sdg/capacity-quest/capacity-quest.component';
+import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
+
 
 const appRoutes: Routes = [
     { path: 'admin', component: AdminComponent },
     { path: '', component: HomeComponent, canActivate: [AuthGuard] },
     { path: 'login', component: LoginComponent },
     { path: 'register', component: RegisterComponent },
+    { path: 'forgot-pass', component: ForgotPasswordComponent },
     { path: 'introduction', component: IntroductionComponent, canActivate: [AuthGuard],
     children: [
     { path: 'intro-home', component: IntroHomeComponent },
