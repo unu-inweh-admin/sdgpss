@@ -21,6 +21,14 @@ export class AuthenticationService {
             });
     }
 
+    forgetPass(email: string) {
+        return this.http.post<any>('http://localhost:8000/auth/password/reset/', { email: email })
+            .map(data => {
+                console.log(data);
+                return data;
+            });
+    }
+
     logout() {
         // remove user from local storage to log user out
         localStorage.removeItem('currentUser');

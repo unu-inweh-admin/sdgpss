@@ -32,6 +32,7 @@ import { SdgComponent } from './sdg/sdg.component';
 import { SdgHomeComponent } from './sdg/sdg-home/sdg-home.component';
 import { CapacityResourceComponent } from './sdg/capacity-resource/capacity-resource.component';
 import { CapacityQuestComponent } from './sdg/capacity-quest/capacity-quest.component';
+import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
     
 @NgModule({
     imports: [
@@ -62,7 +63,8 @@ import { CapacityQuestComponent } from './sdg/capacity-quest/capacity-quest.comp
         AdminComponent,
         CapacityResourceComponent,
         SdgComponent,
-        CapacityQuestComponent
+        CapacityQuestComponent,
+        ForgotPasswordComponent
     ],
     providers: [
         AuthGuard,
