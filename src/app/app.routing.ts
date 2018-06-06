@@ -19,6 +19,8 @@ import { CapacityResourceComponent } from './sdg/capacity-resource/capacity-reso
 import { SdgComponent } from './sdg/sdg.component';
 import { CapacityQuestComponent } from './sdg/capacity-quest/capacity-quest.component';
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
+import { ConfirmPasswordComponent } from './confirm-password/confirm-password.component';
+
 
 
 const appRoutes: Routes = [
@@ -27,6 +29,7 @@ const appRoutes: Routes = [
     { path: 'login', component: LoginComponent },
     { path: 'register', component: RegisterComponent },
     { path: 'forgot-pass', component: ForgotPasswordComponent },
+    { path: 'password/reset/confirm/:uid/:token', component: ConfirmPasswordComponent },
     { path: 'introduction', component: IntroductionComponent, canActivate: [AuthGuard],
     children: [
     { path: 'intro-home', component: IntroHomeComponent },
