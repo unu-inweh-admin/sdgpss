@@ -8,7 +8,7 @@ export class UserService {
     constructor(private http: HttpClient) { }
 
     getAll() {
-        return this.http.get<User[]>('http://localhost:8000/pss_app/users/');
+        return this.http.get<User[]>('http://www.huresys.com:8000/pss_app/users/');
     }
 
     getById(id: number) {
@@ -16,7 +16,7 @@ export class UserService {
     }
 
     create(user: User) {
-        return this.http.post('http://localhost:8000/auth/users/create/', user);
+        return this.http.post('http://www.huresys.com:8000/auth/users/create/', user);
     }
 
     update(user: User) {

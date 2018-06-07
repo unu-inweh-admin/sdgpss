@@ -8,7 +8,7 @@ export class SDGComponentService {
     constructor(private http: HttpClient) { }
 
     getAll() {
-        return this.http.get<SDGComponent[]>('http://localhost:8000/pss_app/component/');
+        return this.http.get<SDGComponent[]>('http://www.huresys.com:8000/pss_app/component/');
     }
 
     // getById(id: number) {
@@ -16,7 +16,7 @@ export class SDGComponentService {
     // }
 
     // create(user: User) {
-    //     return this.http.post('http://localhost:8000/auth/users/create/', user);
+    //     return this.http.post('http://www.huresys.com:8000/auth/users/create/', user);
     // }
 
     // update(user: User) {
