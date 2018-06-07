@@ -1,3 +1,3 @@
 export class Question {
-    name: string;
+    question_text: string;
 }

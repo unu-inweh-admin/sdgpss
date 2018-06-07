@@ -61,6 +61,27 @@
 		<td align="left" valign=bottom><font color="#000000"><br></font></td>
 		<td align="left" valign=bottom><font color="#000000"><br></font></td>
 	</tr>
+
+
+	<!-- template for questionare -->
+	<div *ngFor="let cat of sdgcomponent.category || async">
+		{{cat.name}}
+		<div *ngFor="let subcat of cat.sub_category || async">
+			{{subcat.name}}		
+			<div *ngFor="let quecat of subcat.question_category || async">
+				{{quecat.name}}
+				<div *ngFor="let ques of quecat.question || async">
+					{{ques.question_text}}						
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+
+
+
+
 	<tr>
 		<td height="51" align="left" valign=bottom><font color="#000000"><br></font></td>
 		<td style="border-left: 2px solid #000000; border-right: 2px solid #000000" colspan=5 align="center" valign=middle bgcolor="#17375E"><b><font face="Arial" size=3 color="#FFFFFF">Access, Target 6.1: By 2030, achieve universal and equitable access to safe and affordable drinking water for all</font></b></td>

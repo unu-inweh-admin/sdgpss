@@ -8,7 +8,7 @@ export class SDGComponentService {
     constructor(private http: HttpClient) { }
 
     getAll() {
-        return this.http.get<SDGComponent[]>('http://localhost:8000/pss_app/components/');
+        return this.http.get<SDGComponent[]>('http://localhost:8000/pss_app/component/');
     }
 
     // getById(id: number) {
