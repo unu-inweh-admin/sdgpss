@@ -18,5 +18,10 @@ export class SdgHomeComponent implements OnInit {
     capacityBtnClick(){
         this.router.navigateByUrl('/sdg/capacity-resource')
     }
-
+    statusBtnClick(){
+        this.router.navigateByUrl('/sdg/status')
+    }
+    financeBtnClick(){
+        this.router.navigateByUrl('/sdg/finance')
+    }    
 }

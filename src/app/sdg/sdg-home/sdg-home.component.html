@@ -52,13 +52,13 @@
                     <a class="page-scroll" href="sdg-home.html">Home</a>
                 </li>
                 <li>
-                    <a class="page-scroll" href="status">Status</a>
+                    <a class="page-scroll" (click) = "statusBtnClick()">Status</a>
                 </li>
                 <li>
                     <a class="page-scroll" (click) = "capacityBtnClick()">Capacity</a>
                 </li>
                 <li>
-                    <a class="page-scroll" href="finance.html">Finance</a>
+                    <a class="page-scroll" (click) = "financeBtnClick()">Finance</a>
                 </li>
                 <li>
                     <a class="page-scroll" href="index.html">Policy & Institutional</a>
@@ -88,7 +88,7 @@
                     <p class="intro-text text-center"> Click one of the icons below to navigate directly to that component worksheet: </p>
                     </div>
                     <div class="col-md-12">
-                        <a href="sdg-status.html" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle " style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px; ">
+                        <a (click) = "statusBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle " style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px; ">
                             <i class="fa fa-line-chart animated" aria-hidden="true"></i>
                             <p>Status</p>
                         </a>
@@ -96,7 +96,7 @@
                             <i class="fa fa-tachometer animated" aria-hidden="true"></i>
                              <p>Capacity</p>
                         </a>
-                        <a href="sdg-finance.html" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle " style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px; ">
+                        <a (click) = "financeBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle " style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px; ">
                             <i class="fa fa-usd animated" aria-hidden="true"></i>
                             <p>Finance</p>
                         </a>

@@ -34,6 +34,9 @@ import { CapacityResourceComponent } from './sdg/capacity-resource/capacity-reso
 import { CapacityQuestComponent } from './sdg/capacity-quest/capacity-quest.component';
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
 import { ConfirmPasswordComponent } from './confirm-password/confirm-password.component';
+import { StatusComponent } from './sdg/status/status.component';
+import { FinanceComponent } from './sdg/finance/finance.component';
+import { TransparencyComponent } from './sdg/transparency/transparency.component';
     
 @NgModule({
     imports: [
@@ -66,7 +69,10 @@ import { ConfirmPasswordComponent } from './confirm-password/confirm-password.co
         SdgComponent,
         CapacityQuestComponent,
         ForgotPasswordComponent,
-        ConfirmPasswordComponent
+        ConfirmPasswordComponent,
+        StatusComponent,
+        FinanceComponent,
+        TransparencyComponent
     ],
     providers: [
         AuthGuard,

@@ -20,6 +20,9 @@ import { SdgComponent } from './sdg/sdg.component';
 import { CapacityQuestComponent } from './sdg/capacity-quest/capacity-quest.component';
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
 import { ConfirmPasswordComponent } from './confirm-password/confirm-password.component';
+import { StatusComponent } from './sdg/status/status.component';
+import { FinanceComponent } from './sdg/finance/finance.component';
+import { TransparencyComponent } from './sdg/transparency/transparency.component';
 
 
 
@@ -47,7 +50,10 @@ const appRoutes: Routes = [
     children: [
         { path: 'sdg-home', component: SdgHomeComponent },
         { path: 'capacity-quest', component: CapacityQuestComponent },
-        { path: 'capacity-resource', component: CapacityResourceComponent }
+        { path: 'capacity-resource', component: CapacityResourceComponent },
+        { path: 'status', component: StatusComponent },
+        { path: 'finance', component: FinanceComponent },
+        { path: 'transparency', component: TransparencyComponent },
 
     ]
      },
