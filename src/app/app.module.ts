@@ -37,6 +37,7 @@ import { ConfirmPasswordComponent } from './confirm-password/confirm-password.co
 import { StatusComponent } from './sdg/status/status.component';
 import { FinanceComponent } from './sdg/finance/finance.component';
 import { TransparencyComponent } from './sdg/transparency/transparency.component';
+import { SdgHeaderComponent } from './sdg/sdg-header/sdg-header.component';
     
 @NgModule({
     imports: [
@@ -72,7 +73,8 @@ import { TransparencyComponent } from './sdg/transparency/transparency.component
         ConfirmPasswordComponent,
         StatusComponent,
         FinanceComponent,
-        TransparencyComponent
+        TransparencyComponent,
+        SdgHeaderComponent
     ],
     providers: [
         AuthGuard,

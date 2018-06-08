@@ -3,12 +3,15 @@ import { HttpClient } from '@angular/common/http';
 
 import { User } from '../_models/index';
 
+//var URL = 'http://127.0.0.1:8000/';
+var URL = 'http://46.101.93.149:8000/';
+
 @Injectable()
 export class UserService {
     constructor(private http: HttpClient) { }
 
     getAll() {
-        return this.http.get<User[]>('http://www.huresys.com:8000/pss_app/users/');
+        return this.http.get<User[]>(URL+'pss_app/users/');
     }
 
     getById(id: number) {
@@ -16,7 +19,7 @@ export class UserService {
     }
 
     create(user: User) {
-        return this.http.post('http://www.huresys.com:8000/auth/users/create/', user);
+        return this.http.post(URL+'auth/users/create/', user);
     }
 
     update(user: User) {

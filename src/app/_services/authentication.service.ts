@@ -3,12 +3,15 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs/Observable';
 import 'rxjs/add/operator/map'
 
+//var URL = 'http://127.0.0.1:8000/';
+var URL = 'http://46.101.93.149:8000/';
+
 @Injectable()
 export class AuthenticationService {
     constructor(private http: HttpClient) { }
 
     login(username: string, password: string) {
-        return this.http.post<any>('http://www.huresys.com:8000/auth/token/create/', { username: username, password: password })
+        return this.http.post<any>(URL+'auth/token/create/', { username: username, password: password })
             .map(user => {
                 console.log(user);
                 // login successful if there's a jwt token in the response
@@ -22,7 +25,7 @@ export class AuthenticationService {
     }
 
     forgetPass(email: string) {
-        return this.http.post<any>('http://www.huresys.com:8000/auth/password/reset/', { email: email })
+        return this.http.post<any>(URL+'auth/password/reset/', { email: email })
             .map(data => {
                 console.log(data);
                 return data;
@@ -30,7 +33,7 @@ export class AuthenticationService {
     }
 
     confirmPass(uid: string, token: string, new_password: string, re_new_password: string) {
-        return this.http.post<any>('http://www.huresys.com:8000/auth/password/reset/confirm/', 
+        return this.http.post<any>(URL+'auth/password/reset/confirm/', 
         { uid: uid, token: token, new_password: new_password, re_new_password: re_new_password })
             .map(data => {
                 console.log(data);

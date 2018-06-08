@@ -3,12 +3,15 @@ import { HttpClient } from '@angular/common/http';
 
 import { SDGComponent } from '../_models/index';
 
+//var URL = 'http://127.0.0.1:8000/';
+var URL = 'http://46.101.93.149:8000/';
+
 @Injectable()
 export class SDGComponentService {
     constructor(private http: HttpClient) { }
 
     getAll() {
-        return this.http.get<SDGComponent[]>('http://localhost:8000/pss_app/component/');
+        return this.http.get<SDGComponent[]>(URL+'pss_app/component/');
     }
 
     // getById(id: number) {
@@ -16,7 +19,7 @@ export class SDGComponentService {
     // }
 
     // create(user: User) {
-    //     return this.http.post('http://www.huresys.com:8000/auth/users/create/', user);
+    //     return this.http.post(URL+'auth/users/create/', user);
     // }
 
     // update(user: User) {

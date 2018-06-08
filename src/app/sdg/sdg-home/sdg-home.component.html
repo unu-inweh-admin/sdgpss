@@ -32,52 +32,7 @@
 </head>
 
 <body>
-    <router-outlet></router-outlet>
-    <!-- Navigation -->
-    <nav class="navbar navbar-custom" role="navigation">
-        <div class="container">
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-main-collapse">
-                    Menu <i class="fa fa-bars"></i>
-                </button>
-            </div>
-            <!-- Collect the nav links, forms, and other content for toggling -->
-            <div class="collapse navbar-collapse navbar-main-collapse">
-             <ul class="nav navbar-nav">
-                <!-- Hidden li included to remove active class from introduction link when scrolled up past introduction section -->
-                <li class="hidden">
-                    <a href="#page-top"></a>
-                </li>
-                <li>
-                    <a class="page-scroll" href="sdg-home.html">Home</a>
-                </li>
-                <li>
-                    <a class="page-scroll" (click) = "statusBtnClick()">Status</a>
-                </li>
-                <li>
-                    <a class="page-scroll" (click) = "capacityBtnClick()">Capacity</a>
-                </li>
-                <li>
-                    <a class="page-scroll" (click) = "financeBtnClick()">Finance</a>
-                </li>
-                <li>
-                    <a class="page-scroll" href="index.html">Policy & Institutional</a>
-                </li>
-                 <li>
-                    <a class="page-scroll" href="finance.html">Gender</a>
-                </li>
-                 <li>
-                    <a class="page-scroll" href="finance.html">DRR/Resilience</a>
-                </li>
-                 <li>
-                    <a class="page-scroll" href="finance.html">Transparency</a>
-                </li>
-            </ul>
-        </div>
-        <!-- /.navbar-collapse -->
-    </div>
-    <!-- /.container -->
-</nav>
+
 <!-- Intro Header -->
 <header class="sdg-home">
     <div class="intro-body">
@@ -112,7 +67,7 @@
                             <i class="fa fa-bolt animated" aria-hidden="true"></i>
                             <p>DRR/Resilience</p>
                         </a>
-                        <a href="sdg-transparency.html" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle " style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px; "> 
+                        <a (click) = "transparencyBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle " style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px; "> 
                             <i class="fa fa-search animated" aria-hidden="true"></i>
                             <p>Transparency</p>
                         </a>
@@ -120,7 +75,7 @@
 
                     <div class="clearfix"></div>
                     <div class="col-md-12 text-center" style="margin-top: 60px;">
-                         <a class="btn btn-default btn-lg" (click) = "homeBtnClick()"> Front Page </a>
+                         <a class="btn btn-default btn-lg" (click) = "frontBtnClick()"> Front Page </a>
                         <a href="#" class="btn btn-default btn-lg"> Summary</a>
                     </div>
                 </div>

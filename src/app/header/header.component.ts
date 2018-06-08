@@ -25,6 +25,6 @@ export class HeaderComponent implements OnInit {
   	this.router.navigateByUrl('/')
   }    
   homeButtonClick(){
-  	this.router.navigateByUrl('/')
+  	this.router.navigateByUrl('/sdg/sdg-home')
   }
 }

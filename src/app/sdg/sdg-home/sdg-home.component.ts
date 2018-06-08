@@ -12,8 +12,11 @@ export class SdgHomeComponent implements OnInit {
 
   ngOnInit() {
   }
-    homeBtnClick(){
+    frontBtnClick(){
         this.router.navigateByUrl('/')
+    }  
+    homeBtnClick(){
+        this.router.navigateByUrl('/sdg/sdg-home')
     }
     capacityBtnClick(){
         this.router.navigateByUrl('/sdg/capacity-resource')
@@ -24,4 +27,7 @@ export class SdgHomeComponent implements OnInit {
     financeBtnClick(){
         this.router.navigateByUrl('/sdg/finance')
     }    
+    transparencyBtnClick(){
+        this.router.navigateByUrl('/sdg/transparency')
+    }        
 }
