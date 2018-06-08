@@ -12,6 +12,7 @@ import { Observable } from 'rxjs/Rx';
 })
 export class CapacityQuestComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent[]>;
+  values : Array<String> = [];
 
   constructor(
     private route: ActivatedRoute,

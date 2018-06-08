@@ -63,33 +63,25 @@
 	</tr>
 
 
-	<!-- template for questionare -->
-	<!-- <div *ngFor="let cat of sdgcomponent[0].category | async">
-		{{cat.name | async}}
-		<div *ngFor="let subcat of cat.sub_category | async">
-			{{subcat.name | async}}		
-			<div *ngFor="let quecat of subcat.question_category | async">
-				{{quecat.name | async}}
-				<div *ngFor="let ques of quecat.question | async">
-					{{ques.question_text | async}}						
-				</div>
-			</div>
-		</div>
-	</div> -->
-	<div *ngIf="sdgcomponent$ | async as sdgcomponent">
+	<form name="form" (ngSubmit)="f.form.valid && login()" #f="ngForm" novalidate *ngIf="sdgcomponent$ | async as sdgcomponent">
+	<!-- <div *ngIf="sdgcomponent$ | async as sdgcomponent"> -->
 	<div *ngFor="let cat of sdgcomponent[0].category">
 		{{cat.name}}
 		<div *ngFor="let subcat of cat.sub_category">
 			{{subcat.name}}		
 			<div *ngFor="let quecat of subcat.question_category">
 				{{quecat.name}}
-				<div *ngFor="let ques of quecat.question">
-					{{ques.question_text}}						
+				<div *ngFor="let ques of quecat.question; let i = index">
+					<!-- {{ques.question_text}} -->
+						<label for="{{ques.id}}">{{ques.question_text}}</label>
+						<input #m [checked]="values[ques.id] == m.value" (click)="values[ques.id] = m.value" name="{{ques.id}}" value="male" type="radio">
+						<input #f [checked]="values[ques.id] == f.value" (click)="values[ques.id] = f.value" name="{{ques.id}}" value="female" type="radio">						
 				</div>
 			</div>
 		</div>
 	</div>
-	</div>
+	<!-- </div> -->
+	</form>
 
 
 
