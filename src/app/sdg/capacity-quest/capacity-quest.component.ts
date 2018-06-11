@@ -34,5 +34,10 @@ export class CapacityQuestComponent implements OnInit {
     //         this.alertService.error(error);
     //     });
   }
+  submitForm(){
+    for(var i = 0; i< this.values.length; i++)
+    //if (typeof(this.values[i]) != "undefined")
+    console.log(this.values[i]);
+  }
 
 }

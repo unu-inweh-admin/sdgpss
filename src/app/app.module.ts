@@ -2,6 +2,7 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule }    from '@angular/forms';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { MaterialAppModule } from './ngmaterial.module';
 
 // used to create fake backend
 import { fakeBackendProvider } from './_helpers/index';
@@ -46,6 +47,7 @@ import { SdgHeaderComponent } from './sdg/sdg-header/sdg-header.component';
         HttpClientModule,
         routing,
         BrowserAnimationsModule,
+        MaterialAppModule,
     
     ],
     declarations: [
