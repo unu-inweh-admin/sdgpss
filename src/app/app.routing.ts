@@ -22,6 +22,9 @@ import { ForgotPasswordComponent } from './forgot-password/forgot-password.compo
 import { ConfirmPasswordComponent } from './confirm-password/confirm-password.component';
 import { StatusComponent } from './sdg/status/status.component';
 import { FinanceComponent } from './sdg/finance/finance.component';
+import { GenderComponent } from './sdg/gender/gender.component';
+import { PolicyComponent } from './sdg/policy/policy.component';
+import { ResilienceComponent } from './sdg/resilience/resilience.component';
 import { TransparencyComponent } from './sdg/transparency/transparency.component';
 
 
@@ -54,6 +57,9 @@ const appRoutes: Routes = [
         { path: 'status', component: StatusComponent },
         { path: 'finance', component: FinanceComponent },
         { path: 'transparency', component: TransparencyComponent },
+        { path: 'gender', component: GenderComponent },
+        { path: 'policy', component: PolicyComponent },
+        { path: 'resilience', component: ResilienceComponent },
 
     ]
      },
