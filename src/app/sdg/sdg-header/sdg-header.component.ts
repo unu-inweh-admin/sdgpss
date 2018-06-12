@@ -27,4 +27,13 @@ export class SdgHeaderComponent implements OnInit {
     transparencyBtnClick(){
         this.router.navigateByUrl('/sdg/transparency')
     }
+    genderBtnClick(){
+        this.router.navigateByUrl('/sdg/gender')
+    }
+    policyBtnClick(){
+        this.router.navigateByUrl('/sdg/policy')
+    }
+    resilienceBtnClick(){
+        this.router.navigateByUrl('/sdg/resilience')
+    }            
 }

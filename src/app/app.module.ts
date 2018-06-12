@@ -39,6 +39,9 @@ import { StatusComponent } from './sdg/status/status.component';
 import { FinanceComponent } from './sdg/finance/finance.component';
 import { TransparencyComponent } from './sdg/transparency/transparency.component';
 import { SdgHeaderComponent } from './sdg/sdg-header/sdg-header.component';
+import { GenderComponent } from './sdg/gender/gender.component';
+import { PolicyComponent } from './sdg/policy/policy.component';
+import { ResilienceComponent } from './sdg/resilience/resilience.component';
     
 @NgModule({
     imports: [
@@ -76,7 +79,10 @@ import { SdgHeaderComponent } from './sdg/sdg-header/sdg-header.component';
         StatusComponent,
         FinanceComponent,
         TransparencyComponent,
-        SdgHeaderComponent
+        SdgHeaderComponent,
+        GenderComponent,
+        PolicyComponent,
+        ResilienceComponent
     ],
     providers: [
         AuthGuard,
