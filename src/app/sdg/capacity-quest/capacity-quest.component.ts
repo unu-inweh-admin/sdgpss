@@ -7,7 +7,8 @@ import { Observable } from 'rxjs/Rx';
 
 
 export interface Selection{
-  id:Number;
+  user:Number;
+  question:Number;
   value:String;
 }
 
@@ -42,9 +43,15 @@ export class CapacityQuestComponent implements OnInit {
     //     });
   }
   submitForm(){
+    let user;
+    if (localStorage.getItem('currentUser')) {
+        // logged in so return true
+        user = localStorage.getItem('currentUser');
+    }
+
     for(var i = 0; i< this.values.length; i++)
       if (typeof(this.values[i]) != "undefined"){
-        this.sel.push({id: i, value: this.values[i]});
+        this.sel.push({user: 1, question: i, value: this.values[i]});
       }
     this.sdgComponentService.create(this.sel)
     .subscribe(
