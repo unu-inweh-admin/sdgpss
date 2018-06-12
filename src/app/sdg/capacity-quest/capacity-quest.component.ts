@@ -5,6 +5,12 @@ import { AlertService, SDGComponentService } from '../../_services/index';
 import { SDGComponent } from '../../_models/index';
 import { Observable } from 'rxjs/Rx';
 
+
+export interface Selection{
+  id:Number;
+  value:String;
+}
+
 @Component({
   selector: 'app-capacity-quest',
   templateUrl: './capacity-quest.component.html',
@@ -13,6 +19,7 @@ import { Observable } from 'rxjs/Rx';
 export class CapacityQuestComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent[]>;
   values : Array<String> = [];
+  sel: Array<Selection> = [];
 
   constructor(
     private route: ActivatedRoute,
@@ -36,8 +43,19 @@ export class CapacityQuestComponent implements OnInit {
   }
   submitForm(){
     for(var i = 0; i< this.values.length; i++)
-    //if (typeof(this.values[i]) != "undefined")
-    console.log(this.values[i]);
+      if (typeof(this.values[i]) != "undefined"){
+        this.sel.push({id: i, value: this.values[i]});
+      }
+    this.sdgComponentService.create(this.sel)
+    .subscribe(
+      data => {
+        this.router.navigateByUrl('/admin');     
+      },
+      error => {
+          this.alertService.error(error);
+          //this.loading = false;
+      });
+
   }
 
 }

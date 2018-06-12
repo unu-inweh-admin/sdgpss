@@ -18,9 +18,15 @@ export class SDGComponentService {
     //     return this.http.get('/api/users/' + id);
     // }
 
-    // create(user: User) {
-    //     return this.http.post(URL+'auth/users/create/', user);
-    // }
+    create(selections: any[]) {
+        let user;
+        if (localStorage.getItem('currentUser')) {
+            // logged in so return true
+            user = localStorage.getItem('currentUser');
+        }
+        console.log({user: user, data: selections})
+        return this.http.post(URL+'pss_app/results/create/', {user: user, data: selections});
+    }
 
     // update(user: User) {
     //     return this.http.put('/api/users/' + user.id, user);
