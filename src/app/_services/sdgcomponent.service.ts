@@ -19,13 +19,7 @@ export class SDGComponentService {
     // }
 
     create(selections: any[]) {
-        let user;
-        if (localStorage.getItem('currentUser')) {
-            // logged in so return true
-            user = localStorage.getItem('currentUser');
-        }
-        console.log({user: user, data: selections})
-        return this.http.post(URL+'pss_app/results/create/', {user: user, data: selections});
+        return this.http.post(URL+'pss_app/result/', selections);
     }
 
     // update(user: User) {
