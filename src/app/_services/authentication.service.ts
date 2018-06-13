@@ -10,6 +10,18 @@ var URL = 'http://46.101.93.149:8000/';
 export class AuthenticationService {
     constructor(private http: HttpClient) { }
 
+  loginGetId(username: string, password: string) {
+    let headers = new HttpHeaders({
+        'Authorization': 'Basic ' +  btoa(username+':'+password)    
+    });
+    return this.http.get(URL+'auth/me/', {
+      headers: headers
+    })
+    .map(user => {
+        localStorage.setItem('currentUserId', JSON.stringify(user));
+    });
+  }  
+
     login(username: string, password: string) {
         return this.http.post<any>(URL+'auth/token/create/', { username: username, password: password })
             .map(user => {
@@ -23,6 +35,8 @@ export class AuthenticationService {
                 return user;
             });
     }
+
+
 
     forgetPass(email: string) {
         return this.http.post<any>(URL+'auth/password/reset/', { email: email })

@@ -26,6 +26,7 @@ import { GenderComponent } from './sdg/gender/gender.component';
 import { PolicyComponent } from './sdg/policy/policy.component';
 import { ResilienceComponent } from './sdg/resilience/resilience.component';
 import { TransparencyComponent } from './sdg/transparency/transparency.component';
+import { CapacityDataComponent } from './sdg/capacity-data/capacity-data.component';
 
 
 
@@ -60,6 +61,7 @@ const appRoutes: Routes = [
         { path: 'gender', component: GenderComponent },
         { path: 'policy', component: PolicyComponent },
         { path: 'resilience', component: ResilienceComponent },
+        { path: 'capacity-data', component: CapacityDataComponent },
 
     ]
      },

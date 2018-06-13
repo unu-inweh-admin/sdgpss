@@ -16,4 +16,10 @@ export class CapacityResourceComponent implements OnInit {
     quesBtnClick(){
         this.router.navigateByUrl('/sdg/capacity-quest')
     }
+    dataBtnClick(){
+        this.router.navigateByUrl('/sdg/capacity-data')
+    }    
+    homeBtnClick(){
+        this.router.navigateByUrl('/sdg/sdg-home')
+    }
 }
