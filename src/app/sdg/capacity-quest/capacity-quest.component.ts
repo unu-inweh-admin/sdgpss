@@ -56,7 +56,7 @@ export class CapacityQuestComponent implements OnInit {
     this.sdgComponentService.create(this.sel)
     .subscribe(
       data => {
-        this.router.navigateByUrl('/admin');     
+        this.router.navigateByUrl('/sdg/capacity-resource');     
       },
       error => {
           this.alertService.error(error);
