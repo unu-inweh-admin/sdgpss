@@ -44,14 +44,15 @@ export class CapacityQuestComponent implements OnInit {
   }
   submitForm(){
     let user;
-    if (localStorage.getItem('currentUser')) {
+    if (localStorage.getItem('currentUserId')) {
         // logged in so return true
-        user = localStorage.getItem('currentUser');
+        user = localStorage.getItem('currentUserId');
+        user = JSON.parse(user);
     }
 
     for(var i = 0; i< this.values.length; i++)
       if (typeof(this.values[i]) != "undefined"){
-        this.sel.push({user: 1, question: i, value: this.values[i]});
+        this.sel.push({user: user.id, question: i, value: this.values[i]});
       }
     this.sdgComponentService.create(this.sel)
     .subscribe(
@@ -64,5 +65,9 @@ export class CapacityQuestComponent implements OnInit {
       });
 
   }
+
+    capacityBtnClick(){
+        this.router.navigateByUrl('/sdg/capacity-resource')
+    }    
 
 }

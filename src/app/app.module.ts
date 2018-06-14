@@ -42,6 +42,7 @@ import { SdgHeaderComponent } from './sdg/sdg-header/sdg-header.component';
 import { GenderComponent } from './sdg/gender/gender.component';
 import { PolicyComponent } from './sdg/policy/policy.component';
 import { ResilienceComponent } from './sdg/resilience/resilience.component';
+import { CapacityDataComponent } from './sdg/capacity-data/capacity-data.component';
     
 @NgModule({
     imports: [
@@ -82,7 +83,8 @@ import { ResilienceComponent } from './sdg/resilience/resilience.component';
         SdgHeaderComponent,
         GenderComponent,
         PolicyComponent,
-        ResilienceComponent
+        ResilienceComponent,
+        CapacityDataComponent
     ],
     providers: [
         AuthGuard,
@@ -90,12 +92,12 @@ import { ResilienceComponent } from './sdg/resilience/resilience.component';
         AuthenticationService,
         UserService,
         SDGComponentService,
-        {
+/*        {
             provide: HTTP_INTERCEPTORS,
-            useClass: JwtInterceptor,
+            //useClass: JwtInterceptor,
             multi: true
         },
-
+*/
         // provider used to create fake backend
         fakeBackendProvider
     ],
