@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router , ActivatedRoute} from '@angular/router';
+import { Result } from '../../_models/index';
+import { AlertService, ResultService } from '../../_services/index';
+
 
 @Component({
   selector: 'app-capacity-data',
@@ -7,13 +10,27 @@ import { Router } from '@angular/router';
   styleUrls: ['./capacity-data.component.css']
 })
 export class CapacityDataComponent implements OnInit {
+  result : Result[];  
+  sel: Array<Result> = [];
 
-  constructor(private router: Router) { }
+  constructor(private route: ActivatedRoute,
+    private router: Router,
+    private alertService: AlertService,
+    private resultService: ResultService) { }
 
   ngOnInit() {
+    this.resultService.getAll()
+    .subscribe(
+        data => {
+        this.result = data;
+        console.log(this.result);
+        },
+        error => {
+            this.alertService.error(error);
+        });
   }
-    capacityBtnClick(){
-        this.router.navigateByUrl('/sdg/capacity-resource')
-    }    
+  capacityBtnClick(){
+      this.router.navigateByUrl('/sdg/capacity-resource')
+  }    
 
 }

@@ -1,16 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 
-import { AlertService, SDGComponentService } from '../../_services/index';
-import { SDGComponent } from '../../_models/index';
+import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
+import { SDGComponent, Result } from '../../_models/index';
 import { Observable } from 'rxjs/Rx';
 
-
-export interface Selection{
-  user:Number;
-  question:Number;
-  value:String;
-}
 
 @Component({
   selector: 'app-capacity-quest',
@@ -20,13 +14,14 @@ export interface Selection{
 export class CapacityQuestComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent[]>;
   values : Array<String> = [];
-  sel: Array<Selection> = [];
+  sel: Array<Result> = [];
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private sdgComponentService: SDGComponentService,
-    private alertService: AlertService) { }
+    private alertService: AlertService,
+    private resultService: ResultService) { }
 
   ngOnInit() {
     //SDGComponentService.getAll() returns an Observable
@@ -54,7 +49,7 @@ export class CapacityQuestComponent implements OnInit {
       if (typeof(this.values[i]) != "undefined"){
         this.sel.push({user: user.id, question: i, value: this.values[i]});
       }
-    this.sdgComponentService.create(this.sel)
+    this.resultService.create(this.sel)
     .subscribe(
       data => {
         this.router.navigateByUrl('/sdg/capacity-resource');     

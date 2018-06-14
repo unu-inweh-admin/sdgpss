@@ -18,9 +18,9 @@ export class SDGComponentService {
     //     return this.http.get('/api/users/' + id);
     // }
 
-    create(selections: any[]) {
-        return this.http.post(URL+'pss_app/result/', selections);
-    }
+    // create(selections: any[]) {
+    //     return this.http.post(URL+'pss_app/result/', selections);
+    // }
 
     // update(user: User) {
     //     return this.http.put('/api/users/' + user.id, user);
