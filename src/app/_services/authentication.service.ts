@@ -3,8 +3,8 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs/Observable';
 import 'rxjs/add/operator/map'
 
-//var URL = 'http://127.0.0.1:8000/';
-var URL = 'http://46.101.93.149:8000/';
+var URL = 'http://127.0.0.1:8000/';
+//var URL = 'http://46.101.93.149:8000/';
 
 @Injectable()
 export class AuthenticationService {
@@ -12,7 +12,7 @@ export class AuthenticationService {
 
   loginGetId(username: string, password: string) {
     let headers = new HttpHeaders({
-        'Authorization': 'Basic ' +  btoa(username+':'+password)    
+        'Authorization': 'Basic ' +  btoa(username+':'+password)
     });
     return this.http.get(URL+'auth/me/', {
       headers: headers
@@ -20,7 +20,7 @@ export class AuthenticationService {
     .map(user => {
         localStorage.setItem('currentUserId', JSON.stringify(user));
     });
-  }  
+  }
 
     login(username: string, password: string) {
         return this.http.post<any>(URL+'auth/token/create/', { username: username, password: password })
@@ -47,7 +47,7 @@ export class AuthenticationService {
     }
 
     confirmPass(uid: string, token: string, new_password: string, re_new_password: string) {
-        return this.http.post<any>(URL+'auth/password/reset/confirm/', 
+        return this.http.post<any>(URL+'auth/password/reset/confirm/',
         { uid: uid, token: token, new_password: new_password, re_new_password: re_new_password })
             .map(data => {
                 console.log(data);

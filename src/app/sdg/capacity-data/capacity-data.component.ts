@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router , ActivatedRoute} from '@angular/router';
-import { Result } from '../../_models/index';
-import { AlertService, ResultService } from '../../_services/index';
-
+import { SDGComponent, Result } from '../../_models/index';
+import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
+import { Observable } from 'rxjs/Rx';
 
 @Component({
   selector: 'app-capacity-data',
@@ -10,27 +10,31 @@ import { AlertService, ResultService } from '../../_services/index';
   styleUrls: ['./capacity-data.component.css']
 })
 export class CapacityDataComponent implements OnInit {
-  result : Result[];  
+  sdgcomponent$ : Observable<SDGComponent[]>;
+  result : Result[];
   sel: Array<Result> = [];
 
-  constructor(private route: ActivatedRoute,
+  constructor(
+    private route: ActivatedRoute,
     private router: Router,
+    private sdgComponentService: SDGComponentService,
     private alertService: AlertService,
     private resultService: ResultService) { }
 
   ngOnInit() {
-    this.resultService.getAll()
-    .subscribe(
-        data => {
-        this.result = data;
-        console.log(this.result);
-        },
-        error => {
-            this.alertService.error(error);
-        });
+this.sdgcomponent$ = this.sdgComponentService.getAll();
+//    this.resultService.getAll()
+//    .subscribe(
+//        data => {
+//        this.result = data;
+//        console.log(this.result);
+//        },
+//        error => {
+//            this.alertService.error(error);
+//        });
   }
   capacityBtnClick(){
       this.router.navigateByUrl('/sdg/capacity-resource')
-  }    
+  }
 
 }

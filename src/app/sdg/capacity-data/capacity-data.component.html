@@ -44,7 +44,7 @@
                 <h2 class="intro-text"> 2: Capacity Assessment 2017 - Data entry</h2>
               </div>
               <div class="col-sm-4">
-                <a (click) = "capacityBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;"> 
+                <a (click) = "capacityBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
                   <span>Back to<br/>Resources</span>
                 </a>
               </div>
@@ -53,179 +53,34 @@
         </div>
       </div>
     </header>
+    <div  *ngIf="sdgcomponent$ | async as sdgcomponent">
     <section class="content-section">
       <table class="table table-striped capacity-table table-bordered" border="0" >
         <thead>
          <tr>
           <th class="rowspan" rowspan="3">Water-related SDG Targets </th>
           <th class="rowspan" rowspan="3">SDG indicator</th>
-          <th colspan="11" class="text-center first-row">Capacity: Priority needs</th>
-          <th colspan="12" class="text-center first-row">Capacity Mechanism</th>
+          <th colspan="4" class="text-center first-row" *ngFor="let qcat of sdgcomponent[0].category[0].sub_category[0].question_category; let i = index">{{qcat.name}}</th>
           <th class="rowspan" rowspan="3">Proportion of positive responses for 'Capacity mechanisms'</th>
-          <th colspan="11" class="text-center first-row">Progress - on track?</th>
         </tr>
         <tr>
-          <th> Human</th>
-          <th>Knowledge</th>
-          <th>Policy</th>
-          <th>Legal</th>
-          <th>Science </th>
-          <th>Partner-ships</th>
-          <th>Equity</th>
-          <th>Other</th>
-          <th>Details </th>
-          <th> Average Need Score</th>
-          <th>Overall capacity?</th>
-          <!-- 2nd -->
-          <th> Collaboration Private</th>
-          <th>Financial</th>
-          <th>Perf. Indicators</th>
-          <th>Participation</th>
-          <th>CSOs</th>
-          <th>Data</th>
-          <th>Historical</th>
-          <th>Training</th>
-          <th>Historical </th>
-          <th> none</th>
-          <th>Other</th>
+          <th *ngFor="let q of sdgcomponent[0].category[0].sub_category[0].question_category[0].question; let i = index">{{q.question_nick}}</th>
           <th>Details</th>
-          <!-- 3rd -->
-          <th> Human Policy </th>
-          <th>Human  enforced</th>
-          <th>Knowledge policy</th>
-          <th>Knowledge enforced</th>
-          <th>Science Policy </th>
-          <th>Science enforced</th>
-          <th>Equity Policy</th>
-          <th>Equity enforced</th>
-          <th>Other</th>
+          <th *ngFor="let q of sdgcomponent[0].category[0].sub_category[0].question_category[1].question; let i = index">{{q.question_nick}}</th>
           <th>Details</th>
           <th class="rowspan">Average Progress Score</th>
         </tr>
- 
-        
+
+
       </thead>
-      <tbody>
+      <!--tbody>
         <tr>
           <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
         </tr>
-        <tr>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-        </tr>
-        <tr>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-          <td>Critical</td>
-        </tr>
-      </tbody>
+      </tbody-->
     </table>
   </section>
+    </div>
 
   <!-- jQuery -->
   <script src="/assets/vendor/jquery/jquery.js"></script>
