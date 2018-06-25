@@ -27,6 +27,7 @@ import { PolicyComponent } from './sdg/policy/policy.component';
 import { ResilienceComponent } from './sdg/resilience/resilience.component';
 import { TransparencyComponent } from './sdg/transparency/transparency.component';
 import { CapacityDataComponent } from './sdg/capacity-data/capacity-data.component';
+import { CapacityReportComponent } from './sdg/capacity-report/capacity-report.component';
 
 
 
@@ -62,6 +63,7 @@ const appRoutes: Routes = [
         { path: 'policy', component: PolicyComponent },
         { path: 'resilience', component: ResilienceComponent },
         { path: 'capacity-data', component: CapacityDataComponent },
+        { path: 'capacity-report', component: CapacityReportComponent },
 
     ]
      },

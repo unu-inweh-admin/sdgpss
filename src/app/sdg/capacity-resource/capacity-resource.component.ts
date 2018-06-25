@@ -18,7 +18,10 @@ export class CapacityResourceComponent implements OnInit {
     }
     dataBtnClick(){
         this.router.navigateByUrl('/sdg/capacity-data')
-    }    
+    }
+    reportBtnClick(){
+        this.router.navigateByUrl('/sdg/capacity-report')
+    }        
     homeBtnClick(){
         this.router.navigateByUrl('/sdg/sdg-home')
     }

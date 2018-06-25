@@ -3,12 +3,17 @@ import { HttpClient } from '@angular/common/http';
 
 import { Result } from '../_models/index';
 
-//var URL = 'http://127.0.0.1:8000/';
-var URL = 'http://46.101.93.149:8000/';
+var URL = 'http://127.0.0.1:8000/';
+//var URL = 'http://46.101.93.149:8000/';
 
 @Injectable()
 export class ResultService {
     constructor(private http: HttpClient) { }
+
+    dailyForecast() {
+        return this.http.get("assets/data.json")
+        .map(result => result);
+    }
 
     getAll() {
         let user: any ;
