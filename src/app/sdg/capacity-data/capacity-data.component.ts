@@ -22,7 +22,7 @@ export class CapacityDataComponent implements OnInit {
     private resultService: ResultService) { }
 
   ngOnInit() {
-this.sdgcomponent$ = this.sdgComponentService.getAll();
+    this.sdgcomponent$ = this.sdgComponentService.getAll();
 //    this.resultService.getAll()
 //    .subscribe(
 //        data => {

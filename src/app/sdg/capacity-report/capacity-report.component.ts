@@ -15,51 +15,58 @@ export class CapacityReportComponent implements OnInit {
   constructor(private router: Router,private result: ResultService) { }
 
   ngOnInit() {
+
+    this.result.getAll()
+      .subscribe(res => {
+        console.log(res)
+      });
     this.result.dailyForecast()
       .subscribe(res => {
         console.log(res)
         console.log('in res');
-        let temp_max = res['list'].map(res => res.main.temp_max);
-        let temp_min = res['list'].map(res => res.main.temp_min);
-        let alldates = res['list'].map(res => res.dt)
+        var quest_type = '';
+        var quest_type_array = [];
+        var sum_type = 0;
+        var sum_type_array =[];
+        for(var i = 0; i< res[0].length; i++){
+          if(res[i].question_category_type == 'Priority needs' && res[i].question_type != quest_type){
+            quest_type = res[i].question_type
+            quest_type_array.push(quest_type)
+            sum_type_array.push(sum_type)
+            sum_type = 0
+            sum_type = res[i].value_weight
+          }else if(res[i].question_category_type == 'Priority needs' && res[i].question_type == quest_type){
+            sum_type = sum_type + res[i].value_weight
+          }
+          else{
+            sum_type_array.push(sum_type)
+          }
 
-        let weatherDates = []
-        alldates.forEach((res) => {
-
-            this.chart = new Chart('canvas', {
-              type: 'bar',
-              data: {
-                labels: weatherDates,
-                datasets: [
-                  { 
-                    data: temp_max,
-                    borderColor: "#3cba9f",
-                    fill: false
-                  },
-                  { 
-                    data: temp_min,
-                    borderColor: "#ffcc00",
-                    fill: false
-                  },
-                ]
-              },
-              options: {
-                legend: {
-                  display: false
-                },
-                scales: {
-                  xAxes: [{
-                    display: true
-                  }],
-                  yAxes: [{
-                    display: true
-                  }],
-                }
-              }
-            });   
-            let jsdate = new Date(res * 1000)
-            weatherDates.push(jsdate.toLocaleTimeString('en', { year: 'numeric', month: 'short', day: 'numeric' }))
-        })
+        }
+        this.chart = new Chart('canvas', {
+          type: 'bar',
+          data:{
+        labels: quest_type_array,
+        datasets: [{
+            label: '# of Votes',
+            data: sum_type_array.splice(1),
+            borderWidth: 1
+        }]
+    },
+          options: {
+            legend: {
+              display: false
+            },
+            scales: {
+              xAxes: [{
+                display: true
+              }],
+              yAxes: [{
+                display: true
+              }],
+            }
+          }
+        });   
       })
 
   }

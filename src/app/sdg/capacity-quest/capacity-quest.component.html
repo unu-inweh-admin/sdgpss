@@ -95,10 +95,10 @@
 					</div>
 					<div class="col-md-6 pl">
 					<div class="answers-section">
-						<div id = "1" class="column">{{quecat.option1}}</div>
-						<div id = "2" class="column">{{quecat.option2}}</div>
-						<div id = "3" class="column">{{quecat.option3}}</div>
-						<div id = "4" class="column">{{quecat.option4}}</div>
+						<div class="column">{{quecat.option1}}</div>
+						<div class="column">{{quecat.option2}}</div>
+						<div class="column">{{quecat.option3}}</div>
+						<div class="column">{{quecat.option4}}</div>
 					</div>
 					</div>
 				</div>
@@ -111,10 +111,10 @@
 					</div>
 					<div class="col-md-6 pl">
               <mat-radio-group [(ngModel)]="values[ques.id]" [ngModelOptions]="{standalone: true}" class="answers answers-section">
-                    <mat-radio-button [value]="quecat.option1" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                    <mat-radio-button [value]="quecat.option2" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                    <mat-radio-button [value]="quecat.option3" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                    <mat-radio-button [value]="quecat.option4" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="quecat.option1+'1'" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="quecat.option2+'2'" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="quecat.option3+'3'" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="quecat.option4+'4'" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
               </mat-radio-group>
               <!-- <mat-slider name="first" class="answers answers-section" *ngIf="quecat.question_type=='Slider'" min="1" max="4"
               step="1" [(ngModel)]="values[ques.id]">
