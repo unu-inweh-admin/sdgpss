@@ -20,7 +20,7 @@ export class ResultService {
         if (localStorage.getItem('currentUserId')) {
             user = JSON.parse(localStorage.getItem('currentUserId'));
         }
-        return this.http.get<Result[]>(URL+'pss_app/results/'+user.id+'/');
+        return this.http.get<Result[]>(URL+'pss_app/results-report/'+user.id+'/');
     }
 
     // getById(id: number) {

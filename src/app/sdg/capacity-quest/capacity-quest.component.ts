@@ -14,7 +14,7 @@ import { Observable } from 'rxjs/Rx';
 export class CapacityQuestComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent[]>;
   values : Array<String> = [];
-  values_weight : Array<Number> = [];
+  values_weight : Array<number> = [];
   sel: Array<Result> = [];
 
   constructor(
