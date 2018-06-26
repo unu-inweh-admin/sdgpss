@@ -66,11 +66,12 @@
           <th *ngFor="let qt of qtypes; let i = index">{{qt.name}}</th>
         </tr>
       </thead>
-      <!--tbody>
-        <tr>
-          <td>Critical</td>
-        </tr>
-      </tbody-->
+      <tbody>
+      <tr *ngFor="let r of rows; let i = index">
+        <th *ngIf="r.rowspan" [attr.rowspan]="r.rowspan">{{r.catname}}</th>
+        <th>{{r.subcatname}}</th>
+        <td *ngFor = "let rs of r.resultsarr;">{{rs}}</td></tr>
+      </tbody>
     </table>
   </section>
     </div>

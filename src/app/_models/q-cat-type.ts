@@ -2,6 +2,9 @@ import {QuestionType} from "./q-type";
 
 export class QuestionCategoryType {
     name: string;
-    span: Number;
-  question_type: QuestionType[];
+    span: number;
+    order: number;
+    question_type: QuestionType[];
+    average: boolean;
+    positive_response_percent:boolean;
 }
