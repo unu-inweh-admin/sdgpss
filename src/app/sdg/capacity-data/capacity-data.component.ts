@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router , ActivatedRoute} from '@angular/router';
-import { SDGComponent, Result } from '../../_models/index';
+import { SDGComponent, Result, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Rx';
 
@@ -11,8 +11,12 @@ import { Observable } from 'rxjs/Rx';
 })
 export class CapacityDataComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent[]>;
-  result : Result[];
-  sel: Array<Result> = [];
+  result$ : Observable<Result[]>;
+  // result : Result[];
+  // sel: Array<Result> = [];
+  qctypes : Array<QuestionCategoryType>=[];
+  qtypes : Array<QuestionType>=[];
+  rows: Array<Result>
 
   constructor(
     private route: ActivatedRoute,
@@ -22,16 +26,69 @@ export class CapacityDataComponent implements OnInit {
     private resultService: ResultService) { }
 
   ngOnInit() {
+
+    this.resultService.getAll();
     this.sdgcomponent$ = this.sdgComponentService.getAll();
-//    this.resultService.getAll()
-//    .subscribe(
-//        data => {
-//        this.result = data;
-//        console.log(this.result);
-//        },
-//        error => {
-//            this.alertService.error(error);
-//        });
+    this.sdgcomponent$
+    .subscribe(
+       data => {
+          debugger;
+          var qtindex = 0;
+          var qtindexarr = [];
+          var qct = data[0].question_category_type;
+          this.qctypes = Array.apply(null, Array(qct.length)).map(function () {});
+
+          for (var i=0; i < qct.length; i++){
+            var span = qct[i].question_type.length;
+            if(span > 1) span += 1;
+            this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"qtypes":qct[i].question_type,
+              "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
+          }
+
+          for (var i=0; i < this.qctypes.length; i++){
+            var qct1 = this.qctypes[i];
+            var qt = this.qctypes[i].qtypes;
+            var arr = Array.apply(null, Array(qt.length)).map(function () {});
+            for (var j=0; j < qt.length; j++)
+              arr[qt[j].order-1] = {id:qt[j].id,"name":qt[j].name};
+            for (var k=0; k < arr.length; k++){
+              this.qtypes.push(arr[k]);
+              qtindexarr[arr[k].id] = qtindex;
+              qtindex++;
+            }
+
+            if(arr.length > 1){
+              if(qct1.average){
+                this.qtypes.push({id:0,"name":"Average"});
+                qtindex++;
+              }
+
+              if(qct1.positive_response_percent){
+                this.qtypes.push({id:0,"name":"+ve Response %"});
+                qtindex++;
+              }
+
+            }
+          }
+
+          // var ctar = data[0].category;
+          // var row = {};
+          // for (var c = 0; c < ctar.length; c++){
+          //   var ct = ctar[c];
+          //   row["cat"] = ct.name;
+          //   var scl = ct.sub_category.length;
+          //   row["rowspan"] = scl;
+          //   for (var sc = 0; sc < scl; sc++){
+          //     var sc = ct.sub_category[sc];
+          //     row["subcat"] = sc.name;
+          //   }
+          // }
+
+       },
+       error => {
+           this.alertService.error(error);
+       });
+
   }
   capacityBtnClick(){
       this.router.navigateByUrl('/sdg/capacity-resource')

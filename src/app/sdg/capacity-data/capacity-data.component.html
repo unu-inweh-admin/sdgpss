@@ -60,18 +60,11 @@
          <tr>
           <th class="rowspan" rowspan="3">Water-related SDG Targets </th>
           <th class="rowspan" rowspan="3">SDG indicator</th>
-          <th colspan="4" class="text-center first-row" *ngFor="let qcat of sdgcomponent[0].category[0].sub_category[0].question_category; let i = index">{{qcat.name}}</th>
-          <th class="rowspan" rowspan="3">Proportion of positive responses for 'Capacity mechanisms'</th>
+          <th [attr.colspan]="qct.span" class="text-center first-row" *ngFor="let qct of qctypes; let i = index">{{qct.name}}</th>
         </tr>
         <tr>
-          <th *ngFor="let q of sdgcomponent[0].category[0].sub_category[0].question_category[0].question; let i = index">{{q.question_nick}}</th>
-          <th>Details</th>
-          <th *ngFor="let q of sdgcomponent[0].category[0].sub_category[0].question_category[1].question; let i = index">{{q.question_nick}}</th>
-          <th>Details</th>
-          <th class="rowspan">Average Progress Score</th>
+          <th *ngFor="let qt of qtypes; let i = index">{{qt.name}}</th>
         </tr>
-
-
       </thead>
       <!--tbody>
         <tr>
