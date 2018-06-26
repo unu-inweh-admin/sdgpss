@@ -40,10 +40,11 @@ export class CapacityQuestComponent implements OnInit {
         console.log(Number(this.values[i].charAt(this.values[i].length-1)));
         this.sel.push({user: user.id, question: i, value: this.values[i].substring(0, this.values[i].length - 1), value_weight: Number(this.values[i].charAt(this.values[i].length-1))});
       }
+      console.log(this.sel);
     this.resultService.create(this.sel)
     .subscribe(
       data => {
-        this.router.navigateByUrl('/sdg/capacity-resource');     
+        this.router.navigateByUrl('/sdg/capacity-resource');
       },
       error => {
           this.alertService.error(error);
@@ -54,6 +55,6 @@ export class CapacityQuestComponent implements OnInit {
 
     capacityBtnClick(){
         this.router.navigateByUrl('/sdg/capacity-resource')
-    }    
+    }
 
 }
