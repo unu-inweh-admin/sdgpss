@@ -43,7 +43,7 @@
                 <h2 class="intro-text"> 2: Capacity Assessment 2017 - Data entry</h2>
               </div>
               <div class="col-sm-4">
-                <a (click) = "capacityBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;"> 
+                <a (click) = "capacityBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
                   <span>Back to<br/>Resources</span>
                 </a>
               </div>
@@ -53,7 +53,7 @@
                   Although the questions are simple, the answers will allow the SDG Policy Support System to present an overarching perspective of the key priorities, needs and gaps with regard to water-related SDG financing and resourcing across the National Government system. The key to this questionnaire is high-level discussion and agreement on the answers given. Different agencies, Departments and Ministries will need to be involved in answering different questions. Some questions may be answered easily, and some make take years to answer fully.
                 </p>
                 <p>
-                  Answers will automatically update the SDG Policy Support System. Questionnaires should be answered annually to keep building an improving evidence base to 2030. 
+                  Answers will automatically update the SDG Policy Support System. Questionnaires should be answered annually to keep building an improving evidence base to 2030.
                 </p>
                 <p>
                 This questionnaire should only be addressed after the first and second questionnaires titled "Status" and "Capacity" are completed. This is because benchmark, aspirational and current information as well as knowledge about capacity needs, gaps and strengths are all needed in order to fill in this questionnaire. You must refer to the information in the "status" and "capacity" parts of the SDG PSS in order to fill in this questionnaire.</p>
@@ -65,7 +65,7 @@
 	</header>
 
 
-<form name="form" (ngSubmit)="f.form.valid && submitForm()" #f="ngForm" novalidate *ngIf="sdgcomponent$ | async as sdgcomponent">			
+<form name="form" (ngSubmit)="f.form.valid && submitForm()" #f="ngForm" novalidate *ngIf="sdgcomponent$ | async as sdgcomponent">
     <section class="content-section" *ngFor="let cat of sdgcomponent[0].category; let i = index">
       <div class="container">
         <div class="row">
@@ -91,7 +91,6 @@
 					<div class="col-md-6 pr">
 						<div class="questions-section">
 							{{quecat.name}}
-						In which categories is it most critical to build capacity in the relevant national Government agencies, Departments or Ministries in order to reach the agreed 2030 aspiration for indicator 6.1.1?
 					</div>
 					</div>
 					<div class="col-md-6 pl">
