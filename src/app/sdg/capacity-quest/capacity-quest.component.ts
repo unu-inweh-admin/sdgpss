@@ -14,6 +14,7 @@ import { Observable } from 'rxjs/Rx';
 export class CapacityQuestComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent[]>;
   values : Array<String> = [];
+  values_weight : Array<Number> = [];
   sel: Array<Result> = [];
 
   constructor(
@@ -24,18 +25,7 @@ export class CapacityQuestComponent implements OnInit {
     private resultService: ResultService) { }
 
   ngOnInit() {
-    //SDGComponentService.getAll() returns an Observable
     this.sdgcomponent$ = this.sdgComponentService.getAll();
-    // this.sdgComponentService.getAll()
-    // .subscribe(
-    //     data => {
-    //     console.log(data);
-    //     this.sdgcomponent = data[0];
-    //     console.log(this.sdgcomponent);
-    //     },
-    //     error => {
-    //         this.alertService.error(error);
-    //     });
   }
   submitForm(){
     let user;
@@ -44,10 +34,11 @@ export class CapacityQuestComponent implements OnInit {
         user = localStorage.getItem('currentUserId');
         user = JSON.parse(user);
     }
-
     for(var i = 0; i< this.values.length; i++)
       if (typeof(this.values[i]) != "undefined"){
-        this.sel.push({user: user.id, question: i, value: this.values[i]});
+        console.log(this.values[i]);
+        console.log(Number(this.values[i].charAt(this.values[i].length-1)));
+        this.sel.push({user: user.id, question: i, value: this.values[i].substring(0, this.values[i].length - 1), value_weight: Number(this.values[i].charAt(this.values[i].length-1))});
       }
     this.resultService.create(this.sel)
     .subscribe(

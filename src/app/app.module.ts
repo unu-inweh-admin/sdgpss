@@ -43,6 +43,7 @@ import { GenderComponent } from './sdg/gender/gender.component';
 import { PolicyComponent } from './sdg/policy/policy.component';
 import { ResilienceComponent } from './sdg/resilience/resilience.component';
 import { CapacityDataComponent } from './sdg/capacity-data/capacity-data.component';
+import { CapacityReportComponent } from './sdg/capacity-report/capacity-report.component';
     
 @NgModule({
     imports: [
@@ -84,7 +85,8 @@ import { CapacityDataComponent } from './sdg/capacity-data/capacity-data.compone
         GenderComponent,
         PolicyComponent,
         ResilienceComponent,
-        CapacityDataComponent
+        CapacityDataComponent,
+        CapacityReportComponent
     ],
     providers: [
         AuthGuard,

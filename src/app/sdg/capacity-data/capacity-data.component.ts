@@ -26,6 +26,7 @@ export class CapacityDataComponent implements OnInit {
     private resultService: ResultService) { }
 
   ngOnInit() {
+
     this.resultService.getAll();
     this.sdgcomponent$ = this.sdgComponentService.getAll();
     this.sdgcomponent$
@@ -87,6 +88,7 @@ export class CapacityDataComponent implements OnInit {
        error => {
            this.alertService.error(error);
        });
+
   }
   capacityBtnClick(){
       this.router.navigateByUrl('/sdg/capacity-resource')
