@@ -1,6 +1,6 @@
 export class Result{
     user:Number;
     question:Number;
-    value:String;
+    value:string;
     value_weight:number;
   }
