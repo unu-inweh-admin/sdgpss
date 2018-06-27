@@ -18,6 +18,8 @@ export class CapacityDataComponent implements OnInit {
   qtypes : Array<QuestionType>=[];
   rows: Array<Object>=[];
   rowsobj: Object;
+  qtindexobj: Object;
+  qtindexrevarr: Array<Object>;
 
   constructor(
     private route: ActivatedRoute,
@@ -28,16 +30,18 @@ export class CapacityDataComponent implements OnInit {
 
   ngOnInit() {
 
-    // this.results$ = this.resultService.getAll();
+    this.results$ = this.resultService.getAll();
     this.sdgcomponent$ = this.sdgComponentService.getAll();
     this.sdgcomponent$
     .subscribe(
        data => {
           var qtindex = 0;
-          var qtindexarr = [];
+          var qtindexobj = {};
+          var qtindexrevarr = [];
           var qct = data[0].question_category_type;
           this.qctypes = Array.apply(null, Array(qct.length)).map(function () {});
 
+          //create an array of question category types using order as array index
           for (var i=0; i < qct.length; i++){
             var span = qct[i].question_type.length;
             if(span > 1) span += 1;
@@ -45,29 +49,41 @@ export class CapacityDataComponent implements OnInit {
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent, "order":qct[i].order }
           }
 
+         //create an array of question types using order as array index going through all qctypes and all qtypes within each qctype
           for (var i=0; i < this.qctypes.length; i++){
-            var qct1 = this.qctypes[i];
-            var qt = this.qctypes[i].question_type;
-            var arr = Array.apply(null, Array(qt.length)).map(function () {});
-            for (var j=0; j < qt.length; j++)
-              arr[qt[j].order-1] = {id:qt[j].id,"name":qt[j].name,order:qt[j].order};
+
+            var qctypeobj = this.qctypes[i];
+            var qtarr = this.qctypes[i].question_type;
+
+            //create an array of qtypes in one qctype
+            var arr = Array.apply(null, Array(qtarr.length)).map(function () {});
+            for (var j=0; j < qtarr.length; j++)
+              arr[qtarr[j].order-1] = {id:qtarr[j].id,"name":qtarr[j].name,order:qtarr[j].order};
+
+            //add above qtypes into the lookup table for qtypeid => qtypeindex (column order)
+            //and reverse lookup columnorder => qtype
             for (var k=0; k < arr.length; k++){
               this.qtypes.push(arr[k]);
-              qtindexarr[arr[k].id] = qtindex;
+              qtindexobj[arr[k].id] = qtindex;
+              qtindexrevarr[qtindex] = arr[k].name;
               qtindex++;
             }
 
-            if(arr.length > 1){
-              if(qct1.average){
-                this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order});
-                qtindex++;
-              }
-              if(qct1.positive_response_percent){
-                this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order});
-                qtindex++;
-              }
+            //move qtindex forward to add columns for avearage and response if needed
+            if(qctypeobj.average){
+              this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order});
+              qtindexrevarr[qtindex] = "Average";
+              qtindex++;
             }
+            if(qctypeobj.positive_response_percent){
+              this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order});
+              qtindexrevarr[qtindex] = "Response";
+              qtindex++;
+            }
+
           }
+         this.qtindexobj = qtindexobj;
+         this.qtindexrevarr = qtindexrevarr;
           debugger;
           var ctar = data[0].category;
           var rows = {};
@@ -86,33 +102,115 @@ export class CapacityDataComponent implements OnInit {
               if(!catrow1)
                 newrow["rowspan"] = 0;
               catrow1 = false;
-              var resultsarr = Array.apply(null, Array(qtindex)).map(function (x, i) { return i; });
+              var resultsarr = Array.apply(null, Array(qtindex)).map(function () {});
               newrow["resultsarr"] = resultsarr;
               rows[sct.id] = newrow;
             }
           }
           this.rowsobj = rows;
-          console.log(this.rows);
+         this.results$
+           .subscribe(
+             data => {
+               debugger;
+
+               for(var i=0;i<data.length;i++){
+                 var res = data[i];
+                 // console.log(res);
+                 var colidx = this.qtindexobj[res.question_type];
+                 this.rowsobj[res.sub_category].resultsarr[colidx] = res;
+               }
+                //go through each row
+               for(var ri in this.rowsobj){
+                 var rowresults = this.rowsobj[ri].resultsarr;
+                 var qcat_count = 0, weight_sum = 0, all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
+                 var curr_qcat_name = '';
+                 //go through each result in the row
+                 for(var rri = 0; rri < rowresults.length; rri++){
+                   var resobj = rowresults[rri];
+                   if(resobj)
+                     curr_qcat_name = resobj.question_category_type_name;
+                   if(curr_qcat_name == 'Capacity: Priority Needs'){
+                     if(resobj && ['Other','Details'].indexOf(resobj.question_type_name) < 0){//if qtype is none of these
+                       qcat_count++;
+                       weight_sum += resobj.value_weight;
+                     }
+                     else if (this.qtindexrevarr[rri] == 'Average'){
+                       var avg_weight = weight_sum/qcat_count;
+                       var avg_value;
+                       if (avg_weight<=1)
+                         avg_value = "Not Critical";
+                       else if (avg_weight<=2)
+                         avg_value = "Somewhat Critical";
+                       else if (avg_weight<=3)
+                         avg_value = "Significantly Critical";
+                       else if (avg_weight<=4)
+                         avg_value = "Very Critical";
+                       rowresults[rri] = {value:avg_value};
+                     }
+                   }
+                   else if(curr_qcat_name == 'Overall Capacity')
+                     continue;
+                   if(curr_qcat_name == 'Capacity Mechanisms'){
+                     if(resobj){
+                       if(resobj.question_type_name != "Details"){
+                         count_non_empty++;
+                         if(resobj.value_weight == 1)
+                          count_1++;
+                       }
+                       if( ['None', 'Other','Details'].indexOf(resobj.question_type_name) < 0)
+                         all_3 = (resobj.value_weight == 3 && all_3);
+                       else if (resobj.question_type_name == "None")
+                         none_1 = (resobj.value_weight == 1);
+                     }
+                     else if (this.qtindexrevarr[rri] == 'Response'){
+                       var v,response_value;
+                        if(all_3)
+                          v = 9999;
+                        else if (none_1)
+                          v = 0;
+                        else
+                          v = count_1/count_non_empty;
+                        if (v == 9999)
+                          response_value = 0;
+                        else
+                          response_value = v;
+                       rowresults[rri] = {value:response_value};
+                       all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
+                     }
+                   }
+                   if(curr_qcat_name == 'Progress - On track?'){
+                     if(resobj){
+                       if(resobj.question_type_name != "Details"){
+                         count_non_empty++;
+                         if(resobj.value_weight == 1)
+                           count_1++;
+                       }
+                       if( ['Other','Details'].indexOf(resobj.question_type_name) < 0)
+                         all_3 = (resobj.value_weight == 3 && all_3);
+                     }
+                     else if (this.qtindexrevarr[rri] == 'Response'){
+                       var response_value;
+                       if(all_3)
+                         response_value = 0;
+                       else
+                         response_value = count_1/count_non_empty;
+                       rowresults[rri] = {value:response_value};
+                       all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
+                     }
+                   }
+                 }
+                 this.rows.push(this.rowsobj[ri]);
+               }
+
+               console.log(this.rows);
+             },
+             error => {
+               this.alertService.error(error);
+             });
        },
        error => {
            this.alertService.error(error);
        });
-
-
-    this.results$
-      .subscribe(
-        data => {
-// debugger;
-// for(var i=0;i<data.length;i++){
-//   var res = data[0];
-//   this.rowsobj[res.sub_category].resultsarr
-// }
-
-        },
-        error => {
-          this.alertService.error(error);
-        });
-
   }
   capacityBtnClick(){
       this.router.navigateByUrl('/sdg/capacity-resource')

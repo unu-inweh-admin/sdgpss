@@ -70,7 +70,7 @@
       <tr *ngFor="let r of rows; let i = index">
         <th *ngIf="r.rowspan" [attr.rowspan]="r.rowspan">{{r.catname}}</th>
         <th>{{r.subcatname}}</th>
-        <td *ngFor = "let rs of r.resultsarr;">{{rs}}</td></tr>
+        <td *ngFor = "let rs of r.resultsarr;">{{rs.value}}</td></tr>
       </tbody>
     </table>
   </section>
