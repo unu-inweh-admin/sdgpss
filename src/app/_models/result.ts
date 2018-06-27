@@ -1,7 +1,7 @@
 export class Result{
     user:number;
     question:number;
-    value:String;
+    value:string;
     value_weight:number;
     // component : number;
     // category : number;
@@ -10,4 +10,3 @@ export class Result{
     // question_category_type : number;
     // question_type:number;
   }
-
