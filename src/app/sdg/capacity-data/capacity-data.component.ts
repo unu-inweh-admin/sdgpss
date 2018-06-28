@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router , ActivatedRoute} from '@angular/router';
-import { SDGComponent, Result, QuestionCategoryType, QuestionType } from '../../_models/index';
+import { SDGComponent, Result, ResultData, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Rx';
 
@@ -11,7 +11,7 @@ import { Observable } from 'rxjs/Rx';
 })
 export class CapacityDataComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent[]>;
-  results$ : Observable<Result[]>;
+  results$ : Observable<ResultData[]>;
   // result : Result[];
   // sel: Array<Result> = [];
   qctypes : Array<QuestionCategoryType>=[];
@@ -30,7 +30,7 @@ export class CapacityDataComponent implements OnInit {
 
   ngOnInit() {
 
-    this.results$ = this.resultService.getAll();
+    this.results$ = this.resultService.getResultData();
     this.sdgcomponent$ = this.sdgComponentService.getAll();
     this.sdgcomponent$
     .subscribe(
@@ -150,7 +150,7 @@ export class CapacityDataComponent implements OnInit {
                    }
                    else if(curr_qcat_name == 'Overall Capacity')
                      continue;
-                   if(curr_qcat_name == 'Capacity Mechanisms'){
+                   else if(curr_qcat_name == 'Capacity Mechanisms'){
                      if(resobj){
                        if(resobj.question_type_name != "Details"){
                          count_non_empty++;
@@ -178,7 +178,7 @@ export class CapacityDataComponent implements OnInit {
                        all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
                      }
                    }
-                   if(curr_qcat_name == 'Progress - On track?'){
+                   else if(curr_qcat_name == 'Progress - On track?'){
                      if(resobj){
                        if(resobj.question_type_name != "Details"){
                          count_non_empty++;

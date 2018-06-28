@@ -38,7 +38,12 @@ export class CapacityQuestComponent implements OnInit {
       if (typeof(this.values[i]) != "undefined"){
         console.log(this.values[i]);
         console.log(Number(this.values[i].charAt(this.values[i].length-1)));
-        this.sel.push({user: user.id, question: i, value: this.values[i].substring(0, this.values[i].length - 1), value_weight: Number(this.values[i].charAt(this.values[i].length-1))});
+        this.sel.push({
+          user: user.id,
+          question: i,
+          value: this.values[i].substring(0, this.values[i].length - 1),
+          value_weight: Number(this.values[i].charAt(this.values[i].length-1))
+        });
       }
       console.log(this.sel);
     this.resultService.create(this.sel)
