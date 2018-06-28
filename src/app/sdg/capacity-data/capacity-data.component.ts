@@ -120,7 +120,9 @@ export class CapacityDataComponent implements OnInit {
                  this.rowsobj[res.sub_category].resultsarr[colidx] = res;
                }
                 //go through each row
+               var data_valid;
                for(var ri in this.rowsobj){
+                 data_valid = true;
                  var rowresults = this.rowsobj[ri].resultsarr;
                  var qcat_count = 0, weight_sum = 0, all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
                  var curr_qcat_name = '';
@@ -199,7 +201,12 @@ export class CapacityDataComponent implements OnInit {
                      }
                    }
                  }
-                 this.rows.push(this.rowsobj[ri]);
+                 for(var rri = 0; rri < rowresults.length; rri++){
+                   if(!rowresults[rri])
+                     data_valid = false;
+                 }
+                 if(data_valid)
+                  this.rows.push(this.rowsobj[ri]);
                }
 
                console.log(this.rows);
