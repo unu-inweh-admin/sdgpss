@@ -29,6 +29,28 @@ export class CapacityQuestComponent implements OnInit {
     this.sdgcomponent$
       .subscribe(data => {
         debugger;
+        console.log("categories:");
+        var cl = data[0].category.length;
+        console.log(cl);
+          for(var i = 0; i< cl; i++){
+            console.log("sub_categories:");
+            var scl = data[0].category[i].sub_category.length;
+            console.log(scl);
+            for(var j = 0; j< scl; j++){
+              console.log("question_categories:");
+              var qcl = data[0].category[i].sub_category[j].question_category.length;
+              console.log(qcl);
+              for(var k = 0; k< qcl; k++){
+                console.log("questions:");
+                var ql = data[0].category[i].sub_category[j].question_category[k].question.length;
+                if (ql!=9 && ql!=10 && ql!=12 && ql!=1)
+                  console.log(data[0].category[i].sub_category[j].question_category[k].name);
+                for(var l = 0; l< ql; l++){
+                  this.values[data[0].category[i].sub_category[j].question_category[k].question[l].id]= data[0].category[i].sub_category[j].question_category[k].option1+'.wt1';
+                  }
+                }
+              }
+          }
         },
         error => {
           this.alertService.error(error);
