@@ -26,6 +26,13 @@ export class CapacityQuestComponent implements OnInit {
 
   ngOnInit() {
     this.sdgcomponent$ = this.sdgComponentService.getAll();
+    this.sdgcomponent$
+      .subscribe(data => {
+        debugger;
+        },
+        error => {
+          this.alertService.error(error);
+        });
   }
   submitForm(){
     let user;
@@ -34,17 +41,26 @@ export class CapacityQuestComponent implements OnInit {
         user = localStorage.getItem('currentUserId');
         user = JSON.parse(user);
     }
-    for(var i = 0; i< this.values.length; i++)
+    debugger;
+    for(var i = 0; i< this.values.length; i++){
       if (typeof(this.values[i]) != "undefined"){
-        console.log(this.values[i]);
-        console.log(Number(this.values[i].charAt(this.values[i].length-1)));
+        var value:string = String(this.values[i]);
+        var value_weight = 0;
+        var val_length = value.length;
+        if (value.substr(val_length - 4, 3) == '.wt'){
+          value = value.substr(0, val_length - 4);
+          value_weight = Number(value.substr(val_length - 1, 1));
+        }
+
         this.sel.push({
           user: user.id,
           question: i,
-          value: this.values[i].substring(0, this.values[i].length - 1),
-          value_weight: Number(this.values[i].charAt(this.values[i].length-1))
+          value: value,
+          value_weight: value_weight
         });
       }
+    }
+
       console.log(this.sel);
     this.resultService.create(this.sel)
     .subscribe(

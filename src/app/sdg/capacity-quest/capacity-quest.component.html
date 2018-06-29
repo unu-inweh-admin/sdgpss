@@ -109,17 +109,20 @@
 						<p>{{ques.question_text}}</p>
 					</div>
 					</div>
-					<div class="col-md-6 pl">
+					<div *ngIf="ques.question_type_name!='Details'" class="col-md-6 pl">
               <mat-radio-group [(ngModel)]="values[ques.id]" [ngModelOptions]="{standalone: true}" class="answers answers-section">
-                    <mat-radio-button [value]="quecat.option1+'1'" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                    <mat-radio-button [value]="quecat.option2+'2'" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                    <mat-radio-button [value]="quecat.option3+'3'" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                    <mat-radio-button [value]="quecat.option4+'4'" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="quecat.option1+'.wt1'" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="quecat.option2+'.wt2'" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="quecat.option3+'.wt3'" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="quecat.option4+'.wt4'" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
               </mat-radio-group>
               <!-- <mat-slider name="first" class="answers answers-section" *ngIf="quecat.question_type=='Slider'" min="1" max="4"
               step="1" [(ngModel)]="values[ques.id]">
               </mat-slider> -->
 					</div>
+          <div *ngIf="ques.question_type_name=='Details'" class="col-md-6 pl">
+            <input [(ngModel)]="values[ques.id]" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
+          </div>
 				</div>
 			</div>
 		</div>
