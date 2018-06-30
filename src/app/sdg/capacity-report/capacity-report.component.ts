@@ -207,9 +207,7 @@ export class CapacityReportComponent implements OnInit {
                 label: 'Percentage',
                 data: chart1_sum_type_array.splice(1),
                 borderWidth: 1,
-                backgroundColor: [
-                    'rgba(255, 99, 132, 0.2)'
-                ],
+                backgroundColor: 'orange'
             }]
           },
           options: {
