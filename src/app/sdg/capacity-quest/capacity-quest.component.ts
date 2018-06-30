@@ -46,7 +46,15 @@ export class CapacityQuestComponent implements OnInit {
                 if (ql!=9 && ql!=10 && ql!=12 && ql!=1)
                   console.log(data[0].category[i].sub_category[j].question_category[k].name);
                 for(var l = 0; l< ql; l++){
-                  this.values[data[0].category[i].sub_category[j].question_category[k].question[l].id]= data[0].category[i].sub_category[j].question_category[k].option1+'.wt1';
+                  var qucat = data[0].category[i].sub_category[j].question_category[k];
+                  var default_vals = [qucat.option1+'.wt1',qucat.option2+'.wt2',qucat.option3+'.wt3',qucat.option4+'.wt4'];
+                  var rand = Math.floor(Math.random() * (4));
+                  var default_val = default_vals[rand];
+                  var quest = data[0].category[i].sub_category[j].question_category[k].question[l];
+
+                  if(quest.question_text == 'Details')
+                    default_val = '';
+                  this.values[data[0].category[i].sub_category[j].question_category[k].question[l].id]= default_val;
                   }
                 }
               }
@@ -64,8 +72,12 @@ export class CapacityQuestComponent implements OnInit {
         user = JSON.parse(user);
     }
     debugger;
-    for(var i = 0; i< this.values.length; i++){
-      if (typeof(this.values[i]) != "undefined"){
+    var arrlen = this.values.length, start=0;
+    //skip initial empty array indices to reach first array index (question id)
+    while (typeof(this.values[start]) == "undefined") start++;
+
+    for(var i = start; i< this.values.length; i++){
+      if (typeof(this.values[i]) == "undefined") continue;
         var value:string = String(this.values[i]);
         var value_weight = 0;
         var val_length = value.length;
@@ -80,7 +92,6 @@ export class CapacityQuestComponent implements OnInit {
           value: value,
           value_weight: value_weight
         });
-      }
     }
 
       console.log(this.sel);

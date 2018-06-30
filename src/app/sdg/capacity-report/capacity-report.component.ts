@@ -41,17 +41,17 @@ export class CapacityReportComponent implements OnInit {
         var chart3_count = 0;
         var chart3_count_array = [];
         var chart3_label: string = '';
-        var chart3_label_array = [];        
+        var chart3_label_array = [];
 
         var chart4_count = 0;
         var chart4_count_array = [];
         var chart4_label: string = '';
-        var chart4_label_array = [];        
+        var chart4_label_array = [];
 
         for(var i = 0; i< res.length; i++){
           /*console.log(res[i]);*/
-          if(res[i]['question_category_type'] == 'Priority needs' && res[i]['question_type'] != chart_quest_type){
-            
+          if(res[i]['question_category_type'] == 'Capacity: Priority Needs' && res[i]['question_type'] != chart_quest_type){
+
             if(res[i]['question_type'] == 'Human/ skills'){
               chart2_label = res[i]['value'];
               chart2_count = 1;
@@ -66,7 +66,7 @@ export class CapacityReportComponent implements OnInit {
               chart4_label = res[i]['value'];
               chart4_count = 1;
 
-            }                 
+            }
             chart_quest_type = res[i]['question_type']
             chart_quest_type_array.push(chart_quest_type)
             chart_sum_type = ((chart_sum_type/chart_count)/4) * 100;
@@ -76,8 +76,8 @@ export class CapacityReportComponent implements OnInit {
             chart_count = 1;
           }
 
-          else if(res[i]['question_category_type'] == 'Priority needs' && res[i]['question_type'] == chart_quest_type){
-              
+          else if(res[i]['question_category_type'] == 'Capacity: Priority Needs' && res[i]['question_type'] == chart_quest_type){
+
             if(res[i]['question_type'] == 'Human/ skills' && chart2_label == res[i]['value']){
               chart2_count = chart2_count + 1;
             }
@@ -118,7 +118,7 @@ export class CapacityReportComponent implements OnInit {
 
           }
 
-          else if(res[i]['question_category_type'] == 'Capacity mechanisms' && res[i]['question_type'] != chart1_quest_type){
+          else if(res[i]['question_category_type'] == 'Capacity Mechanisms' && res[i]['question_type'] != chart1_quest_type){
             chart1_quest_type = res[i]['question_type']
             chart1_quest_type_array.push(chart1_quest_type)
             chart1_sum_type = ((chart1_sum_type/chart1_count)/4) * 100;
@@ -126,21 +126,21 @@ export class CapacityReportComponent implements OnInit {
             chart1_sum_type = 0
             chart1_sum_type = res[i]['value_weight']
             chart1_count = 1;
-          }else if(res[i]['question_category_type'] == 'Priority needs' && res[i]['question_type'] == chart1_quest_type){
+          }else if(res[i]['question_category_type'] == 'Capacity: Priority Needs' && res[i]['question_type'] == chart1_quest_type){
             chart1_count = chart1_count + 1;
             chart1_sum_type = chart1_sum_type + res[i]['value_weight'];
-          }          
+          }
           else{
-            
+
           }
         }
 
         chart_sum_type = ((chart_sum_type/chart_count)/4) * 100;
         chart_sum_type_array.push(chart_sum_type)
-        
+
         chart1_sum_type = ((chart1_sum_type/chart1_count)/4) * 100;
         chart1_sum_type_array.push(chart1_sum_type)
-        
+
         chart2_label_array.push(chart2_label);
         chart2_count_array.push(chart2_count);
 
@@ -148,7 +148,7 @@ export class CapacityReportComponent implements OnInit {
         chart3_count_array.push(chart3_count);
 
         chart4_label_array.push(chart4_label);
-        chart4_count_array.push(chart4_count);                
+        chart4_count_array.push(chart4_count);
 
         console.log(chart_quest_type_array);
         console.log(chart_sum_type_array);
@@ -172,7 +172,7 @@ export class CapacityReportComponent implements OnInit {
                     top: 50,
                     bottom: 50
                 }
-            },            
+            },
             responsive: true,
             title : {
               display: true,
@@ -220,7 +220,7 @@ export class CapacityReportComponent implements OnInit {
                     top: 50,
                     bottom: 50
                 }
-            },            
+            },
             responsive: true,
             title : {
               display: true,
@@ -238,7 +238,7 @@ export class CapacityReportComponent implements OnInit {
                 display: true,
                 ticks: {
                     beginAtZero:true
-                }                
+                }
               }],
             }
           }
@@ -251,7 +251,7 @@ export class CapacityReportComponent implements OnInit {
           type: 'pie',
           data:{
             labels: chart2_label_array,
-            
+
             datasets: [{
 
                 data: chart2_count_array,
@@ -274,7 +274,7 @@ export class CapacityReportComponent implements OnInit {
                     top: 50,
                     bottom: 50
                 }
-            },            
+            },
             responsive: true,
             title : {
               display: true,
@@ -296,7 +296,7 @@ export class CapacityReportComponent implements OnInit {
           type: 'pie',
           data:{
             labels: chart3_label_array,
-            
+
             datasets: [{
 
                 data: chart3_count_array,
@@ -319,7 +319,7 @@ export class CapacityReportComponent implements OnInit {
                     top: 50,
                     bottom: 50
                 }
-            },            
+            },
             responsive: true,
             title : {
               display: true,
@@ -331,7 +331,7 @@ export class CapacityReportComponent implements OnInit {
               position: 'right',
             },
           }
-        });        
+        });
 
         console.log(chart4_label_array);
         console.log(chart4_count_array);
@@ -340,7 +340,7 @@ export class CapacityReportComponent implements OnInit {
           type: 'pie',
           data:{
             labels: chart4_label_array,
-            
+
             datasets: [{
 
                 data: chart4_count_array,
@@ -363,13 +363,13 @@ export class CapacityReportComponent implements OnInit {
                     top: 50,
                     bottom: 50
                 }
-            },            
+            },
             responsive: true,
             title : {
               display: true,
               fontSize: 25,
               text: 'How critical an issue is the capacity to make policy for the implementation of SDG 6?'
-            },            
+            },
             legend: {
               display: true,
               position: 'right'
@@ -383,5 +383,5 @@ export class CapacityReportComponent implements OnInit {
 
     capacityBtnClick(){
         this.router.navigateByUrl('/sdg/capacity-resource')
-    }    
+    }
 }
