@@ -82,8 +82,8 @@ export class CapacityQuestComponent implements OnInit {
         var value_weight = 0;
         var val_length = value.length;
         if (value.substr(val_length - 4, 3) == '.wt'){
-          value = value.substr(0, val_length - 4);
           value_weight = Number(value.substr(val_length - 1, 1));
+          value = value.substr(0, val_length - 4);
         }
 
         this.sel.push({

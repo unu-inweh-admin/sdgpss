@@ -126,7 +126,7 @@ export class CapacityReportComponent implements OnInit {
             chart1_sum_type = 0
             chart1_sum_type = res[i]['value_weight']
             chart1_count = 1;
-          }else if(res[i]['question_category_type'] == 'Capacity: Priority Needs' && res[i]['question_type'] == chart1_quest_type){
+          }else if(res[i]['question_category_type'] == 'Capacity Mechanisms' && res[i]['question_type'] == chart1_quest_type){
             chart1_count = chart1_count + 1;
             chart1_sum_type = chart1_sum_type + res[i]['value_weight'];
           }
@@ -195,7 +195,7 @@ export class CapacityReportComponent implements OnInit {
             },
           }
         });
-
+debugger;
         console.log(chart1_quest_type_array);
         console.log(chart1_sum_type_array);
 
@@ -254,12 +254,12 @@ export class CapacityReportComponent implements OnInit {
 
                 data: chart2_count_array,
                 backgroundColor: [
-                    'rgba(255, 99, 132, 0.2)',
-                    'rgba(54, 162, 235, 0.2)',
-                    'rgba(255, 206, 86, 0.2)',
-                    'rgba(75, 192, 192, 0.2)',
-                    'rgba(153, 102, 255, 0.2)',
-                    'rgba(255, 159, 64, 0.2)'
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 159, 64, 1)'
                 ],
 
             }],
@@ -299,12 +299,12 @@ export class CapacityReportComponent implements OnInit {
 
                 data: chart3_count_array,
                 backgroundColor: [
-                    'rgba(255, 99, 132, 0.2)',
-                    'rgba(54, 162, 235, 0.2)',
-                    'rgba(255, 206, 86, 0.2)',
-                    'rgba(75, 192, 192, 0.2)',
-                    'rgba(153, 102, 255, 0.2)',
-                    'rgba(255, 159, 64, 0.2)'
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 159, 64, 1)'
                 ],
 
             }],
@@ -343,12 +343,12 @@ export class CapacityReportComponent implements OnInit {
 
                 data: chart4_count_array,
                 backgroundColor: [
-                    'rgba(255, 99, 132, 0.2)',
-                    'rgba(54, 162, 235, 0.2)',
-                    'rgba(255, 206, 86, 0.2)',
-                    'rgba(75, 192, 192, 0.2)',
-                    'rgba(153, 102, 255, 0.2)',
-                    'rgba(255, 159, 64, 0.2)'
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 159, 64, 1)'
                 ],
 
             }],
