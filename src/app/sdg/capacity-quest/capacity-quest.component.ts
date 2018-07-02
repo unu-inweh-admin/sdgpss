@@ -26,7 +26,7 @@ export class CapacityQuestComponent implements OnInit {
   option4 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
   // values_weight : Array<number> = [];
-  sel: Array<Result> = [];
+  sel: Array<any> = [];
 
   constructor(
     private route: ActivatedRoute,
@@ -131,22 +131,30 @@ export class CapacityQuestComponent implements OnInit {
 //         var value_weight = 0;
 //         var val_length = value.length;
 //         if (value.substr(val_length - 4, 3) == '.wt'){
-//           value = value.substr(0, val_length - 4);
 //           value_weight = Number(value.substr(val_length - 1, 1));
+//           value = value.substr(0, val_length - 4);
 //         }
 // >>>>>>> master
 
-        this.sel.push({
+    //     this.sel.push({
+    //       user: user.id,
+    //       question: i,
+    //       value: this.values[i].value,
+    //       value_weight: this.values[i].wt
+    //     });
+    //   }
+    //}    
+    this.sel[i]={
           user: user.id,
           question: i,
           value: this.values[i].value,
           value_weight: this.values[i].wt
-        });
+        };
       }
     }
 
       console.log(this.sel);
-    this.resultService.create(this.sel)
+    this.resultService.create({user: user.id, data: this.sel})
     .subscribe(
       data => {
         this.router.navigateByUrl('/sdg/capacity-resource');

@@ -36,7 +36,7 @@ export class ResultService {
     //     return this.http.get('/api/users/' + id);
     // }
 
-    create(selections: any[]) {
+    create(selections: any) {
         return this.http.post(URL+'pss_app/result/', selections);
     }
 
