@@ -31,14 +31,14 @@ export class CapacityDataComponent implements OnInit {
   ngOnInit() {
 
     this.results$ = this.resultService.getResultData();
-    this.sdgcomponent$ = this.sdgComponentService.getAll();
+    this.sdgcomponent$ = this.sdgComponentService.getAllCapacity();
     this.sdgcomponent$
     .subscribe(
        data => {
           var qtindex = 0;
           var qtindexobj = {};
           var qtindexrevarr = [];
-          var qct = data[0].question_category_type;
+          var qct = data['question_category_type'];
           this.qctypes = Array.apply(null, Array(qct.length)).map(function () {});
 
           //create an array of question category types using order as array index
@@ -85,7 +85,7 @@ export class CapacityDataComponent implements OnInit {
          this.qtindexobj = qtindexobj;
          this.qtindexrevarr = qtindexrevarr;
           debugger;
-          var ctar = data[0].category;
+          var ctar = data['category'];
           var rows = {};
           var row = {};
           for (var c = 0; c < ctar.length; c++){

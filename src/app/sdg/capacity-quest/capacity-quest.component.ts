@@ -36,24 +36,24 @@ export class CapacityQuestComponent implements OnInit {
     private resultService: ResultService) { }
 
   ngOnInit() {
-    this.sdgcomponent$ = this.sdgComponentService.getAll();
+    this.sdgcomponent$ = this.sdgComponentService.getAllCapacity();
     this.sdgcomponent$
       .subscribe(data => {
-        for(var i = 0; i< data[0].category.length; i++){
-          for(var j = 0; j< data[0].category[i].sub_category.length; j++){
-            for(var k = 0; k< data[0].category[i].sub_category[j].question_category.length; k++){
-              for(var l = 0; l< data[0].category[i].sub_category[j].question_category[k].question.length; l++){
-                if (data[0].category[i].sub_category[j].question_category[k].question[l].question_type_name=='Details'){
-                this.values[data[0].category[i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
+        for(var i = 0; i< data['category'].length; i++){
+          for(var j = 0; j< data['category'][i].sub_category.length; j++){
+            for(var k = 0; k< data['category'][i].sub_category[j].question_category.length; k++){
+              for(var l = 0; l< data['category'][i].sub_category[j].question_category[k].question.length; l++){
+                if (data['category'][i].sub_category[j].question_category[k].question[l].question_type_name=='Details'){
+                this.values[data['category'][i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
                 } 
                 else {
                   var rand = Math.floor(Math.random() * (4));
-                  this.option1[data[0].category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data[0].category[i].sub_category[j].question_category[k].option1, 'wt':1};
-                  this.option2[data[0].category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data[0].category[i].sub_category[j].question_category[k].option2, 'wt':2};
-                  this.option3[data[0].category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data[0].category[i].sub_category[j].question_category[k].option3, 'wt':3};
-                  this.option4[data[0].category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data[0].category[i].sub_category[j].question_category[k].option4, 'wt':4};
+                  this.option1[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option1, 'wt':1};
+                  this.option2[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option2, 'wt':2};
+                  this.option3[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option3, 'wt':3};
+                  this.option4[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option4, 'wt':4};
                   this.option=[this.option1,this.option2,this.option3,this.option4];
-                  this.values[data[0].category[i].sub_category[j].question_category[k].question[l].id] = this.option[rand][data[0].category[i].sub_category[j].question_category[k].question[l].id];
+                  this.values[data['category'][i].sub_category[j].question_category[k].question[l].id] = this.option[rand][data['category'][i].sub_category[j].question_category[k].question[l].id];
                 }
                 }
               }
@@ -153,8 +153,8 @@ export class CapacityQuestComponent implements OnInit {
       }
     }
 
-      console.log(this.sel);
-    this.resultService.create({user: user.id, data: this.sel})
+    console.log(this.sel);
+    this.resultService.create({user: user.id, data: this.sel, component: 1})
     .subscribe(
       data => {
         this.router.navigateByUrl('/sdg/capacity-resource');
