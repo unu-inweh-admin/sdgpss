@@ -11,11 +11,6 @@ var URL = 'http://127.0.0.1:8000/';
 export class ResultService {
     constructor(private http: HttpClient) { }
 
-    dailyForecast() {
-        return this.http.get("assets/data.json")
-        .map(result => result);
-    }
-
     getAll() {
         let user: any ;
         if (localStorage.getItem('currentUserId')) {

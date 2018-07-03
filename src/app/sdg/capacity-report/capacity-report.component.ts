@@ -195,7 +195,6 @@ export class CapacityReportComponent implements OnInit {
             },
           }
         });
-debugger;
         console.log(chart1_quest_type_array);
         console.log(chart1_sum_type_array);
 
