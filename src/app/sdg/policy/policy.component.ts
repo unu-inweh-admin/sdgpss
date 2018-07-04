@@ -12,6 +12,16 @@ export class PolicyComponent implements OnInit {
 
   ngOnInit() {
   }
+
+  quesBtnClick(){
+    this.router.navigateByUrl('/sdg/policy-quest')
+  }
+  dataBtnClick(){
+    this.router.navigateByUrl('/sdg/policy-data')
+  }
+  reportBtnClick(){
+    this.router.navigateByUrl('/sdg/policy-report')
+  } 
     homeBtnClick(){
         this.router.navigateByUrl('/sdg/sdg-home')
     }
