@@ -28,6 +28,12 @@ import { ResilienceComponent } from './sdg/resilience/resilience.component';
 import { TransparencyComponent } from './sdg/transparency/transparency.component';
 import { CapacityDataComponent } from './sdg/capacity-data/capacity-data.component';
 import { CapacityReportComponent } from './sdg/capacity-report/capacity-report.component';
+import { FinanceQuestComponent } from './sdg/finance-quest/finance-quest.component';
+import { FinanceDataComponent } from './sdg/finance-data/finance-data.component';
+import { FinanceReportComponent } from './sdg/finance-report/finance-report.component';
+import { PolicyQuestComponent } from './sdg/policy-quest/policy-quest.component';
+import { PolicyDataComponent } from './sdg/policy-data/policy-data.component';
+import { PolicyReportComponent } from './sdg/policy-report/policy-report.component';
 
 
 
@@ -40,9 +46,9 @@ const appRoutes: Routes = [
     { path: 'password/reset/confirm/:uid/:token', component: ConfirmPasswordComponent },
     { path: 'introduction', component: IntroductionComponent, canActivate: [AuthGuard],
     children: [
-    { path: 'intro-home', component: IntroHomeComponent },
-    { path: 'overview', component: OverviewComponent },
-    { path: 'summary', component: SummaryComponent },
+    { path: 'intro-home', component: IntroHomeComponent , canActivate: [AuthGuard] },
+    { path: 'overview', component: OverviewComponent, canActivate: [AuthGuard] },
+    { path: 'summary', component: SummaryComponent, canActivate: [AuthGuard] },
     { path: 'four-element', component: FourElementComponent,
     children: [
         { path: 'resource', component: ResourceElementComponent },
@@ -51,7 +57,7 @@ const appRoutes: Routes = [
         { path: 'reporting', component: ReportingComponent }
     ]},
     ]},
-    { path: 'sdg', component: SdgComponent,
+    { path: 'sdg', component: SdgComponent, canActivate: [AuthGuard], 
     children: [
         { path: 'sdg-home', component: SdgHomeComponent },
         { path: 'capacity-quest', component: CapacityQuestComponent },
@@ -64,6 +70,12 @@ const appRoutes: Routes = [
         { path: 'resilience', component: ResilienceComponent },
         { path: 'capacity-data', component: CapacityDataComponent },
         { path: 'capacity-report', component: CapacityReportComponent },
+        { path: 'finance-quest', component: FinanceQuestComponent },
+        { path: 'finance-data', component: FinanceDataComponent },
+        { path: 'finance-report', component: FinanceReportComponent },
+        { path: 'policy-quest', component: PolicyQuestComponent },
+        { path: 'policy-data', component: PolicyDataComponent },
+        { path: 'policy-report', component: PolicyReportComponent },
 
     ]
      },

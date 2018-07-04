@@ -44,6 +44,12 @@ import { PolicyComponent } from './sdg/policy/policy.component';
 import { ResilienceComponent } from './sdg/resilience/resilience.component';
 import { CapacityDataComponent } from './sdg/capacity-data/capacity-data.component';
 import { CapacityReportComponent } from './sdg/capacity-report/capacity-report.component';
+import { FinanceReportComponent } from './sdg/finance-report/finance-report.component';
+import { FinanceQuestComponent } from './sdg/finance-quest/finance-quest.component';
+import { FinanceDataComponent } from './sdg/finance-data/finance-data.component';
+import { PolicyDataComponent } from './sdg/policy-data/policy-data.component';
+import { PolicyQuestComponent } from './sdg/policy-quest/policy-quest.component';
+import { PolicyReportComponent } from './sdg/policy-report/policy-report.component';
     
 @NgModule({
     imports: [
@@ -86,7 +92,13 @@ import { CapacityReportComponent } from './sdg/capacity-report/capacity-report.c
         PolicyComponent,
         ResilienceComponent,
         CapacityDataComponent,
-        CapacityReportComponent
+        CapacityReportComponent,
+        FinanceReportComponent,
+        FinanceQuestComponent,
+        FinanceDataComponent,
+        PolicyDataComponent,
+        PolicyQuestComponent,
+        PolicyReportComponent
     ],
     providers: [
         AuthGuard,

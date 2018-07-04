@@ -15,5 +15,13 @@ export class FinanceComponent implements OnInit {
     homeBtnClick(){
         this.router.navigateByUrl('/sdg/sdg-home')
     }
-
+    questBtnClick(){
+        this.router.navigateByUrl('/sdg/finance-quest')
+    }
+    dataBtnClick(){
+        this.router.navigateByUrl('/sdg/finance-data')
+    }
+    reportBtnClick(){
+        this.router.navigateByUrl('/sdg/finance-report')
+    }
 }

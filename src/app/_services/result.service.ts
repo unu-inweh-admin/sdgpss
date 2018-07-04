@@ -11,11 +11,6 @@ var URL = 'http://127.0.0.1:8000/';
 export class ResultService {
     constructor(private http: HttpClient) { }
 
-    dailyForecast() {
-        return this.http.get("assets/data.json")
-        .map(result => result);
-    }
-
     getAll() {
         let user: any ;
         if (localStorage.getItem('currentUserId')) {
@@ -36,7 +31,7 @@ export class ResultService {
     //     return this.http.get('/api/users/' + id);
     // }
 
-    create(selections: any[]) {
+    create(selections: any) {
         return this.http.post(URL+'pss_app/result/', selections);
     }
 
