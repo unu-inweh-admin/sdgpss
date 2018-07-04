@@ -9,9 +9,17 @@ var URL = 'http://127.0.0.1:8000/';
 @Injectable()
 export class SDGComponentService {
     constructor(private http: HttpClient) { }
-
+    
     getAll() {
         return this.http.get<SDGComponent[]>(URL+'pss_app/component/');
+    }
+
+    getAllCapacity() {
+        return this.http.get<SDGComponent[]>(URL+'pss_app/component/1/');
+    }
+
+    getAllFinance() {
+        return this.http.get<SDGComponent[]>(URL+'pss_app/component/2/');
     }
 
     // getById(id: number) {

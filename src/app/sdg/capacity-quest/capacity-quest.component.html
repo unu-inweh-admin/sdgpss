@@ -66,7 +66,7 @@
 
 
 <form name="form" (ngSubmit)="f.form.valid && submitForm()" #f="ngForm" novalidate *ngIf="sdgcomponent$ | async as sdgcomponent">
-    <section class="content-section" *ngFor="let cat of sdgcomponent[0].category; let i = index">
+    <section class="content-section" *ngFor="let cat of sdgcomponent['category']; let i = index">
       <div class="container">
         <div class="row">
             <div class="col-md-12">
