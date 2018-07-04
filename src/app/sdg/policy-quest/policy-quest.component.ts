@@ -109,11 +109,6 @@ export class PolicyQuestComponent implements OnInit {
   }
 
 
-  check(grp){
-       this.grp = grp;
-
-}
-
 
   submitForm(){
     let user;
@@ -136,10 +131,10 @@ export class PolicyQuestComponent implements OnInit {
     }
 
       console.log(this.sel);
-    this.resultService.create({user: user.id, data: this.sel})
+    this.resultService.create({user: user.id, data: this.sel, component: 2})
     .subscribe(
       data => {
-        this.router.navigateByUrl('/sdg/capacity-resource');
+        this.router.navigateByUrl('/sdg/policy');
       },
       error => {
           this.alertService.error(error);
