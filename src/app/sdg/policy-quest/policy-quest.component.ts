@@ -103,7 +103,7 @@ export class PolicyQuestComponent implements OnInit {
                   this.option3[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':this.policy_comp.category[i].sub_category[j].question_category[k].option3, 'wt':3};
                   this.option4[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':this.policy_comp.category[i].sub_category[j].question_category[k].option4, 'wt':4};
                   this.option5[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':this.policy_comp.category[i].sub_category[j].question_category[k].option5, 'wt':5};
-                  this.option6[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':this.policy_comp.category[i].sub_category[j].question_category[k].option6, 'wt':6};
+                  this.option6[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':'', 'wt':6};
                   this.option=[this.option1,this.option2,this.option3,this.option4,this.option5,this.option6];
                   this.values[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = this.option[rand][this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id];
                   //this.policy_comp.category[i].sub_category[j].question_category[k].question[l].grp=true;
