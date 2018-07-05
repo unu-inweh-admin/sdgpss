@@ -121,6 +121,33 @@
               </mat-radio-group>
               <input [(ngModel)]="values[quesid_grp[ques.question_grp][1]].value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-3" maxlength="255"/>
             </div>
+            <div *ngIf="quecat.question_type=='Radetail2'" class="col-md-6 pl">
+              <mat-radio-group [(ngModel)]="values[quesid_grp[ques.question_grp][0]]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
+                <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                <mat-radio-button [value]="option2[quesid_grp[ques.question_grp][1]]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                <mat-radio-button [value]="option3[quesid_grp[ques.question_grp][2]]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+              </mat-radio-group>
+              <input [(ngModel)]="values[quesid_grp[ques.question_grp][1]].value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-3" maxlength="255"/>
+            </div>
+            <div *ngIf="quecat.question_type=='RadioButtons'" class="col-md-6 pl">
+              <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
+                    <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+              </mat-radio-group>
+          </div>
+          <div *ngIf="quecat.question_type=='Radother'" class="col-md-6 pl">
+            <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
+                  <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                  <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                  <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                  <mat-radio-button [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                  <mat-radio-button [value]="option5[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                  <mat-radio-button [value]="option6[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+            </mat-radio-group>
+            <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-3" maxlength="255"/>                            
+        </div>
 				</div>
 			</div>
 		</div>
