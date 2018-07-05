@@ -19,13 +19,13 @@ interface ValWt {
 })
 export class CapacityQuestComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent[]>;
+  ordered_component: Object={};
   values : Array<ValWt> = [];
   option1 : Array<ValWt> = [];
   option2 : Array<ValWt> = [];
   option3 : Array<ValWt> = [];
   option4 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
-  // values_weight : Array<number> = [];
   sel: Array<any> = [];
 
   constructor(
@@ -39,13 +39,78 @@ export class CapacityQuestComponent implements OnInit {
     this.sdgcomponent$ = this.sdgComponentService.getAllCapacity();
     this.sdgcomponent$
       .subscribe(data => {
+        debugger;
+        // console.log("categories:");
+        var categories = data[0].category;
+        var ordered_categories = [];
+        var cl = categories.length;
+
+        for(var i = 0; i< cl; i++){
+          ordered_categories[categories[i].order-1] = categories[i];
+        }
+
+        for(var i = 0; i< cl; i++){
+          var oc_sc = ordered_categories[i].sub_category;
+          var oc_osc = [];
+          for(var j = 0; j< oc_sc.length; j++){
+            oc_osc[oc_sc[j].order-1] = oc_sc[j];
+          }
+          ordered_categories[i].sub_category = oc_osc;
+        }
+
+        for(var i = 0; i< cl; i++){
+          var oc_sc = ordered_categories[i].sub_category;
+          for(var j = 0; j< oc_sc.length; j++){
+            var qc = oc_sc[j].question_category;
+            var oqc = [];
+            for(var k = 0; k < qc.length; k++){
+              oqc[qc[k].order-1] = qc[k];
+            }
+            ordered_categories[i].sub_category[j].question_category = oqc;
+          }
+        }
+
+        for(var i = 0; i< cl; i++){
+          var oc_sc = ordered_categories[i].sub_category;
+          for(var j = 0; j< oc_sc.length; j++){
+            var qc = oc_sc[j].question_category;
+            for(var k = 0; k < qc.length; k++){
+              var q = qc[k].question;
+              var oq = [];
+              for(var l = 0; l < q.length; l++){
+                oq[q[l].order-1] = q[l];
+              }
+              ordered_categories[i].sub_category[j].question_category[k].question = oq;
+            }
+          }
+        }
+        data[0].category = ordered_categories;
+
+        // // console.log(cl);
+        //   for(var i = 0; i< cl; i++){
+        //     // console.log("sub_categories:");
+        //     var scl = data[0].category[i].sub_category.length;
+        //     // console.log(scl);
+        //     for(var j = 0; j< scl; j++){
+        //       // console.log("question_categories:");
+        //       var qcl = data[0].category[i].sub_category[j].question_category.length;
+        //       // console.log(qcl);
+        //       for(var k = 0; k< qcl; k++){
+        //         // console.log("questions:");
+        //         var ql = data[0].category[i].sub_category[j].question_category[k].question.length;
+        //         // if (ql!=9 && ql!=10 && ql!=12 && ql!=1)
+        //           // console.log(data[0].category[i].sub_category[j].question_category[k].name);
+        //         for(var l = 0; l< ql; l++){
+        //           var qucat = data[0].category[i].sub_category[j].question_category[k];
+        //           var default_vals = [qucat.option1+'.wt1',qucat.option2+'.wt2',qucat.option3+'.wt3',qucat.option4+'.wt4'];
+
         for(var i = 0; i< data['category'].length; i++){
           for(var j = 0; j< data['category'][i].sub_category.length; j++){
             for(var k = 0; k< data['category'][i].sub_category[j].question_category.length; k++){
               for(var l = 0; l< data['category'][i].sub_category[j].question_category[k].question.length; l++){
                 if (data['category'][i].sub_category[j].question_category[k].question[l].question_type_name=='Details'){
                 this.values[data['category'][i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
-                } 
+                }
                 else {
                   var rand = Math.floor(Math.random() * (4));
                   this.option1[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option1, 'wt':1};
@@ -57,42 +122,11 @@ export class CapacityQuestComponent implements OnInit {
                 }
                 }
               }
+          }
+
+          this.ordered_component = data[0];
+          console.log(ordered_categories);
             }
-
-        }
-// =======
-//         debugger;
-//         console.log("categories:");
-//         var cl = data[0].category.length;
-//         console.log(cl);
-//           for(var i = 0; i< cl; i++){
-//             console.log("sub_categories:");
-//             var scl = data[0].category[i].sub_category.length;
-//             console.log(scl);
-//             for(var j = 0; j< scl; j++){
-//               console.log("question_categories:");
-//               var qcl = data[0].category[i].sub_category[j].question_category.length;
-//               console.log(qcl);
-//               for(var k = 0; k< qcl; k++){
-//                 console.log("questions:");
-//                 var ql = data[0].category[i].sub_category[j].question_category[k].question.length;
-//                 if (ql!=9 && ql!=10 && ql!=12 && ql!=1)
-//                   console.log(data[0].category[i].sub_category[j].question_category[k].name);
-//                 for(var l = 0; l< ql; l++){
-//                   var qucat = data[0].category[i].sub_category[j].question_category[k];
-//                   var default_vals = [qucat.option1+'.wt1',qucat.option2+'.wt2',qucat.option3+'.wt3',qucat.option4+'.wt4'];
-//                   var rand = Math.floor(Math.random() * (4));
-//                   var default_val = default_vals[rand];
-//                   var quest = data[0].category[i].sub_category[j].question_category[k].question[l];
-
-//                   if(quest.question_text == 'Details')
-//                     default_val = '';
-//                   this.values[data[0].category[i].sub_category[j].question_category[k].question[l].id]= default_val;
-//                   }
-//                 }
-//               }
-//           }
-// >>>>>>> master
         },
         error => {
           this.alertService.error(error);
@@ -109,7 +143,7 @@ export class CapacityQuestComponent implements OnInit {
         user = JSON.parse(user);
     }
 
-    
+
     for(var i = 0; i< this.values.length; i++){
       if (typeof(this.values[i]) != "undefined"){
         // var value:string = String(this.values[i]);
@@ -143,7 +177,7 @@ export class CapacityQuestComponent implements OnInit {
     //       value_weight: this.values[i].wt
     //     });
     //   }
-    //}    
+    //}
     this.sel[i]={
           user: user.id,
           question: i,
@@ -169,5 +203,4 @@ export class CapacityQuestComponent implements OnInit {
     capacityBtnClick(){
         this.router.navigateByUrl('/sdg/capacity-resource')
     }
-
 }
