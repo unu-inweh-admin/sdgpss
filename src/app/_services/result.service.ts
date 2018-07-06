@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 
 import { Result, ResultData } from '../_models/index';
 
@@ -11,12 +11,15 @@ var URL = 'http://127.0.0.1:8000/';
 export class ResultService {
     constructor(private http: HttpClient) { }
 
-    getAll() {
+    getAll(component_id: Number) {
         let user: any ;
         if (localStorage.getItem('currentUserId')) {
             user = JSON.parse(localStorage.getItem('currentUserId'));
         }
-        return this.http.get<Result[]>(URL+'pss_app/results-report/'+user.id+'/');
+        let params = new HttpParams();
+        params = params.append('component', String(component_id));
+        params = params.append('user', user.id);
+        return this.http.get<Result[]>(URL+'pss_app/result/', {params: params});
     }
 
     getResultData() {

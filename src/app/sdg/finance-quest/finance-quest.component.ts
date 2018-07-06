@@ -16,7 +16,7 @@ interface ValWt {
   styleUrls: ['./finance-quest.component.css']
 })
 export class FinanceQuestComponent implements OnInit {
-  sdgcomponent$ : Observable<SDGComponent[]>;
+  sdgcomponent$ : Observable<SDGComponent>;
   values : Array<ValWt> = [];
   option1 : Array<ValWt> = [];
   option2 : Array<ValWt> = [];
@@ -34,7 +34,8 @@ export class FinanceQuestComponent implements OnInit {
     private resultService: ResultService) { }
 
   ngOnInit() {
-    this.sdgcomponent$ = this.sdgComponentService.getAllFinance();
+    //3 for Finance
+    this.sdgcomponent$ = this.sdgComponentService.getAll(3);
     this.sdgcomponent$
       .subscribe(data => {
         for(var i = 0; i< data['category'].length; i++){

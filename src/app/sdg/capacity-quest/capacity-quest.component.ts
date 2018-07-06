@@ -18,7 +18,7 @@ interface ValWt {
   styleUrls: ['./capacity-quest.component.css']
 })
 export class CapacityQuestComponent implements OnInit {
-  sdgcomponent$ : Observable<SDGComponent[]>;
+  sdgcomponent$ : Observable<SDGComponent>;
   ordered_component: Object={};
   values : Array<ValWt> = [];
   option1 : Array<ValWt> = [];
@@ -36,12 +36,11 @@ export class CapacityQuestComponent implements OnInit {
     private resultService: ResultService) { }
 
   ngOnInit() {
-    this.sdgcomponent$ = this.sdgComponentService.getAllCapacity();
+    this.sdgcomponent$ = this.sdgComponentService.getAll(1);
     this.sdgcomponent$
       .subscribe(data => {
-        debugger;
         // console.log("categories:");
-        var categories = data[0].category;
+        var categories = data.category;
         var ordered_categories = [];
         var cl = categories.length;
 
@@ -84,24 +83,24 @@ export class CapacityQuestComponent implements OnInit {
             }
           }
         }
-        data[0].category = ordered_categories;
+        data.category = ordered_categories;
 
         // // console.log(cl);
         //   for(var i = 0; i< cl; i++){
         //     // console.log("sub_categories:");
-        //     var scl = data[0].category[i].sub_category.length;
+        //     var scl = data.category[i].sub_category.length;
         //     // console.log(scl);
         //     for(var j = 0; j< scl; j++){
         //       // console.log("question_categories:");
-        //       var qcl = data[0].category[i].sub_category[j].question_category.length;
+        //       var qcl = data.category[i].sub_category[j].question_category.length;
         //       // console.log(qcl);
         //       for(var k = 0; k< qcl; k++){
         //         // console.log("questions:");
-        //         var ql = data[0].category[i].sub_category[j].question_category[k].question.length;
+        //         var ql = data.category[i].sub_category[j].question_category[k].question.length;
         //         // if (ql!=9 && ql!=10 && ql!=12 && ql!=1)
-        //           // console.log(data[0].category[i].sub_category[j].question_category[k].name);
+        //           // console.log(data.category[i].sub_category[j].question_category[k].name);
         //         for(var l = 0; l< ql; l++){
-        //           var qucat = data[0].category[i].sub_category[j].question_category[k];
+        //           var qucat = data.category[i].sub_category[j].question_category[k];
         //           var default_vals = [qucat.option1+'.wt1',qucat.option2+'.wt2',qucat.option3+'.wt3',qucat.option4+'.wt4'];
 
         for(var i = 0; i< data['category'].length; i++){
@@ -124,7 +123,7 @@ export class CapacityQuestComponent implements OnInit {
               }
           }
 
-          this.ordered_component = data[0];
+          this.ordered_component = data;
           console.log(ordered_categories);
             }
         },
@@ -146,43 +145,11 @@ export class CapacityQuestComponent implements OnInit {
 
     for(var i = 0; i< this.values.length; i++){
       if (typeof(this.values[i]) != "undefined"){
-        // var value:string = String(this.values[i]);
-        // var value_weight = 0;
-        // var val_length = value.length;
-        // if (value.substr(val_length - 4, 3) == '.wt'){
-        //   value = value.substr(0, val_length - 4);
-        //   value_weight = Number(value.substr(val_length - 1, 1));
-        // }
-// =======
-//     debugger;
-//     var arrlen = this.values.length, start=0;
-//     //skip initial empty array indices to reach first array index (question id)
-//     while (typeof(this.values[start]) == "undefined") start++;
-
-//     for(var i = start; i< this.values.length; i++){
-//       if (typeof(this.values[i]) == "undefined") continue;
-//         var value:string = String(this.values[i]);
-//         var value_weight = 0;
-//         var val_length = value.length;
-//         if (value.substr(val_length - 4, 3) == '.wt'){
-//           value_weight = Number(value.substr(val_length - 1, 1));
-//           value = value.substr(0, val_length - 4);
-//         }
-// >>>>>>> master
-
-    //     this.sel.push({
-    //       user: user.id,
-    //       question: i,
-    //       value: this.values[i].value,
-    //       value_weight: this.values[i].wt
-    //     });
-    //   }
-    //}
-    this.sel[i]={
-          user: user.id,
-          question: i,
-          value: this.values[i].value,
-          value_weight: this.values[i].wt
+        this.sel[i]={
+              user: user.id,
+              question: i,
+              value: this.values[i].value,
+              value_weight: this.values[i].wt
         };
       }
     }

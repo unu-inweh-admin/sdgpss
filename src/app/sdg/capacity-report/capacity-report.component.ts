@@ -19,8 +19,9 @@ export class CapacityReportComponent implements OnInit {
 
   ngOnInit() {
 
-    this.result.getAll()
+    this.result.getAll(1)
       .subscribe(res => {
+        console.log(res);
         var chart_quest_type = '';
         var chart_quest_type_array = [];
         var chart_sum_type: number = 0;
