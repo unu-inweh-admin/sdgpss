@@ -10,7 +10,7 @@ import { Observable } from 'rxjs/Rx';
   styleUrls: ['./policy-data.component.css']
 })
 export class PolicyDataComponent implements OnInit {
-  sdgcomponent$ : Observable<SDGComponent[]>;
+  sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<ResultData[]>;
   // result : Result[];
   // sel: Array<Result> = [];
