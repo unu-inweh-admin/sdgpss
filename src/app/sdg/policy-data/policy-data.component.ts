@@ -32,7 +32,7 @@ export class PolicyDataComponent implements OnInit {
   ngOnInit() {
 
     this.results$ = this.resultService.getResultData();
-    this.sdgcomponent$ = this.sdgComponentService.getAllCapacity();
+    this.sdgcomponent$ = this.sdgComponentService.getAll(2);
     this.sdgcomponent$
       .subscribe(
         data => {
