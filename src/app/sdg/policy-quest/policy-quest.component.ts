@@ -7,7 +7,8 @@ import { Observable } from 'rxjs/Rx';
 
 interface ValWt {
   value?: string;
-  wt: number
+  wt: number;
+  detail_value?: string;
 }
 
 @Component({
@@ -44,6 +45,8 @@ export class PolicyQuestComponent implements OnInit {
     this.sdgcomponent$ = this.sdgComponentService.getAll();
     this.sdgcomponent$
       .subscribe(data => {
+        debugger;
+        console.log(data[1]);
         //Assign policy question
         this.policy_comp = data[1];
         for(var i = 0; i< this.policy_comp.category.length; i++){
@@ -51,68 +54,86 @@ export class PolicyQuestComponent implements OnInit {
             for(var k = 0; k< this.policy_comp.category[i].sub_category[j].question_category.length; k++){
               for(var l = 0; l< this.policy_comp.category[i].sub_category[j].question_category[k].question.length; l++){
 
+                var question_cat = this.policy_comp.category[i].sub_category[j].question_category[k];
+                var question = question_cat.question[l];
+                var question_id = question.id;
+                var q_qgroup = question.question_grp;
+                var question_text = question.question_text;
+                if (question_id == 628)
+                  console.log('628');
+                var op1 = question_cat.option1;
+                var op2 = question_cat.option2;
+                var op3 = question_cat.option3;
+                var op4 = question_cat.option4;
+                var op5 = question_cat.option5;
+                var op6 = question_cat.option6;
+                var qcat_qtype = question_cat.question_type;
+
                 //initialize questions into groups
-                if(this.quesid_grp[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].question_grp])
-                {
-                  this.quesid_grp[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].question_grp].push(this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id);
+                if(this.quesid_grp[q_qgroup]){
+                  this.quesid_grp[q_qgroup].push(question_id);
                   this.policy_comp.category[i].sub_category[j].question_category[k].question[l].grp=false;
                 }
-                else
-                {
-                this.quesid_grp[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].question_grp]=[];
-                this.quesid_grp[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].question_grp].push(this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id);
-                this.policy_comp.category[i].sub_category[j].question_category[k].question[l].grp=true;                
+                else{
+                  this.quesid_grp[q_qgroup]=[];
+                  this.quesid_grp[q_qgroup].push(question_id);
+                  this.policy_comp.category[i].sub_category[j].question_category[k].question[l].grp=true;
                 }
 
 
-                if (this.policy_comp.category[i].sub_category[j].question_category[k].question_type=='Tabular'){
-
-                  this.values[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
-                } 
-                else if (this.policy_comp.category[i].sub_category[j].question_category[k].question_type=='Radetail1'){
-
+                if (qcat_qtype=='Tabular'){
+                  this.values[question_id]= {'value':'', 'wt':1, 'detail_value':''};
+                }
+                else if (qcat_qtype=='Radetail1'){
                   var rand = Math.floor(Math.random() * (2));
-                  this.option1[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':this.policy_comp.category[i].sub_category[j].question_category[k].option1, 'wt':1};
-                  this.option2[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':this.policy_comp.category[i].sub_category[j].question_category[k].option2, 'wt':2};
+                  this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
+                  this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
                   this.option=[this.option1,this.option2];
-                  this.values[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
-                } 
-                else if (this.policy_comp.category[i].sub_category[j].question_category[k].question_type=='Radetail2'){
-
+                  this.values[question_id] = this.option[rand][question_id];
+                }
+                else if (qcat_qtype=='Radetail2'){
                   var rand = Math.floor(Math.random() * (3));
-                  this.option1[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':this.policy_comp.category[i].sub_category[j].question_category[k].option1, 'wt':1};
-                  this.option2[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':this.policy_comp.category[i].sub_category[j].question_category[k].option2, 'wt':2};
-                  this.option3[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':this.policy_comp.category[i].sub_category[j].question_category[k].option3, 'wt':3};
-                  this.option=[this.option1,this.option2];
-                  this.values[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
-                } 
-                else if (this.policy_comp.category[i].sub_category[j].question_category[k].question_type=='RadioButtons'){
-                  var rand = Math.floor(Math.random() * (4));
-                  this.option1[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':this.policy_comp.category[i].sub_category[j].question_category[k].option1, 'wt':1};
-                  this.option2[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':this.policy_comp.category[i].sub_category[j].question_category[k].option2, 'wt':2};
-                  this.option3[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':this.policy_comp.category[i].sub_category[j].question_category[k].option3, 'wt':3};
-                  this.option4[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':this.policy_comp.category[i].sub_category[j].question_category[k].option4, 'wt':4};
+                  this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
+                  this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
+                  this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
+                  this.option=[this.option1,this.option2,this.option3];
+                  this.values[question_id] = this.option[rand][question_id];
+                }
+                else if (qcat_qtype=='RadioButtons'){
+                  var rand=0;
+                  rand = Math.floor(Math.random() * (4));
+                  this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
+                  this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
+                  this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
+                  this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
                   this.option=[this.option1,this.option2,this.option3,this.option4];
-                  this.values[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = this.option[rand][this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id];
+                  if(question_text == 'Other')
+                    this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
+                  else
+                    this.values[question_id] = this.option[rand][question_id];
                   //this.policy_comp.category[i].sub_category[j].question_category[k].question[l].grp=true;
                 }
-                else if (this.policy_comp.category[i].sub_category[j].question_category[k].question_type=='Radother'){
-                  var rand = Math.floor(Math.random() * (5));
-                  this.option1[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':this.policy_comp.category[i].sub_category[j].question_category[k].option1, 'wt':1};
-                  this.option2[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':this.policy_comp.category[i].sub_category[j].question_category[k].option2, 'wt':2};
-                  this.option3[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':this.policy_comp.category[i].sub_category[j].question_category[k].option3, 'wt':3};
-                  this.option4[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':this.policy_comp.category[i].sub_category[j].question_category[k].option4, 'wt':4};
-                  this.option5[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':this.policy_comp.category[i].sub_category[j].question_category[k].option5, 'wt':5};
-                  this.option6[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':'', 'wt':6};
+                else if (qcat_qtype=='Radother'){
+                  var rand = 0;
+                  rand = Math.floor(Math.random() * (5));
+                  this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
+                  this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
+                  this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
+                  this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
+                  this.option5[question_id] = {'value':op5, 'wt':5, 'detail_value':''};
+                  this.option6[question_id] = {'value':'', 'wt':6, 'detail_value':''};
                   this.option=[this.option1,this.option2,this.option3,this.option4,this.option5,this.option6];
-                  this.values[this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id] = this.option[rand][this.policy_comp.category[i].sub_category[j].question_category[k].question[l].id];
+                  this.values[question_id] = this.option[rand][question_id];
                   //this.policy_comp.category[i].sub_category[j].question_category[k].question[l].grp=true;
                 }
+                else if (qcat_qtype=='TextField' || qcat_qtype=='NumberField'){
+                  this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
                 }
               }
             }
-
+          }
         }
+        console.log(this.values);
         },
         error => {
           this.alertService.error(error);
@@ -129,14 +150,15 @@ export class PolicyQuestComponent implements OnInit {
         user = JSON.parse(user);
     }
 
-    
+
     for(var i = 0; i< this.values.length; i++){
-      if (typeof(this.values[i]) != "undefined"){ 
+      if (typeof(this.values[i]) != "undefined"){
     this.sel[i]={
           user: user.id,
           question: i,
           value: this.values[i].value,
           value_weight: this.values[i].wt
+          // detail_value: this.values[i].detail_value
         };
       }
     }

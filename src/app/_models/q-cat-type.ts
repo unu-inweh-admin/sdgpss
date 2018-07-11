@@ -7,4 +7,5 @@ export class QuestionCategoryType {
     question_type: QuestionType[];
     average: boolean;
     positive_response_percent:boolean;
+    see_data_grouping:string;
 }
