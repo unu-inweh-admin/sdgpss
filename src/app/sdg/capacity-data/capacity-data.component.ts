@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router , ActivatedRoute} from '@angular/router';
-import { SDGComponent, Result, ResultData, QuestionCategoryType, QuestionType } from '../../_models/index';
+import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Rx';
 
@@ -47,8 +47,24 @@ export class CapacityDataComponent implements OnInit {
             var span = qct[i].question_type.length;
             if(span > 1) span += 1;
             this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"question_type":qct[i].question_type,
-              "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent, "order":qct[i].order }
+              "see_data_grouping":'', "order":qct[i].order,
+              "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
           }
+
+         // //create an array of question category type groups
+         // var qcgroup=this.qctypes[0].see_data_grouping;
+         // var groupspan=0;
+         // for (var i=0; i < this.qctypes.length; i++){
+         //   if(this.qctypes[i].see_data_grouping == qcgroup){
+         //     groupspan += this.qctypes[i].span;
+         //   }
+         //   else{
+         //     this.qcgroups.push({"name":qcgroup,"span":groupspan});
+         //     qcgroup = this.qctypes[i].see_data_grouping;
+         //     groupspan = this.qctypes[i].span;
+         //   }
+         // }
+         // this.qcgroups.push({"name":qcgroup,"span":groupspan});
 
          //create an array of question types using order as array index going through all qctypes and all qtypes within each qctype
           for (var i=0; i < this.qctypes.length; i++){
