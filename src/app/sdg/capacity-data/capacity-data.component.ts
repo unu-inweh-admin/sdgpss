@@ -10,7 +10,7 @@ import { Observable } from 'rxjs/Rx';
   styleUrls: ['./capacity-data.component.css']
 })
 export class CapacityDataComponent implements OnInit {
-  sdgcomponent$ : Observable<SDGComponent[]>;
+  sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<ResultData[]>;
   // result : Result[];
   // sel: Array<Result> = [];
@@ -31,7 +31,8 @@ export class CapacityDataComponent implements OnInit {
   ngOnInit() {
 
     this.results$ = this.resultService.getResultData();
-    this.sdgcomponent$ = this.sdgComponentService.getAllCapacity();
+    // 1 for capacity component
+    this.sdgcomponent$ = this.sdgComponentService.getAll(1);
     this.sdgcomponent$
     .subscribe(
        data => {

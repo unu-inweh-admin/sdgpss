@@ -18,7 +18,7 @@ interface ValWt {
 })
 export class PolicyQuestComponent implements OnInit {
 
-  sdgcomponent$ : Observable<SDGComponent[]>;
+  sdgcomponent$ : Observable<SDGComponent>;
   policy_comp : any;
   values : Array<ValWt> = [];
   option1 : Array<ValWt> = [];
@@ -42,13 +42,14 @@ export class PolicyQuestComponent implements OnInit {
     private resultService: ResultService) { }
 
   ngOnInit() {
-    this.sdgcomponent$ = this.sdgComponentService.getAll();
+    //2 for policy
+    this.sdgcomponent$ = this.sdgComponentService.getAll(2);
     this.sdgcomponent$
       .subscribe(data => {
         debugger;
         console.log(data[1]);
         //Assign policy question
-        this.policy_comp = data[1];
+        this.policy_comp = data;
         for(var i = 0; i< this.policy_comp.category.length; i++){
           for(var j = 0; j< this.policy_comp.category[i].sub_category.length; j++){
             for(var k = 0; k< this.policy_comp.category[i].sub_category[j].question_category.length; k++){

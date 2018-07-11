@@ -10,25 +10,9 @@ var URL = 'http://127.0.0.1:8000/';
 export class SDGComponentService {
     constructor(private http: HttpClient) { }
     
-    getAll() {
-        return this.http.get<SDGComponent[]>(URL+'pss_app/component/');
+    getAll(component_id : number) {
+        return this.http.get<SDGComponent>(URL+'pss_app/component/'+component_id+'/');
     }
-
-    getAllCapacity() {
-        return this.http.get<SDGComponent[]>(URL+'pss_app/component/1/');
-    }
-
-    getAllFinance() {
-        return this.http.get<SDGComponent[]>(URL+'pss_app/component/2/');
-    }
-
-    // getById(id: number) {
-    //     return this.http.get('/api/users/' + id);
-    // }
-
-    // create(selections: any[]) {
-    //     return this.http.post(URL+'pss_app/result/', selections);
-    // }
 
     // update(user: User) {
     //     return this.http.put('/api/users/' + user.id, user);
