@@ -41,10 +41,10 @@
             <div class="row">
               <div class="col-sm-8 title">
                 <h4 class="page-heading">Water-related Sustainable Development Goals</h4>
-                <h2 class="intro-text"> 2: Finanace 2017 - Data</h2>
+                <h2 class="intro-text"> 2: Capacity Assessment 2017 - Data</h2>
               </div>
               <div class="col-sm-4">
-                <a (click) = "financeBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
+                <a (click) = "capacityBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
                   <span>Back to<br/>Resources</span>
                 </a>
               </div>
@@ -53,7 +53,28 @@
         </div>
       </div>
     </header>
-
+    <div  *ngIf="sdgcomponent$ | async as sdgcomponent">
+    <section class="content-section">
+      <table class="table table-striped capacity-table table-bordered" border="0" >
+        <thead>
+         <tr>
+          <th class="rowspan" rowspan="3">Water-related SDG Targets </th>
+          <th class="rowspan" rowspan="3">SDG indicator</th>
+          <th [attr.colspan]="qct.span" class="text-center first-row" *ngFor="let qct of qctypes; let i = index">{{qct.name}}a sdas das</th>
+        </tr>
+        <tr>
+          <th *ngFor="let qt of qtypes; let i = index">{{qt.name}}</th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let r of rows; let i = index">
+        <th *ngIf="r.rowspan" [attr.rowspan]="r.rowspan">{{r.catname}}</th>
+        <th>{{r.subcatname}}</th>
+        <td *ngFor = "let rs of r.resultsarr;">{{rs.value}}</td></tr>
+      </tbody>
+    </table>
+  </section>
+    </div>
 
   <!-- jQuery -->
   <script src="/assets/vendor/jquery/jquery.js"></script>
