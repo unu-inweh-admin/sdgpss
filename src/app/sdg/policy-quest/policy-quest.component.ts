@@ -29,7 +29,7 @@ export class PolicyQuestComponent implements OnInit {
   option6 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
   // values_weight : Array<number> = [];
-  sel: Array<any> = [];
+  answers: Object = {};
   grp : number = 0;
   // global group number is used for all questions
   quesid_grp : Array<Array<Number>>=[[]];
@@ -60,8 +60,8 @@ export class PolicyQuestComponent implements OnInit {
                 var question_id = question.id;
                 var q_qgroup = question.question_grp;
                 var question_text = question.question_text;
-                if (question_id == 628)
-                  console.log('628');
+                if (question_id == 629)
+                  console.log('629');
                 var op1 = question_cat.option1;
                 var op2 = question_cat.option2;
                 var op3 = question_cat.option3;
@@ -112,7 +112,6 @@ export class PolicyQuestComponent implements OnInit {
                     this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
                   else
                     this.values[question_id] = this.option[rand][question_id];
-                  //this.policy_comp.category[i].sub_category[j].question_category[k].question[l].grp=true;
                 }
                 else if (qcat_qtype=='Radother'){
                   var rand = 0;
@@ -125,7 +124,10 @@ export class PolicyQuestComponent implements OnInit {
                   this.option6[question_id] = {'value':'', 'wt':6, 'detail_value':''};
                   this.option=[this.option1,this.option2,this.option3,this.option4,this.option5,this.option6];
                   this.values[question_id] = this.option[rand][question_id];
-                  //this.policy_comp.category[i].sub_category[j].question_category[k].question[l].grp=true;
+                  if(question_text == 'Other')
+                    this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
+                  else
+                    this.values[question_id] = this.option[rand][question_id];
                 }
                 else if (qcat_qtype=='TextField' || qcat_qtype=='NumberField'){
                   this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
@@ -154,7 +156,7 @@ export class PolicyQuestComponent implements OnInit {
 
     for(var i = 0; i< this.values.length; i++){
       if (typeof(this.values[i]) != "undefined"){
-    this.sel[i]={
+    this.answers[i]={
           user: user.id,
           question: i,
           value: this.values[i].value,
@@ -164,8 +166,8 @@ export class PolicyQuestComponent implements OnInit {
       }
     }
 
-      console.log(this.sel);
-    this.resultService.create({user: user.id, data: this.sel, component: 2})
+      console.log(this.answers);
+    this.resultService.create({user: user.id, data: this.answers, component: 2})
     .subscribe(
       data => {
         this.router.navigateByUrl('/sdg/policy');

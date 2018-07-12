@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-
 import { Result, ResultData } from '../_models/index';
 
-var URL = 'http://127.0.0.1:8000/';
-// var URL = 'http://46.101.93.149:8000/';
+import { environment } from '../../environments/environment';
+
+var URL = environment.url_django;
 
 
 @Injectable()
@@ -22,20 +22,23 @@ export class ResultService {
         return this.http.get<Result[]>(URL+'pss_app/result/', {params: params});
     }
 
-    getResultData() {
+    getResultData(component_id: Number) {
         let user: any ;
         if (localStorage.getItem('currentUserId')) {
             user = JSON.parse(localStorage.getItem('currentUserId'));
         }
-        return this.http.get<ResultData[]>(URL+'pss_app/results/'+user.id+'/');
+        let params = new HttpParams();
+        params = params.append('component', String(component_id));
+        params = params.append('user', user.id);
+        return this.http.get<ResultData[]>(URL+'pss_app/result1/', {params: params});
     }
 
     // getById(id: number) {
     //     return this.http.get('/api/users/' + id);
     // }
 
-    create(selections: any) {
-        return this.http.post(URL+'pss_app/result/', selections);
+    create(obj: any) {
+        return this.http.post(URL+'pss_app/result/', obj);
     }
 
     // update(user: User) {

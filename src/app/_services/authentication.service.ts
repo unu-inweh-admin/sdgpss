@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/operator/map'
+import 'rxjs/add/operator/map';
+import { environment } from '../../environments/environment';
 
-var URL = 'http://127.0.0.1:8000/';
-//var URL = 'http://46.101.93.149:8000/';
+var URL = environment.url_django;
 
 @Injectable()
 export class AuthenticationService {

@@ -30,12 +30,13 @@ export class CapacityDataComponent implements OnInit {
 
   ngOnInit() {
 
-    this.results$ = this.resultService.getResultData();
+    this.results$ = this.resultService.getResultData(1);
     // 1 for capacity component
     this.sdgcomponent$ = this.sdgComponentService.getAll(1);
     this.sdgcomponent$
     .subscribe(
        data => {
+
           var qtindex = 0;
           var qtindexobj = {};
           var qtindexrevarr = [];
@@ -50,21 +51,6 @@ export class CapacityDataComponent implements OnInit {
               "see_data_grouping":'', "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
           }
-
-         // //create an array of question category type groups
-         // var qcgroup=this.qctypes[0].see_data_grouping;
-         // var groupspan=0;
-         // for (var i=0; i < this.qctypes.length; i++){
-         //   if(this.qctypes[i].see_data_grouping == qcgroup){
-         //     groupspan += this.qctypes[i].span;
-         //   }
-         //   else{
-         //     this.qcgroups.push({"name":qcgroup,"span":groupspan});
-         //     qcgroup = this.qctypes[i].see_data_grouping;
-         //     groupspan = this.qctypes[i].span;
-         //   }
-         // }
-         // this.qcgroups.push({"name":qcgroup,"span":groupspan});
 
          //create an array of question types using order as array index going through all qctypes and all qtypes within each qctype
           for (var i=0; i < this.qctypes.length; i++){
@@ -101,7 +87,6 @@ export class CapacityDataComponent implements OnInit {
           }
          this.qtindexobj = qtindexobj;
          this.qtindexrevarr = qtindexrevarr;
-          debugger;
           var ctar = data['category'];
           var rows = {};
           var row = {};

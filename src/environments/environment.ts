@@ -4,5 +4,8 @@
 // The list of which env maps to which file can be found in `.angular-cli.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  // url_django: 'http://127.0.0.1:8000/',
+  // url_django: 'http://46.101.93.149:8000/',
+  url_django: 'http://192.168.0.144:8000/'
 };

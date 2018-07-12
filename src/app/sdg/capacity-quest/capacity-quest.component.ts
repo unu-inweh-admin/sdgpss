@@ -26,7 +26,7 @@ export class CapacityQuestComponent implements OnInit {
   option3 : Array<ValWt> = [];
   option4 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
-  sel: Array<any> = [];
+  answers: Object = {};
 
   constructor(
     private route: ActivatedRoute,
@@ -145,7 +145,7 @@ export class CapacityQuestComponent implements OnInit {
 
     for(var i = 0; i< this.values.length; i++){
       if (typeof(this.values[i]) != "undefined"){
-        this.sel[i]={
+        this.answers[i]={
               user: user.id,
               question: i,
               value: this.values[i].value,
@@ -154,8 +154,8 @@ export class CapacityQuestComponent implements OnInit {
       }
     }
 
-    console.log(this.sel);
-    this.resultService.create({user: user.id, data: this.sel, component: 1})
+    console.log(this.answers);
+    this.resultService.create({user: user.id, data: this.answers, component: 1})
     .subscribe(
       data => {
         this.router.navigateByUrl('/sdg/capacity-resource');
