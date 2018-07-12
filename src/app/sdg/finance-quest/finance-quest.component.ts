@@ -1,71 +1,186 @@
-import { Component, OnInit, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
+
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result } from '../../_models/index';
 import { Observable } from 'rxjs/Rx';
 
 interface ValWt {
   value?: string;
-  wt: number
+  wt: number;
+  detail_value?: string;
 }
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.OnPush,	
   selector: 'app-finance-quest',
   templateUrl: './finance-quest.component.html',
   styleUrls: ['./finance-quest.component.css']
 })
 export class FinanceQuestComponent implements OnInit {
+
   sdgcomponent$ : Observable<SDGComponent>;
+  finance_comp : any;
   values : Array<ValWt> = [];
   option1 : Array<ValWt> = [];
   option2 : Array<ValWt> = [];
   option3 : Array<ValWt> = [];
   option4 : Array<ValWt> = [];
+  option5 : Array<ValWt> = [];
+  option6 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
   // values_weight : Array<number> = [];
   sel: Array<any> = [];
+  grp : number = 0;
+  // global group number is used for all questions
+  quesid_grp : Array<Array<Number>>=[[]];
 
-
-  constructor(private route: ActivatedRoute,
+  constructor(
+    private route: ActivatedRoute,
     private router: Router,
     private sdgComponentService: SDGComponentService,
     private alertService: AlertService,
     private resultService: ResultService) { }
 
   ngOnInit() {
-    //3 for Finance
+    //2 for policy
     this.sdgcomponent$ = this.sdgComponentService.getAll(3);
     this.sdgcomponent$
       .subscribe(data => {
-        for(var i = 0; i< data['category'].length; i++){
-          for(var j = 0; j< data['category'][i].sub_category.length; j++){
-            for(var k = 0; k< data['category'][i].sub_category[j].question_category.length; k++){
-              for(var l = 0; l< data['category'][i].sub_category[j].question_category[k].question.length; l++){
-                if (data['category'][i].sub_category[j].question_category[k].question[l].question_type_name=='Details'){
-                this.values[data['category'][i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
-                } 
-                else {
-                  var rand = Math.floor(Math.random() * (4));
-                  this.option1[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option1, 'wt':1};
-                  this.option2[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option2, 'wt':2};
-                  this.option3[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option3, 'wt':3};
-                  this.option4[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option4, 'wt':4};
-                  this.option=[this.option1,this.option2,this.option3,this.option4];
-                  this.values[data['category'][i].sub_category[j].question_category[k].question[l].id] = this.option[rand][data['category'][i].sub_category[j].question_category[k].question[l].id];
+        debugger;
+        console.log(data[1]);
+        //Assign policy question
+        this.finance_comp = data;
+        for(var i = 0; i< this.finance_comp.category.length; i++){
+          for(var j = 0; j< this.finance_comp.category[i].sub_category.length; j++){
+            for(var k = 0; k< this.finance_comp.category[i].sub_category[j].question_category.length; k++){
+              for(var l = 0; l< this.finance_comp.category[i].sub_category[j].question_category[k].question.length; l++){
+
+                var question_cat = this.finance_comp.category[i].sub_category[j].question_category[k];
+                var question = question_cat.question[l];
+                var question_id = question.id;
+                var q_qgroup = question.question_grp;
+                var question_text = question.question_text;
+                if (question_id == 628)
+                  console.log('628');
+                var op1 = question_cat.option1;
+                var op2 = question_cat.option2;
+                var op3 = question_cat.option3;
+                var op4 = question_cat.option4;
+                var op5 = question_cat.option5;
+                var op6 = question_cat.option6;
+                var qcat_qtype = question_cat.question_type;
+
+                //initialize questions into groups
+                if(this.quesid_grp[q_qgroup]){
+                  this.quesid_grp[q_qgroup].push(question_id);
+                  this.finance_comp.category[i].sub_category[j].question_category[k].question[l].grp=false;
                 }
+                else{
+                  this.quesid_grp[q_qgroup]=[];
+                  this.quesid_grp[q_qgroup].push(question_id);
+                  this.finance_comp.category[i].sub_category[j].question_category[k].question[l].grp=true;
+                }
+
+
+                if (qcat_qtype=='Tabular'){
+                  this.values[question_id]= {'value':'', 'wt':1, 'detail_value':''};
+                }
+                else if (qcat_qtype=='Radetail1'){
+                  var rand = Math.floor(Math.random() * (2));
+                  this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
+                  this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
+                  this.option=[this.option1,this.option2];
+                  this.values[question_id] = this.option[rand][question_id];
+                }
+                else if (qcat_qtype=='Radetail2'){
+                  var rand = Math.floor(Math.random() * (3));
+                  this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
+                  this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
+                  this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
+                  this.option=[this.option1,this.option2,this.option3];
+                  this.values[question_id] = this.option[rand][question_id];
+                }
+                else if (qcat_qtype=='RadioButtons'){
+                  var rand=0;
+                  rand = Math.floor(Math.random() * (4));
+                  this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
+                  this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
+                  this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
+                  this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
+                  this.option=[this.option1,this.option2,this.option3,this.option4];
+                  if(question_text == 'Other')
+                    this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
+                  else
+                    this.values[question_id] = this.option[rand][question_id];
+                }
+                else if (qcat_qtype=='Radother'){
+                  var rand = 0;
+                  rand = Math.floor(Math.random() * (5));
+                  this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
+                  this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
+                  this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
+                  this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
+                  this.option5[question_id] = {'value':op5, 'wt':5, 'detail_value':''};
+                  this.option6[question_id] = {'value':'', 'wt':6, 'detail_value':''};
+                  this.option=[this.option1,this.option2,this.option3,this.option4,this.option5,this.option6];
+                  this.values[question_id] = this.option[rand][question_id];
+                  if(question_text == 'Other')
+                    this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
+                  else
+                    this.values[question_id] = this.option[rand][question_id];
+                }
+                else if (qcat_qtype=='TextField' || qcat_qtype=='NumberField'){
+                  this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
                 }
               }
             }
-
+          }
         }
-      },
+        console.log(this.values);
+        },
         error => {
           this.alertService.error(error);
-        });  	
+        });
   }
-    financeBtnClick(){
-        this.router.navigateByUrl('/sdg/finance')
+
+
+
+  submitForm(){
+    let user;
+    if (localStorage.getItem('currentUserId')) {
+        // logged in so return true
+        user = localStorage.getItem('currentUserId');
+        user = JSON.parse(user);
+    }
+
+
+    for(var i = 0; i< this.values.length; i++){
+      if (typeof(this.values[i]) != "undefined"){
+    this.sel[i]={
+          user: user.id,
+          question: i,
+          value: this.values[i].value,
+          value_weight: this.values[i].wt
+          // detail_value: this.values[i].detail_value
+        };
+      }
+    }
+
+      console.log(this.sel);
+    this.resultService.create({user: user.id, data: this.sel, component: 3})
+    .subscribe(
+      data => {
+        this.router.navigateByUrl('/sdg/finance');
+      },
+      error => {
+          this.alertService.error(error); 
+          //this.loading = false;
+      });
+
+  }
+
+    capacityBtnClick(){
+        this.router.navigateByUrl('/sdg/capacity-resource')
     }
 
 }
