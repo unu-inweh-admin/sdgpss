@@ -46,22 +46,75 @@ export class PolicyQuestComponent implements OnInit {
     this.sdgcomponent$ = this.sdgComponentService.getAll(2);
     this.sdgcomponent$
       .subscribe(data => {
-        debugger;
-        console.log(data[1]);
-        //Assign policy question
+debugger;
+          var categories = data.category;
+          var ordered_categories = [];
+          var cl = categories.length;
+
+          for(var i = 0; i< cl; i++){
+            ordered_categories[categories[i].order-1] = categories[i];
+          }
+
+          for(var i = 0; i< cl; i++){
+            var oc_sc = ordered_categories[i].sub_category;
+            var oc_osc = [];
+            for(var j = 0; j< oc_sc.length; j++){
+              oc_osc[oc_sc[j].order-1] = oc_sc[j];
+            }
+            ordered_categories[i].sub_category = oc_osc;
+          }
+
+          for(var i = 0; i< cl; i++){
+            var oc_sc = ordered_categories[i].sub_category;
+            for(var j = 0; j< oc_sc.length; j++){
+              var qc = oc_sc[j].question_category;
+              var oqc = [];
+              for(var k = 0; k < qc.length; k++){
+                oqc[qc[k].order-1] = qc[k];
+              }
+              ordered_categories[i].sub_category[j].question_category = oqc;
+            }
+          }
+
+          for(var i = 0; i< cl; i++){
+            var oc_sc = ordered_categories[i].sub_category;
+            for(var j = 0; j< oc_sc.length; j++){
+              var qc = oc_sc[j].question_category;
+              for(var k = 0; k < qc.length; k++){
+                var q = qc[k].question;
+                var oq = [];
+                for(var l = 0; l < q.length; l++){
+                  oq[q[l].order-1] = q[l];
+                }
+                ordered_categories[i].sub_category[j].question_category[k].question = oq;
+              }
+            }
+          }
+          data.category = ordered_categories;
+        var qstr = '';
         this.policy_comp = data;
         for(var i = 0; i< this.policy_comp.category.length; i++){
           for(var j = 0; j< this.policy_comp.category[i].sub_category.length; j++){
             for(var k = 0; k< this.policy_comp.category[i].sub_category[j].question_category.length; k++){
-              for(var l = 0; l< this.policy_comp.category[i].sub_category[j].question_category[k].question.length; l++){
+              var qc = this.policy_comp.category[i].sub_category[j].question_category[k]
+              var ql = qc.question.length;
+              // console.log(qc.name);
+              // console.log(ql.toString());
+              qstr += ql.toString();
+              for(var l = 0; l< ql; l++){
 
                 var question_cat = this.policy_comp.category[i].sub_category[j].question_category[k];
                 var question = question_cat.question[l];
+                // if (question_id == 1019)
+                //   console.log('stop');
+                // if(question.question_grp)
+                //   console.log('qid: '+ question.id.toString()+'- qg: '+question.question_grp.toString()+',');
+                // console.log('qid:'+ question.id.toString()+',');
+                // if(question.question_grp)
+                //   console.log('qid: '+ question.id.toString()+'- qg: '+question.question_grp.toString()+',');
                 var question_id = question.id;
                 var q_qgroup = question.question_grp;
                 var question_text = question.question_text;
-                if (question_id == 629)
-                  console.log('629');
                 var op1 = question_cat.option1;
                 var op2 = question_cat.option2;
                 var op3 = question_cat.option3;
@@ -136,7 +189,9 @@ export class PolicyQuestComponent implements OnInit {
             }
           }
         }
-        console.log(this.values);
+        // console.log(qstr);
+        // console.log('this.values[]');
+        // console.log(this.values);
         },
         error => {
           this.alertService.error(error);
@@ -166,7 +221,10 @@ export class PolicyQuestComponent implements OnInit {
       }
     }
 
-      console.log(this.answers);
+    // console.log('this.answers');
+    // console.log(Object.keys(this.answers).length);
+    // console.log(this.answers);
+
     this.resultService.create({user: user.id, data: this.answers, component: 2})
     .subscribe(
       data => {
