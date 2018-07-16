@@ -29,7 +29,7 @@ export class FinanceQuestComponent implements OnInit {
   option6 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
   // values_weight : Array<number> = [];
-  sel: Array<any> = [];
+  sel: Object = {};
   grp : number = 0;
   // global group number is used for all questions
   quesid_grp : Array<Array<Number>>=[[]];
@@ -43,11 +43,11 @@ export class FinanceQuestComponent implements OnInit {
 
   ngOnInit() {
     //2 for policy
-    this.sdgcomponent$ = this.sdgComponentService.getAll(3);
+    this.sdgcomponent$ = this.sdgComponentService.getAll(4);
     this.sdgcomponent$
       .subscribe(data => {
         debugger;
-        console.log(data[1]);
+        console.log(data);
         //Assign policy question
         this.finance_comp = data;
         for(var i = 0; i< this.finance_comp.category.length; i++){
@@ -60,8 +60,6 @@ export class FinanceQuestComponent implements OnInit {
                 var question_id = question.id;
                 var q_qgroup = question.question_grp;
                 var question_text = question.question_text;
-                if (question_id == 628)
-                  console.log('628');
                 var op1 = question_cat.option1;
                 var op2 = question_cat.option2;
                 var op3 = question_cat.option3;
@@ -89,7 +87,8 @@ export class FinanceQuestComponent implements OnInit {
                   var rand = Math.floor(Math.random() * (2));
                   this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
                   this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
-                  this.option=[this.option1,this.option2];
+                  this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
+                  this.option=[this.option1,this.option2,this.option3];
                   this.values[question_id] = this.option[rand][question_id];
                 }
                 else if (qcat_qtype=='Radetail2'){
@@ -155,6 +154,7 @@ export class FinanceQuestComponent implements OnInit {
 
 
     for(var i = 0; i< this.values.length; i++){
+      //console.log(this.values)
       if (typeof(this.values[i]) != "undefined"){
     this.sel[i]={
           user: user.id,
@@ -167,7 +167,7 @@ export class FinanceQuestComponent implements OnInit {
     }
 
       console.log(this.sel);
-    this.resultService.create({user: user.id, data: this.sel, component: 3})
+    this.resultService.create({user: user.id, data: this.sel, component: 4})
     .subscribe(
       data => {
         this.router.navigateByUrl('/sdg/finance');
