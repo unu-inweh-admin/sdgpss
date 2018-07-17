@@ -30,7 +30,7 @@ export class FinanceDataComponent implements OnInit {
 
   ngOnInit() {
 
-    this.results$ = this.resultService.getResultData(4);
+    this.results$ = this.resultService.getResultData(3);
     // 1 for capacity component
     this.sdgcomponent$ = this.sdgComponentService.getAll(4);
     this.sdgcomponent$
