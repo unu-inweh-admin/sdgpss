@@ -41,8 +41,8 @@ export class GenderDataComponent implements OnInit {
           var qtindexrevarr = [];
           var qct = data['question_category_type'];
           this.qctypes = Array.apply(null, Array(qct.length)).map(function () {});
-
           //create an array of question category types using order as array index
+          var empty_qct_pos,empty_qct;
           for (var i=0; i < qct.length; i++){
             var span = qct[i].question_type.length;
             if(qct[i].average)
@@ -52,8 +52,17 @@ export class GenderDataComponent implements OnInit {
             this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"question_type":qct[i].question_type,
               "see_data_grouping":qct[i].see_data_grouping, "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
+            if (qct[i].name == "The existence of gender policies within agencies involved in the development of policy for this indicator/target"){
+              empty_qct_pos = qct[i].order;
+              empty_qct = {"name":"","span":3,"question_type":"",
+              "see_data_grouping":qct[i].see_data_grouping, "order":qct[i].order,
+              "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
+            }
           }
-
+          //Add additional empty question category type
+          if (empty_qct_pos && empty_qct){
+            this.qctypes.splice(empty_qct_pos,0,empty_qct);
+          }
           //create an array of question category type groups
           var qcgroup=this.qctypes[0].see_data_grouping;
           var groupspan=0;
@@ -88,7 +97,18 @@ export class GenderDataComponent implements OnInit {
               qtindexrevarr[qtindex] = arr[k].name;
               qtindex++;
             }
-
+            //move qtindex forward to add columns for proportions if needed
+            if(qctypeobj.name == ""){
+              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'Gender-specific commitments in National policies'",order:this.qtypes[this.qtypes.length-1].order});
+              qtindexrevarr[qtindex] = "Proportion of positive responses for 'Gender-specific commitments in National policies'";
+              qtindex++;
+              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'Gender policies within lead Ministry/ Insitution(s)'",order:this.qtypes[this.qtypes.length-1].order});
+              qtindexrevarr[qtindex] = "Proportion of positive responses for 'Gender policies within lead Ministry/ Insitution(s)'";
+              qtindex++;
+              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'National policy'",order:this.qtypes[this.qtypes.length-1].order});
+              qtindexrevarr[qtindex] = "Proportion of positive responses for 'National policy'";
+              qtindex++;
+            }
             //move qtindex forward to add columns for avearage and response if needed
             if(qctypeobj.average){
               this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order});
@@ -104,7 +124,6 @@ export class GenderDataComponent implements OnInit {
           }
           this.qtindexobj = qtindexobj;
           this.qtindexrevarr = qtindexrevarr;
-          debugger;
           var ctar = data['category'];
           var rows = {};
           var row = {};
@@ -131,11 +150,8 @@ export class GenderDataComponent implements OnInit {
           this.results$
             .subscribe(
               data => {
-                debugger;
-
                 for(var i=0;i<data.length;i++){
                   var res = data[i];
-                  // console.log(res);
                   var colidx = this.qtindexobj[res.question_type];
                   this.rowsobj[res.sub_category].resultsarr[colidx] = res;
                 }
@@ -144,13 +160,55 @@ export class GenderDataComponent implements OnInit {
                 for(var ri in this.rowsobj){
                   data_valid = true;
                   var rowresults = this.rowsobj[ri].resultsarr;
-                  var qcat_count = 0, weight_sum = 0, all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
+                  var qcat_count = 0, weight_sum = 0, none_1 = false, count_non_empty = 0, all_3 = true, count_1 = 0;
+                  var all_3_gender = true, count_1_gender = 0, count_non_empty_gender = 0,
+                      all_3_policy = true, count_1_policy = 0, count_non_empty_policy = 0,
+                      all_3_national = true, count_1_national = 0, count_non_empty_national = 0;
                   var curr_qcat_name = '';
+
                   //go through each result in the row
                   for(var rri = 0; rri < rowresults.length; rri++){
                     var resobj = rowresults[rri];
                     if(resobj)
                       curr_qcat_name = resobj.question_category_type_name;
+                    if (resobj && curr_qcat_name == "The presence and nature of gender-specific objectives and commitments (or gender strategy)  in national policies for this indicator/target"){
+                      if(resobj.value_weight == 1){
+                        count_1_gender++;
+                        count_1_national++;
+                      }
+                      all_3_gender = (resobj.value_weight == 3 && all_3_gender);
+                      count_non_empty_gender++;
+                      count_non_empty_national++;
+                    } else if (resobj && curr_qcat_name == "2. Do national level stakeholders (government, donors, civil society, research agencies) regularly incorporate gender considerations in studies, reviews or research commissioned to progress this target/indicator?"){
+                      if(resobj.value_weight == 1){
+                        count_1_national++;
+                      }
+                      all_3_national = (resobj.value_weight == 3 && all_3_national);
+                      count_non_empty_national++;
+                    } else if (resobj && curr_qcat_name == "The existence of gender policies within agencies involved in the development of policy for this indicator/target"){
+                      if(resobj.value_weight == 1){
+                        count_1_policy++;
+                        count_1_national++;
+                      }
+                      all_3_policy = (resobj.value_weight == 3 && all_3_policy);
+                      count_non_empty_policy++;
+                      count_non_empty_national++;
+                    }
+                    if(curr_qcat_name == "The existence of gender policies within agencies involved in the development of policy for this indicator/target"){
+                      if(!rowresults[rri]){
+                        var gender_value = 0, policy_value = 0, national_value = 0;
+                        if(!all_3_gender)
+                          gender_value = count_1_gender/count_non_empty_gender;
+                        if(!all_3_policy)
+                          policy_value = count_1_policy/count_non_empty_policy;
+                        if(!all_3_national || !all_3_gender || !all_3_policy)
+                          national_value = count_1_national/count_non_empty_national;
+
+                        rowresults[rri] = {value:(gender_value*100).toString()+"%"}
+                        rowresults[rri+1] = {value:(policy_value*100).toString()+"%"}
+                        rowresults[rri+2] = {value:(national_value*100).toString()+"%"}
+                      }
+                    }
                     if(curr_qcat_name == 'Capacity: Priority Needs'){
                       if(resobj && ['Other','Details'].indexOf(resobj.question_type_name) < 0){//if qtype is none of these
                         qcat_count++;
@@ -229,7 +287,6 @@ export class GenderDataComponent implements OnInit {
                     this.rows.push(this.rowsobj[ri]);
                 }
 
-                console.log(this.rows);
               },
               error => {
                 this.alertService.error(error);
