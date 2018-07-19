@@ -53,6 +53,9 @@ import { PolicyReportComponent } from './sdg/policy-report/policy-report.compone
 import { GenderDataComponent } from './sdg/gender-data/gender-data.component';
 import { GenderQuestComponent } from './sdg/gender-quest/gender-quest.component';
 import { GenderReportComponent } from './sdg/gender-report/gender-report.component';
+import { ResilienceDataComponent } from './sdg/resilience-data/resilience-data.component';
+import { ResilienceQuestComponent } from './sdg/resilience-quest/resilience-quest.component';
+import { ResilienceReportComponent } from './sdg/resilience-report/resilience-report.component';
     
 @NgModule({
     imports: [
@@ -104,7 +107,10 @@ import { GenderReportComponent } from './sdg/gender-report/gender-report.compone
         PolicyReportComponent,
         GenderDataComponent,
         GenderQuestComponent,
-        GenderReportComponent
+        GenderReportComponent,
+        ResilienceDataComponent,
+        ResilienceQuestComponent,
+        ResilienceReportComponent
     ],
     providers: [
         AuthGuard,

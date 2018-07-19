@@ -37,6 +37,9 @@ import { PolicyReportComponent } from './sdg/policy-report/policy-report.compone
 import { GenderQuestComponent } from './sdg/gender-quest/gender-quest.component';
 import { GenderDataComponent } from './sdg/gender-data/gender-data.component';
 import { GenderReportComponent } from './sdg/gender-report/gender-report.component';
+import { ResilienceDataComponent } from './sdg/resilience-data/resilience-data.component';
+import { ResilienceQuestComponent } from './sdg/resilience-quest/resilience-quest.component';
+import { ResilienceReportComponent } from './sdg/resilience-report/resilience-report.component';
 
 
 const appRoutes: Routes = [
@@ -81,6 +84,9 @@ const appRoutes: Routes = [
         { path: 'gender-quest', component: GenderQuestComponent },
         { path: 'gender-data', component: GenderDataComponent },
         { path: 'gender-report', component: GenderReportComponent },
+        { path: 'resilience-quest', component: ResilienceQuestComponent },
+        { path: 'resilience-data', component: ResilienceDataComponent },
+        { path: 'resilience-report', component: ResilienceReportComponent },
 
     ]
      },

@@ -12,7 +12,16 @@ export class ResilienceComponent implements OnInit {
 
   ngOnInit() {
   }
-    homeBtnClick(){
-        this.router.navigateByUrl('/sdg/sdg-home')
-    }
+  quesBtnClick(){
+    this.router.navigateByUrl('/sdg/resilience-quest')
+}
+dataBtnClick(){
+    this.router.navigateByUrl('/sdg/resilience-data')
+}
+reportBtnClick(){
+    this.router.navigateByUrl('/sdg/resilience-report')
+}        
+homeBtnClick(){
+    this.router.navigateByUrl('/sdg/sdg-home')
+}
 }
