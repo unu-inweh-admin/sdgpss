@@ -45,6 +45,9 @@ export class GenderDataComponent implements OnInit {
           var empty_qct_pos,empty_qct;
           for (var i=0; i < qct.length; i++){
             var span = qct[i].question_type.length;
+            if (qct[i].name == "Number of male and female paid staff in lead agency for this indicator"){
+              span = 4;
+            }
             if(qct[i].average)
               span += 1;
             if(qct[i].positive_response_percent)
@@ -95,6 +98,20 @@ export class GenderDataComponent implements OnInit {
               this.qtypes.push(arr[k]);
               qtindexobj[arr[k].id] = qtindex;
               qtindexrevarr[qtindex] = arr[k].name;
+              qtindex++;
+            }
+            if (qctypeobj.name == "Number of male and female paid staff in lead agency for this indicator"){
+              this.qtypes.push({id:0,"name":"% Junior female paid positions",order:this.qtypes[this.qtypes.length-1].order});
+              qtindexrevarr[qtindex] = "% Junior female paid positions";
+              qtindex++;
+              this.qtypes.push({id:0,"name":"% Senior female paid positions",order:this.qtypes[this.qtypes.length-1].order});
+              qtindexrevarr[qtindex] = "% Senior female paid positions";
+              qtindex++;
+              this.qtypes.push({id:0,"name":"% Dir/Exec female paid positions",order:this.qtypes[this.qtypes.length-1].order});
+              qtindexrevarr[qtindex] = "% Dir/Exec female paid positions";
+              qtindex++;
+              this.qtypes.push({id:0,"name":"Proportion of senior women to all senior staff",order:this.qtypes[this.qtypes.length-1].order});
+              qtindexrevarr[qtindex] = "Proportion of senior women to all senior staff";
               qtindex++;
             }
             //move qtindex forward to add columns for proportions if needed
@@ -163,7 +180,10 @@ export class GenderDataComponent implements OnInit {
                   var qcat_count = 0, weight_sum = 0, none_1 = false, count_non_empty = 0, all_3 = true, count_1 = 0;
                   var all_3_gender = true, count_1_gender = 0, count_non_empty_gender = 0,
                       all_3_policy = true, count_1_policy = 0, count_non_empty_policy = 0,
-                      all_3_national = true, count_1_national = 0, count_non_empty_national = 0;
+                      all_3_national = true, count_1_national = 0, count_non_empty_national = 0,
+                      count_male_junior = 0, count_male_senior = 0, count_male_director = 0,
+                      count_female_junior = 0, count_female_senior = 0, count_female_director = 0,
+                      gender_count = 0, male_first_pos = 0;
                   var curr_qcat_name = '';
 
                   //go through each result in the row
@@ -209,76 +229,46 @@ export class GenderDataComponent implements OnInit {
                         rowresults[rri+2] = {value:(national_value*100).toString()+"%"}
                       }
                     }
-                    if(curr_qcat_name == 'Capacity: Priority Needs'){
-                      if(resobj && ['Other','Details'].indexOf(resobj.question_type_name) < 0){//if qtype is none of these
-                        qcat_count++;
-                        weight_sum += resobj.value_weight;
-                      }
-                      else if (this.qtindexrevarr[rri] == 'Average'){
-                        var avg_weight = weight_sum/qcat_count;
-                        var avg_value;
-                        if (avg_weight<=1)
-                          avg_value = "Not Critical";
-                        else if (avg_weight<=2)
-                          avg_value = "Somewhat Critical";
-                        else if (avg_weight<=3)
-                          avg_value = "Significantly Critical";
-                        else if (avg_weight<=4)
-                          avg_value = "Very Critical";
-                        rowresults[rri] = {value:avg_value};
-                      }
-                    }
-                    else if(curr_qcat_name == 'Overall Capacity')
-                      continue;
-                    else if(curr_qcat_name == 'Capacity Mechanisms'){
-                      if(resobj){
-                        if(resobj.question_type_name != "Details"){
-                          count_non_empty++;
-                          if(resobj.value_weight == 1)
-                            count_1++;
+                    if(curr_qcat_name == "Number of male and female paid staff in lead agency for this indicator"){
+                      if (resobj){
+                        if (gender_count == 0){
+                          count_male_junior = parseInt(resobj.value);
+                          male_first_pos = rri;
+                        } else if (gender_count == 1){
+                          count_male_senior = parseInt(resobj.value);
+                        } else if (gender_count == 2){
+                          count_male_director = parseInt(resobj.value);
+                        } else if (gender_count == 3){
+                          count_female_junior = parseInt(resobj.value);
+                        } else if (gender_count == 4){
+                          count_female_senior = parseInt(resobj.value);
+                        } else if (gender_count == 5){
+                          count_female_director = parseInt(resobj.value);
                         }
-                        if( ['None', 'Other','Details'].indexOf(resobj.question_type_name) < 0)
-                          all_3 = (resobj.value_weight == 3 && all_3);
-                        else if (resobj.question_type_name == "None")
-                          none_1 = (resobj.value_weight == 1);
-                      }
-                      else if (this.qtindexrevarr[rri] == 'Response'){
-                        var v,response_value;
-                        if(all_3)
-                          v = 9999;
-                        else if (none_1)
-                          v = 0;
-                        else
-                          v = count_1/count_non_empty;
-                        if (v == 9999)
-                          response_value = 0;
-                        else
-                          response_value = v;
-                        rowresults[rri] = {value:response_value};
-                        all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
-                      }
-                    }
-                    else if(curr_qcat_name == 'Progress - On track?'){
-                      if(resobj){
-                        if(resobj.question_type_name != "Details"){
-                          count_non_empty++;
-                          if(resobj.value_weight == 1)
-                            count_1++;
+                        gender_count++;
+                      } else {
+                        var res_val = 0;
+                        if (gender_count == 6){
+                          res_val = count_female_junior / (count_female_junior + count_male_junior);
+                        } else if (gender_count == 7){
+                          res_val = count_female_senior / (count_female_senior + count_male_senior);
+                        } else if (gender_count == 8){
+                          res_val = count_female_director / (count_female_director + count_male_director);
+                        } else if (gender_count == 9){
+                          res_val = (count_female_senior + count_female_director) / (count_female_senior + count_female_director + count_male_senior + count_male_director);
                         }
-                        if( ['Other','Details'].indexOf(resobj.question_type_name) < 0)
-                          all_3 = (resobj.value_weight == 3 && all_3);
+                        rowresults[rri] = {value:(res_val * 100).toFixed(2) + "%"}
+                        gender_count++;
                       }
-                      else if (this.qtindexrevarr[rri] == 'Response'){
-                        var response_value;
-                        if(all_3)
-                          response_value = 0;
-                        else
-                          response_value = count_1/count_non_empty;
-                        rowresults[rri] = {value:response_value};
-                        all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
-                      }
+
                     }
                   }
+                  // removing extra results
+                  rowresults.splice(male_first_pos,6);
+                  //removing question type starting with male or female
+                  this.qtypes = this.qtypes.filter(function( obj ) {
+                      return !obj.name.toLowerCase().startsWith("male") && !obj.name.toLowerCase().startsWith("female");
+                  });
                   for(var rri = 0; rri < rowresults.length; rri++){
                     if(!rowresults[rri])
                       data_valid = false;
