@@ -55,12 +55,12 @@ export class GenderDataComponent implements OnInit {
             if(qct[i].positive_response_percent)
               span += 1;
             this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"question_type":qct[i].question_type,
-              "see_data_grouping":qct[i].see_data_grouping, "order":qct[i].order,
+              "category_group":qct[i].category_group, "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
             if (qct[i].name == "The existence of gender policies within agencies involved in the development of policy for this indicator/target"){
               empty_qct_pos = qct[i].order;
               empty_qct = {"name":"","span":3,"question_type":"",
-              "see_data_grouping":qct[i].see_data_grouping, "order":qct[i].order,
+              "category_group":qct[i].category_group, "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
             }
           }
@@ -69,15 +69,15 @@ export class GenderDataComponent implements OnInit {
             this.qctypes.splice(empty_qct_pos,0,empty_qct);
           }
           //create an array of question category type groups
-          var qcgroup=this.qctypes[0].see_data_grouping;
+          var qcgroup=this.qctypes[0].category_group;
           var groupspan=0;
           for (var i=0; i < this.qctypes.length; i++){
-            if(this.qctypes[i].see_data_grouping == qcgroup){
+            if(this.qctypes[i].category_group == qcgroup){
               groupspan += this.qctypes[i].span;
             }
             else{
               this.qcgroups.push({"name":qcgroup,"span":groupspan});
-              qcgroup = this.qctypes[i].see_data_grouping;
+              qcgroup = this.qctypes[i].category_group;
               groupspan = this.qctypes[i].span;
             }
           }
