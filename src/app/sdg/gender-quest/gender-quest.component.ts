@@ -1,0 +1,226 @@
+import { Component, OnInit } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
+
+import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
+import { SDGComponent, Result } from '../../_models/index';
+import { Observable } from 'rxjs/Rx';
+
+interface ValWt {
+  value?: string;
+  wt: number;
+  detail_value?: string;
+}
+
+@Component({
+  selector: 'app-gender-quest',
+  templateUrl: './gender-quest.component.html',
+  styleUrls: ['./gender-quest.component.css']
+})
+export class GenderQuestComponent implements OnInit {
+
+  sdgcomponent$ : Observable<SDGComponent>;
+  gender_comp : any;
+  values : Array<ValWt> = [];
+  option1 : Array<ValWt> = [];
+  option2 : Array<ValWt> = [];
+  option3 : Array<ValWt> = [];
+  option4 : Array<ValWt> = [];
+  option5 : Array<ValWt> = [];
+  option6 : Array<ValWt> = [];
+  option : Array<Array<ValWt>> = [[]];
+  // values_weight : Array<number> = [];
+  answers: Object = {};
+  grp : number = 0;
+  // global group number is used for all questions
+  quesid_grp : Array<Array<Number>>=[[]];
+
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private sdgComponentService: SDGComponentService,
+    private alertService: AlertService,
+    private resultService: ResultService) { }
+
+  ngOnInit() {
+    //4 for gender
+    this.sdgcomponent$ = this.sdgComponentService.getAll(4);
+    this.sdgcomponent$
+      .subscribe(data => {
+        var categories = data.category;
+        var ordered_categories = [];
+        var cl = categories.length;
+
+        for(var i = 0; i< cl; i++){
+          ordered_categories[categories[i].order-1] = categories[i];
+        }
+
+        for(var i = 0; i< cl; i++){
+          var oc_sc = ordered_categories[i].sub_category;
+          var oc_osc = [];
+          for(var j = 0; j< oc_sc.length; j++){
+            oc_osc[oc_sc[j].order-1] = oc_sc[j];
+          }
+          ordered_categories[i].sub_category = oc_osc;
+        }
+
+        for(var i = 0; i< cl; i++){
+          var oc_sc = ordered_categories[i].sub_category;
+          for(var j = 0; j< oc_sc.length; j++){
+            var qc = oc_sc[j].question_category;
+            var oqc = [];
+            for(var k = 0; k < qc.length; k++){
+              oqc[qc[k].order-1] = qc[k];
+            }
+            ordered_categories[i].sub_category[j].question_category = oqc;
+          }
+        }
+
+        for(var i = 0; i< cl; i++){
+          var oc_sc = ordered_categories[i].sub_category;
+          for(var j = 0; j< oc_sc.length; j++){
+            var qc = oc_sc[j].question_category;
+            for(var k = 0; k < qc.length; k++){
+              var q = qc[k].question;
+              var oq = [];
+              for(var l = 0; l < q.length; l++){
+                oq[q[l].order-1] = q[l];
+              }
+              ordered_categories[i].sub_category[j].question_category[k].question = oq;
+            }
+          }
+        }
+        data.category = ordered_categories;
+        //Assign gender question
+        this.gender_comp = data;
+        for(var i = 0; i< this.gender_comp.category.length; i++){
+          for(var j = 0; j< this.gender_comp.category[i].sub_category.length; j++){
+            for(var k = 0; k< this.gender_comp.category[i].sub_category[j].question_category.length; k++){
+              for(var l = 0; l< this.gender_comp.category[i].sub_category[j].question_category[k].question.length; l++){
+
+                var question_cat = this.gender_comp.category[i].sub_category[j].question_category[k];
+                var question = question_cat.question[l];
+                var question_id = question.id;
+                var q_qgroup = question.question_grp;
+                var question_text = question.question_text;
+                var op1 = question_cat.option1;
+                var op2 = question_cat.option2;
+                var op3 = question_cat.option3;
+                var op4 = question_cat.option4;
+                var op5 = question_cat.option5;
+                var op6 = question_cat.option6;
+                var qcat_qtype = question_cat.question_type;
+
+                //initialize questions into groups
+                if(this.quesid_grp[q_qgroup]){
+                  this.quesid_grp[q_qgroup].push(question_id);
+                  this.gender_comp.category[i].sub_category[j].question_category[k].question[l].grp=false;
+                }
+                else{
+                  this.quesid_grp[q_qgroup]=[];
+                  this.quesid_grp[q_qgroup].push(question_id);
+                  this.gender_comp.category[i].sub_category[j].question_category[k].question[l].grp=true;
+                }
+
+
+                if (qcat_qtype=='Tabular'){
+                  this.values[question_id]= {'value':'', 'wt':1, 'detail_value':''};
+                }
+                else if (qcat_qtype=='Radetail1'){
+                  var rand = Math.floor(Math.random() * (2));
+                  this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
+                  this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
+                  this.option=[this.option1,this.option2];
+                  this.values[question_id] = this.option[rand][question_id];
+                }
+                else if (qcat_qtype=='Radetail2'){
+                  var rand = Math.floor(Math.random() * (3));
+                  this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
+                  this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
+                  this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
+                  this.option=[this.option1,this.option2,this.option3];
+                  this.values[question_id] = this.option[rand][question_id];
+                }
+                else if (qcat_qtype=='RadioButtons'){
+                  var rand=0;
+                  rand = Math.floor(Math.random() * (4));
+                  this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
+                  this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
+                  this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
+                  this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
+                  this.option=[this.option1,this.option2,this.option3,this.option4];
+                  if(question_text == 'Other')
+                    this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
+                  else
+                    this.values[question_id] = this.option[rand][question_id];
+                }
+                else if (qcat_qtype=='Radother'){
+                  var rand = 0;
+                  rand = Math.floor(Math.random() * (5));
+                  this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
+                  this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
+                  this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
+                  this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
+                  this.option5[question_id] = {'value':op5, 'wt':5, 'detail_value':''};
+                  this.option6[question_id] = {'value':'', 'wt':6, 'detail_value':''};
+                  this.option=[this.option1,this.option2,this.option3,this.option4,this.option5,this.option6];
+                  this.values[question_id] = this.option[rand][question_id];
+                  if(question_text == 'Other')
+                    this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
+                  else
+                    this.values[question_id] = this.option[rand][question_id];
+                }
+                else if (qcat_qtype=='TextField' || qcat_qtype=='NumberField'){
+                  this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
+                }
+              }
+            }
+          }
+        }
+        console.log(this.values);
+        },
+        error => {
+          this.alertService.error(error);
+        });
+  }
+
+
+
+  submitForm(){
+    let user;
+    if (localStorage.getItem('currentUserId')) {
+        // logged in so return true
+        user = localStorage.getItem('currentUserId');
+        user = JSON.parse(user);
+    }
+
+
+    for(var i = 0; i< this.values.length; i++){
+      if (typeof(this.values[i]) != "undefined"){
+    this.answers[i]={
+          user: user.id,
+          question: i,
+          value: this.values[i].value,
+          value_weight: this.values[i].wt
+          // detail_value: this.values[i].detail_value
+        };
+      }
+    }
+
+      console.log(this.answers);
+    this.resultService.create({user: user.id, data: this.answers, component: 4})
+    .subscribe(
+      data => {
+        this.router.navigateByUrl('/sdg/gender');
+      },
+      error => {
+          this.alertService.error(error);
+          //this.loading = false;
+      });
+
+  }
+
+    genderBtnClick(){
+        this.router.navigateByUrl('/sdg/gender-resource')
+    }
+
+}

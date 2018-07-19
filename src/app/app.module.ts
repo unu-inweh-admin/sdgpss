@@ -50,6 +50,9 @@ import { FinanceDataComponent } from './sdg/finance-data/finance-data.component'
 import { PolicyDataComponent } from './sdg/policy-data/policy-data.component';
 import { PolicyQuestComponent } from './sdg/policy-quest/policy-quest.component';
 import { PolicyReportComponent } from './sdg/policy-report/policy-report.component';
+import { GenderDataComponent } from './sdg/gender-data/gender-data.component';
+import { GenderQuestComponent } from './sdg/gender-quest/gender-quest.component';
+import { GenderReportComponent } from './sdg/gender-report/gender-report.component';
     
 @NgModule({
     imports: [
@@ -98,7 +101,10 @@ import { PolicyReportComponent } from './sdg/policy-report/policy-report.compone
         FinanceDataComponent,
         PolicyDataComponent,
         PolicyQuestComponent,
-        PolicyReportComponent
+        PolicyReportComponent,
+        GenderDataComponent,
+        GenderQuestComponent,
+        GenderReportComponent
     ],
     providers: [
         AuthGuard,

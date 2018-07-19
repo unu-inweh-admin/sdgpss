@@ -15,5 +15,14 @@ export class GenderComponent implements OnInit {
     homeBtnClick(){
         this.router.navigateByUrl('/sdg/sdg-home')
     }
+    questBtnClick(){
+        this.router.navigateByUrl('/sdg/gender-quest')
+    }
+    dataBtnClick(){
+        this.router.navigateByUrl('/sdg/gender-data')
+    }
+    reportBtnClick(){
+        this.router.navigateByUrl('/sdg/gender-report')
+    }
 }
 

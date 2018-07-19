@@ -32,7 +32,7 @@ export class FinanceDataComponent implements OnInit {
 
     this.results$ = this.resultService.getResultData(3);
     // 1 for capacity component
-    this.sdgcomponent$ = this.sdgComponentService.getAll(3);
+    this.sdgcomponent$ = this.sdgComponentService.getAll(4);
     this.sdgcomponent$
     .subscribe(
        data => {
