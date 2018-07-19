@@ -9,6 +9,7 @@ interface ValWt {
   value?: string;
   wt: number;
   detail_value?: string;
+  display_value?: string;
 }
 
 @Component({
@@ -102,7 +103,7 @@ debugger;
               // console.log(ql.toString());
               qstr += ql.toString();
               for(var l = 0; l< ql; l++){
-
+                debugger;
                 var question_cat = this.policy_comp.category[i].sub_category[j].question_category[k];
                 var question = question_cat.question[l];
                 // if (question_id == 1019)
@@ -115,12 +116,18 @@ debugger;
                 var question_id = question.id;
                 var q_qgroup = question.question_grp;
                 var question_text = question.question_text;
-                var op1 = question_cat.option1;
-                var op2 = question_cat.option2;
-                var op3 = question_cat.option3;
-                var op4 = question_cat.option4;
-                var op5 = question_cat.option5;
-                var op6 = question_cat.option6;
+                var qc_op1 = question_cat.option1;
+                var qc_op2 = question_cat.option2;
+                var qc_op3 = question_cat.option3;
+                var qc_op4 = question_cat.option4;
+                var qc_op5 = question_cat.option5;
+                var qc_op6 = question_cat.option6;
+                var q_op1 = question.option1;
+                var q_op2 = question.option2;
+                var q_op3 = question.option3;
+                var q_op4 = question.option4;
+                var q_op5 = question.option5;
+                var q_op6 = question.option6;
                 var qcat_qtype = question_cat.question_type;
 
                 //initialize questions into groups
@@ -136,54 +143,54 @@ debugger;
 
 
                 if (qcat_qtype=='Tabular'){
-                  this.values[question_id]= {'value':'', 'wt':1, 'detail_value':''};
+                  this.values[question_id]= {'value':'', 'wt':1, 'detail_value':'', 'display_value':''};
                 }
                 else if (qcat_qtype=='Radetail1'){
                   var rand = Math.floor(Math.random() * (2));
-                  this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
-                  this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
+                  this.option1[question_id] = {'value':qc_op1, 'wt':1, 'detail_value':'', 'display_value':q_op1};
+                  this.option2[question_id] = {'value':qc_op2, 'wt':2, 'detail_value':'', 'display_value':q_op2};
                   this.option=[this.option1,this.option2];
                   this.values[question_id] = this.option[rand][question_id];
                 }
                 else if (qcat_qtype=='Radetail2'){
                   var rand = Math.floor(Math.random() * (3));
-                  this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
-                  this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
-                  this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
+                  this.option1[question_id] = {'value':qc_op1, 'wt':1, 'detail_value':'', 'display_value':q_op1};
+                  this.option2[question_id] = {'value':qc_op2, 'wt':2, 'detail_value':'', 'display_value':q_op2};
+                  this.option3[question_id] = {'value':qc_op3, 'wt':3, 'detail_value':'', 'display_value':q_op3};
                   this.option=[this.option1,this.option2,this.option3];
                   this.values[question_id] = this.option[rand][question_id];
                 }
                 else if (qcat_qtype=='RadioButtons'){
                   var rand=0;
                   rand = Math.floor(Math.random() * (4));
-                  this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
-                  this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
-                  this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
-                  this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
+                  this.option1[question_id] = {'value':qc_op1, 'wt':1, 'detail_value':'', 'display_value':q_op1};
+                  this.option2[question_id] = {'value':qc_op2, 'wt':2, 'detail_value':'', 'display_value':q_op2};
+                  this.option3[question_id] = {'value':qc_op3, 'wt':3, 'detail_value':'', 'display_value':q_op3};
+                  this.option4[question_id] = {'value':qc_op4, 'wt':4, 'detail_value':'', 'display_value':q_op4};
                   this.option=[this.option1,this.option2,this.option3,this.option4];
                   if(question_text == 'Other')
-                    this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
+                    this.values[question_id] = {'value':'', 'wt':0, 'detail_value':'', 'display_value':''};
                   else
                     this.values[question_id] = this.option[rand][question_id];
                 }
                 else if (qcat_qtype=='Radother'){
                   var rand = 0;
                   rand = Math.floor(Math.random() * (5));
-                  this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
-                  this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
-                  this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
-                  this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
-                  this.option5[question_id] = {'value':op5, 'wt':5, 'detail_value':''};
-                  this.option6[question_id] = {'value':'', 'wt':6, 'detail_value':''};
+                  this.option1[question_id] = {'value':qc_op1, 'wt':1, 'detail_value':'', 'display_value':q_op1};
+                  this.option2[question_id] = {'value':qc_op2, 'wt':2, 'detail_value':'', 'display_value':q_op2};
+                  this.option3[question_id] = {'value':qc_op3, 'wt':3, 'detail_value':'', 'display_value':q_op3};
+                  this.option4[question_id] = {'value':qc_op4, 'wt':4, 'detail_value':'', 'display_value':q_op4};
+                  this.option5[question_id] = {'value':qc_op5, 'wt':5, 'detail_value':'', 'display_value':q_op5};
+                  this.option6[question_id] = {'value':'', 'wt':6, 'detail_value':'', 'display_value':''};
                   this.option=[this.option1,this.option2,this.option3,this.option4,this.option5,this.option6];
                   this.values[question_id] = this.option[rand][question_id];
                   if(question_text == 'Other')
-                    this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
+                    this.values[question_id] = {'value':'', 'wt':0, 'detail_value':'', 'display_value':''};
                   else
                     this.values[question_id] = this.option[rand][question_id];
                 }
                 else if (qcat_qtype=='TextField' || qcat_qtype=='NumberField'){
-                  this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
+                  this.values[question_id] = {'value':'', 'wt':0, 'detail_value':'', 'display_value':''};
                 }
               }
             }
@@ -215,8 +222,8 @@ debugger;
           user: user.id,
           question: i,
           value: this.values[i].value,
-          value_weight: this.values[i].wt
-          // detail_value: this.values[i].detail_value
+          value_weight: this.values[i].wt,
+          display_value: this.values[i].display_value
         };
       }
     }
@@ -238,7 +245,7 @@ debugger;
   }
 
     capacityBtnClick(){
-        this.router.navigateByUrl('/sdg/capacity-resource')
+        this.router.navigateByUrl('/sdg/policy')
     }
 
 }
