@@ -47,6 +47,8 @@ export class GenderDataComponent implements OnInit {
             var span = qct[i].question_type.length;
             if (qct[i].name == "Number of male and female paid staff in lead agency for this indicator"){
               span = 4;
+            } else if (qct[i].name == "What was the level of male and female participation in at least three national-level meetings of Government and public bodies for this indicator this year?"){
+              span = 1;
             }
             if(qct[i].average)
               span += 1;
@@ -112,6 +114,10 @@ export class GenderDataComponent implements OnInit {
               qtindex++;
               this.qtypes.push({id:0,"name":"Proportion of senior women to all senior staff",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "Proportion of senior women to all senior staff";
+              qtindex++;
+            } else if (qctypeobj.name == "What was the level of male and female participation in at least three national-level meetings of Government and public bodies for this indicator this year?"){
+              this.qtypes.push({id:0,"name":"% female contributions",order:this.qtypes[this.qtypes.length-1].order});
+              qtindexrevarr[qtindex] = "% female contributions";
               qtindex++;
             }
             //move qtindex forward to add columns for proportions if needed
@@ -183,7 +189,9 @@ export class GenderDataComponent implements OnInit {
                       all_3_national = true, count_1_national = 0, count_non_empty_national = 0,
                       count_male_junior = 0, count_male_senior = 0, count_male_director = 0,
                       count_female_junior = 0, count_female_senior = 0, count_female_director = 0,
-                      gender_count = 0, male_first_pos = 0;
+                      male_contrib_junior = 0, male_contrib_senior = 0, male_contrib_director = 0,
+                      female_contrib_junior = 0, female_contrib_senior = 0, female_contrib_director = 0,
+                      gender_count = 0, contrib_count = 0, male_first_pos = 0, contrib_first_pos = 0;
                   var curr_qcat_name = '';
 
                   //go through each result in the row
@@ -260,11 +268,34 @@ export class GenderDataComponent implements OnInit {
                         rowresults[rri] = {value:(res_val * 100).toFixed(2) + "%"}
                         gender_count++;
                       }
-
+                    }
+                    if(curr_qcat_name == "What was the level of male and female participation in at least three national-level meetings of Government and public bodies for this indicator this year?"){
+                      if (resobj){
+                        if (contrib_count == 0){
+                          male_contrib_junior = parseInt(resobj.value);
+                          contrib_first_pos = rri;
+                        } else if (contrib_count == 1){
+                          male_contrib_senior = parseInt(resobj.value);
+                        } else if (contrib_count == 2){
+                          male_contrib_director = parseInt(resobj.value);
+                        } else if (contrib_count == 3){
+                          female_contrib_junior = parseInt(resobj.value);
+                        } else if (contrib_count == 4){
+                          female_contrib_senior = parseInt(resobj.value);
+                        } else if (contrib_count == 5){
+                          female_contrib_director = parseInt(resobj.value);
+                        }
+                        contrib_count++;
+                      } else {
+                        var res_val = 0;
+                        res_val = (female_contrib_junior + female_contrib_senior + female_contrib_director) / (female_contrib_junior + female_contrib_senior + female_contrib_director + male_contrib_junior + male_contrib_senior + male_contrib_director);
+                        rowresults[rri] = {value:(res_val * 100).toFixed(2) + "%"}
+                      }
                     }
                   }
                   // removing extra results
                   rowresults.splice(male_first_pos,6);
+                  rowresults.splice(contrib_first_pos-6,6);
                   //removing question type starting with male or female
                   this.qtypes = this.qtypes.filter(function( obj ) {
                       return !obj.name.toLowerCase().startsWith("male") && !obj.name.toLowerCase().startsWith("female");
