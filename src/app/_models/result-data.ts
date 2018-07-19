@@ -2,6 +2,7 @@ export class ResultData{
   user:number;
   question:number;
   value:string;
+  display_value:string;
   value_weight:number;
   component : number;
   category : number;

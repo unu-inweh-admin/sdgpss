@@ -50,20 +50,20 @@ export class PolicyDataComponent implements OnInit {
             if(qct[i].positive_response_percent)
               span += 1;
             this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"question_type":qct[i].question_type,
-              "see_data_grouping":qct[i].see_data_grouping, "order":qct[i].order,
+              "category_group":qct[i].category_group, "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
           }
 
           //create an array of question category type groups
-          var qcgroup=this.qctypes[0].see_data_grouping;
+          var qcgroup=this.qctypes[0].category_group;
           var groupspan=0;
           for (var i=0; i < this.qctypes.length; i++){
-            if(this.qctypes[i].see_data_grouping == qcgroup){
+            if(this.qctypes[i].category_group == qcgroup){
               groupspan += this.qctypes[i].span;
             }
             else{
               this.qcgroups.push({"name":qcgroup,"span":groupspan});
-              qcgroup = this.qctypes[i].see_data_grouping;
+              qcgroup = this.qctypes[i].category_group;
               groupspan = this.qctypes[i].span;
             }
           }
@@ -90,16 +90,16 @@ export class PolicyDataComponent implements OnInit {
             }
 
             //move qtindex forward to add columns for avearage and response if needed
-            if(qctypeobj.average){
-              this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order});
-              qtindexrevarr[qtindex] = "Average";
-              qtindex++;
-            }
-            if(qctypeobj.positive_response_percent){
-              this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order});
-              qtindexrevarr[qtindex] = "Response";
-              qtindex++;
-            }
+            // if(qctypeobj.average){
+            //   this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order});
+            //   qtindexrevarr[qtindex] = "Average";
+            //   qtindex++;
+            // }
+            // if(qctypeobj.positive_response_percent){
+            //   this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order});
+            //   qtindexrevarr[qtindex] = "Response";
+            //   qtindex++;
+            // }
 
           }
           this.qtindexobj = qtindexobj;
@@ -135,11 +135,19 @@ export class PolicyDataComponent implements OnInit {
 
                 for(var i=0;i<data.length;i++){
                   var res = data[i];
-                  // console.log(res);
+                  if(res.question_category_type_name=='2. What proportion of lead Government Ministries/institutions are considering structural or other changes in order to better achieve this indicator?')
+                    res.value = res.value.toString() + '%';
+                  if(res.question_category_type_name=='9. At central Government level, what are the main governance challenges in water policy-making?')
+                    if(res.value == 'Unknown')
+                      res.value = 'N/A';
+                  if(res.display_value)
+                    res.value=res.display_value;
+
                   var colidx = this.qtindexobj[res.question_type];
                   this.rowsobj[res.sub_category].resultsarr[colidx] = res;
                 }
-                //go through each row
+
+                //go through each row to calculate aggregate columns
                 var data_valid;
                 for(var ri in this.rowsobj){
                   data_valid = true;
@@ -148,9 +156,11 @@ export class PolicyDataComponent implements OnInit {
                   var curr_qcat_name = '';
                   //go through each result in the row
                   for(var rri = 0; rri < rowresults.length; rri++){
+
                     var resobj = rowresults[rri];
                     if(resobj)
                       curr_qcat_name = resobj.question_category_type_name;
+                    /*
                     if(curr_qcat_name == 'Capacity: Priority Needs'){
                       if(resobj && ['Other','Details'].indexOf(resobj.question_type_name) < 0){//if qtype is none of these
                         qcat_count++;
@@ -220,7 +230,9 @@ export class PolicyDataComponent implements OnInit {
                         all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
                       }
                     }
+*/
                   }
+
                   for(var rri = 0; rri < rowresults.length; rri++){
                     if(!rowresults[rri])
                       data_valid = false;

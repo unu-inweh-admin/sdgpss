@@ -48,7 +48,7 @@ export class CapacityDataComponent implements OnInit {
             var span = qct[i].question_type.length;
             if(span > 1) span += 1;
             this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"question_type":qct[i].question_type,
-              "see_data_grouping":'', "order":qct[i].order,
+              "category_group":'', "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
           }
 
