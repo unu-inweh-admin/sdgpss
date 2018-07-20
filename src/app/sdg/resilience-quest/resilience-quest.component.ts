@@ -20,7 +20,7 @@ interface ValWt {
 export class ResilienceQuestComponent implements OnInit {
 
   sdgcomponent$ : Observable<SDGComponent>;
-  finance_comp : any;
+  resilient_comp : any;
   values : Array<ValWt> = [];
   option1 : Array<ValWt> = [];
   option2 : Array<ValWt> = [];
@@ -49,13 +49,61 @@ export class ResilienceQuestComponent implements OnInit {
       .subscribe(data => {
         console.log(data);
         //Assign policy question
-        this.finance_comp = data;
-        for(var i = 0; i< this.finance_comp.category.length; i++){
-          for(var j = 0; j< this.finance_comp.category[i].sub_category.length; j++){
-            for(var k = 0; k< this.finance_comp.category[i].sub_category[j].question_category.length; k++){
-              for(var l = 0; l< this.finance_comp.category[i].sub_category[j].question_category[k].question.length; l++){
 
-                var question_cat = this.finance_comp.category[i].sub_category[j].question_category[k];
+        var categories = data.category;
+        var ordered_categories = [];
+        var cl = categories.length;
+
+        for(var i = 0; i< cl; i++){
+          ordered_categories[categories[i].order-1] = categories[i];
+        }
+        debugger;
+        for(var i = 0; i< cl; i++){
+          var oc_sc = ordered_categories[i].sub_category;
+          var oc_osc = [];
+          for(var j = 0; j< oc_sc.length; j++){
+            oc_osc[oc_sc[j].order-1] = oc_sc[j];
+          }
+          ordered_categories[i].sub_category = oc_osc;
+        }
+
+        for(var i = 0; i< cl; i++){
+          var oc_sc = ordered_categories[i].sub_category;
+          for(var j = 0; j< oc_sc.length; j++){
+            var qc = oc_sc[j].question_category;
+            var oqc = [];
+            for(var k = 0; k < qc.length; k++){
+              oqc[qc[k].order-1] = qc[k];
+            }
+            ordered_categories[i].sub_category[j].question_category = oqc;
+          }
+        }
+
+        for(var i = 0; i< cl; i++){
+          var oc_sc = ordered_categories[i].sub_category;
+          for(var j = 0; j< oc_sc.length; j++){
+            var qc = oc_sc[j].question_category;
+            for(var k = 0; k < qc.length; k++){
+              var q = qc[k].question;
+              var oq = [];
+              for(var l = 0; l < q.length; l++){
+                oq[q[l].order-1] = q[l];
+              }
+              ordered_categories[i].sub_category[j].question_category[k].question = oq;
+            }
+          }
+        }
+        data.category = ordered_categories;
+
+
+
+        this.resilient_comp = data;
+        for(var i = 0; i< this.resilient_comp.category.length; i++){
+          for(var j = 0; j< this.resilient_comp.category[i].sub_category.length; j++){
+            for(var k = 0; k< this.resilient_comp.category[i].sub_category[j].question_category.length; k++){
+              for(var l = 0; l< this.resilient_comp.category[i].sub_category[j].question_category[k].question.length; l++){
+
+                var question_cat = this.resilient_comp.category[i].sub_category[j].question_category[k];
                 var question = question_cat.question[l];
                 var question_id = question.id;
                 var q_qgroup = question.question_grp;
@@ -71,12 +119,12 @@ export class ResilienceQuestComponent implements OnInit {
                 //initialize questions into groups
                 if(this.quesid_grp[q_qgroup]){
                   this.quesid_grp[q_qgroup].push(question_id);
-                  this.finance_comp.category[i].sub_category[j].question_category[k].question[l].grp=false;
+                  this.resilient_comp.category[i].sub_category[j].question_category[k].question[l].grp=false;
                 }
                 else{
                   this.quesid_grp[q_qgroup]=[];
                   this.quesid_grp[q_qgroup].push(question_id);
-                  this.finance_comp.category[i].sub_category[j].question_category[k].question[l].grp=true;
+                  this.resilient_comp.category[i].sub_category[j].question_category[k].question[l].grp=true;
                 }
 
 
@@ -107,7 +155,7 @@ export class ResilienceQuestComponent implements OnInit {
                   this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
                   this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
                   this.option=[this.option1,this.option2,this.option3,this.option4];
-                  if(question_text == 'Other')
+                  if(question_text == '15b What amount of funding is allocated towards post-disaster infrastructure reconstruction for this indicator? (000,000 USD)')
                     this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
                   else
                     this.values[question_id] = this.option[rand][question_id];
