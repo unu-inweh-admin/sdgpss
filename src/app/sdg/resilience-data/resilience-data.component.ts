@@ -74,12 +74,12 @@ export class ResilienceDataComponent implements OnInit {
           for (var i=0; i < this.qctypes.length; i++){
 
             var qctypeobj = this.qctypes[i];
-            var qtarr = this.qctypes[i].question_type;
+            var qtarr :any = this.qctypes[i].question_type;
 
             //create an array of qtypes in one qctype
             var arr = Array.apply(null, Array(qtarr.length)).map(function () {});
             for (var j=0; j < qtarr.length; j++)
-              arr[qtarr[j].order-1] = {id:qtarr[j].id,"name":qtarr[j].name,order:qtarr[j].order};
+              arr[qtarr[j].order-1] = {id:qtarr[j].id,"name":qtarr[j].name,order:qtarr[j].order,display_text:qtarr[j].display_text};
 
             //add above qtypes into the lookup table for qtypeid => qtypeindex (column order)
             //and reverse lookup columnorder => qtype
