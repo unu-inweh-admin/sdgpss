@@ -7,7 +7,6 @@ export const environment = {
   production: false,
   url_django: 'http://127.0.0.1:8000/',
   // url_django: 'http://46.101.93.149:8000/',
-<<<<<<< HEAD
   //url_django: 'http://192.168.0.144:8000/'
   component: {
     capacity: 1,
@@ -17,7 +16,4 @@ export const environment = {
     gender: 5,
     resilience: 6
   }
-=======
-  url_django: 'http://192.168.0.112:8000/'
->>>>>>> e07c4f7befa3ceeee83c48c0c6f45316a2ec3729
 };
