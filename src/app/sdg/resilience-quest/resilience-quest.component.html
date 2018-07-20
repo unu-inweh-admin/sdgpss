@@ -58,7 +58,7 @@
 
 
 <form name="form" (ngSubmit)="f.form.valid && submitForm()" #f="ngForm" novalidate *ngIf="sdgcomponent$ | async as sdgcomponent">
-    <section class="content-section" *ngFor="let cat of finance_comp.category; let i = index">
+    <section class="content-section" *ngFor="let cat of resilient_comp.category; let i = index">
       <div class="container">
 
         <div class="row">
@@ -128,7 +128,7 @@
               </div>
 
               <div *ngIf="quecat.question_type=='RadioButtons'" class="col-md-6 pl">
-                <div *ngIf="ques.question_text!='Other'">
+                <div *ngIf="ques.question_text!='15b What amount of funding is allocated towards post-disaster infrastructure reconstruction for this indicator? (000,000 USD)'">
                 <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
                       <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
@@ -136,7 +136,7 @@
                       <mat-radio-button [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                 </mat-radio-group>
                 </div>
-                <div *ngIf="ques.question_type_name=='Other'">
+                <div *ngIf="ques.question_text=='15b What amount of funding is allocated towards post-disaster infrastructure reconstruction for this indicator? (000,000 USD)'">
                   <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
                 </div>
               </div>
