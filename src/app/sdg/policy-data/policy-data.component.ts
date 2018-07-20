@@ -160,7 +160,7 @@ export class PolicyDataComponent implements OnInit {
                     var resobj = rowresults[rri];
                     if(resobj)
                       curr_qcat_name = resobj.question_category_type_name;
-                    /*
+
                     if(curr_qcat_name == 'Capacity: Priority Needs'){
                       if(resobj && ['Other','Details'].indexOf(resobj.question_type_name) < 0){//if qtype is none of these
                         qcat_count++;
@@ -180,6 +180,14 @@ export class PolicyDataComponent implements OnInit {
                         rowresults[rri] = {value:avg_value};
                       }
                     }
+
+                  //   IF(5e="Yes"){1}
+                  // else IF(5b="Yes Partial"){0.5}
+                  // else IF(5d="Yes, Partial"){0.75}
+                  // else IF(5c="Yes, Partial"){0.5}
+                  // else IF(5a="No, in development"){0}
+                  // else IF(5o="Yes"){0.5}
+                    /*
                     else if(curr_qcat_name == 'Overall Capacity')
                       continue;
                     else if(curr_qcat_name == 'Capacity Mechanisms'){

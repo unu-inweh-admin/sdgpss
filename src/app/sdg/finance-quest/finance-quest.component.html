@@ -48,7 +48,7 @@
                 </a>
               </div>
               <div class="content-section">
-                
+
               </div>
             </div>
           </div>
@@ -86,7 +86,7 @@
   				<div class="row">
   					<div class="col-md-6 pr">
   						<div class="questions-section">
-  							{{quecat.name}}
+                {{quecat.id}}		{{quecat.name}}
   					  </div>
   					</div>
 
@@ -115,7 +115,7 @@
 
               <div class="col-md-6 pr">
                 <div class="questions">
-                  <p></p>
+                  <p>{{ques.id}} {{ques.question_text}}</p>
                 </div>
               </div>
 
@@ -148,7 +148,7 @@
     </div>
     </div>
   </div>
-  
+
         <div *ngIf="!quecat.itself_question">
 
           <div class="row">
