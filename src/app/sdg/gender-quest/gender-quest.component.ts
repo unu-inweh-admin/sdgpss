@@ -43,9 +43,10 @@ export class GenderQuestComponent implements OnInit {
 
   ngOnInit() {
     //4 for gender
-    this.sdgcomponent$ = this.sdgComponentService.getAll(4);
+    this.sdgcomponent$ = this.sdgComponentService.getAll(6);
     this.sdgcomponent$
       .subscribe(data => {
+        
         var categories = data.category;
         var ordered_categories = [];
         var cl = categories.length;

@@ -113,7 +113,6 @@ export class CapacityDataComponent implements OnInit {
          this.results$
            .subscribe(
              data => {
-               debugger;
 
                for(var i=0;i<data.length;i++){
                  var res = data[i];

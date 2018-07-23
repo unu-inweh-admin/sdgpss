@@ -47,7 +47,6 @@ export class PolicyQuestComponent implements OnInit {
     this.sdgcomponent$ = this.sdgComponentService.getAll(2);
     this.sdgcomponent$
       .subscribe(data => {
-debugger;
           var categories = data.category;
           var ordered_categories = [];
           var cl = categories.length;
@@ -103,7 +102,7 @@ debugger;
               // console.log(ql.toString());
               qstr += ql.toString();
               for(var l = 0; l< ql; l++){
-                debugger;
+                
                 var question_cat = this.policy_comp.category[i].sub_category[j].question_category[k];
                 var question = question_cat.question[l];
                 // if (question_id == 1019)

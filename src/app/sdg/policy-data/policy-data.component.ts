@@ -104,7 +104,7 @@ export class PolicyDataComponent implements OnInit {
           }
           this.qtindexobj = qtindexobj;
           this.qtindexrevarr = qtindexrevarr;
-          debugger;
+          
           var ctar = data['category'];
           var rows = {};
           var row = {};
@@ -131,7 +131,7 @@ export class PolicyDataComponent implements OnInit {
           this.results$
             .subscribe(
               data => {
-                debugger;
+                
 
                 for(var i=0;i<data.length;i++){
                   var res = data[i];
