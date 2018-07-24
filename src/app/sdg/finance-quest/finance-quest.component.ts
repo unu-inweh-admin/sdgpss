@@ -46,7 +46,7 @@ export class FinanceQuestComponent implements OnInit {
     this.sdgcomponent$ = this.sdgComponentService.getAll(4);
     this.sdgcomponent$
       .subscribe(data => {
-        debugger;
+        
         console.log(data);
         //Assign policy question
         this.finance_comp = data;
@@ -179,8 +179,8 @@ export class FinanceQuestComponent implements OnInit {
 
   }
 
-    capacityBtnClick(){
-        this.router.navigateByUrl('/sdg/capacity-resource')
+    financeBtnClick(){
+        this.router.navigateByUrl('/sdg/finance')
     }
 
 }

@@ -88,7 +88,7 @@ export class FinanceDataComponent implements OnInit {
           }
          this.qtindexobj = qtindexobj;
          this.qtindexrevarr = qtindexrevarr;
-          debugger;
+          
           var ctar = data['category'];
           var rows = {};
           var row = {};
@@ -157,8 +157,8 @@ export class FinanceDataComponent implements OnInit {
            this.alertService.error(error);
        });
   }
-  capacityBtnClick(){
-      this.router.navigateByUrl('/sdg/capacity-resource')
-  }
+  financeBtnClick(){
+    this.router.navigateByUrl('/sdg/finance')
+}
 
 }

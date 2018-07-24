@@ -16,7 +16,7 @@ export class ResilienceDataComponent implements OnInit {
   // sel: Array<Result> = [];
   qcgroups : Array<QuestionCategoryGroup>=[];
   qctypes : Array<QuestionCategoryType>=[];
-  qtypes : Array<QuestionType>=[];
+  qtypes : Array<any>=[];
   rows: Array<Object>=[];
   rowsobj: Object;
   qtindexobj: Object;
@@ -36,7 +36,6 @@ export class ResilienceDataComponent implements OnInit {
     this.sdgcomponent$
       .subscribe(
         data => {
-          debugger;
           var qtindex = 0;
           var qtindexobj = {};
           var qtindexrevarr = [];
@@ -92,12 +91,12 @@ export class ResilienceDataComponent implements OnInit {
 
             //move qtindex forward to add columns for avearage and response if needed
             if(qctypeobj.average){
-              this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order, display_text: "Average"});
               qtindexrevarr[qtindex] = "Average";
               qtindex++;
             }
             if(qctypeobj.positive_response_percent){
-              this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order, display_text: "+ve Response"});
               qtindexrevarr[qtindex] = "Response";
               qtindex++;
             }
@@ -132,7 +131,6 @@ export class ResilienceDataComponent implements OnInit {
           this.results$
             .subscribe(
               data => {
-                debugger;
 
                 for(var i=0;i<data.length;i++){
                   var res = data[i];
@@ -151,13 +149,13 @@ export class ResilienceDataComponent implements OnInit {
                   for(var rri = 0; rri < rowresults.length; rri++){
                     var resobj = rowresults[rri];
                     if(resobj)
-                      curr_qcat_name = resobj.question_category_type_name;
-                    if(curr_qcat_name == 'Capacity: Priority Needs'){
+                      curr_qcat_name = resobj.question_category_group;
+                    if(curr_qcat_name == 'Disaster Risk Reduction Strategies'){
                       if(resobj && ['Other','Details'].indexOf(resobj.question_type_name) < 0){//if qtype is none of these
                         qcat_count++;
                         weight_sum += resobj.value_weight;
                       }
-                      else if (this.qtindexrevarr[rri] == 'Average'){
+                      else if (this.qtindexrevarr[rri] == 'Response'){
                         var avg_weight = weight_sum/qcat_count;
                         var avg_value;
                         if (avg_weight<=1)
@@ -240,8 +238,8 @@ export class ResilienceDataComponent implements OnInit {
           this.alertService.error(error);
         });
   }
-  policyBtnClick(){
-    this.router.navigateByUrl('/sdg/policy-resource')
+  resilientBtnClick(){
+    this.router.navigateByUrl('/sdg/resilience')
   }
 
 }

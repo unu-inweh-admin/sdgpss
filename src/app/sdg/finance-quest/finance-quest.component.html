@@ -40,10 +40,10 @@
             <div class="row">
               <div class="col-sm-8 title">
                 <h4 class="page-heading">Water-Related Sustainable Development Goals</h4>
-                <h2 class="intro-text"> 2: Finance Assessment 2017 - Data entry</h2>
+                <h2 class="intro-text"> 3: Finance Assessment 2017 - Data entry</h2>
               </div>
               <div class="col-sm-4">
-                <a (click) = "capacityBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
+                <a (click) = "financeBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
                   <span>Back to<br/>Resources</span>
                 </a>
               </div>
@@ -85,8 +85,11 @@
 
   				<div class="row">
   					<div class="col-md-6 pr">
-  						<div class="questions-section">
+  						<!-- <div class="questions-section">
                 {{quecat.id}}		{{quecat.name}}
+              </div> -->
+              <div class="questions-section">
+                {{quecat.name}}
   					  </div>
   					</div>
 
@@ -114,8 +117,11 @@
 
 
               <div class="col-md-6 pr">
-                <div class="questions">
+                <!-- <div class="questions">
                   <p>{{ques.id}} {{ques.question_text}}</p>
+                </div> -->
+                <div class="questions">
+                  <p>{{ques.question_text}}</p>
                 </div>
               </div>
 
@@ -182,8 +188,11 @@
 
 
               <div class="col-md-6 pr">
-                <div class="questions">
+                <!-- <div class="questions">
                   <p>{{ques.id}}{{ques.question_text}}</p>
+                </div> -->
+                <div class="questions">
+                  <p>{{ques.question_text}}</p>
                 </div>
               </div>
 

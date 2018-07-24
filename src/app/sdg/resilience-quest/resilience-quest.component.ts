@@ -57,7 +57,7 @@ export class ResilienceQuestComponent implements OnInit {
         for(var i = 0; i< cl; i++){
           ordered_categories[categories[i].order-1] = categories[i];
         }
-        debugger;
+        
         for(var i = 0; i< cl; i++){
           var oc_sc = ordered_categories[i].sub_category;
           var oc_osc = [];
@@ -228,7 +228,7 @@ export class ResilienceQuestComponent implements OnInit {
   }
 
     capacityBtnClick(){
-        this.router.navigateByUrl('/sdg/capacity-resource')
+        this.router.navigateByUrl('/sdg/resilience')
     }
 
 }
