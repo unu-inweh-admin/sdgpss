@@ -133,7 +133,7 @@ export class CapacityDataComponent implements OnInit {
                    var resobj = rowresults[rri];
                    if(resobj)
                      curr_qcat_name = resobj.question_category_type_name;
-                   if(curr_qcat_name == 'Capacity: Priority Needs'){
+                   if(curr_qcat_name == 'C1'){
                      if(resobj && ['Other','Details'].indexOf(resobj.question_type_name) < 0){//if qtype is none of these
                        qcat_count++;
                        weight_sum += resobj.value_weight;
@@ -152,9 +152,9 @@ export class CapacityDataComponent implements OnInit {
                        rowresults[rri] = {value:avg_value};
                      }
                    }
-                   else if(curr_qcat_name == 'Overall Capacity')
+                   else if(curr_qcat_name == 'C2')
                      continue;
-                   else if(curr_qcat_name == 'Capacity Mechanisms'){
+                   else if(curr_qcat_name == 'C3'){
                      if(resobj){
                        if(resobj.question_type_name != "Details"){
                          count_non_empty++;
@@ -182,7 +182,7 @@ export class CapacityDataComponent implements OnInit {
                        all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
                      }
                    }
-                   else if(curr_qcat_name == 'Progress - On track?'){
+                   else if(curr_qcat_name == 'C4'){
                      if(resobj){
                        if(resobj.question_type_name != "Details"){
                          count_non_empty++;

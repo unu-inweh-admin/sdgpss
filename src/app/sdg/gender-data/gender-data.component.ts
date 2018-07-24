@@ -31,8 +31,8 @@ export class GenderDataComponent implements OnInit {
 
   ngOnInit() {
 
-    this.results$ = this.resultService.getResultData(4);
-    this.sdgcomponent$ = this.sdgComponentService.getAll(4);
+    this.results$ = this.resultService.getResultData(6);
+    this.sdgcomponent$ = this.sdgComponentService.getAll(6);
     this.sdgcomponent$
       .subscribe(
         data => {

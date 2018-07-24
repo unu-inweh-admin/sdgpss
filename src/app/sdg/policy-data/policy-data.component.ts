@@ -161,25 +161,25 @@ export class PolicyDataComponent implements OnInit {
                     if(resobj)
                       curr_qcat_name = resobj.question_category_type_name;
 
-                    if(curr_qcat_name == 'Capacity: Priority Needs'){
-                      if(resobj && ['Other','Details'].indexOf(resobj.question_type_name) < 0){//if qtype is none of these
-                        qcat_count++;
-                        weight_sum += resobj.value_weight;
-                      }
-                      else if (this.qtindexrevarr[rri] == 'Average'){
-                        var avg_weight = weight_sum/qcat_count;
-                        var avg_value;
-                        if (avg_weight<=1)
-                          avg_value = "Not Critical";
-                        else if (avg_weight<=2)
-                          avg_value = "Somewhat Critical";
-                        else if (avg_weight<=3)
-                          avg_value = "Significantly Critical";
-                        else if (avg_weight<=4)
-                          avg_value = "Very Critical";
-                        rowresults[rri] = {value:avg_value};
-                      }
-                    }
+//                    if(curr_qcat_name == '5. Do National policies and implementation plans exist for this target, and to what is the level of implementation?'){
+//                      if(resobj && ['Other','Details'].indexOf(resobj.question_type_name) < 0){//if qtype is none of these
+//                        qcat_count++;
+//                        weight_sum += resobj.value_weight;
+//                      }
+//                      else if (this.qtindexrevarr[rri] == 'Average'){
+//                        var avg_weight = weight_sum/qcat_count;
+//                        var avg_value;
+//                        if (avg_weight<=1)
+//                          avg_value = "Not Critical";
+//                        else if (avg_weight<=2)
+//                          avg_value = "Somewhat Critical";
+//                        else if (avg_weight<=3)
+//                          avg_value = "Significantly Critical";
+//                        else if (avg_weight<=4)
+//                          avg_value = "Very Critical";
+//                        rowresults[rri] = {value:avg_value};
+//                      }
+//                    }
 
                   //   IF(5e="Yes"){1}
                   // else IF(5b="Yes Partial"){0.5}
