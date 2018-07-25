@@ -2,6 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
 import { ResultService } from '../../_services/index';
+import { environment } from '../../../environments/environment';
+
+var COMP = environment.component.capacity;
 
 @Component({
   selector: 'app-capacity-report',
@@ -19,7 +22,7 @@ export class CapacityReportComponent implements OnInit {
 
   ngOnInit() {
 
-    this.result.getAll(1)
+    this.result.getAll(COMP)
       .subscribe(res => {
         console.log(res);
         var chart_quest_type = '';
@@ -51,7 +54,7 @@ export class CapacityReportComponent implements OnInit {
 
         for(var i = 0; i< res.length; i++){
           /*console.log(res[i]);*/
-          if(res[i]['question_category_type'] == 'C1' && res[i]['question_type'] != chart_quest_type){
+          if(res[i]['question_category_type'] == 'c1' && res[i]['question_type'] != chart_quest_type){
 
             if(res[i]['question_type'] == 'Human/ skills'){
               chart2_label = res[i]['value'];
@@ -77,7 +80,7 @@ export class CapacityReportComponent implements OnInit {
             chart_count = 1;
           }
 
-          else if(res[i]['question_category_type'] == 'C1' && res[i]['question_type'] == chart_quest_type){
+          else if(res[i]['question_category_type'] == 'c1' && res[i]['question_type'] == chart_quest_type){
 
             if(res[i]['question_type'] == 'Human/ skills' && chart2_label == res[i]['value']){
               chart2_count = chart2_count + 1;
@@ -119,7 +122,7 @@ export class CapacityReportComponent implements OnInit {
 
           }
 
-          else if(res[i]['question_category_type'] == 'C3' && res[i]['question_type'] != chart1_quest_type){
+          else if(res[i]['question_category_type'] == 'c3' && res[i]['question_type'] != chart1_quest_type){
             chart1_quest_type = res[i]['question_type']
             chart1_quest_type_array.push(chart1_quest_type)
             chart1_sum_type = ((chart1_sum_type/chart1_count)/4) * 100;
@@ -127,7 +130,7 @@ export class CapacityReportComponent implements OnInit {
             chart1_sum_type = 0
             chart1_sum_type = res[i]['value_weight']
             chart1_count = 1;
-          }else if(res[i]['question_category_type'] == 'C3' && res[i]['question_type'] == chart1_quest_type){
+          }else if(res[i]['question_category_type'] == 'c3' && res[i]['question_type'] == chart1_quest_type){
             chart1_count = chart1_count + 1;
             chart1_sum_type = chart1_sum_type + res[i]['value_weight'];
           }

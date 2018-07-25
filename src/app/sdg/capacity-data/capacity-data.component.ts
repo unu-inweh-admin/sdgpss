@@ -3,6 +3,9 @@ import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Rx';
+import { environment } from '../../../environments/environment';
+
+var COMP = environment.component.capacity;
 
 @Component({
   selector: 'app-capacity-data',
@@ -30,9 +33,9 @@ export class CapacityDataComponent implements OnInit {
 
   ngOnInit() {
 
-    this.results$ = this.resultService.getResultData(1);
+    this.results$ = this.resultService.getResultData(COMP);
     // 1 for capacity component
-    this.sdgcomponent$ = this.sdgComponentService.getAll(1);
+    this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
     .subscribe(
        data => {
@@ -132,7 +135,7 @@ export class CapacityDataComponent implements OnInit {
                    var resobj = rowresults[rri];
                    if(resobj)
                      curr_qcat_name = resobj.question_category_type_name;
-                   if(curr_qcat_name == 'C1'){
+                   if(curr_qcat_name == 'c1'){
                      if(resobj && ['Other','Details'].indexOf(resobj.question_type_name) < 0){//if qtype is none of these
                        qcat_count++;
                        weight_sum += resobj.value_weight;
@@ -151,9 +154,9 @@ export class CapacityDataComponent implements OnInit {
                        rowresults[rri] = {value:avg_value};
                      }
                    }
-                   else if(curr_qcat_name == 'C2')
+                   else if(curr_qcat_name == 'c2')
                      continue;
-                   else if(curr_qcat_name == 'C3'){
+                   else if(curr_qcat_name == 'c3'){
                      if(resobj){
                        if(resobj.question_type_name != "Details"){
                          count_non_empty++;
@@ -181,7 +184,7 @@ export class CapacityDataComponent implements OnInit {
                        all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
                      }
                    }
-                   else if(curr_qcat_name == 'C4'){
+                   else if(curr_qcat_name == 'c4'){
                      if(resobj){
                        if(resobj.question_type_name != "Details"){
                          count_non_empty++;

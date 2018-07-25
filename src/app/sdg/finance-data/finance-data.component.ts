@@ -3,6 +3,9 @@ import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Rx';
+import { environment } from '../../../environments/environment';
+
+var COMP = environment.component.finance;
 
 @Component({
   selector: 'app-finance-data',
@@ -30,9 +33,9 @@ export class FinanceDataComponent implements OnInit {
 
   ngOnInit() {
 
-    this.results$ = this.resultService.getResultData(4);
+    this.results$ = this.resultService.getResultData(COMP);
     // 1 for capacity component
-    this.sdgcomponent$ = this.sdgComponentService.getAll(4);
+    this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
     .subscribe(
        data => {
@@ -88,7 +91,7 @@ export class FinanceDataComponent implements OnInit {
           }
          this.qtindexobj = qtindexobj;
          this.qtindexrevarr = qtindexrevarr;
-          
+
           var ctar = data['category'];
           var rows = {};
           var row = {};
