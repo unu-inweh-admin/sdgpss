@@ -37,7 +37,6 @@ import { ForgotPasswordComponent } from './forgot-password/forgot-password.compo
 import { ConfirmPasswordComponent } from './confirm-password/confirm-password.component';
 import { StatusComponent } from './sdg/status/status.component';
 import { FinanceComponent } from './sdg/finance/finance.component';
-import { TransparencyComponent } from './sdg/transparency/transparency.component';
 import { SdgHeaderComponent } from './sdg/sdg-header/sdg-header.component';
 import { GenderComponent } from './sdg/gender/gender.component';
 import { PolicyComponent } from './sdg/policy/policy.component';
@@ -56,7 +55,11 @@ import { GenderReportComponent } from './sdg/gender-report/gender-report.compone
 import { ResilienceDataComponent } from './sdg/resilience-data/resilience-data.component';
 import { ResilienceQuestComponent } from './sdg/resilience-quest/resilience-quest.component';
 import { ResilienceReportComponent } from './sdg/resilience-report/resilience-report.component';
-    
+import { TransparencyComponent } from './sdg/transparency/transparency.component';
+import { TransparencyQuestComponent } from './sdg/transparency-quest/transparency-quest.component';
+import { TransparencyDataComponent } from './sdg/transparency-data/transparency-data.component';
+import { TransparencyReportComponent } from './sdg/transparency-report/transparency-report.component';
+
 @NgModule({
     imports: [
         BrowserModule,
@@ -92,7 +95,6 @@ import { ResilienceReportComponent } from './sdg/resilience-report/resilience-re
         ConfirmPasswordComponent,
         StatusComponent,
         FinanceComponent,
-        TransparencyComponent,
         SdgHeaderComponent,
         GenderComponent,
         PolicyComponent,
@@ -110,7 +112,11 @@ import { ResilienceReportComponent } from './sdg/resilience-report/resilience-re
         GenderReportComponent,
         ResilienceDataComponent,
         ResilienceQuestComponent,
-        ResilienceReportComponent
+        ResilienceReportComponent,
+        TransparencyComponent,
+        TransparencyQuestComponent,
+        TransparencyDataComponent,
+        TransparencyReportComponent
     ],
     providers: [
         AuthGuard,
