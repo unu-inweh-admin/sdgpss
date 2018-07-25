@@ -29,6 +29,7 @@ export class TransparencyQuestComponent implements OnInit {
   option2 : Array<ValWt> = [];
   option3 : Array<ValWt> = [];
   option4 : Array<ValWt> = [];
+  option5 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
   answers: Object = {};
 
@@ -89,24 +90,6 @@ export class TransparencyQuestComponent implements OnInit {
         }
         data.category = ordered_categories;
 
-        // // console.log(cl);
-        //   for(var i = 0; i< cl; i++){
-        //     // console.log("sub_categories:");
-        //     var scl = data.category[i].sub_category.length;
-        //     // console.log(scl);
-        //     for(var j = 0; j< scl; j++){
-        //       // console.log("question_categories:");
-        //       var qcl = data.category[i].sub_category[j].question_category.length;
-        //       // console.log(qcl);
-        //       for(var k = 0; k< qcl; k++){
-        //         // console.log("questions:");
-        //         var ql = data.category[i].sub_category[j].question_category[k].question.length;
-        //         // if (ql!=9 && ql!=10 && ql!=12 && ql!=1)
-        //           // console.log(data.category[i].sub_category[j].question_category[k].name);
-        //         for(var l = 0; l< ql; l++){
-        //           var qucat = data.category[i].sub_category[j].question_category[k];
-        //           var default_vals = [qucat.option1+'.wt1',qucat.option2+'.wt2',qucat.option3+'.wt3',qucat.option4+'.wt4'];
-
         for(var i = 0; i< data['category'].length; i++){
           for(var j = 0; j< data['category'][i].sub_category.length; j++){
             for(var k = 0; k< data['category'][i].sub_category[j].question_category.length; k++){
@@ -120,7 +103,8 @@ export class TransparencyQuestComponent implements OnInit {
                   this.option2[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option2, 'wt':2};
                   this.option3[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option3, 'wt':3};
                   this.option4[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option4, 'wt':4};
-                  this.option=[this.option1,this.option2,this.option3,this.option4];
+                  this.option5[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option5, 'wt':5};
+                  this.option=[this.option1,this.option2,this.option3,this.option4,this.option5];
                   this.values[data['category'][i].sub_category[j].question_category[k].question[l].id] = this.option[rand][data['category'][i].sub_category[j].question_category[k].question[l].id];
                 }
                 }
