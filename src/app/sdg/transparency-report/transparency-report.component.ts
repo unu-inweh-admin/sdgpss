@@ -383,6 +383,6 @@ export class TransparencyReportComponent implements OnInit {
   }
 
     transparencyBtnClick(){
-        this.router.navigateByUrl('/sdg/transparency-resource')
+        this.router.navigateByUrl('/sdg/transparency')
     }
 }

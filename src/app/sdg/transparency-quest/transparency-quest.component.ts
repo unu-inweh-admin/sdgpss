@@ -172,6 +172,6 @@ export class TransparencyQuestComponent implements OnInit {
   }
 
     transparencyBtnClick(){
-        this.router.navigateByUrl('/sdg/transparency-resource')
+        this.router.navigateByUrl('/sdg/transparency')
     }
 }
