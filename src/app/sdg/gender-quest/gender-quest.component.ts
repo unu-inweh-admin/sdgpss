@@ -43,11 +43,10 @@ export class GenderQuestComponent implements OnInit {
     private resultService: ResultService) { }
 
   ngOnInit() {
-    //4 for gender
     this.sdgcomponent$ = this.sdgComponentService.getAll(environment.component.gender);
     this.sdgcomponent$
       .subscribe(data => {
-        
+
         var categories = data.category;
         var ordered_categories = [];
         var cl = categories.length;
@@ -209,7 +208,7 @@ export class GenderQuestComponent implements OnInit {
     }
 
       console.log(this.answers);
-    this.resultService.create({user: user.id, data: this.answers, component: 4})
+    this.resultService.create({user: user.id, data: this.answers, component: environment.component.gender})
     .subscribe(
       data => {
         this.router.navigateByUrl('/sdg/gender');
