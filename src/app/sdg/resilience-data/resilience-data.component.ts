@@ -177,8 +177,8 @@ export class ResilienceDataComponent implements OnInit {
                         //   avg_value = "Significantly Critical";
                         // else if (avg_weight<=4)
                         //   avg_value = "Very Critical";
-                        console.log(count_unknown);
-                        console.log(count_yes);
+                        // console.log(count_unknown);
+                        // console.log(count_yes);
                         rowresults[rri] = {value:avg_value};
                         count_unknown=0;
                         count_yes=0;
@@ -217,13 +217,15 @@ export class ResilienceDataComponent implements OnInit {
                     else if(curr_qcat_name == 'Infrastructure'){
                       count_non_empty++;
                       if(resobj && resobj.question_type_name=='r11'){//if qtype is none of these
-                        r11_value=resobj.value;
+                        r11_value=Number(resobj.value);
                       }
                       else if(resobj && resobj.question_type_name=='r12'){//if qtype is none of these
-                        r12_value=resobj.value;
+                        r12_value=Number(resobj.value);
                       }
-                      else if (this.qtindexrevarr[rri] == 'Response'){
+                      else if (this.qtindexrevarr[rri] == 'Average'){
                         //var avg_weight = weight_sum/qcat_count;
+                        console.log(100-r11_value);
+                        console.log((100-r11_value)+r12_value);
                        avg_value = ((100-r11_value)+r12_value)/2;
                         // if(count_unknown==7)
                         //   avg_value = 9999;
