@@ -4,6 +4,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result } from '../../_models/index';
 import { Observable } from 'rxjs/Rx';
+import { environment } from '../../../environments/environment';
 
 interface ValWt {
   value?: string;
@@ -43,7 +44,7 @@ export class GenderQuestComponent implements OnInit {
 
   ngOnInit() {
     //4 for gender
-    this.sdgcomponent$ = this.sdgComponentService.getAll(6);
+    this.sdgcomponent$ = this.sdgComponentService.getAll(environment.component.gender);
     this.sdgcomponent$
       .subscribe(data => {
         

@@ -4,6 +4,9 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result } from '../../_models/index';
 import { Observable } from 'rxjs/Rx';
+import { environment } from '../../../environments/environment';
+
+var COMP = environment.component.policy;
 
 interface ValWt {
   value?: string;
@@ -43,8 +46,7 @@ export class PolicyQuestComponent implements OnInit {
     private resultService: ResultService) { }
 
   ngOnInit() {
-    //2 for policy
-    this.sdgcomponent$ = this.sdgComponentService.getAll(2);
+    this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
       .subscribe(data => {
           var categories = data.category;
@@ -102,7 +104,7 @@ export class PolicyQuestComponent implements OnInit {
               // console.log(ql.toString());
               qstr += ql.toString();
               for(var l = 0; l< ql; l++){
-                
+
                 var question_cat = this.policy_comp.category[i].sub_category[j].question_category[k];
                 var question = question_cat.question[l];
                 // if (question_id == 1019)

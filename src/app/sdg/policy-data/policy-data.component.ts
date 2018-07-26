@@ -3,6 +3,9 @@ import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Rx';
+import { environment } from '../../../environments/environment';
+
+var COMP = environment.component.policy;
 
 @Component({
   selector: 'app-policy-data',
@@ -31,8 +34,8 @@ export class PolicyDataComponent implements OnInit {
 
   ngOnInit() {
 
-    this.results$ = this.resultService.getResultData(2);
-    this.sdgcomponent$ = this.sdgComponentService.getAll(2);
+    this.results$ = this.resultService.getResultData(COMP);
+    this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
       .subscribe(
         data => {
@@ -104,7 +107,7 @@ export class PolicyDataComponent implements OnInit {
           }
           this.qtindexobj = qtindexobj;
           this.qtindexrevarr = qtindexrevarr;
-          
+
           var ctar = data['category'];
           var rows = {};
           var row = {};
@@ -131,7 +134,7 @@ export class PolicyDataComponent implements OnInit {
           this.results$
             .subscribe(
               data => {
-                
+
 
                 for(var i=0;i<data.length;i++){
                   var res = data[i];
@@ -153,40 +156,73 @@ export class PolicyDataComponent implements OnInit {
                   data_valid = true;
                   var rowresults = this.rowsobj[ri].resultsarr;
                   var qcat_count = 0, weight_sum = 0, all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
-                  var curr_qcat_name = '';
+                  var response5_value=0, response5 = false;
+                  var curr_qcat_name = '', curr_qtype_name = '';
                   //go through each result in the row
                   for(var rri = 0; rri < rowresults.length; rri++){
 
                     var resobj = rowresults[rri];
-                    if(resobj)
+                    if(resobj){
                       curr_qcat_name = resobj.question_category_type_name;
+                      curr_qtype_name = resobj.question_type_name;
+                    }
 
-//                    if(curr_qcat_name == '5. Do National policies and implementation plans exist for this target, and to what is the level of implementation?'){
-//                      if(resobj && ['Other','Details'].indexOf(resobj.question_type_name) < 0){//if qtype is none of these
-//                        qcat_count++;
-//                        weight_sum += resobj.value_weight;
+//                    if(curr_qcat_name == 'p5'){
+//                      if (this.qtindexrevarr[rri] == 'Response'){
+//                        if(response5_value > 0)
+//                          response5 = true;
+//                        else
+//                          response5 = false;
+//                        rowresults[rri] = {value:response5};
 //                      }
-//                      else if (this.qtindexrevarr[rri] == 'Average'){
-//                        var avg_weight = weight_sum/qcat_count;
-//                        var avg_value;
-//                        if (avg_weight<=1)
-//                          avg_value = "Not Critical";
-//                        else if (avg_weight<=2)
-//                          avg_value = "Somewhat Critical";
-//                        else if (avg_weight<=3)
-//                          avg_value = "Significantly Critical";
-//                        else if (avg_weight<=4)
-//                          avg_value = "Very Critical";
-//                        rowresults[rri] = {value:avg_value};
+//                      else{
+//                        if(resobj.value_weight == 1){
+//                          if(curr_qtype_name == '5e')
+//                            response5_value = 1;
+//                          else if(curr_qtype_name == '5d')
+//                            response5_value = 0.75;
+//                          else if(curr_qtype_name == '5b' || curr_qtype_name == '5c' || curr_qtype_name == '5o')
+//                            response5_value = 0.5;
+//                        }
+//                        else if(resobj.value_weight == 0 && curr_qtype_name == '5a'){
+//                          response5_value = 0;
+//                        }
 //                      }
 //                    }
+//
+//
+//                   else if(curr_qcat_name == 'p6'){
+//                     else if (this.qtindexrevarr[rri] == 'Response'){
+//                       var v,response_value;
+//                        if(all_3)
+//                          v = 9999;
+//                        else if (none_1)
+//                          v = 0;
+//                        else
+//                          v = count_1/count_non_empty;
+//                        if (v == 9999)
+//                          response_value = 0;
+//                        else
+//                          response_value = v;
+//                       rowresults[rri] = {value:response_value};
+//                       all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
+//                     }
+//                     if(resobj){
+//                       if(resobj.question_type_name != "Details"){
+//                         count_non_empty++;
+//                         if(resobj.value_weight == 1)
+//                          count_1++;
+//                       }
+//                       if( ['None', 'Other','Details'].indexOf(resobj.question_type_name) < 0)
+//                         all_3 = (resobj.value_weight == 3 && all_3);
+//                       else if (resobj.question_type_name == "None")
+//                         none_1 = (resobj.value_weight == 1);
+//                     }
+//                   }
 
-                  //   IF(5e="Yes"){1}
-                  // else IF(5b="Yes Partial"){0.5}
-                  // else IF(5d="Yes, Partial"){0.75}
-                  // else IF(5c="Yes, Partial"){0.5}
-                  // else IF(5a="No, in development"){0}
-                  // else IF(5o="Yes"){0.5}
+
+
+
                     /*
                     else if(curr_qcat_name == 'Overall Capacity')
                       continue;

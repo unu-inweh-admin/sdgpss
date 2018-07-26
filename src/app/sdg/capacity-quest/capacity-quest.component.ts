@@ -5,6 +5,10 @@ import { AlertService, SDGComponentService, ResultService } from '../../_service
 import { SDGComponent, Result } from '../../_models/index';
 import { Observable } from 'rxjs/Rx';
 
+import { environment } from '../../../environments/environment';
+
+var COMP = environment.component.capacity;
+
 interface ValWt {
   value?: string;
   wt: number
@@ -36,7 +40,7 @@ export class CapacityQuestComponent implements OnInit {
     private resultService: ResultService) { }
 
   ngOnInit() {
-    this.sdgcomponent$ = this.sdgComponentService.getAll(1);
+    this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
       .subscribe(data => {
         // console.log("categories:");

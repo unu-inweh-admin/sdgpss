@@ -13,7 +13,8 @@ export const environment = {
     policy: 2,
     extra: 3,
     finance: 4,
+    resilience: 5,
     gender: 6,
-    resilience: 5
+    transparency: 7
   }
 };

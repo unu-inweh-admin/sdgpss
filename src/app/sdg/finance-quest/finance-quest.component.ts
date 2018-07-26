@@ -4,6 +4,9 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result } from '../../_models/index';
 import { Observable } from 'rxjs/Rx';
+import { environment } from '../../../environments/environment';
+
+var COMP = environment.component.finance;
 
 interface ValWt {
   value?: string;
@@ -43,10 +46,10 @@ export class FinanceQuestComponent implements OnInit {
 
   ngOnInit() {
     //2 for policy
-    this.sdgcomponent$ = this.sdgComponentService.getAll(4);
+    this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
       .subscribe(data => {
-        
+
         console.log(data);
         //Assign policy question
         this.finance_comp = data;
@@ -173,7 +176,7 @@ export class FinanceQuestComponent implements OnInit {
         this.router.navigateByUrl('/sdg/finance');
       },
       error => {
-          this.alertService.error(error); 
+          this.alertService.error(error);
           //this.loading = false;
       });
 
