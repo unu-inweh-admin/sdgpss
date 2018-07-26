@@ -60,10 +60,10 @@
          <tr>
           <th class="rowspan" rowspan="3">Water-related SDG Targets </th>
           <th class="rowspan" rowspan="3">National Aspiration-SDG indicator value</th>
-          <th [attr.colspan]="qct.span" class="text-center first-row" *ngFor="let qct of qctypes; let i = index">{{qct.name}}</th>
+          <th [attr.colspan]="qct.span" class="text-center first-row" *ngFor="let qct of qctypes; let i = index">{{qct.category_group}}</th>
         </tr>
         <tr>
-          <th *ngFor="let qt of qtypes; let i = index">{{qt.name}}</th>
+          <th *ngFor="let qt of qtypes; let i = index">{{qt.display_text}}</th>
         </tr>
       </thead>
       <tbody>

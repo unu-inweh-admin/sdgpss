@@ -18,7 +18,7 @@ export class TransparencyDataComponent implements OnInit {
   // result : Result[];
   // sel: Array<Result> = [];
   qctypes : Array<QuestionCategoryType>=[];
-  qtypes : Array<QuestionType>=[];
+  qtypes : Array<any>=[];
   rows: Array<Object>=[];
   rowsobj: Object;
   qtindexobj: Object;
@@ -51,7 +51,7 @@ export class TransparencyDataComponent implements OnInit {
             var span = qct[i].question_type.length;
             if(span > 1) span += 1;
             this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"question_type":qct[i].question_type,
-              "category_group":'', "order":qct[i].order,
+              "category_group":qct[i].category_group, "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
           }
 
@@ -59,12 +59,12 @@ export class TransparencyDataComponent implements OnInit {
           for (var i=0; i < this.qctypes.length; i++){
 
             var qctypeobj = this.qctypes[i];
-            var qtarr = this.qctypes[i].question_type;
+            var qtarr : any = this.qctypes[i].question_type;
 
             //create an array of qtypes in one qctype
             var arr = Array.apply(null, Array(qtarr.length)).map(function () {});
             for (var j=0; j < qtarr.length; j++)
-              arr[qtarr[j].order-1] = {id:qtarr[j].id,"name":qtarr[j].name,order:qtarr[j].order};
+              arr[qtarr[j].order-1] = {id:qtarr[j].id,"name":qtarr[j].name,order:qtarr[j].order,display_text:qtarr[j].display_text};
 
             //add above qtypes into the lookup table for qtypeid => qtypeindex (column order)
             //and reverse lookup columnorder => qtype
@@ -77,12 +77,12 @@ export class TransparencyDataComponent implements OnInit {
 
             //move qtindex forward to add columns for avearage and response if needed
             if(qctypeobj.average){
-              this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order, display_text: "Average"});
               qtindexrevarr[qtindex] = "Average";
               qtindex++;
             }
             if(qctypeobj.positive_response_percent){
-              this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order, display_text: "+ve Response"});
               qtindexrevarr[qtindex] = "Response";
               qtindex++;
             }
