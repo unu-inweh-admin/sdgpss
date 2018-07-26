@@ -3,7 +3,10 @@ import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Rx';
+import { environment } from '../../../environments/environment';
 
+
+var COMPONENT = environment.component.resilience;
 @Component({
   selector: 'app-resilience-data',
   templateUrl: './resilience-data.component.html',
@@ -31,8 +34,8 @@ export class ResilienceDataComponent implements OnInit {
 
   ngOnInit() {
 
-    this.results$ = this.resultService.getResultData(5);
-    this.sdgcomponent$ = this.sdgComponentService.getAll(5);
+    this.results$ = this.resultService.getResultData(COMPONENT);
+    this.sdgcomponent$ = this.sdgComponentService.getAll(COMPONENT);
     this.sdgcomponent$
       .subscribe(
         data => {
@@ -144,6 +147,7 @@ export class ResilienceDataComponent implements OnInit {
                   data_valid = true;
                   var rowresults = this.rowsobj[ri].resultsarr;
                   var qcat_count = 0, weight_sum = 0, all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
+                  var count_yes=0, count_unknown=0;
                   var curr_qcat_name = '';
                   //go through each result in the row
                   for(var rri = 0; rri < rowresults.length; rri++){
@@ -151,21 +155,28 @@ export class ResilienceDataComponent implements OnInit {
                     if(resobj)
                       curr_qcat_name = resobj.question_category_group;
                     if(curr_qcat_name == 'Disaster Risk Reduction Strategies'){
-                      if(resobj && ['Other','Details'].indexOf(resobj.question_type_name) < 0){//if qtype is none of these
-                        qcat_count++;
-                        weight_sum += resobj.value_weight;
+                      count_non_empty++;
+                      if(resobj && resobj.value=='Unknown'){//if qtype is none of these
+                        count_unknown++;
+                      }
+                      else if(resobj && resobj.value=='Yes'){//if qtype is none of these
+                        count_yes++;
                       }
                       else if (this.qtindexrevarr[rri] == 'Response'){
-                        var avg_weight = weight_sum/qcat_count;
+                        //var avg_weight = weight_sum/qcat_count;
                         var avg_value;
-                        if (avg_weight<=1)
-                          avg_value = "Not Critical";
-                        else if (avg_weight<=2)
-                          avg_value = "Somewhat Critical";
-                        else if (avg_weight<=3)
-                          avg_value = "Significantly Critical";
-                        else if (avg_weight<=4)
-                          avg_value = "Very Critical";
+                        if(count_unknown==7)
+                          avg_value = 9999;
+                        else
+                          avg_value = count_yes/(count_non_empty-1);
+                        // if (avg_weight<=1)
+                        //   avg_value = "Not Critical";
+                        // else if (avg_weight<=2)
+                        //   avg_value = "Somewhat Critical";
+                        // else if (avg_weight<=3)
+                        //   avg_value = "Significantly Critical";
+                        // else if (avg_weight<=4)
+                        //   avg_value = "Very Critical";
                         rowresults[rri] = {value:avg_value};
                       }
                     }
