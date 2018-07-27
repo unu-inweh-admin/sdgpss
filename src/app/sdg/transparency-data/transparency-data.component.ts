@@ -49,7 +49,11 @@ export class TransparencyDataComponent implements OnInit {
           //create an array of question category types using order as array index
           for (var i=0; i < qct.length; i++){
             var span = qct[i].question_type.length;
-            if(span > 1) span += 1;
+            if(qct[i].name == "t1") {
+              span += 1;
+            } else if (qct[i].name != "t6"){
+              span = qct[i+1].question_type.length;
+            }
             this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"question_type":qct[i].question_type,
               "category_group":qct[i].category_group, "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
