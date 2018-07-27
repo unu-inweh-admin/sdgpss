@@ -41,7 +41,7 @@
             <div class="row">
               <div class="col-sm-8 title">
                 <h4 class="page-heading">Water-related Sustainable Development Goals</h4>
-                <h2 class="intro-text"> 7: Transparency 2017 - Data Entry</h2>
+                <h2 class="intro-text"> 7: Transparency 2017 - Data</h2>
               </div>
               <div class="col-sm-4">
                 <a (click) = "transparencyBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
@@ -60,10 +60,10 @@
          <tr>
           <th class="rowspan" rowspan="3">Water-related SDG Targets </th>
           <th class="rowspan" rowspan="3">National Aspiration-SDG indicator value</th>
-          <th [attr.colspan]="qct.span" class="text-center first-row" *ngFor="let qct of qctypes; let i = index">{{qct.category_group}}</th>
+          <th [attr.colspan]="qct.span" class="text-center first-row" *ngFor="let qct of qctypes">{{qct.category_group}}</th>
         </tr>
         <tr>
-          <th *ngFor="let qt of qtypes; let i = index">{{qt.display_text}}</th>
+          <th *ngFor="let qt of qtypes">{{qt.display_text}}</th>
         </tr>
       </thead>
       <tbody>
