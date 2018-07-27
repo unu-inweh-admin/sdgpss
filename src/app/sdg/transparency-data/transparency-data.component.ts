@@ -44,15 +44,23 @@ export class TransparencyDataComponent implements OnInit {
           var qtindexobj = {};
           var qtindexrevarr = [];
           var qct = data['question_category_type'];
-          this.qctypes = Array.apply(null, Array(qct.length)).map(function () {});
+          this.qctypes = Array.apply(null, Array(qct.length-1)).map(function () {});
+
+          for (var i=0; i < qct.length - 1; i++){
+            if(qct[i].name == "t1") {
+              qct[i+1].question_type[0].order = 3;
+              qct[i].question_type.push(qct[i+1].question_type[0]);
+            } else {
+              qct[i].question_type = qct[i+1].question_type
+            }
+          }
+          qct.splice(-1,1);
 
           //create an array of question category types using order as array index
           for (var i=0; i < qct.length; i++){
             var span = qct[i].question_type.length;
-            if(qct[i].name == "t1") {
+            if (qct[i].positive_response_percent) {
               span += 1;
-            } else if (qct[i].name != "t6"){
-              span = qct[i+1].question_type.length;
             }
             this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"question_type":qct[i].question_type,
               "category_group":qct[i].category_group, "order":qct[i].order,
@@ -76,13 +84,6 @@ export class TransparencyDataComponent implements OnInit {
               this.qtypes.push(arr[k]);
               qtindexobj[arr[k].id] = qtindex;
               qtindexrevarr[qtindex] = arr[k].name;
-              qtindex++;
-            }
-
-            //move qtindex forward to add columns for avearage and response if needed
-            if(qctypeobj.average){
-              this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order, display_text: "Average"});
-              qtindexrevarr[qtindex] = "Average";
               qtindex++;
             }
             if(qctypeobj.positive_response_percent){
