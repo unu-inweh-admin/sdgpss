@@ -168,7 +168,8 @@ export class ResilienceDataComponent implements OnInit {
                         if(count_unknown==7)
                           avg_value = 9999;
                         else
-                          avg_value = count_yes/(count_non_empty-1);
+                          {avg_value = count_yes/(count_non_empty-1);
+                          avg_value*=100;}
                         // if (avg_weight<=1)
                         //   avg_value = "Not Critical";
                         // else if (avg_weight<=2)
@@ -199,7 +200,8 @@ export class ResilienceDataComponent implements OnInit {
                         if(count_unknown==7)
                           avg_value = 9999;
                         else
-                          avg_value = count_yes/(count_non_empty-1);
+                          {avg_value = count_yes/(count_non_empty-1);
+                            avg_value*=100;}
                         // if (avg_weight<=1)
                         //   avg_value = "Not Critical";
                         // else if (avg_weight<=2)
