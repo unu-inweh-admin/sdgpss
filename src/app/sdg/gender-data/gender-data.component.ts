@@ -18,7 +18,7 @@ export class GenderDataComponent implements OnInit {
   qcgroups : Array<QuestionCategoryGroup>=[];
   qctypes : Array<QuestionCategoryType>=[];
   qtypes : Array<QuestionType>=[];
-  rows: Array<Object>=[];
+  rows: any=[];
   rowsobj: Object;
   qtindexobj: Object;
   qtindexrevarr: Array<Object>;
@@ -173,13 +173,15 @@ export class GenderDataComponent implements OnInit {
           for (var c = 0; c < ctar.length; c++){
             var ct = ctar[c];
             row["catname"] = ct.name;
+            row["cat_order"] = ct.order;
             var scl = ct.sub_category.length;
             row["rowspan"] = scl;
             var catrow1 = true;
             for (var sc = 0; sc < scl; sc++){
-              var newrow = {catname:row["catname"], rowspan:row["rowspan"]};
-              var sct = ct.sub_category[sc];
+              var newrow = {catname:row["catname"], cat_order:row["cat_order"], rowspan:row["rowspan"]};
+              var sct:any = ct.sub_category[sc];
               newrow["subcatname"] = sct.name;
+              newrow["subcat_order"] = sct.order;
               newrow["catrow"] = catrow1;
               if(!catrow1)
                 newrow["rowspan"] = 0;
@@ -371,7 +373,25 @@ export class GenderDataComponent implements OnInit {
                   if(data_valid)
                     this.rows.push(this.rowsobj[ri]);
                 }
-
+                // Sorting rows
+                this.rows.sort((obj1, obj2) => {
+                      if (obj1.cat_order == obj2.cat_order){
+                        if (obj1.sub_cat_order > obj2.sub_cat_order) {
+                    return 1;
+                  }
+                  if (obj1.sub_cat_order < obj2.sub_cat_order) {
+                      return -1;
+                    }
+                    return 0;
+                      }
+                  if (obj1.cat_order > obj2.cat_order) {
+                    return 1;
+                  }
+                  if (obj1.cat_order < obj2.cat_order) {
+                    return -1;
+                  }
+                  return 0;
+                })
               },
               error => {
                 this.alertService.error(error);
