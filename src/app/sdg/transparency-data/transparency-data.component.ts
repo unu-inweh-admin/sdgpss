@@ -138,7 +138,9 @@ export class TransparencyDataComponent implements OnInit {
                    if(resobj) {
                      curr_qcat_name = resobj.question_category_type_name;
                      if(curr_qcat_name == 't1' || curr_qcat_name == 't2'){
-                         if(resobj.question_type_name == "t1a"){
+                         if(resobj.question_type_name == "t1a" || 
+                            resobj.question_type_name == "t1b" ||
+                            resobj.question_type_name == "t2a"){
                            if(resobj.value_weight == 1)
                             count_1++;
                          }
