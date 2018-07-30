@@ -86,6 +86,7 @@ export class TransparencyDataComponent implements OnInit {
               qtindexrevarr[qtindex] = arr[k].name;
               qtindex++;
             }
+            // qctypeobj.positive_response_percent = false;
             if(qctypeobj.positive_response_percent){
               this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order, display_text: "+ve Response"});
               qtindexrevarr[qtindex] = "Response";
@@ -121,104 +122,36 @@ export class TransparencyDataComponent implements OnInit {
          this.results$
            .subscribe(
              data => {
-
                for(var i=0;i<data.length;i++){
                  var res = data[i];
-                 // console.log(res);
                  var colidx = this.qtindexobj[res.question_type];
                  this.rowsobj[res.sub_category].resultsarr[colidx] = res;
                }
                 //go through each row
-               var data_valid;
                for(var ri in this.rowsobj){
-                 data_valid = true;
                  var rowresults = this.rowsobj[ri].resultsarr;
-                 var qcat_count = 0, weight_sum = 0, all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
+                 var qcat_count = 0, weight_sum = 0, all_3 = true, none_1 = false, count_1 = 0;
                  var curr_qcat_name = '';
                  //go through each result in the row
                  for(var rri = 0; rri < rowresults.length; rri++){
                    var resobj = rowresults[rri];
-                   if(resobj)
+                   if(resobj) {
                      curr_qcat_name = resobj.question_category_type_name;
-                   if(curr_qcat_name == 'c1'){
-                     if(resobj && ['Other','Details'].indexOf(resobj.question_type_name) < 0){//if qtype is none of these
-                       qcat_count++;
-                       weight_sum += resobj.value_weight;
-                     }
-                     else if (this.qtindexrevarr[rri] == 'Average'){
-                       var avg_weight = weight_sum/qcat_count;
-                       var avg_value;
-                       if (avg_weight<=1)
-                         avg_value = "Not Critical";
-                       else if (avg_weight<=2)
-                         avg_value = "Somewhat Critical";
-                       else if (avg_weight<=3)
-                         avg_value = "Significantly Critical";
-                       else if (avg_weight<=4)
-                         avg_value = "Very Critical";
-                       rowresults[rri] = {value:avg_value};
-                     }
-                   }
-                   else if(curr_qcat_name == 'c2')
-                     continue;
-                   else if(curr_qcat_name == 'c3'){
-                     if(resobj){
-                       if(resobj.question_type_name != "Details"){
-                         count_non_empty++;
-                         if(resobj.value_weight == 1)
-                          count_1++;
+                     if(curr_qcat_name == 't1' || curr_qcat_name == 't2'){
+                         if(resobj.question_type_name == "t1a"){
+                           if(resobj.value_weight == 1)
+                            count_1++;
+                         }
                        }
-                       if( ['None', 'Other','Details'].indexOf(resobj.question_type_name) < 0)
-                         all_3 = (resobj.value_weight == 3 && all_3);
-                       else if (resobj.question_type_name == "None")
-                         none_1 = (resobj.value_weight == 1);
-                     }
-                     else if (this.qtindexrevarr[rri] == 'Response'){
-                       var v,response_value;
-                        if(all_3)
-                          v = 9999;
-                        else if (none_1)
-                          v = 0;
-                        else
-                          v = count_1/count_non_empty;
-                        if (v == 9999)
-                          response_value = 0;
-                        else
-                          response_value = v;
-                       rowresults[rri] = {value:response_value};
-                       all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
+                   } else if (this.qtindexrevarr[rri] == 'Response'){
+                     var v, response_value;
+                     v = count_1/3;
+                     response_value = v;
+                     rowresults[rri] = {value:(response_value  * 100).toFixed(2) + "%"};
                      }
                    }
-                   else if(curr_qcat_name == 'c4'){
-                     if(resobj){
-                       if(resobj.question_type_name != "Details"){
-                         count_non_empty++;
-                         if(resobj.value_weight == 1)
-                           count_1++;
-                       }
-                       if( ['Other','Details'].indexOf(resobj.question_type_name) < 0)
-                         all_3 = (resobj.value_weight == 3 && all_3);
-                     }
-                     else if (this.qtindexrevarr[rri] == 'Response'){
-                       var response_value;
-                       if(all_3)
-                         response_value = 0;
-                       else
-                         response_value = count_1/count_non_empty;
-                       rowresults[rri] = {value:response_value};
-                       all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
-                     }
-                   }
+                   this.rows.push(this.rowsobj[ri]);
                  }
-                 for(var rri = 0; rri < rowresults.length; rri++){
-                   if(!rowresults[rri])
-                     data_valid = false;
-                 }
-                 if(data_valid)
-                  this.rows.push(this.rowsobj[ri]);
-               }
-
-               console.log(this.rows);
              },
              error => {
                this.alertService.error(error);
