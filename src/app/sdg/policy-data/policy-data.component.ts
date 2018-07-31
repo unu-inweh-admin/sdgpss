@@ -247,7 +247,7 @@ export class PolicyDataComponent implements OnInit {
         });
   }
   policyBtnClick(){
-    this.router.navigateByUrl('/sdg/policy-resource')
+    this.router.navigateByUrl('/sdg/policy')
   }
 
 }

@@ -396,7 +396,7 @@ export class PolicyReportComponent implements OnInit {
   }
 
     capacityBtnClick(){
-        this.router.navigateByUrl('/sdg/policy-resource')
+        this.router.navigateByUrl('/sdg/policy')
     }
 }
 

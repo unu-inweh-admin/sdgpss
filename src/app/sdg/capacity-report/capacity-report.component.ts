@@ -171,6 +171,11 @@ debugger;
             }]
           },
           options: {
+            plugins: {
+              datalabels: {
+                display: false
+              }
+            },
             layout: {
                 padding: {
                     left: 150,
@@ -216,6 +221,11 @@ debugger;
             }]
           },
           options: {
+            plugins: {
+              datalabels: {
+                display: false
+              }
+            },
             layout: {
                 padding: {
                     left: 150,
