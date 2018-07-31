@@ -24,6 +24,7 @@ export class CapacityReportComponent implements OnInit {
 
     this.result.getAll(COMP)
       .subscribe(res => {
+        debugger;
         console.log(res);
         var chart_quest_type = '';
         var chart_quest_type_array = [];

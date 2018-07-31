@@ -25,7 +25,6 @@ import { FinanceComponent } from './sdg/finance/finance.component';
 import { GenderComponent } from './sdg/gender/gender.component';
 import { PolicyComponent } from './sdg/policy/policy.component';
 import { ResilienceComponent } from './sdg/resilience/resilience.component';
-import { TransparencyComponent } from './sdg/transparency/transparency.component';
 import { CapacityDataComponent } from './sdg/capacity-data/capacity-data.component';
 import { CapacityReportComponent } from './sdg/capacity-report/capacity-report.component';
 import { FinanceQuestComponent } from './sdg/finance-quest/finance-quest.component';
@@ -40,6 +39,10 @@ import { GenderReportComponent } from './sdg/gender-report/gender-report.compone
 import { ResilienceDataComponent } from './sdg/resilience-data/resilience-data.component';
 import { ResilienceQuestComponent } from './sdg/resilience-quest/resilience-quest.component';
 import { ResilienceReportComponent } from './sdg/resilience-report/resilience-report.component';
+import { TransparencyComponent } from './sdg/transparency/transparency.component';
+import { TransparencyQuestComponent } from './sdg/transparency-quest/transparency-quest.component';
+import { TransparencyDataComponent } from './sdg/transparency-data/transparency-data.component';
+import { TransparencyReportComponent } from './sdg/transparency-report/transparency-report.component';
 
 
 const appRoutes: Routes = [
@@ -69,7 +72,6 @@ const appRoutes: Routes = [
         { path: 'capacity-resource', component: CapacityResourceComponent },
         { path: 'status', component: StatusComponent },
         { path: 'finance', component: FinanceComponent },
-        { path: 'transparency', component: TransparencyComponent },
         { path: 'gender', component: GenderComponent },
         { path: 'policy', component: PolicyComponent },
         { path: 'resilience', component: ResilienceComponent },
@@ -87,7 +89,10 @@ const appRoutes: Routes = [
         { path: 'resilience-quest', component: ResilienceQuestComponent },
         { path: 'resilience-data', component: ResilienceDataComponent },
         { path: 'resilience-report', component: ResilienceReportComponent },
-
+        { path: 'transparency', component: TransparencyComponent },
+        { path: 'transparency-quest', component: TransparencyQuestComponent },
+        { path: 'transparency-data', component: TransparencyDataComponent },
+        { path: 'transparency-report', component: TransparencyReportComponent },
     ]
      },
     // otherwise redirect to home

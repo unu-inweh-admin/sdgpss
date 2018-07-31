@@ -3,7 +3,10 @@ import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Rx';
+import { environment } from '../../../environments/environment';
 
+
+var COMPONENT = environment.component.resilience;
 @Component({
   selector: 'app-resilience-data',
   templateUrl: './resilience-data.component.html',
@@ -31,8 +34,8 @@ export class ResilienceDataComponent implements OnInit {
 
   ngOnInit() {
 
-    this.results$ = this.resultService.getResultData(5);
-    this.sdgcomponent$ = this.sdgComponentService.getAll(5);
+    this.results$ = this.resultService.getResultData(COMPONENT);
+    this.sdgcomponent$ = this.sdgComponentService.getAll(COMPONENT);
     this.sdgcomponent$
       .subscribe(
         data => {
@@ -143,7 +146,8 @@ export class ResilienceDataComponent implements OnInit {
                 for(var ri in this.rowsobj){
                   data_valid = true;
                   var rowresults = this.rowsobj[ri].resultsarr;
-                  var qcat_count = 0, weight_sum = 0, all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
+                  var qcat_count = 0, weight_sum = 0, all_3 = true, none_1 = false, count_1 = 0;
+                  var count_yes=0, count_unknown=0, count_non_empty = 0, r11_value=0, r12_value=0;
                   var curr_qcat_name = '';
                   //go through each result in the row
                   for(var rri = 0; rri < rowresults.length; rri++){
@@ -151,72 +155,64 @@ export class ResilienceDataComponent implements OnInit {
                     if(resobj)
                       curr_qcat_name = resobj.question_category_group;
                     if(curr_qcat_name == 'Disaster Risk Reduction Strategies'){
-                      if(resobj && ['Other','Details'].indexOf(resobj.question_type_name) < 0){//if qtype is none of these
-                        qcat_count++;
-                        weight_sum += resobj.value_weight;
+                      count_non_empty++;
+                      if(resobj && resobj.value=='Unknown'){//if qtype is none of these
+                        count_unknown++;
+                      }
+                      else if(resobj && resobj.value=='Yes'){//if qtype is none of these
+                        count_yes++;
                       }
                       else if (this.qtindexrevarr[rri] == 'Response'){
-                        var avg_weight = weight_sum/qcat_count;
+                        //var avg_weight = weight_sum/qcat_count;
                         var avg_value;
-                        if (avg_weight<=1)
-                          avg_value = "Not Critical";
-                        else if (avg_weight<=2)
-                          avg_value = "Somewhat Critical";
-                        else if (avg_weight<=3)
-                          avg_value = "Significantly Critical";
-                        else if (avg_weight<=4)
-                          avg_value = "Very Critical";
-                        rowresults[rri] = {value:avg_value};
+                        if(count_unknown==7)
+                          avg_value = 9999;
+                        else
+                          {avg_value = count_yes/(count_non_empty-1);
+                          avg_value*=100;}
+                        rowresults[rri] = {value:avg_value.toFixed(2) + "%"};
+                        count_unknown=0;
+                        count_yes=0;
+                        count_non_empty=0;
                       }
                     }
-                    else if(curr_qcat_name == 'Overall Capacity')
-                      continue;
-                    else if(curr_qcat_name == 'Capacity Mechanisms'){
-                      if(resobj){
-                        if(resobj.question_type_name != "Details"){
-                          count_non_empty++;
-                          if(resobj.value_weight == 1)
-                            count_1++;
-                        }
-                        if( ['None', 'Other','Details'].indexOf(resobj.question_type_name) < 0)
-                          all_3 = (resobj.value_weight == 3 && all_3);
-                        else if (resobj.question_type_name == "None")
-                          none_1 = (resobj.value_weight == 1);
+                    else if(curr_qcat_name == 'Disaster Risk Information and Assessments'){
+                      count_non_empty++;
+                      if(resobj && resobj.value=='Unknown'){//if qtype is none of these
+                        count_unknown++;
+                      }
+                      else if(resobj && resobj.value=='Yes'){//if qtype is none of these
+                        count_yes++;
                       }
                       else if (this.qtindexrevarr[rri] == 'Response'){
-                        var v,response_value;
-                        if(all_3)
-                          v = 9999;
-                        else if (none_1)
-                          v = 0;
+                        //var avg_weight = weight_sum/qcat_count;
+                        var avg_value;
+                        if(count_unknown==7)
+                          avg_value = 9999;
                         else
-                          v = count_1/count_non_empty;
-                        if (v == 9999)
-                          response_value = 0;
-                        else
-                          response_value = v;
-                        rowresults[rri] = {value:response_value};
-                        all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
+                          {avg_value = count_yes/(count_non_empty-1);
+                            avg_value*=100;}
+                        rowresults[rri] = {value:avg_value.toFixed(2) + "%"};
+                        count_unknown=0;
+                        count_yes=0;
+                        count_non_empty=0;
                       }
                     }
-                    else if(curr_qcat_name == 'Progress - On track?'){
-                      if(resobj){
-                        if(resobj.question_type_name != "Details"){
-                          count_non_empty++;
-                          if(resobj.value_weight == 1)
-                            count_1++;
-                        }
-                        if( ['Other','Details'].indexOf(resobj.question_type_name) < 0)
-                          all_3 = (resobj.value_weight == 3 && all_3);
+                    else if(curr_qcat_name == 'Infrastructure'){
+                      count_non_empty++;
+                      if(resobj && resobj.question_type_name=='r11'){//if qtype is none of these
+                        r11_value=Number(resobj.value);
                       }
-                      else if (this.qtindexrevarr[rri] == 'Response'){
-                        var response_value;
-                        if(all_3)
-                          response_value = 0;
-                        else
-                          response_value = count_1/count_non_empty;
-                        rowresults[rri] = {value:response_value};
-                        all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
+                      else if(resobj && resobj.question_type_name=='r12'){//if qtype is none of these
+                        r12_value=Number(resobj.value);
+                      }
+                      else if (this.qtindexrevarr[rri] == 'Average'){
+                        //var avg_weight = weight_sum/qcat_count;
+                        console.log(100-r11_value);
+                        console.log((100-r11_value)+r12_value);
+                       avg_value = ((100-r11_value)+r12_value)/2;
+
+                        rowresults[rri] = {value:avg_value.toFixed(2) + "%"};
                       }
                     }
                   }

@@ -12,6 +12,15 @@ export class TransparencyComponent implements OnInit {
 
   ngOnInit() {
   }
+  	quesBtnClick(){
+        this.router.navigateByUrl('/sdg/transparency-quest')
+    }
+    dataBtnClick(){
+        this.router.navigateByUrl('/sdg/transparency-data')
+    }
+    reportBtnClick(){
+        this.router.navigateByUrl('/sdg/transparency-report')
+    }  
     homeBtnClick(){
         this.router.navigateByUrl('/sdg/sdg-home')
     }

@@ -18,7 +18,7 @@ export class GenderDataComponent implements OnInit {
   qcgroups : Array<QuestionCategoryGroup>=[];
   qctypes : Array<QuestionCategoryType>=[];
   qtypes : Array<QuestionType>=[];
-  rows: Array<Object>=[];
+  rows: any=[];
   rowsobj: Object;
   qtindexobj: Object;
   qtindexrevarr: Array<Object>;
@@ -46,11 +46,11 @@ export class GenderDataComponent implements OnInit {
           var empty_qct_pos,empty_qct;
           for (var i=0; i < qct.length; i++){
             var span = qct[i].question_type.length;
-            if (qct[i].name == "Number of male and female paid staff in lead agency for this indicator"){
+            if (qct[i].name == "g6"){
               span = 4;
-            } else if (qct[i].name == "What was the level of male and female participation in at least three national-level meetings of Government and public bodies for this indicator this year?"
-                      || qct[i].name == "The proportion of staff who are female, who are responsible for gender issues in the lead water ministry /agency for this indicator"
-                      || qct[i].name == "What is the proportion of female representation on all national and international scientific or advisory boards that exist for this indicator?"){
+            } else if (qct[i].name == "g7"
+                      || qct[i].name == "g9"
+                      || qct[i].name == "g10"){
               span = 1;
             }
             if(qct[i].average)
@@ -60,12 +60,12 @@ export class GenderDataComponent implements OnInit {
             this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"question_type":qct[i].question_type,
               "category_group":qct[i].category_group, "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
-            if (qct[i].name == "The existence of gender policies within agencies involved in the development of policy for this indicator/target"){
+            if (qct[i].name == "g3"){
               empty_qct_pos = qct[i].order;
               empty_qct = {"name":"","span":3,"question_type":"",
               "category_group":qct[i].category_group, "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
-            }if (qct[i].name == "Presence of gender-sensitive training at least once a year within responsible water ministries/lead agencies;"){
+            }if (qct[i].name == "g11"){
               empty_qct_pos = qct[i].order;
               empty_qct = {"name":" ","span":1,"question_type":"",
               "category_group":qct[i].category_group, "order":qct[i].order,
@@ -110,7 +110,7 @@ export class GenderDataComponent implements OnInit {
               qtindexrevarr[qtindex] = arr[k].name;
               qtindex++;
             }
-            if (qctypeobj.name == "Number of male and female paid staff in lead agency for this indicator"){
+            if (qctypeobj.name == "g6"){
               this.qtypes.push({id:0,"name":"% Junior female paid positions",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "% Junior female paid positions";
               qtindex++;
@@ -123,19 +123,19 @@ export class GenderDataComponent implements OnInit {
               this.qtypes.push({id:0,"name":"Proportion of senior women to all senior staff",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "Proportion of senior women to all senior staff";
               qtindex++;
-            } else if (qctypeobj.name == "What was the level of male and female participation in at least three national-level meetings of Government and public bodies for this indicator this year?"){
+            } else if (qctypeobj.name == "g7"){
               this.qtypes.push({id:0,"name":"% female contributions",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "% female contributions";
               qtindex++;
-            } else if (qctypeobj.name == "The proportion of staff who are female, who are responsible for gender issues in the lead water ministry /agency for this indicator"){
+            } else if (qctypeobj.name == "g9"){
               this.qtypes.push({id:0,"name":"",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "";
               qtindex++;
-            } else if (qctypeobj.name == "What is the proportion of female representation on all national and international scientific or advisory boards that exist for this indicator?"){
+            } else if (qctypeobj.name == "g10"){
               this.qtypes.push({id:0,"name":"",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "";
               qtindex++;
-            } else if (qctypeobj.name == "Presence of gender-sensitive training at least once a year within responsible water ministries/lead agencies;"){
+            } else if (qctypeobj.name == "g11"){
               this.qtypes.push({id:0,"name":"Staff Balance Average %",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "Staff Balance Average %";
               qtindex++;
@@ -173,13 +173,15 @@ export class GenderDataComponent implements OnInit {
           for (var c = 0; c < ctar.length; c++){
             var ct = ctar[c];
             row["catname"] = ct.name;
+            row["cat_order"] = ct.order;
             var scl = ct.sub_category.length;
             row["rowspan"] = scl;
             var catrow1 = true;
             for (var sc = 0; sc < scl; sc++){
-              var newrow = {catname:row["catname"], rowspan:row["rowspan"]};
-              var sct = ct.sub_category[sc];
+              var newrow = {catname:row["catname"], cat_order:row["cat_order"], rowspan:row["rowspan"]};
+              var sct:any = ct.sub_category[sc];
               newrow["subcatname"] = sct.name;
+              newrow["subcat_order"] = sct.order;
               newrow["catrow"] = catrow1;
               if(!catrow1)
                 newrow["rowspan"] = 0;
@@ -222,7 +224,7 @@ export class GenderDataComponent implements OnInit {
                     var resobj = rowresults[rri];
                     if(resobj)
                       curr_qcat_name = resobj.question_category_type_name;
-                    if (resobj && curr_qcat_name == "The presence and nature of gender-specific objectives and commitments (or gender strategy)  in national policies for this indicator/target"){
+                    if (resobj && curr_qcat_name == "g1"){
                       if(resobj.value_weight == 1){
                         count_1_gender++;
                         count_1_national++;
@@ -230,13 +232,13 @@ export class GenderDataComponent implements OnInit {
                       all_3_gender = (resobj.value_weight == 3 && all_3_gender);
                       count_non_empty_gender++;
                       count_non_empty_national++;
-                    } else if (resobj && curr_qcat_name == "2. Do national level stakeholders (government, donors, civil society, research agencies) regularly incorporate gender considerations in studies, reviews or research commissioned to progress this target/indicator?"){
+                    } else if (resobj && curr_qcat_name == "g2"){
                       if(resobj.value_weight == 1){
                         count_1_national++;
                       }
                       all_3_national = (resobj.value_weight == 3 && all_3_national);
                       count_non_empty_national++;
-                    } else if (resobj && curr_qcat_name == "The existence of gender policies within agencies involved in the development of policy for this indicator/target"){
+                    } else if (resobj && curr_qcat_name == "g3"){
                       if(resobj.value_weight == 1){
                         count_1_policy++;
                         count_1_national++;
@@ -245,7 +247,7 @@ export class GenderDataComponent implements OnInit {
                       count_non_empty_policy++;
                       count_non_empty_national++;
                     }
-                    if(curr_qcat_name == "The existence of gender policies within agencies involved in the development of policy for this indicator/target"){
+                    if(curr_qcat_name == "g3"){
                       if(!rowresults[rri]){
                         var gender_value = 0, policy_value = 0, national_value = 0;
                         if(!all_3_gender)
@@ -260,7 +262,7 @@ export class GenderDataComponent implements OnInit {
                         rowresults[rri+2] = {value:(national_value*100).toString()+"%"}
                       }
                     }
-                    if(curr_qcat_name == "Number of male and female paid staff in lead agency for this indicator"){
+                    if(curr_qcat_name == "g6"){
                       if (resobj){
                         if (gender_count == 0){
                           count_male_junior = parseInt(resobj.value);
@@ -292,7 +294,7 @@ export class GenderDataComponent implements OnInit {
                         gender_count++;
                       }
                     }
-                    if(curr_qcat_name == "What was the level of male and female participation in at least three national-level meetings of Government and public bodies for this indicator this year?"){
+                    if(curr_qcat_name == "g7"){
                       if (resobj){
                         if (contrib_count == 0){
                           male_contrib_junior = parseInt(resobj.value);
@@ -315,7 +317,7 @@ export class GenderDataComponent implements OnInit {
                         rowresults[rri] = {value:(res_val * 100).toFixed(2) + "%"}
                       }
                     }
-                    if(curr_qcat_name == "The proportion of staff who are female, who are responsible for gender issues in the lead water ministry /agency for this indicator"){
+                    if(curr_qcat_name == "g9"){
                       if (resobj){
                         if (staff_count == 0){
                           staff_male = parseInt(resobj.value);
@@ -330,7 +332,7 @@ export class GenderDataComponent implements OnInit {
                         rowresults[rri] = {value:(staff_per * 100).toFixed(2) + "%"}
                       }
                     }
-                    if(curr_qcat_name == "What is the proportion of female representation on all national and international scientific or advisory boards that exist for this indicator?"){
+                    if(curr_qcat_name == "g10"){
                       if (resobj){
                         if (rep_count == 0){
                           rep_male = parseInt(resobj.value);
@@ -344,7 +346,7 @@ export class GenderDataComponent implements OnInit {
                         rowresults[rri] = {value:(rep_per * 100).toFixed(2) + "%"}
                       }
                     }
-                    if(curr_qcat_name == "Presence of gender-sensitive training at least once a year within responsible water ministries/lead agencies;"){
+                    if(curr_qcat_name == "g11"){
                       if (!resobj){
                         var res_val = 0;
                         res_val = (staff_per + rep_per) / 2;
@@ -359,10 +361,10 @@ export class GenderDataComponent implements OnInit {
                   rowresults.splice(rep_first_pos-6-6-2,2);
                   //removing question type starting with male or female
                   this.qtypes = this.qtypes.filter(function( obj ) {
-                      return !obj.name.toLowerCase().startsWith("male") 
-                          && !obj.name.toLowerCase().startsWith("female") 
-                          && !obj.name.toLowerCase().startsWith("how many staff are responsible")
-                          && !obj.name.toLowerCase().startsWith("what is the proportion");
+                      return !obj.name.toLowerCase().startsWith("g6")
+                          && !obj.name.toLowerCase().startsWith("g7")
+                          && !obj.name.toLowerCase().startsWith("g9")
+                          && !obj.name.toLowerCase().startsWith("g10");
                   });
                   for(var rri = 0; rri < rowresults.length; rri++){
                     if(!rowresults[rri])
@@ -371,7 +373,25 @@ export class GenderDataComponent implements OnInit {
                   if(data_valid)
                     this.rows.push(this.rowsobj[ri]);
                 }
-
+                // Sorting rows
+                this.rows.sort((obj1, obj2) => {
+                      if (obj1.cat_order == obj2.cat_order){
+                        if (obj1.sub_cat_order > obj2.sub_cat_order) {
+                    return 1;
+                  }
+                  if (obj1.sub_cat_order < obj2.sub_cat_order) {
+                      return -1;
+                    }
+                    return 0;
+                      }
+                  if (obj1.cat_order > obj2.cat_order) {
+                    return 1;
+                  }
+                  if (obj1.cat_order < obj2.cat_order) {
+                    return -1;
+                  }
+                  return 0;
+                })
               },
               error => {
                 this.alertService.error(error);
