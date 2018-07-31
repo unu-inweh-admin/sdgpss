@@ -176,13 +176,13 @@ export class PolicyQuestComponent implements OnInit {
                 }
                 else if (qcat_qtype=='Radother'){
                   var rand = 0;
-                  rand = Math.floor(Math.random() * (5));
+                  rand = Math.floor(Math.random() * (6));
                   this.option1[question_id] = {'value':qc_op1, 'wt':1, 'detail_value':'', 'display_value':q_op1};
                   this.option2[question_id] = {'value':qc_op2, 'wt':2, 'detail_value':'', 'display_value':q_op2};
                   this.option3[question_id] = {'value':qc_op3, 'wt':3, 'detail_value':'', 'display_value':q_op3};
                   this.option4[question_id] = {'value':qc_op4, 'wt':4, 'detail_value':'', 'display_value':q_op4};
                   this.option5[question_id] = {'value':qc_op5, 'wt':5, 'detail_value':'', 'display_value':q_op5};
-                  this.option6[question_id] = {'value':'', 'wt':6, 'detail_value':'', 'display_value':''};
+                  this.option6[question_id] = {'value':qc_op6, 'wt':6, 'detail_value':'', 'display_value':q_op6};
                   this.option=[this.option1,this.option2,this.option3,this.option4,this.option5,this.option6];
                   this.values[question_id] = this.option[rand][question_id];
                   if(question_text == 'Other')

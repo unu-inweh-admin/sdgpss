@@ -154,6 +154,7 @@ export class CapacityReportComponent implements OnInit {
         chart4_label_array.push(chart4_label);
         chart4_count_array.push(chart4_count);
 
+debugger;
         console.log(chart_quest_type_array);
         console.log(chart_sum_type_array);
 

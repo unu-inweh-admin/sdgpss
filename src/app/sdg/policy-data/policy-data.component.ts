@@ -92,17 +92,17 @@ export class PolicyDataComponent implements OnInit {
               qtindex++;
             }
 
-            //move qtindex forward to add columns for avearage and response if needed
-            // if(qctypeobj.average){
-            //   this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order});
-            //   qtindexrevarr[qtindex] = "Average";
-            //   qtindex++;
-            // }
-            // if(qctypeobj.positive_response_percent){
-            //   this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order});
-            //   qtindexrevarr[qtindex] = "Response";
-            //   qtindex++;
-            // }
+//            move qtindex forward to add columns for avearage and response if needed
+             if(qctypeobj.average){
+               this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order});
+               qtindexrevarr[qtindex] = "Average";
+               qtindex++;
+             }
+             if(qctypeobj.positive_response_percent){
+               this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order});
+               qtindexrevarr[qtindex] = "Response";
+               qtindex++;
+             }
 
           }
           this.qtindexobj = qtindexobj;
@@ -134,8 +134,6 @@ export class PolicyDataComponent implements OnInit {
           this.results$
             .subscribe(
               data => {
-
-
                 for(var i=0;i<data.length;i++){
                   var res = data[i];
                   if(res.question_category_type_name=='2. What proportion of lead Government Ministries/institutions are considering structural or other changes in order to better achieve this indicator?')
@@ -155,10 +153,11 @@ export class PolicyDataComponent implements OnInit {
                 for(var ri in this.rowsobj){
                   data_valid = true;
                   var rowresults = this.rowsobj[ri].resultsarr;
-                  var qcat_count = 0, weight_sum = 0, all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
-                  var response5_value=0, response5 = false;
+                  var all_3 = true, count_1 = 0, count_non_empty = 0;
+                  var response5_value=0, response5 = false, response14 = 0;
                   var curr_qcat_name = '', curr_qtype_name = '';
-                  //go through each result in the row
+                  //go through each result in the row, compute aggregate (average, proportion etc)
+                  //at the end of results in a question category and save them
                   for(var rri = 0; rri < rowresults.length; rri++){
 
                     var resobj = rowresults[rri];
@@ -167,114 +166,66 @@ export class PolicyDataComponent implements OnInit {
                       curr_qtype_name = resobj.question_type_name;
                     }
 
-//                    if(curr_qcat_name == 'p5'){
-//                      if (this.qtindexrevarr[rri] == 'Response'){
-//                        if(response5_value > 0)
-//                          response5 = true;
-//                        else
-//                          response5 = false;
-//                        rowresults[rri] = {value:response5};
-//                      }
-//                      else{
-//                        if(resobj.value_weight == 1){
-//                          if(curr_qtype_name == '5e')
-//                            response5_value = 1;
-//                          else if(curr_qtype_name == '5d')
-//                            response5_value = 0.75;
-//                          else if(curr_qtype_name == '5b' || curr_qtype_name == '5c' || curr_qtype_name == '5o')
-//                            response5_value = 0.5;
-//                        }
-//                        else if(resobj.value_weight == 0 && curr_qtype_name == '5a'){
-//                          response5_value = 0;
-//                        }
-//                      }
-//                    }
-//
-//
-//                   else if(curr_qcat_name == 'p6'){
-//                     else if (this.qtindexrevarr[rri] == 'Response'){
-//                       var v,response_value;
-//                        if(all_3)
-//                          v = 9999;
-//                        else if (none_1)
-//                          v = 0;
-//                        else
-//                          v = count_1/count_non_empty;
-//                        if (v == 9999)
-//                          response_value = 0;
-//                        else
-//                          response_value = v;
-//                       rowresults[rri] = {value:response_value};
-//                       all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
-//                     }
-//                     if(resobj){
-//                       if(resobj.question_type_name != "Details"){
-//                         count_non_empty++;
-//                         if(resobj.value_weight == 1)
-//                          count_1++;
-//                       }
-//                       if( ['None', 'Other','Details'].indexOf(resobj.question_type_name) < 0)
-//                         all_3 = (resobj.value_weight == 3 && all_3);
-//                       else if (resobj.question_type_name == "None")
-//                         none_1 = (resobj.value_weight == 1);
-//                     }
-//                   }
-
-
-
-
-                    /*
-                    else if(curr_qcat_name == 'Overall Capacity')
-                      continue;
-                    else if(curr_qcat_name == 'Capacity Mechanisms'){
-                      if(resobj){
-                        if(resobj.question_type_name != "Details"){
-                          count_non_empty++;
-                          if(resobj.value_weight == 1)
-                            count_1++;
-                        }
-                        if( ['None', 'Other','Details'].indexOf(resobj.question_type_name) < 0)
-                          all_3 = (resobj.value_weight == 3 && all_3);
-                        else if (resobj.question_type_name == "None")
-                          none_1 = (resobj.value_weight == 1);
+                    if(curr_qcat_name == 'p5'){
+                      if (this.qtindexrevarr[rri] == 'Response'){
+                        if(response5_value > 0)
+                          response5 = true;
+                        else
+                          response5 = false;
+                        rowresults[rri] = {value:response5};
                       }
-                      else if (this.qtindexrevarr[rri] == 'Response'){
-                        var v,response_value;
+                      else{
+                        if(resobj.value_weight == 1){
+                          if(curr_qtype_name == '5e')
+                            response5_value = 1;
+                          else if(curr_qtype_name == '5d')
+                            response5_value = 0.75;
+                          else if(curr_qtype_name == '5b' || curr_qtype_name == '5c' || curr_qtype_name == '5o')
+                            response5_value = 0.5;
+                        }
+                        else if(resobj.value_weight == 0 && curr_qtype_name == '5a'){
+                          response5_value = 0;
+                        }
+                      }
+                    }
+                    else if(curr_qcat_name == 'p6' || curr_qcat_name == 'p8' || curr_qcat_name == 'p9'){
+                     if (this.qtindexrevarr[rri] == 'Response'){
+                       var v,response_value;
                         if(all_3)
                           v = 9999;
-                        else if (none_1)
-                          v = 0;
                         else
                           v = count_1/count_non_empty;
                         if (v == 9999)
                           response_value = 0;
                         else
                           response_value = v;
-                        rowresults[rri] = {value:response_value};
-                        all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
+                       rowresults[rri] = {value:response_value};
+                       all_3 = true, count_1 = 0, count_non_empty = 0;
+                     }
+                     else if(resobj){
+                        count_non_empty++;
+                        all_3 = (resobj.value_weight == 3 && all_3);
+                        if(resobj.value_weight == 1)
+                          count_1++;
+                     }
+                    }
+                    if(curr_qcat_name == 'p14'){
+                      if (this.qtindexrevarr[rri] == 'Response'){
+                      response14 = response14 * 100;
+                      var response14_val = response14.toString() + '%';
+                        rowresults[rri] = {value:response14_val};
+                      }
+                      else{
+                        if(resobj.value_weight == 1)
+                            response14 = 1;
+                        if(resobj.value_weight == 2)
+                            response14 = 0.75;
+                        if(resobj.value_weight == 3)
+                            response14 = 0.5;
+                        if(resobj.value_weight == 4)
+                            response14 = 0;
                       }
                     }
-                    else if(curr_qcat_name == 'Progress - On track?'){
-                      if(resobj){
-                        if(resobj.question_type_name != "Details"){
-                          count_non_empty++;
-                          if(resobj.value_weight == 1)
-                            count_1++;
-                        }
-                        if( ['Other','Details'].indexOf(resobj.question_type_name) < 0)
-                          all_3 = (resobj.value_weight == 3 && all_3);
-                      }
-                      else if (this.qtindexrevarr[rri] == 'Response'){
-                        var response_value;
-                        if(all_3)
-                          response_value = 0;
-                        else
-                          response_value = count_1/count_non_empty;
-                        rowresults[rri] = {value:response_value};
-                        all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
-                      }
-                    }
-*/
                   }
 
                   for(var rri = 0; rri < rowresults.length; rri++){

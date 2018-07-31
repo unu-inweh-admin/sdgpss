@@ -143,12 +143,12 @@
           <div *ngIf="quecat.question_type=='Tabular'">
             <div class="row" *ngIf="ques.grp">
               <div class="col-md-6 pr">
-                <!-- <div class="questions">
+                 <div class="questions">
                   <p>{{ques.id}} {{ques.question_text}} {{ques.question_grp}}</p>
-                </div> -->
-                <div class="questions">
-                  <p>{{ques.question_text}}</p>
                 </div>
+                <!--<div class="questions">-->
+                  <!--<p>{{ques.question_text}}</p>-->
+                <!--</div>-->
               </div>
               <div class="col-md-6 pl">
                 <input [(ngModel)]="values[quesid_grp[ques.question_grp][0]].value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-3" maxlength="255"/>
@@ -166,7 +166,7 @@
                 <p>{{ques.id}} {{ques.question_text}}</p>
               </div> -->
               <div class="questions">
-                <p>{{ques.question_text}}</p>
+                <p>{{ques.id}} {{ques.question_text}}</p>
               </div>
             </div>
 
