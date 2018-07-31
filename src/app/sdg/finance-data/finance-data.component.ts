@@ -17,7 +17,7 @@ export class FinanceDataComponent implements OnInit {
   results$ : Observable<ResultData[]>;
   // result : Result[];
   // sel: Array<Result> = [];
-  qctypes : Array<QuestionCategoryType>=[];
+  qctypes : Array<any>=[];
   qtypes : Array<QuestionType>=[];
   rows: Array<Object>=[];
   rowsobj: Object;
@@ -34,7 +34,6 @@ export class FinanceDataComponent implements OnInit {
   ngOnInit() {
 
     this.results$ = this.resultService.getResultData(COMP);
-    // 1 for capacity component
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
     .subscribe(
@@ -42,18 +41,41 @@ export class FinanceDataComponent implements OnInit {
           var qtindex = 0;
           var qtindexobj = {};
           var qtindexrevarr = [];
-          var qct = data['question_category_type'];
+          var qct:any = data['question_category_type'];
           this.qctypes = Array.apply(null, Array(qct.length)).map(function () {});
 
           //create an array of question category types using order as array index
+          var af_qct,nf_qct,af_qct_pos,
+              f11_qct1,f11_qct_pos;
           for (var i=0; i < qct.length; i++){
             var span = qct[i].question_type.length;
 
             if(span > 1) span += 1;
 
-            this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"question_type":qct[i].question_type,
+            this.qctypes[qct[i].order-1] = {"name":qct[i].name,"display_text":qct[i].display_text,"span":span,"question_type":qct[i].question_type,
               "category_group":'', "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
+            if (qct[i].name == "f3"){
+              af_qct = {"name":"af","display_text":"Gap in funding - 2016 ('000,000 USD)","span":span,"question_type":"",
+              "category_group":'', "order":qct[i].order,
+              "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
+              nf_qct = {"name":"nf","display_text":"Total available funds as % of funds needed in 2016","span":span,"question_type":"",
+              "category_group":'', "order":qct[i].order,
+              "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
+              af_qct_pos = qct[i].order;
+            } else if (qct[i].name == "f11"){
+              f11_qct1 = {"name":"","display_text":"Proportion of positive responses for 'financial flows' - raw","span":span,"question_type":"",
+              "category_group":'', "order":qct[i].order,
+              "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
+              f11_qct_pos = qct[i].order;
+            }
+          }
+          //Add additional question category types
+          if (af_qct_pos){
+            this.qctypes.splice(af_qct_pos,0,af_qct,nf_qct);
+          }
+          if (f11_qct_pos){
+            this.qctypes.splice(f11_qct_pos+2,0,f11_qct1);
           }
 
          //create an array of question types using order as array index going through all qctypes and all qtypes within each qctype
@@ -85,6 +107,18 @@ export class FinanceDataComponent implements OnInit {
             if(qctypeobj.positive_response_percent){
               this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "Response";
+              qtindex++;
+            }
+            if (qctypeobj.name == "f3"){
+              this.qtypes.push({id:0,"name":"Gap in funding - 2016 ('000,000 USD)",order:this.qtypes[this.qtypes.length-1].order});
+              qtindexrevarr[qtindex] = "Gap in funding - 2016 ('000,000 USD)";
+              qtindex++;
+              this.qtypes.push({id:0,"name":"Total available funds as % of funds needed in 2016",order:this.qtypes[this.qtypes.length-1].order});
+              qtindexrevarr[qtindex] = "Total available funds as % of funds needed in 2016";
+              qtindex++;
+            } else if (qctypeobj.name == "f11"){
+              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'financial flows' - raw",order:this.qtypes[this.qtypes.length-1].order});
+              qtindexrevarr[qtindex] = "Proportion of positive responses for 'financial flows' - raw";
               qtindex++;
             }
 
@@ -129,12 +163,78 @@ export class FinanceDataComponent implements OnInit {
                  data_valid = true;
                  var rowresults = this.rowsobj[ri].resultsarr;
                  var qcat_count = 0, weight_sum = 0, all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
-                 var curr_qcat_name = '';
+                 var curr_qcat_name = '', f3_counter = 0, available_funds = 0, needed_funds = 0,
+                     all_3_flows = true, sum_flows = 0, count_1_flows = 0, f11_counter = 0;
                  //go through each result in the row
                  for(var rri = 0; rri < rowresults.length; rri++){
                    var resobj = rowresults[rri];
                    if(resobj)
                      curr_qcat_name = resobj.question_category_type_name;
+                   if(curr_qcat_name == "f2"){
+                      available_funds = parseInt(resobj.value);
+                   }
+                   else if(curr_qcat_name == "f3"){
+                    if (resobj){
+                      if (f3_counter == 0){
+                        needed_funds = parseInt(resobj.value);
+                      }
+                    } else {
+                      if (f3_counter == 1){
+                        rowresults[rri] = {value:needed_funds-available_funds}
+                      } else {
+                        rowresults[rri] = {value:(available_funds/needed_funds * 100).toFixed(2) + "%"}
+                      }
+                    }
+                    f3_counter++;
+                   }else if(curr_qcat_name == "f4"){
+                      all_3_flows = (resobj.value_weight == 3 && all_3_flows);
+                      if (resobj.value_weight == 1){
+                        count_1_flows++;
+                      }
+                   }else if(curr_qcat_name == "f5"){
+                      all_3_flows = (resobj.value_weight == 3 && all_3_flows);
+                      if (resobj.value_weight == 1){
+                        count_1_flows++;
+                      }
+                   }else if(curr_qcat_name == "f6"){
+                      all_3_flows = (resobj.value_weight == 3 && all_3_flows);
+                      if (resobj.value_weight == 1){
+                        count_1_flows++;
+                      }
+                   }else if(curr_qcat_name == "f7"){
+                      all_3_flows = (resobj.value_weight == 3 && all_3_flows);
+                      if (resobj.value_weight == 1){
+                        count_1_flows++;
+                      }
+                   }else if(curr_qcat_name == "f8"){
+                      all_3_flows = (resobj.value_weight == 3 && all_3_flows);
+                      if (resobj.value_weight == 1){
+                        count_1_flows++;
+                      }
+                   }else if(curr_qcat_name == "f9"){
+                      all_3_flows = (resobj.value_weight == 3 && all_3_flows);
+                      if (resobj.value_weight == 1){
+                        count_1_flows++;
+                      }
+                   }else if(curr_qcat_name == "f10"){
+                      all_3_flows = (resobj.value_weight == 3 && all_3_flows);
+                      if (resobj.value_weight == 1){
+                        count_1_flows++;
+                      }
+                   }else if(curr_qcat_name == "f11"){
+                      if (resobj){
+                        all_3_flows = (resobj.value_weight == 3 && all_3_flows);
+                        if (resobj.value_weight == 1){
+                          count_1_flows++;
+                        }
+                      }else{
+                        var res_val = 0;
+                        if (!all_3_flows){
+                          res_val = count_1_flows/8
+                        }
+                        rowresults[rri] = {value:(res_val*100).toString()+"%"}
+                      }
+                   }
                  }
 
 
