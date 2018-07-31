@@ -170,7 +170,7 @@ export class FinanceQuestComponent implements OnInit {
     }
 
       console.log(this.sel);
-    this.resultService.create({user: user.id, data: this.sel, component: 4})
+    this.resultService.create({user: user.id, data: this.sel, component: COMP})
     .subscribe(
       data => {
         this.router.navigateByUrl('/sdg/finance');
