@@ -146,7 +146,7 @@ export class TransparencyQuestComponent implements OnInit {
     this.resultService.create({user: user.id, data: this.answers, component: COMP})
     .subscribe(
       data => {
-        this.router.navigateByUrl('/sdg/transparency-resource');
+        this.router.navigateByUrl('/sdg/transparency');
       },
       error => {
           this.alertService.error(error);
