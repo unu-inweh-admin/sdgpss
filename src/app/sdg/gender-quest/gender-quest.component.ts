@@ -19,6 +19,7 @@ interface ValWt {
 })
 export class GenderQuestComponent implements OnInit {
 
+  loading = false;
   sdgcomponent$ : Observable<SDGComponent>;
   gender_comp : any;
   values : Array<ValWt> = [];
@@ -187,6 +188,7 @@ export class GenderQuestComponent implements OnInit {
 
 
   submitForm(){
+    this.loading = true;
     let user;
     if (localStorage.getItem('currentUserId')) {
         // logged in so return true
@@ -211,9 +213,11 @@ export class GenderQuestComponent implements OnInit {
     this.resultService.create({user: user.id, data: this.answers, component: environment.component.gender})
     .subscribe(
       data => {
+        this.loading=false;
         this.router.navigateByUrl('/sdg/gender');
       },
       error => {
+        this.loading=false;
           this.alertService.error(error);
           //this.loading = false;
       });
@@ -221,7 +225,7 @@ export class GenderQuestComponent implements OnInit {
   }
 
     genderBtnClick(){
-        this.router.navigateByUrl('/sdg/gender-resource')
+        this.router.navigateByUrl('/sdg/gender')
     }
 
 }

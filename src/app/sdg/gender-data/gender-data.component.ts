@@ -402,7 +402,7 @@ export class GenderDataComponent implements OnInit {
         });
   }
   genderBtnClick(){
-    this.router.navigateByUrl('/sdg/gender-resource')
+    this.router.navigateByUrl('/sdg/gender')
   }
 
 }

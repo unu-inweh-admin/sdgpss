@@ -19,6 +19,7 @@ interface ValWt {
 })
 export class ResilienceQuestComponent implements OnInit {
 
+  loading = false;
   sdgcomponent$ : Observable<SDGComponent>;
   resilient_comp : any;
   values : Array<ValWt> = [];
@@ -193,6 +194,7 @@ export class ResilienceQuestComponent implements OnInit {
 
 
   submitForm(){
+    this.loading = true;
     let user;
     if (localStorage.getItem('currentUserId')) {
         // logged in so return true
@@ -218,11 +220,12 @@ export class ResilienceQuestComponent implements OnInit {
     this.resultService.create({user: user.id, data: this.sel, component: 5})
     .subscribe(
       data => {
+        this.loading=false;
         this.router.navigateByUrl('/sdg/resilience');
       },
       error => {
           this.alertService.error(error); 
-          //this.loading = false;
+          this.loading = false;
       });
 
   }
