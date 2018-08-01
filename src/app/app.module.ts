@@ -58,7 +58,10 @@ import { ResilienceReportComponent } from './sdg/resilience-report/resilience-re
 import { TransparencyComponent } from './sdg/transparency/transparency.component';
 import { TransparencyQuestComponent } from './sdg/transparency-quest/transparency-quest.component';
 import { TransparencyDataComponent } from './sdg/transparency-data/transparency-data.component';
-import { TransparencyReportComponent } from './sdg/transparency-report/transparency-report.component';
+import { TransparencyReportComponent } from './sdg/transparency-report/transparency-report.componen;
+import { StatusReportComponent } from './sdg/status-report/status-report.componen;
+import { StatusDataComponent } from './sdg/status-data/status-data.componen;
+import { StatusQuestComponent } from './sdg/status-quest/status-quest.component't't't';
 
 @NgModule({
     imports: [
@@ -116,7 +119,10 @@ import { TransparencyReportComponent } from './sdg/transparency-report/transpare
         TransparencyComponent,
         TransparencyQuestComponent,
         TransparencyDataComponent,
-        TransparencyReportComponent
+        TransparencyReportCompone,
+        StatusReportComponent,
+        StatusDataComponent,
+        StatusQuestComponentnt
     ],
     providers: [
         AuthGuard,
