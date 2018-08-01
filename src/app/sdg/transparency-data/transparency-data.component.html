@@ -54,26 +54,30 @@
       </div>
     </header>
     <div  *ngIf="sdgcomponent$ | async as sdgcomponent">
-    <section class="content-section">
-      <table class="table table-striped capacity-table table-bordered" border="0" >
-        <thead>
-         <tr>
-          <th class="rowspan" rowspan="3">Water-related SDG Targets </th>
-          <th class="rowspan" rowspan="3">National Aspiration-SDG indicator value</th>
-          <th [attr.colspan]="qct.span" class="text-center first-row" *ngFor="let qct of qctypes">{{qct.category_group}}</th>
-        </tr>
-        <tr>
-          <th *ngFor="let qt of qtypes">{{qt.display_text}}</th>
-        </tr>
-      </thead>
-      <tbody>
-      <tr *ngFor="let r of rows; let i = index">
-        <th *ngIf="r.rowspan" [attr.rowspan]="r.rowspan">{{r.catname}}</th>
-        <th>{{r.subcatname}}</th>
-        <td *ngFor = "let rs of r.resultsarr;">{{rs.value}}</td></tr>
-      </tbody>
-    </table>
-  </section>
+      <section class="content-section">
+        <table class="table table-striped capacity-table table-bordered" border="0" >
+          <thead>
+          <tr>
+            <th class="rowspan" rowspan="3">Water-related SDG Targets </th>
+            <th class="rowspan" rowspan="3">National SDG indicator</th>
+            <th [attr.colspan]="qcg.span" class="text-center first-row" *ngFor="let qcg of qcgroups;">{{qcg.name}}</th>
+          </tr>
+          <!-- <tr>
+            <th [attr.colspan]="qct.span" class="text-center" *ngFor="let qct of qctypes;">{{qct.name}}</th>
+          </tr> -->
+          <tr>
+            <th *ngFor="let qt of qtypes; let i = index">{{qt.display_text}}</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let r of rows; let i = index">
+            <th *ngIf="r.rowspan" [attr.rowspan]="r.rowspan">{{r.catname}}</th>
+            <th>{{r.subcatname}}</th>
+            <td *ngFor = "let rs of r.resultsarr;">{{rs.value}}</td>
+          </tr>
+          </tbody>
+        </table>
+      </section>
     </div>
 
   <!-- jQuery -->
