@@ -46,7 +46,8 @@ export class FinanceDataComponent implements OnInit {
 
           //create an array of question category types using order as array index
           var af_qct,nf_qct,af_qct_pos,
-              f11_qct1,f11_qct_pos;
+              f11_qct1,f11_qct_pos,
+              f13_qct1,f13_qct_pos;
           for (var i=0; i < qct.length; i++){
             var span = qct[i].question_type.length;
 
@@ -64,10 +65,15 @@ export class FinanceDataComponent implements OnInit {
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
               af_qct_pos = qct[i].order;
             } else if (qct[i].name == "f11"){
-              f11_qct1 = {"name":"","display_text":"Proportion of positive responses for 'financial flows' - raw","span":span,"question_type":"",
+              f11_qct1 = {"name":"","display_text":"Proportion of positive responses for 'financial flows'","span":span,"question_type":"",
               "category_group":'', "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
               f11_qct_pos = qct[i].order;
+            } else if (qct[i].name == "f18"){
+              f13_qct1 = {"name":"","display_text":"Proportion of positive responses for 'funding sources'","span":span,"question_type":"",
+              "category_group":'', "order":qct[i].order,
+              "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
+              f13_qct_pos = qct[i].order;
             }
           }
           //Add additional question category types
@@ -76,6 +82,9 @@ export class FinanceDataComponent implements OnInit {
           }
           if (f11_qct_pos){
             this.qctypes.splice(f11_qct_pos+2,0,f11_qct1);
+          }
+          if (f13_qct_pos){
+            this.qctypes.splice(f13_qct_pos+3,0,f13_qct1);
           }
 
          //create an array of question types using order as array index going through all qctypes and all qtypes within each qctype
@@ -117,8 +126,20 @@ export class FinanceDataComponent implements OnInit {
               qtindexrevarr[qtindex] = "Total available funds as % of funds needed in 2016";
               qtindex++;
             } else if (qctypeobj.name == "f11"){
-              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'financial flows' - raw",order:this.qtypes[this.qtypes.length-1].order});
-              qtindexrevarr[qtindex] = "Proportion of positive responses for 'financial flows' - raw";
+              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'financial flows'",order:this.qtypes[this.qtypes.length-1].order});
+              qtindexrevarr[qtindex] = "Proportion of positive responses for 'financial flows'";
+              qtindex++;
+            } else if (qctypeobj.name == "f13"){
+              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'accountability'",order:this.qtypes[this.qtypes.length-1].order});
+              qtindexrevarr[qtindex] = "Proportion of positive responses for 'accountability'";
+              qtindex++;
+            } else if (qctypeobj.name == "f18"){
+              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'funding sources'",order:this.qtypes[this.qtypes.length-1].order});
+              qtindexrevarr[qtindex] = "Proportion of positive responses for 'funding sources'";
+              qtindex++;
+            } else if (qctypeobj.name == "f20"){
+              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'funding for equity'",order:this.qtypes[this.qtypes.length-1].order});
+              qtindexrevarr[qtindex] = "Proportion of positive responses for 'funding for equity'";
               qtindex++;
             }
 
@@ -163,8 +184,9 @@ export class FinanceDataComponent implements OnInit {
                  data_valid = true;
                  var rowresults = this.rowsobj[ri].resultsarr;
                  var qcat_count = 0, weight_sum = 0, all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
-                 var curr_qcat_name = '', f3_counter = 0, available_funds = 0, needed_funds = 0,
-                     all_3_flows = true, sum_flows = 0, count_1_flows = 0, f11_counter = 0;
+                 var curr_qcat_name = "", f3_counter = 0, available_funds = 0, needed_funds = 0,
+                     all_3_flows = true, count_1_flows = 0, all_3_accountability = true, count_1_accountability = 0,
+                     all_3_sources = true, count_1_sources = 0, all_3_equity = true, count_1_equity = 0;
                  //go through each result in the row
                  for(var rri = 0; rri < rowresults.length; rri++){
                    var resobj = rowresults[rri];
@@ -186,42 +208,9 @@ export class FinanceDataComponent implements OnInit {
                       }
                     }
                     f3_counter++;
-                   }else if(curr_qcat_name == "f4"){
-                      all_3_flows = (resobj.value_weight == 3 && all_3_flows);
-                      if (resobj.value_weight == 1){
-                        count_1_flows++;
-                      }
-                   }else if(curr_qcat_name == "f5"){
-                      all_3_flows = (resobj.value_weight == 3 && all_3_flows);
-                      if (resobj.value_weight == 1){
-                        count_1_flows++;
-                      }
-                   }else if(curr_qcat_name == "f6"){
-                      all_3_flows = (resobj.value_weight == 3 && all_3_flows);
-                      if (resobj.value_weight == 1){
-                        count_1_flows++;
-                      }
-                   }else if(curr_qcat_name == "f7"){
-                      all_3_flows = (resobj.value_weight == 3 && all_3_flows);
-                      if (resobj.value_weight == 1){
-                        count_1_flows++;
-                      }
-                   }else if(curr_qcat_name == "f8"){
-                      all_3_flows = (resobj.value_weight == 3 && all_3_flows);
-                      if (resobj.value_weight == 1){
-                        count_1_flows++;
-                      }
-                   }else if(curr_qcat_name == "f9"){
-                      all_3_flows = (resobj.value_weight == 3 && all_3_flows);
-                      if (resobj.value_weight == 1){
-                        count_1_flows++;
-                      }
-                   }else if(curr_qcat_name == "f10"){
-                      all_3_flows = (resobj.value_weight == 3 && all_3_flows);
-                      if (resobj.value_weight == 1){
-                        count_1_flows++;
-                      }
-                   }else if(curr_qcat_name == "f11"){
+                   }else if(curr_qcat_name == "f4" || curr_qcat_name == "f5" || curr_qcat_name == "f6" ||
+                            curr_qcat_name == "f7" || curr_qcat_name == "f8" || curr_qcat_name == "f9" ||
+                            curr_qcat_name == "f10" || curr_qcat_name == "f11"){
                       if (resobj){
                         all_3_flows = (resobj.value_weight == 3 && all_3_flows);
                         if (resobj.value_weight == 1){
@@ -232,7 +221,47 @@ export class FinanceDataComponent implements OnInit {
                         if (!all_3_flows){
                           res_val = count_1_flows/8
                         }
-                        rowresults[rri] = {value:(res_val*100).toString()+"%"}
+                        rowresults[rri] = {value:(res_val*100).toFixed(2).toString()+"%"}
+                      }
+                   }else if(curr_qcat_name == "f13"){
+                      if (resobj){
+                        all_3_accountability = (resobj.value_weight == 3 && all_3_accountability);
+                        if (resobj.value_weight == 1){
+                          count_1_accountability++;
+                        }
+                      }else{
+                        var res_val = 0;
+                        if (!all_3_accountability){
+                          res_val = count_1_accountability/4
+                        }
+                        rowresults[rri] = {value:(res_val*100).toFixed(2).toString()+"%"}
+                      }
+                   }else if(curr_qcat_name == "f14" || curr_qcat_name == "f15" || curr_qcat_name == "f16" ||
+                            curr_qcat_name == "f17" || curr_qcat_name == "f18"){
+                      if (resobj){
+                        all_3_sources = (resobj.value_weight == 3 && all_3_sources);
+                        if (resobj.value_weight == 1){
+                          count_1_sources++;
+                        }
+                      }else{
+                        var res_val = 0;
+                        if (!all_3_sources){
+                          res_val = count_1_sources/5
+                        }
+                        rowresults[rri] = {value:(res_val*100).toFixed(2).toString()+"%"}
+                      }
+                   }else if(curr_qcat_name == "f19" || curr_qcat_name == "f20"){
+                      if (resobj){
+                        all_3_equity = (resobj.value_weight == 3 && all_3_equity);
+                        if (resobj.value_weight == 1){
+                          count_1_equity++;
+                        }
+                      }else{
+                        var res_val = 0;
+                        if (!all_3_equity){
+                          res_val = count_1_equity/12
+                        }
+                        rowresults[rri] = {value:(res_val*100).toFixed(2).toString()+"%"}
                       }
                    }
                  }
@@ -245,7 +274,6 @@ export class FinanceDataComponent implements OnInit {
                      data_valid = false;
                    }
                  }
-                 data_valid=true;//remove after aggregate column implementation
                  if(data_valid) {
                    console.log("data_valid::", data_valid)
                    this.rows.push(this.rowsobj[ri]);
