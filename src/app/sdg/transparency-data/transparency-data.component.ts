@@ -101,7 +101,7 @@ export class TransparencyDataComponent implements OnInit {
             qtindex++;
           }
           if(qctypeobj.positive_response_percent){
-            this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order, display_text: "+ve Response"});
+            this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order, display_text: "Proportion of +ve Response for "+this.qctypes[i].category_group});
             qtindexrevarr[qtindex] = "Response";
             qtindex++;
           }
@@ -151,7 +151,7 @@ export class TransparencyDataComponent implements OnInit {
                    var resobj = rowresults[rri];
                    if(resobj)
                    curr_qcat_name = resobj.question_category_group;
-                   if(curr_qcat_name == 'Formulation of Policies'){
+                   if(curr_qcat_name != ''){
                     count_non_empty++;
                     if(resobj && resobj.value=='Yes'){//if qtype is none of these
                       count_yes++;
@@ -179,50 +179,9 @@ export class TransparencyDataComponent implements OnInit {
                       count_non_empty=0;
                     }
                   }
-                  else if(curr_qcat_name == 'Regulatory Policy'){
-                    count_non_empty++;
-                    if(resobj && resobj.value=='Yes'){//if qtype is none of these
-                      count_yes++;
-                    }
-                    else if (resobj && resobj.value=='Unknown' ){
-                      count_3_5++;
-                    }
-                    else if (this.qtindexrevarr[rri] == 'Response'){
-                      //var avg_weight = weight_sum/qcat_count;
-                      var avg_value;
-                      if (count_non_empty-1==count_3_5){
-                        avg_value=0;
-                      }
-                      else {
-                      avg_value = count_yes/(count_non_empty-1);
-                      avg_value*=100;
-                      }
-                      rowresults[rri] = {value:avg_value.toFixed(2) + "%"};
-                      count_yes=0;
-                      count_3_5=0;
-                      count_non_empty=0;
-                    }
-                  }
-              
-                  //  if(resobj) {
-                  //    curr_qcat_name = resobj.question_category_type_name;
-                  //    if(curr_qcat_name == 't1' || curr_qcat_name == 't2'){
-                  //        if(resobj.question_type_name == "t1a" || 
-                  //           resobj.question_type_name == "t1b" ||
-                  //           resobj.question_type_name == "t2a"){
-                  //          if(resobj.value_weight == 1)
-                  //           count_1++;
-                  //        }
-                  //      }
-                  //  } else if (this.qtindexrevarr[rri] == 'Response'){
-                  //    var v, response_value;
-                  //    v = count_1/3;
-                  //    response_value = v;
-                  //    rowresults[rri] = {value:(response_value  * 100).toFixed(2) + "%"};
-                  //    }
-                   }
-                   this.rows.push(this.rowsobj[ri]);
-                 }
+                }
+                this.rows.push(this.rowsobj[ri]);
+              }
              },
              error => {
                this.alertService.error(error);
