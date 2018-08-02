@@ -63,7 +63,7 @@ export class PolicyReportComponent implements OnInit {
           var r = results[i];
           var co = r['category_order'];
           var sco = r['sub_category_order'];
-/*          if(r['question_type'] == '2 Default'){
+          if(r['question_type'] == '2 Default'){
             if(!chart1_results[co-1])
               chart1_results[co-1]=[];
             chart1_results[co-1][sco-1] = {'sub_category_name': r['sub_category_name'], 'value': r['value']};
@@ -100,7 +100,7 @@ export class PolicyReportComponent implements OnInit {
               chart6_line_values_3d[co-1][sco-1] = [];
             //putting result values in the 3d array sorted by category order, sub category order, question type order
             chart6_line_values_3d[co-1][sco-1][qto-1] = r['value_weight'];
-          }*/
+          }
 
           if(r['question_category_type'] == 'p9'){
             var qto = r['question_type_order'], sco = r['sub_category_order'] ;
@@ -114,7 +114,7 @@ export class PolicyReportComponent implements OnInit {
             }
         }
 
-/*        for(let cr in chart1_results){
+        for(let cr in chart1_results){
           for(let scr in chart1_results[cr]){
               chart1_bar_ylabels.push(chart1_results[cr][scr]['sub_category_name']);
               chart1_bar_values.push(chart1_results[cr][scr]['value']);
@@ -134,14 +134,12 @@ export class PolicyReportComponent implements OnInit {
               chart6_line_values_2d.push(chart6_line_values_3d[cv][scv]);
           }
         }
-*/
+
         for(let cv in chart7_line_values_3d){
           for(let scv in chart7_line_values_3d[cv]){
               chart7_line_values_2d.push(chart7_line_values_3d[cv][scv]);
           }
         }
-
-/*
 
         this.chart1 = new Chart('canvas1', {
           type: 'horizontalBar',
@@ -514,10 +512,6 @@ export class PolicyReportComponent implements OnInit {
                 fill: false
               }
             },
-//            plugins: {
-//              legend: true,
-//              title: false
-//            },
             responsive: true,
             title : {
               display: true,
@@ -554,66 +548,66 @@ export class PolicyReportComponent implements OnInit {
           },
           }
         });
-        */
+
 
         this.chart7 = new Chart('canvas7', {
           type: 'line',
           data:{
             labels: chart7_line_xlabels,
             datasets: [{
-            label: '6.1.1',
+                label: '6.1.1',
                 data: chart7_line_values_2d[0],
                 borderColor: blue_shades[0],
                 backgroundColor: blue_shades[0],
             },
             {
-            label: '6.2.1',
+                label: '6.2.1',
                 data: chart7_line_values_2d[1],
                 borderColor: blue_shades[1],
                 backgroundColor: blue_shades[1],
             },
             {
-            label: '6.3.1',
+                label: '6.3.1',
                 data: chart7_line_values_2d[2],
                 borderColor: blue_shades[2],
                 backgroundColor: blue_shades[2],
             },
             {
-            label: '6.3.2',
+                label: '6.3.2',
                 data: chart7_line_values_2d[3],
                 borderColor: blue_shades[3],
                 backgroundColor: blue_shades[3],
             },
             {
-            label: '6.4.1',
+                label: '6.4.1',
                 data: chart7_line_values_2d[4],
                 borderColor: blue_shades[4],
                 backgroundColor: blue_shades[4],
                 hidden: true,
             },
             {
-            label: '6.4.2',
+                label: '6.4.2',
                 data: chart7_line_values_2d[5],
                 borderColor: blue_shades[5],
                 backgroundColor: blue_shades[5],
                 hidden: true,
             },
             {
-            label: '6.5.1',
+                label: '6.5.1',
                 data: chart7_line_values_2d[6],
                 borderColor: blue_shades[6],
                 backgroundColor: blue_shades[6],
                 hidden: true,
             },
             {
-            label: '6.5.2',
+                label: '6.5.2',
                 data: chart7_line_values_2d[7],
                 borderColor: blue_shades[7],
                 backgroundColor: blue_shades[7],
                 hidden: true,
             },
             {
-            label: '6.6.1',
+                label: '6.6.1',
                 data: chart7_line_values_2d[8],
                 borderColor: blue_shades[8],
                 backgroundColor: blue_shades[8],
@@ -685,44 +679,3 @@ export class PolicyReportComponent implements OnInit {
         this.router.navigateByUrl('/sdg/policy')
     }
 }
-
-/*
-barchart1
-Proportion of lead Government Ministries/Institutions that are considering structural or other changes in order to better achieve SDG 6 indicators
-ylabels: subcategories 6.1.1 ... 6.6.1 (top to bottom)
-xlabels: 0%, 20% .... 100%
-result of default question in qcattype p2
-
-piechart2
-Perception: Is a lack of human capacity an important challenge to effective coordination between different bodies for SDG 6 overall?
-labels: n/a, not important, somewhat important, very important
-count of question 8f in qcattype p8 from all subcategories
-
-piechart3
-Perception: Has the lead Government Ministry/Institution developed mechanisms for cooperation with private institutions for SDG 6 overall?
-labels: no, other, unknown
-count of question 10a in qcattype p10 from all subcategories
-
-piechart4
-Perception: What level of international cooperation exists that aims to exchange information and learning for SDG 6 overall?
-labels: very high, significant, other, low
-count of question 11a in qcattype p11 from all subcategories
-
-barchart5
-Number of Partners, including NGOs, International Organisations and Donors Paticipating in National Coordination
-xlabels subcategories
-ylabels 1,0.9...0 (top to bottom)
-result of question 12a in qcattype p12 from all subcategories
-
-linechart6
-Most Frequent Obstacles to Effective Coordination between Different Bodies
-xlabels are qtypes 8a to 8o (left to right)
-ylabels are very important, somewhat important, not important, unknown (top to bottom)
-result of all questions 8a to 8o in qcattype p8 in all subcategories
-
-chart7-coordination between different bodies
-Main Governance Challenges in Water Policy-making
-xlabels are qtypes 9a to 9m
-ylabels are very important, somewhat important, not important, unknown (top to bottom)
-result of all questions 9a to 9m in qcattype p9 in all subcategories
-*/

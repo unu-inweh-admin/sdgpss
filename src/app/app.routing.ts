@@ -43,7 +43,9 @@ import { TransparencyComponent } from './sdg/transparency/transparency.component
 import { TransparencyQuestComponent } from './sdg/transparency-quest/transparency-quest.component';
 import { TransparencyDataComponent } from './sdg/transparency-data/transparency-data.component';
 import { TransparencyReportComponent } from './sdg/transparency-report/transparency-report.component';
-
+import { StatusReportComponent } from './sdg/status-report/status-report.component';
+import { StatusDataComponent } from './sdg/status-data/status-data.component';
+import { StatusQuestComponent } from './sdg/status-quest/status-quest.component';
 
 const appRoutes: Routes = [
     { path: 'admin', component: AdminComponent },
@@ -65,7 +67,7 @@ const appRoutes: Routes = [
         { path: 'reporting', component: ReportingComponent }
     ]},
     ]},
-    { path: 'sdg', component: SdgComponent, canActivate: [AuthGuard], 
+    { path: 'sdg', component: SdgComponent, canActivate: [AuthGuard],
     children: [
         { path: 'sdg-home', component: SdgHomeComponent },
         { path: 'capacity-quest', component: CapacityQuestComponent },
@@ -93,6 +95,9 @@ const appRoutes: Routes = [
         { path: 'transparency-quest', component: TransparencyQuestComponent },
         { path: 'transparency-data', component: TransparencyDataComponent },
         { path: 'transparency-report', component: TransparencyReportComponent },
+        { path: 'status-quest', component: StatusQuestComponent },
+        { path: 'status-data', component: StatusDataComponent },
+        { path: 'status-report', component: StatusReportComponent },
     ]
      },
     // otherwise redirect to home
