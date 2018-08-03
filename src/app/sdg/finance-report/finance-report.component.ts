@@ -36,15 +36,18 @@ export class FinanceReportComponent implements OnInit {
       console.log(data);
 
 
-      let formulation_policy : Number[]=[];
-      let regulatory_policy : Number[]=[];
+      let accountability : Number[]=[];
+      let funding_sources : Number[]=[];
+      let funding_equity : Number[]=[];
 
 
         //maintain state of value for each subcategory(9) of Formulation of Policy
-      let count_yes_fp = [0,0,0,0,0,0,0,0,0],count_non_empty_fp=[0,0,0,0,0,0,0,0,0], count_3_5_fp=[0,0,0,0,0,0,0,0,0];
+      let count_yes_ac = [0,0,0,0,0,0,0,0,0],count_non_empty_fp=[0,0,0,0,0,0,0,0,0], count_3_5_fp=[0,0,0,0,0,0,0,0,0];
         //maintain state of value for each subcategory(9) of Formulation of Policy
-      let count_yes_rp = [0,0,0,0,0,0,0,0,0],count_non_empty_rp=[0,0,0,0,0,0,0,0,0], count_3_5_rp=[0,0,0,0,0,0,0,0,0];
-
+      let count_yes_fs = [0,0,0,0,0,0,0,0,0],count_non_empty_fs=[0,0,0,0,0,0,0,0,0], count_3_5_fs=[0,0,0,0,0,0,0,0,0];
+      //maintain state of value for each subcategory(9) of Formulation of Policy
+      let count_yes_fe = [0,0,0,0,0,0,0,0,0],count_non_empty_fe=[0,0,0,0,0,0,0,0,0], count_3_5_fe=[0,0,0,0,0,0,0,0,0];
+        
       let count=0;
       for (var i=0; i<data.category.length; i++)
         for(var j=0; j<data.category[i].sub_category.length; j++)
@@ -107,12 +110,12 @@ export class FinanceReportComponent implements OnInit {
 	                financial_flows[this.subcat_index[res[i].sub_category]] = Number((res_val*100).toFixed(2));
                 }
             }
-            if(res[i].question_type_name == "f12" || res[i].question_type_name == "f13a" || res[i].question_type_name == "f13b" ||
-            res[i].question_type_name == "f13c" || res[i].question_type_name == "f14d"){
+            if( res[i].question_type_name == "f13a" || res[i].question_type_name == "f13b" ||
+            res[i].question_type_name == "f13c" || res[i].question_type_name == "f13d"){
               //Count the total column in a group
               count_non_empty_fp[this.subcat_index[res[i].sub_category]]++;
               if(res[i] && res[i].value=='Yes'){
-                count_yes_fp[this.subcat_index[res[i].sub_category]]++;
+                count_yes_ac[this.subcat_index[res[i].sub_category]]++;
               }
               else if (res[i] && (res[i].value=='Unknown' || res[i].value=='Not applicable') ){
                 count_3_5_fp[this.subcat_index[res[i].sub_category]]++;
@@ -121,12 +124,27 @@ export class FinanceReportComponent implements OnInit {
             else if(res[i].question_type_name == "f14" || res[i].question_type_name == "f15" || res[i].question_type_name == "f16" ||
             res[i].question_type_name == "f17" || res[i].question_type_name == "f18"){
               //Count the total column in a group
-              count_non_empty_rp[this.subcat_index[res[i].sub_category]]++;
+              count_non_empty_fs[this.subcat_index[res[i].sub_category]]++;
               if(res[i] && res[i].value=='Yes'){
-                count_yes_rp[this.subcat_index[res[i].sub_category]]++;
+                count_yes_fs[this.subcat_index[res[i].sub_category]]++;
               }
               else if (res[i] && (res[i].value=='Unknown' || res[i].value=='Not applicable') ){
-                count_3_5_rp[this.subcat_index[res[i].sub_category]]++;
+                count_3_5_fs[this.subcat_index[res[i].sub_category]]++;
+              }
+            }
+            else if(res[i].question_type_name == "f19" || res[i].question_type_name == "f20a" || res[i].question_type_name == "f20b" ||
+            res[i].question_type_name == "f20c" || res[i].question_type_name == "f20d" ||res[i].question_type_name == "f20e" || 
+            res[i].question_type_name == "f20f" || res[i].question_type_name == "f20g" ||
+            res[i].question_type_name == "f20h" || res[i].question_type_name == "f20i" ||
+            res[i].question_type_name == "f20j" || res[i].question_type_name == "f20k"){
+              //Count the total column in a group
+              count_non_empty_fe[this.subcat_index[res[i].sub_category]]++;
+              if(res[i] && res[i].value=='Yes'){
+                count_yes_fe[this.subcat_index[res[i].sub_category]]++;
+              }
+              //donot count the f20k column for unknown values
+              else if (res[i] && (res[i].value=='Unknown' && res[i].question_type_name != "f20k") ){
+                count_3_5_fe[this.subcat_index[res[i].sub_category]]++;
               }
             }
 
@@ -137,27 +155,42 @@ export class FinanceReportComponent implements OnInit {
 
           for (var i=0; i< this.subcat_index.length; i++){
             
-            let avg_value_fp, avg_value_rp;
+            let avg_value_fp, avg_value_rp, avg_value_fe;
             //calculate proportion of response of formulation policy
             if (count_non_empty_fp[i]==count_3_5_fp[i]){
               avg_value_fp=0;
             }
             else {
-            avg_value_fp = count_yes_fp[i]/(count_non_empty_fp[i]);
+            avg_value_fp = count_yes_ac[i]/(count_non_empty_fp[i]);
             avg_value_fp*=100;
             }
-            formulation_policy[i]=avg_value_fp.toFixed(2);
+            accountability[i]=avg_value_fp.toFixed(2);
 
             //calcualte proportion of response of regulatory policy
-            if (count_non_empty_rp[i]==count_3_5_rp[i]){
+            if (count_non_empty_fs[i]==count_3_5_fs[i]){
               avg_value_rp=0;
             }
             else {
-            avg_value_rp = count_yes_rp[i]/(count_non_empty_rp[i]);
+            avg_value_rp = count_yes_fs[i]/(count_non_empty_fs[i]);
             avg_value_rp*=100;
             }
-            regulatory_policy[i]=avg_value_rp.toFixed(2);
+            funding_sources[i]=avg_value_rp.toFixed(2);
+
+            //calcualte proportion of response of regulatory policy
+            //count_non_empty_fe[i]-1 means, we have not count the f20k column
+            if (count_non_empty_fe[i]-1==count_3_5_fe[i]){
+              avg_value_fe=0;
+            }
+            else {
+            avg_value_fe = count_yes_fe[i]/(count_non_empty_fe[i]);
+            avg_value_fe*=100;
+            }
+            funding_equity[i]=avg_value_fe.toFixed(2);
           }
+
+          console.log(count_yes_fe);
+          console.log(count_3_5_fe);
+          console.log(count_non_empty_fe);
 
 
           for (var i=0; i< qt_r13_labels_count.length; i++)
@@ -329,15 +362,20 @@ export class FinanceReportComponent implements OnInit {
               labels: this.subcategories_format,
               datasets: [{
                   label: 'Percentage',
-                  data: formulation_policy,
+                  data: accountability,
                   borderWidth: 1,
                   backgroundColor: 'orange'
               },{
                 label: 'Percentage',
-                data: regulatory_policy,
+                data: funding_sources,
                 borderWidth: 1,
                 backgroundColor: 'yellow'
-            }]
+              },{
+              label: 'Percentage',
+              data: funding_equity,
+              borderWidth: 1,
+              backgroundColor: 'blue'
+              }]
             },
             options: {
               layout: {
