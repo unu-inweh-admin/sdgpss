@@ -70,10 +70,13 @@ export class FinanceReportComponent implements OnInit {
           let qt_f3 : Number[]=[];
           //count each labels number of occurence in an index position
           let qt_r13_labels_count: number[]=[];
+          let qt_f12_labels_count: number[]=[];
           //save each labels in an index position
           let qt_r13_labels: string[]=[];
+          let qt_f12_labels: string[]=[];
           //count all labels number of occurence
           let r13_count=0;
+          let f12_count=0;
           let qt_r11_labels_perc : Number[]=[];
           let qt_r12_labels_perc : Number[]=[];
 
@@ -109,6 +112,19 @@ export class FinanceReportComponent implements OnInit {
 	                }
 	                financial_flows[this.subcat_index[res[i].sub_category]] = Number((res_val*100).toFixed(2));
                 }
+            } else if(res[i].question_type_name == "f12"){
+                var index=qt_f12_labels.indexOf(res[i].value);
+                if(index > -1)
+                  {
+                    qt_f12_labels_count[index]+=1;
+                    f12_count++;
+                  }
+                else
+                  {
+                    qt_f12_labels_count.push(1);
+                    qt_f12_labels.push(res[i].value);
+                    f12_count++;
+                  }
             }
             if( res[i].question_type_name == "f13a" || res[i].question_type_name == "f13b" ||
             res[i].question_type_name == "f13c" || res[i].question_type_name == "f13d"){
@@ -192,10 +208,9 @@ export class FinanceReportComponent implements OnInit {
           console.log(count_3_5_fe);
           console.log(count_non_empty_fe);
 
-
-          for (var i=0; i< qt_r13_labels_count.length; i++)
+          for (var i=0; i< qt_f12_labels_count.length; i++)
             //convert this count array into percentage array to show in pie chart
-            qt_r13_labels_count[i]= +((qt_r13_labels_count[i]/r13_count)*100).toFixed(2);
+            qt_f12_labels_count[i]= +((qt_f12_labels_count[i]/f12_count)*100).toFixed(2);
 
           console.log(qt_r11_labels_perc);
           console.log(qt_r12_labels_perc);
@@ -264,11 +279,11 @@ export class FinanceReportComponent implements OnInit {
           this.chart3 = new Chart('canvas3', {
             type: 'pie',
             data:{
-              labels: qt_r13_labels,
+              labels: qt_f12_labels,
 
               datasets: [{
 
-                  data: qt_r13_labels_count,
+                  data: qt_f12_labels_count,
                   backgroundColor: [
                       'rgba(255, 99, 132, 1)',
                       'rgba(54, 162, 235, 1)',
@@ -302,7 +317,7 @@ export class FinanceReportComponent implements OnInit {
               title : {
                 display: true,
                 fontSize: 25,
-                text: 'How critical an issue is the capacity to manage knowledge for the implementation of SDG 6?'
+                text: 'Are there are formalised mechanisms for including civil society in the financial planning process  as related to this indicator?'
               },
               legend: {
                 display: true,
