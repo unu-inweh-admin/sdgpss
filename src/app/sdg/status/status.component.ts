@@ -12,7 +12,18 @@ export class StatusComponent implements OnInit {
 
   ngOnInit() {
   }
-    homeBtnClick(){
-        this.router.navigateByUrl('/sdg/sdg-home')
-    }
+
+  quesBtnClick(){
+  console.log('quesBtnClick');
+    this.router.navigateByUrl('/sdg/status-quest')
+  }
+  dataBtnClick(){
+    this.router.navigateByUrl('/sdg/status-data')
+  }
+  reportBtnClick(){
+    this.router.navigateByUrl('/sdg/status-report')
+  }
+  homeBtnClick(){
+      this.router.navigateByUrl('/sdg/sdg-home')
+  }
 }

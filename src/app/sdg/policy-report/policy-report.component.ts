@@ -27,8 +27,6 @@ export class PolicyReportComponent implements OnInit {
 
     this.result.getAll(COMP)
       .subscribe(results => {
-      debugger;
-        console.log(results);
         var chart1_bar_ylabels = [];
         var chart1_bar_values = [];
         var chart1_results = [[]];
@@ -43,7 +41,23 @@ export class PolicyReportComponent implements OnInit {
         var chart5_results = [[]];
         var chart6_line_ylabels = ['Unknown', 'Not Important', 'Somewhat Important', 'Very Important'];
         var chart6_line_xlabels = [];
-        var chart6_line_values = [[],[],[],[],[],[],[],[],[],[],[]];
+        var chart6_line_values_3d = [];
+        var chart6_line_values_2d = [];
+        var chart7_line_ylabels = ['Unknown', 'Not Important', 'Somewhat Important', 'Very Important'];
+        var chart7_line_xlabels = [];
+        var chart7_line_values_3d = [];
+        var chart7_line_values_2d = [];
+                var blue_shades = [
+            'rgba(202,223,232, 1)',
+            'rgba(180,212,224, 1)',
+            'rgba(156,200,216, 1)',
+            'rgba(124,187,207, 1)',
+            'rgba(75,172,198, 1)',
+            'rgba(70,160,185, 1)',
+            'rgba(64,148,171, 1)',
+            'rgba(57,134,155, 1)',
+            'rgba(49,118,137, 1)'
+            ];
         //go through each result and fill data arrays for each of the charts
         for(var i = 0; i< results.length; i++){
           var r = results[i];
@@ -72,24 +86,33 @@ export class PolicyReportComponent implements OnInit {
             else if(r['value_weight'] == 6)
                 chart4_pie_values[3]++;
           }
-//          if(r['question_category_type'] == 'p8'){
-//          var qto = r['question_type_order'], sco = r['sub_category_order'] ;
-//          if(sco == 1)
-//            chart6_line_xlabels[qto-1] = r['question_type_display']
-//
-//          chart6_line_values[sco-1][qto-1] = r['value_weight']
-//          console.log(r['question_type_display']);
-//          }
+
+
+          if(r['question_category_type'] == 'p8'){
+            var qto = r['question_type_order'], sco = r['sub_category_order'] ;
+            if(sco == 1)
+              chart6_line_xlabels[qto-1] = r['question_type_display']
+            //six arrays initialized on the go at 1st level, one for each category
+            if(!chart6_line_values_3d[co-1])
+              chart6_line_values_3d[co-1] = [];
+            //one to two arrays initialized on the go at 2nd level, one for each sub category
+            if(!chart6_line_values_3d[co-1][sco-1])
+              chart6_line_values_3d[co-1][sco-1] = [];
+            //putting result values in the 3d array sorted by category order, sub category order, question type order
+            chart6_line_values_3d[co-1][sco-1][qto-1] = r['value_weight'];
+          }
+
+          if(r['question_category_type'] == 'p9'){
+            var qto = r['question_type_order'], sco = r['sub_category_order'] ;
+            if(sco == 1)
+              chart7_line_xlabels[qto-1] = r['question_type_display']
+            if(!chart7_line_values_3d[co-1])
+              chart7_line_values_3d[co-1] = [];
+            if(!chart7_line_values_3d[co-1][sco-1])
+              chart7_line_values_3d[co-1][sco-1] = [];
+            chart7_line_values_3d[co-1][sco-1][qto-1] = r['value_weight'];
+            }
         }
-
-        console.log(chart6_line_xlabels);
-        console.log(chart6_line_values);
-
-//        linechart6
-//Most Frequent Obstacles to Effective Coordination between Different Bodies
-//xlabels are qtypes 8a to 8o (left to right)
-//ylabels are very important, somewhat important, not important, unknown (top to bottom)
-//result of all questions 8a to 8o in qcattype p8 in all subcategories
 
         for(let cr in chart1_results){
           for(let scr in chart1_results[cr]){
@@ -97,10 +120,24 @@ export class PolicyReportComponent implements OnInit {
               chart1_bar_values.push(chart1_results[cr][scr]['value']);
           }
         }
+
         for(let cr in chart5_results){
           for(let scr in chart5_results[cr]){
               chart5_bar_ylabels.push(chart5_results[cr][scr]['sub_category_name']);
               chart5_bar_values.push(chart5_results[cr][scr]['value']);
+          }
+        }
+
+        //converting above 3d array to 2d, to get result value arrays per sub-category to be shown as graph lines
+        for(let cv in chart6_line_values_3d){
+          for(let scv in chart6_line_values_3d[cv]){
+              chart6_line_values_2d.push(chart6_line_values_3d[cv][scv]);
+          }
+        }
+
+        for(let cv in chart7_line_values_3d){
+          for(let scv in chart7_line_values_3d[cv]){
+              chart7_line_values_2d.push(chart7_line_values_3d[cv][scv]);
           }
         }
 
@@ -390,6 +427,249 @@ export class PolicyReportComponent implements OnInit {
             },
           }
         });
+
+        this.chart6 = new Chart('canvas6', {
+          type: 'line',
+          data:{
+            labels: chart6_line_xlabels,
+            datasets: [{
+            label: '6.1.1',
+                data: chart6_line_values_2d[0],
+                borderColor: blue_shades[0],
+                backgroundColor: blue_shades[0],
+            },
+            {
+            label: '6.2.1',
+                data: chart6_line_values_2d[1],
+                borderColor: blue_shades[1],
+                backgroundColor: blue_shades[1],
+            },
+            {
+            label: '6.3.1',
+                data: chart6_line_values_2d[2],
+                borderColor: blue_shades[2],
+                backgroundColor: blue_shades[2],
+            },
+            {
+            label: '6.3.2',
+                data: chart6_line_values_2d[3],
+                borderColor: blue_shades[3],
+                backgroundColor: blue_shades[3],
+            },
+            {
+            label: '6.4.1',
+                data: chart6_line_values_2d[4],
+                borderColor: blue_shades[4],
+                backgroundColor: blue_shades[4],
+                hidden: true,
+            },
+            {
+            label: '6.4.2',
+                data: chart6_line_values_2d[5],
+                borderColor: blue_shades[5],
+                backgroundColor: blue_shades[5],
+                hidden: true,
+            },
+            {
+            label: '6.5.1',
+                data: chart6_line_values_2d[6],
+                borderColor: blue_shades[6],
+                backgroundColor: blue_shades[6],
+                hidden: true,
+            },
+            {
+            label: '6.5.2',
+                data: chart6_line_values_2d[7],
+                borderColor: blue_shades[7],
+                backgroundColor: blue_shades[7],
+                hidden: true,
+            },
+            {
+            label: '6.6.1',
+                data: chart6_line_values_2d[8],
+                borderColor: blue_shades[8],
+                backgroundColor: blue_shades[8],
+                hidden: true,
+            }]
+          },
+          options: {
+          tooltips: true,
+            plugins: {
+              datalabels: {
+                display: false
+              }
+            },
+            layout: {
+                padding: {
+                    left: 50,
+                    right: 50,
+                    top: 50,
+                    bottom: 50
+                }
+            },
+            elements: {
+              line: {
+                fill: false
+              }
+            },
+            responsive: true,
+            title : {
+              display: true,
+              fontSize: 20,
+              text: 'Most Frequent Obstacles to Effective Coordination between Different Bodies'
+            },
+            legend: {
+              display: true,
+              position: 'right',
+              labels: {
+                fontColor: "#000080",
+              }
+            },
+            scales: {
+              xAxes: [{
+                display: true,
+                ticks: {
+                  autoSkip: false
+                },
+              }],
+              yAxes: [{
+                    ticks: {
+                      beginAtZero:false,
+                      callback: function(value, index, values) {
+                          return chart6_line_ylabels[value-1];
+                      },
+                      stepSize: 1
+                    },
+                    display: true,
+              }],
+            },
+          gridLines: {
+            display: false
+          },
+          }
+        });
+
+
+        this.chart7 = new Chart('canvas7', {
+          type: 'line',
+          data:{
+            labels: chart7_line_xlabels,
+            datasets: [{
+                label: '6.1.1',
+                data: chart7_line_values_2d[0],
+                borderColor: blue_shades[0],
+                backgroundColor: blue_shades[0],
+            },
+            {
+                label: '6.2.1',
+                data: chart7_line_values_2d[1],
+                borderColor: blue_shades[1],
+                backgroundColor: blue_shades[1],
+            },
+            {
+                label: '6.3.1',
+                data: chart7_line_values_2d[2],
+                borderColor: blue_shades[2],
+                backgroundColor: blue_shades[2],
+            },
+            {
+                label: '6.3.2',
+                data: chart7_line_values_2d[3],
+                borderColor: blue_shades[3],
+                backgroundColor: blue_shades[3],
+            },
+            {
+                label: '6.4.1',
+                data: chart7_line_values_2d[4],
+                borderColor: blue_shades[4],
+                backgroundColor: blue_shades[4],
+                hidden: true,
+            },
+            {
+                label: '6.4.2',
+                data: chart7_line_values_2d[5],
+                borderColor: blue_shades[5],
+                backgroundColor: blue_shades[5],
+                hidden: true,
+            },
+            {
+                label: '6.5.1',
+                data: chart7_line_values_2d[6],
+                borderColor: blue_shades[6],
+                backgroundColor: blue_shades[6],
+                hidden: true,
+            },
+            {
+                label: '6.5.2',
+                data: chart7_line_values_2d[7],
+                borderColor: blue_shades[7],
+                backgroundColor: blue_shades[7],
+                hidden: true,
+            },
+            {
+                label: '6.6.1',
+                data: chart7_line_values_2d[8],
+                borderColor: blue_shades[8],
+                backgroundColor: blue_shades[8],
+                hidden: true,
+            }]
+          },
+          options: {
+          tooltips: true,
+            plugins: {
+              datalabels: {
+                display: false
+              }
+            },
+            layout: {
+                padding: {
+                    left: 50,
+                    right: 50,
+                    top: 50,
+                    bottom: 50
+                }
+            },
+            elements: {
+              line: {
+                fill: false
+              }
+            },
+            responsive: true,
+            title : {
+              display: true,
+              fontSize: 20,
+              text: 'Main Governance Challenges in Water Policy-making'
+            },
+            legend: {
+              display: true,
+              position: 'right',
+              labels: {
+                fontColor: "#000080",
+              }
+            },
+            scales: {
+              xAxes: [{
+                display: true,
+                ticks: {
+                  autoSkip: false
+                },
+              }],
+              yAxes: [{
+                    ticks: {
+                      beginAtZero:false,
+                      callback: function(value, index, values) {
+                          return chart7_line_ylabels[value-1];
+                      },
+                      stepSize: 1
+                    },
+                    display: true,
+              }],
+            },
+          gridLines: {
+            display: false
+          },
+          }
+        });
       });
 
 
@@ -399,44 +679,3 @@ export class PolicyReportComponent implements OnInit {
         this.router.navigateByUrl('/sdg/policy')
     }
 }
-
-/*
-barchart1
-Proportion of lead Government Ministries/Institutions that are considering structural or other changes in order to better achieve SDG 6 indicators
-ylabels: subcategories 6.1.1 ... 6.6.1 (top to bottom)
-xlabels: 0%, 20% .... 100%
-result of default question in qcattype p2
-
-piechart2
-Perception: Is a lack of human capacity an important challenge to effective coordination between different bodies for SDG 6 overall?
-labels: n/a, not important, somewhat important, very important
-count of question 8f in qcattype p8 from all subcategories
-
-piechart3
-Perception: Has the lead Government Ministry/Institution developed mechanisms for cooperation with private institutions for SDG 6 overall?
-labels: no, other, unknown
-count of question 10a in qcattype p10 from all subcategories
-
-piechart4
-Perception: What level of international cooperation exists that aims to exchange information and learning for SDG 6 overall?
-labels: very high, significant, other, low
-count of question 11a in qcattype p11 from all subcategories
-
-barchart5
-Number of Partners, including NGOs, International Organisations and Donors Paticipating in National Coordination
-xlabels subcategories
-ylabels 1,0.9...0 (top to bottom)
-result of question 12a in qcattype p12 from all subcategories
-
-linechart6
-Most Frequent Obstacles to Effective Coordination between Different Bodies
-xlabels are qtypes 8a to 8o (left to right)
-ylabels are very important, somewhat important, not important, unknown (top to bottom)
-result of all questions 8a to 8o in qcattype p8 in all subcategories
-
-chart7-coordination between different bodies
-Main Governance Challenges in Water Policy-making
-xlabels are qtypes 9a to 9m
-ylabels are very important, somewhat important, not important, unknown (top to bottom)
-result of all questions 9a to 9m in qcattype p9 in all subcategories
-*/
