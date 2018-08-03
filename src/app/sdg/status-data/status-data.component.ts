@@ -1,4 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { Router , ActivatedRoute} from '@angular/router';
+import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
+import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
+import { Observable } from 'rxjs/Rx';
+import { environment } from '../../../environments/environment';
+
+var COMP = environment.component.status;
 
 @Component({
   selector: 'app-status-data',
@@ -6,10 +13,184 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./status-data.component.css']
 })
 export class StatusDataComponent implements OnInit {
+  sdgcomponent$ : Observable<SDGComponent>;
+  results$ : Observable<ResultData[]>;
+  // result : Result[];
+  // sel: Array<Result> = [];
+  qcgroups : Array<QuestionCategoryGroup>=[];
+  qctypes : Array<QuestionCategoryType>=[];
+  qtypes : Array<QuestionType>=[];
+  rows: Array<Object>=[];
+  rowsobj: Object;
+  qtindexobj: Object;
+  qtindexrevarr: Array<Object>;
 
-  constructor() { }
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private sdgComponentService: SDGComponentService,
+    private alertService: AlertService,
+    private resultService: ResultService) { }
 
   ngOnInit() {
+
+    this.results$ = this.resultService.getResultData(COMP);
+    this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
+    this.sdgcomponent$
+      .subscribe(
+        data => {
+          var qtindex = 0;
+          var qtindexobj = {};
+          var qtindexrevarr = [];
+          var qct = data['question_category_type'];
+          this.qctypes = Array.apply(null, Array(qct.length)).map(function () {});
+
+          //create an array of question category types using order as array index
+          for (var i=0; i < qct.length; i++){
+            var span = qct[i].question_type.length;
+            if(qct[i].average)
+              span += 1;
+            if(qct[i].positive_response_percent)
+              span += 1;
+            this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"question_type":qct[i].question_type,
+              "category_group":qct[i].category_group, "order":qct[i].order,
+              "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
+          }
+
+          //create an array of question category type groups
+          var qcgroup=this.qctypes[0].category_group;
+          var groupspan=0;
+          for (var i=0; i < this.qctypes.length; i++){
+            if(this.qctypes[i].category_group == qcgroup){
+              groupspan += this.qctypes[i].span;
+            }
+            else{
+              this.qcgroups.push({"name":qcgroup,"span":groupspan});
+              qcgroup = this.qctypes[i].category_group;
+              groupspan = this.qctypes[i].span;
+            }
+          }
+          this.qcgroups.push({"name":qcgroup,"span":groupspan});
+
+          //create an array of question types using order as array index going through all qctypes and all qtypes within each qctype
+          for (var i=0; i < this.qctypes.length; i++){
+
+            var qctypeobj = this.qctypes[i];
+            var qtarr = this.qctypes[i].question_type;
+
+            //create an array of qtypes in one qctype
+            var arr = Array.apply(null, Array(qtarr.length)).map(function () {});
+            for (var j=0; j < qtarr.length; j++)
+              arr[qtarr[j].order-1] = {id:qtarr[j].id,"name":qtarr[j].name,order:qtarr[j].order};
+
+            //add above qtypes into the lookup table for qtypeid => qtypeindex (column order)
+            //and reverse lookup columnorder => qtype
+            for (var k=0; k < arr.length; k++){
+              this.qtypes.push(arr[k]);
+              qtindexobj[arr[k].id] = qtindex;
+              qtindexrevarr[qtindex] = arr[k].name;
+              qtindex++;
+            }
+
+//            move qtindex forward to add columns for avearage and response if needed
+             if(qctypeobj.average){
+               this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order});
+               qtindexrevarr[qtindex] = "Average";
+               qtindex++;
+             }
+             if(qctypeobj.positive_response_percent){
+               this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order});
+               qtindexrevarr[qtindex] = "Response";
+               qtindex++;
+             }
+
+          }
+          this.qtindexobj = qtindexobj;
+          this.qtindexrevarr = qtindexrevarr;
+
+          var ctar = data['category'];
+          var rows = {};
+          var row = {};
+          for (var c = 0; c < ctar.length; c++){
+            var ct = ctar[c];
+            row["catname"] = ct.name;
+            var scl = ct.sub_category.length;
+            row["rowspan"] = scl;
+            var catrow1 = true;
+            for (var sc = 0; sc < scl; sc++){
+              var newrow = {catname:row["catname"], rowspan:row["rowspan"]};
+              var sct = ct.sub_category[sc];
+              newrow["subcatname"] = sct.name;
+              newrow["catrow"] = catrow1;
+              if(!catrow1)
+                newrow["rowspan"] = 0;
+              catrow1 = false;
+              var resultsarr = Array.apply(null, Array(qtindex)).map(function () {});
+              newrow["resultsarr"] = resultsarr;
+              rows[sct.id] = newrow;
+            }
+          }
+          this.rowsobj = rows;
+          this.results$
+            .subscribe(
+              data => {
+                for(var i=0;i<data.length;i++){
+                  var res = data[i];
+                  if(res.question_category_type_name=='2. What proportion of lead Government Ministries/institutions are considering structural or other changes in order to better achieve this indicator?')
+                    res.value = res.value.toString() + '%';
+                  if(res.question_category_type_name=='9. At central Government level, what are the main governance challenges in water policy-making?')
+                    if(res.value == 'Unknown')
+                      res.value = 'N/A';
+                  if(res.display_value)
+                    res.value=res.display_value;
+
+                  var colidx = this.qtindexobj[res.question_type];
+                  this.rowsobj[res.sub_category].resultsarr[colidx] = res;
+                }
+
+                //go through each row to calculate aggregate columns
+                var data_valid;
+                for(var ri in this.rowsobj){
+                  data_valid = true;
+                  var rowresults = this.rowsobj[ri].resultsarr;
+                  var all_3 = true, count_1 = 0, count_non_empty = 0;
+                  var response5_value=0, response5 = false, response14 = 0;
+                  var curr_qcat_name = '', curr_qtype_name = '';
+                  //go through each result in the row, compute aggregate (average, proportion etc)
+                  //at the end of results in a question category and save them
+                  for(var rri = 0; rri < rowresults.length; rri++){
+
+                    var resobj = rowresults[rri];
+                    if(resobj){
+                      curr_qcat_name = resobj.question_category_type_name;
+                      curr_qtype_name = resobj.question_type_name;
+                    }
+
+                    if(curr_qcat_name == 'p14'){
+
+                    }
+                  }
+
+                  for(var rri = 0; rri < rowresults.length; rri++){
+                    if(!rowresults[rri])
+                      data_valid = false;
+                  }
+                  if(data_valid)
+                    this.rows.push(this.rowsobj[ri]);
+                }
+
+                console.log(this.rows);
+              },
+              error => {
+                this.alertService.error(error);
+              });
+        },
+        error => {
+          this.alertService.error(error);
+        });
+  }
+  policyBtnClick(){
+    this.router.navigateByUrl('/sdg/status')
   }
 
 }
