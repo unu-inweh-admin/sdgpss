@@ -51,6 +51,7 @@ export class FinanceReportComponent implements OnInit {
           console.log(res);
           let qt_f3 : Number[]=[];
           let qt_f11 : Number[]=[];
+          let qt_f1 : Number[]=[];
           //count each labels number of occurence in an index position
           let qt_r13_labels_count: number[]=[];
           //save each labels in an index position
@@ -64,7 +65,10 @@ export class FinanceReportComponent implements OnInit {
           
           //go through each results elements
           for (i=0; i<res.length; i++){
-          	if(res[i].question_type_name == 'f2'){
+            if(res[i].question_type_name == 'f1'){
+          		qt_f1[this.subcat_index[res[i].sub_category]]= Number(res[i].value)
+          	}
+          	else if(res[i].question_type_name == 'f2'){
           		available_funds = Number(res[i].value);
           	}else if(res[i].question_type_name == 'f3'){
           		qt_f3[this.subcat_index[res[i].sub_category]] = Number(((available_funds/Number(res[i].value)) * 100).toFixed(2));
@@ -88,25 +92,25 @@ export class FinanceReportComponent implements OnInit {
 	                qt_f11[this.subcat_index[res[i].sub_category]] = Number((res_val*100).toFixed(2));
                 }
             }
-            if (res[i].question_type_name=='r11')
-              qt_r11_labels_perc[this.subcat_index[res[i].sub_category]] = parseFloat(res[i].value);
-            else if (res[i].question_type_name=='r12')
-              qt_r12_labels_perc[this.subcat_index[res[i].sub_category]] = parseFloat(res[i].value);
-            else if (res[i].question_type_name=='r13')
-              {
-                var index=qt_r13_labels.indexOf(res[i].value);
-                if(index > -1)
-                  {
-                    qt_r13_labels_count[index]+=1;
-                    r13_count++;
-                  }
-                else
-                  {
-                    qt_r13_labels_count.push(1);
-                    qt_r13_labels.push(res[i].value);
-                    r13_count++;
-                  }
-              }
+            // if (res[i].question_type_name=='r11')
+            //   qt_r11_labels_perc[this.subcat_index[res[i].sub_category]] = parseFloat(res[i].value);
+            // else if (res[i].question_type_name=='r12')
+            //   qt_r12_labels_perc[this.subcat_index[res[i].sub_category]] = parseFloat(res[i].value);
+            // else if (res[i].question_type_name=='r13')
+            //   {
+            //     var index=qt_r13_labels.indexOf(res[i].value);
+            //     if(index > -1)
+            //       {
+            //         qt_r13_labels_count[index]+=1;
+            //         r13_count++;
+            //       }
+            //     else
+            //       {
+            //         qt_r13_labels_count.push(1);
+            //         qt_r13_labels.push(res[i].value);
+            //         r13_count++;
+            //       }
+            //   }
 
           }
 
@@ -235,7 +239,7 @@ export class FinanceReportComponent implements OnInit {
               labels: this.subcategories,
               datasets: [{
                   label: 'Percentage',
-                  data: qt_r11_labels_perc,
+                  data: qt_f1,
                   borderWidth: 1,
                   backgroundColor: 'orange'
               }]
