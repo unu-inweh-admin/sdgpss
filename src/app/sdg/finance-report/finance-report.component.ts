@@ -34,6 +34,17 @@ export class FinanceReportComponent implements OnInit {
     this.sdgComponentService.getAll(COMP)
     .subscribe(data => {
       console.log(data);
+
+
+      let formulation_policy : Number[]=[];
+      let regulatory_policy : Number[]=[];
+
+
+        //maintain state of value for each subcategory(9) of Formulation of Policy
+      let count_yes_fp = [0,0,0,0,0,0,0,0,0],count_non_empty_fp=[0,0,0,0,0,0,0,0,0], count_3_5_fp=[0,0,0,0,0,0,0,0,0];
+        //maintain state of value for each subcategory(9) of Formulation of Policy
+      let count_yes_rp = [0,0,0,0,0,0,0,0,0],count_non_empty_rp=[0,0,0,0,0,0,0,0,0], count_3_5_rp=[0,0,0,0,0,0,0,0,0];
+
       let count=0;
       for (var i=0; i<data.category.length; i++)
         for(var j=0; j<data.category[i].sub_category.length; j++)
@@ -49,9 +60,11 @@ export class FinanceReportComponent implements OnInit {
       this.resultService.getResultData(COMP)
         .subscribe(res => {
           console.log(res);
-          let qt_f3 : Number[]=[];
-          let qt_f11 : Number[]=[];
+          let funds_needed : Number[]=[];
+          let financial_flows : Number[]=[];
           let qt_f1 : Number[]=[];
+          let qt_f2 : Number[]=[];
+          let qt_f3 : Number[]=[];
           //count each labels number of occurence in an index position
           let qt_r13_labels_count: number[]=[];
           //save each labels in an index position
@@ -66,16 +79,18 @@ export class FinanceReportComponent implements OnInit {
           //go through each results elements
           for (i=0; i<res.length; i++){
             if(res[i].question_type_name == 'f1'){
-          		qt_f1[this.subcat_index[res[i].sub_category]]= Number(res[i].value)
+          		qt_f1[this.subcat_index[res[i].sub_category]]= Number(res[i].value);
           	}
           	else if(res[i].question_type_name == 'f2'){
+          		qt_f2[this.subcat_index[res[i].sub_category]]= Number(res[i].value);              
           		available_funds = Number(res[i].value);
           	}else if(res[i].question_type_name == 'f3'){
-          		qt_f3[this.subcat_index[res[i].sub_category]] = Number(((available_funds/Number(res[i].value)) * 100).toFixed(2));
+          		qt_f3[this.subcat_index[res[i].sub_category]]= Number(res[i].value);                            
+          		funds_needed[this.subcat_index[res[i].sub_category]] = Number(((available_funds/Number(res[i].value)) * 100).toFixed(2));
           	}
           	else if(res[i].question_type_name == "f4" || res[i].question_type_name == "f5" || res[i].question_type_name == "f6" ||
                 res[i].question_type_name == "f7" || res[i].question_type_name == "f8" || res[i].question_type_name == "f9" ||
-				res[i].question_type_name == "f10" || res[i].question_type_name == "f11"){
+				        res[i].question_type_name == "f10" || res[i].question_type_name == "f11"){
           		if (res[i].question_type_name == "f4"){
           			count_1_flows = 0;
           			all_3_flows = true;
@@ -89,30 +104,61 @@ export class FinanceReportComponent implements OnInit {
 	                if (!all_3_flows){
 	                	res_val = count_1_flows/8
 	                }
-	                qt_f11[this.subcat_index[res[i].sub_category]] = Number((res_val*100).toFixed(2));
+	                financial_flows[this.subcat_index[res[i].sub_category]] = Number((res_val*100).toFixed(2));
                 }
             }
-            // if (res[i].question_type_name=='r11')
-            //   qt_r11_labels_perc[this.subcat_index[res[i].sub_category]] = parseFloat(res[i].value);
-            // else if (res[i].question_type_name=='r12')
-            //   qt_r12_labels_perc[this.subcat_index[res[i].sub_category]] = parseFloat(res[i].value);
-            // else if (res[i].question_type_name=='r13')
-            //   {
-            //     var index=qt_r13_labels.indexOf(res[i].value);
-            //     if(index > -1)
-            //       {
-            //         qt_r13_labels_count[index]+=1;
-            //         r13_count++;
-            //       }
-            //     else
-            //       {
-            //         qt_r13_labels_count.push(1);
-            //         qt_r13_labels.push(res[i].value);
-            //         r13_count++;
-            //       }
-            //   }
+            if(res[i].question_type_name == "f12" || res[i].question_type_name == "f13a" || res[i].question_type_name == "f13b" ||
+            res[i].question_type_name == "f13c" || res[i].question_type_name == "f14d"){
+              //Count the total column in a group
+              count_non_empty_fp[this.subcat_index[res[i].sub_category]]++;
+              if(res[i] && res[i].value=='Yes'){
+                count_yes_fp[this.subcat_index[res[i].sub_category]]++;
+              }
+              else if (res[i] && (res[i].value=='Unknown' || res[i].value=='Not applicable') ){
+                count_3_5_fp[this.subcat_index[res[i].sub_category]]++;
+              }
+            }
+            else if(res[i].question_type_name == "f14" || res[i].question_type_name == "f15" || res[i].question_type_name == "f16" ||
+            res[i].question_type_name == "f17" || res[i].question_type_name == "f18"){
+              //Count the total column in a group
+              count_non_empty_rp[this.subcat_index[res[i].sub_category]]++;
+              if(res[i] && res[i].value=='Yes'){
+                count_yes_rp[this.subcat_index[res[i].sub_category]]++;
+              }
+              else if (res[i] && (res[i].value=='Unknown' || res[i].value=='Not applicable') ){
+                count_3_5_rp[this.subcat_index[res[i].sub_category]]++;
+              }
+            }
+
 
           }
+
+
+
+          for (var i=0; i< this.subcat_index.length; i++){
+            
+            let avg_value_fp, avg_value_rp;
+            //calculate proportion of response of formulation policy
+            if (count_non_empty_fp[i]==count_3_5_fp[i]){
+              avg_value_fp=0;
+            }
+            else {
+            avg_value_fp = count_yes_fp[i]/(count_non_empty_fp[i]);
+            avg_value_fp*=100;
+            }
+            formulation_policy[i]=avg_value_fp.toFixed(2);
+
+            //calcualte proportion of response of regulatory policy
+            if (count_non_empty_rp[i]==count_3_5_rp[i]){
+              avg_value_rp=0;
+            }
+            else {
+            avg_value_rp = count_yes_rp[i]/(count_non_empty_rp[i]);
+            avg_value_rp*=100;
+            }
+            regulatory_policy[i]=avg_value_rp.toFixed(2);
+          }
+
 
           for (var i=0; i< qt_r13_labels_count.length; i++)
             //convert this count array into percentage array to show in pie chart
@@ -129,12 +175,12 @@ export class FinanceReportComponent implements OnInit {
               labels: this.subcategories_format,
               datasets: [{
                   label: 'Percentage',
-                  data: qt_f3,
+                  data: funds_needed,
                   borderWidth: 1,
                   backgroundColor: 'orange'
               },{
                 label: 'Percentage',
-                data: qt_f11,
+                data: financial_flows,
                 borderWidth: 1,
                 backgroundColor: 'yellow'
             }]
@@ -257,7 +303,7 @@ export class FinanceReportComponent implements OnInit {
               title : {
                 display: true,
                 fontSize: 25,
-                text: 'What proportion of state and private critical infrastructure are located in high hazard/disaster risk areas for each SDG 6 indicator?'
+                text: 'Total Expense Estimate to Reach SDG 6 Indicators in 2030 (\'000,000 USD)'
               },
               legend: {
                 display: false
@@ -277,16 +323,21 @@ export class FinanceReportComponent implements OnInit {
           });
 
 
-          this.chart1 = new Chart('canvas2', {
-            type: 'horizontalBar',
+          this.chart2 = new Chart('canvas2', {
+            type: 'bar',
             data:{
-              labels: this.subcategories,
+              labels: this.subcategories_format,
               datasets: [{
                   label: 'Percentage',
-                  data: qt_r12_labels_perc,
+                  data: formulation_policy,
                   borderWidth: 1,
                   backgroundColor: 'orange'
-              }]
+              },{
+                label: 'Percentage',
+                data: regulatory_policy,
+                borderWidth: 1,
+                backgroundColor: 'yellow'
+            }]
             },
             options: {
               layout: {
@@ -301,7 +352,57 @@ export class FinanceReportComponent implements OnInit {
               title : {
                 display: true,
                 fontSize: 25,
-                text: 'Proportion of State and Private Critical Infrastructure that Have Hazard, Risk and Vulnerability Analysis Completed'
+                text: 'Annual Funding Needed vs Funding Available for SDG 6 Indicators in 2017'
+              },
+              legend: {
+                display: true
+              },
+              scales: {
+                xAxes: [{
+                  display: true
+                }],
+                yAxes: [{
+                  display: true,
+                  ticks: {
+                      beginAtZero:true
+                  }
+                }],
+              }
+            }
+          });
+
+        
+
+          this.chart4 = new Chart('canvas4', {
+            type: 'bar',
+            data:{
+              labels: this.subcategories_format,
+              datasets: [{
+                  label: 'Percentage',
+                  data: qt_f2,
+                  borderWidth: 1,
+                  backgroundColor: 'orange'
+              },{
+                label: 'Percentage',
+                data: qt_f3,
+                borderWidth: 1,
+                backgroundColor: 'yellow'
+            }]
+            },
+            options: {
+              layout: {
+                  padding: {
+                      left: 50,
+                      right: 50,
+                      top: 50,
+                      bottom: 50
+                  }
+              },
+              responsive: true,
+              title : {
+                display: true,
+                fontSize: 25,
+                text: 'Annual Funding Needed vs Funding Available for SDG 6 Indicators in 2017'
               },
               legend: {
                 display: false
