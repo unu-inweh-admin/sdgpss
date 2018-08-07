@@ -89,7 +89,7 @@
                 {{quecat.id}}		{{quecat.name}}
               </div> -->
               <div class="questions-section">
-                {{quecat.id}}{{quecat.name}}
+                {{quecat.name}}
   					  </div>
   					</div>
 
@@ -139,7 +139,7 @@
                       <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                      <mat-radio-button [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                      <mat-radio-button *ngIf="quecat.option4" [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                 </mat-radio-group>
                 </div>
                 <div *ngIf="ques.question_type_name=='Other'">
@@ -160,7 +160,7 @@
           <div class="row">
             <div class="col-md-6 pr">
               <div class="questions-section">
-                {{quecat.id}}{{quecat.name}}
+                {{quecat.name}}
               </div>
             </div>
 
@@ -210,7 +210,7 @@
                       <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                      <mat-radio-button [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                      <mat-radio-button *ngIf="quecat.option4" [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                 </mat-radio-group>
                 </div>
                 <div *ngIf="ques.question_type_name=='Other'">

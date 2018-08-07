@@ -8,10 +8,11 @@ import { Router } from '@angular/router';
   styleUrls: ['./capacity-resource.component.css']
 })
 export class CapacityResourceComponent implements OnInit {
-
+  userRole: boolean;
   constructor(private router: Router) { }
 
   ngOnInit() {
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
   }
     quesBtnClick(){
         this.router.navigateByUrl('/sdg/capacity-quest')
