@@ -376,17 +376,17 @@ export class FinanceReportComponent implements OnInit {
             data:{
               labels: this.subcategories_format,
               datasets: [{
-                  label: 'Percentage',
+                  label: ['Proportion of Positive',' Response of Accountability'],
                   data: accountability,
                   borderWidth: 1,
                   backgroundColor: 'orange'
               },{
-                label: 'Percentage',
+                label: ['Proportion of Positive',' Response of Funding sources'],
                 data: funding_sources,
                 borderWidth: 1,
                 backgroundColor: 'yellow'
               },{
-              label: 'Percentage',
+              label: ['Proportion of Positive',' Response of Funding equity'],
               data: funding_equity,
               borderWidth: 1,
               backgroundColor: 'blue'
@@ -405,7 +405,7 @@ export class FinanceReportComponent implements OnInit {
               title : {
                 display: true,
                 fontSize: 25,
-                text: 'Annual Funding Needed vs Funding Available for SDG 6 Indicators in 2017'
+                text: 'Progress on Accountability, Attracting Funding Sources and Funding for Equity'
               },
               legend: {
                 display: true
@@ -431,12 +431,12 @@ export class FinanceReportComponent implements OnInit {
             data:{
               labels: this.subcategories_format,
               datasets: [{
-                  label: 'Percentage',
+                  label: ['Total Available Funds 2016','(000,000 USD)'],
                   data: qt_f2,
                   borderWidth: 1,
                   backgroundColor: 'orange'
               },{
-                label: 'Percentage',
+                label: ['Funding needed 2016','(000,000 USD)'],
                 data: qt_f3,
                 borderWidth: 1,
                 backgroundColor: 'yellow'
@@ -458,7 +458,7 @@ export class FinanceReportComponent implements OnInit {
                 text: 'Annual Funding Needed vs Funding Available for SDG 6 Indicators in 2017'
               },
               legend: {
-                display: false
+                display: true
               },
               scales: {
                 xAxes: [{
