@@ -62,6 +62,7 @@ import { TransparencyReportComponent } from './sdg/transparency-report/transpare
 import { StatusReportComponent } from './sdg/status-report/status-report.component';
 import { StatusDataComponent } from './sdg/status-data/status-data.component';
 import { StatusQuestComponent } from './sdg/status-quest/status-quest.component';
+import { ViewSummaryComponent } from './view-summary/view-summary.component';
 
 @NgModule({
     imports: [
@@ -122,7 +123,8 @@ import { StatusQuestComponent } from './sdg/status-quest/status-quest.component'
         TransparencyReportComponent,
         StatusReportComponent,
         StatusDataComponent,
-        StatusQuestComponent
+        StatusQuestComponent,
+        ViewSummaryComponent
     ],
     providers: [
         AuthGuard,

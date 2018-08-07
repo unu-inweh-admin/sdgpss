@@ -38,5 +38,8 @@ export class SdgHomeComponent implements OnInit {
     }
     resilienceBtnClick(){
         this.router.navigateByUrl('/sdg/resilience')
-    }            
+    }
+    viewSummaryBtnClick(){
+        this.router.navigateByUrl('/view-summary')
+    }
 }

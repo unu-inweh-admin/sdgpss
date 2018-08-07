@@ -48,6 +48,7 @@ import { TransparencyReportComponent } from './sdg/transparency-report/transpare
 import { StatusReportComponent } from './sdg/status-report/status-report.component';
 import { StatusDataComponent } from './sdg/status-data/status-data.component';
 import { StatusQuestComponent } from './sdg/status-quest/status-quest.component';
+import { ViewSummaryComponent } from './view-summary/view-summary.component';
 
 const appRoutes: Routes = [
     { path: 'admin', component: AdminComponent },
@@ -58,16 +59,16 @@ const appRoutes: Routes = [
     { path: 'password/reset/confirm/:uid/:token', component: ConfirmPasswordComponent },
     { path: 'introduction', component: IntroductionComponent, canActivate: [AuthGuard],
     children: [
-    { path: 'intro-home', component: IntroHomeComponent , canActivate: [AuthGuard] },
-    { path: 'overview', component: OverviewComponent, canActivate: [AuthGuard] },
-    { path: 'summary', component: SummaryComponent, canActivate: [AuthGuard] },
-    { path: 'four-element', component: FourElementComponent,
-    children: [
-        { path: 'resource', component: ResourceElementComponent },
-        { path: 'questionnaire', component: QuestionnaireElementComponent },
-        { path: 'data', component: DataElementComponent },
-        { path: 'reporting', component: ReportingComponent }
-    ]},
+        { path: 'intro-home', component: IntroHomeComponent , canActivate: [AuthGuard] },
+        { path: 'overview', component: OverviewComponent, canActivate: [AuthGuard] },
+        { path: 'summary', component: SummaryComponent, canActivate: [AuthGuard] },
+        { path: 'four-element', component: FourElementComponent,
+        children: [
+            { path: 'resource', component: ResourceElementComponent },
+            { path: 'questionnaire', component: QuestionnaireElementComponent },
+            { path: 'data', component: DataElementComponent },
+            { path: 'reporting', component: ReportingComponent }
+        ]},
     ]},
     { path: 'sdg', component: SdgComponent, canActivate: [AuthGuard],
     children: [
@@ -187,8 +188,10 @@ const appRoutes: Routes = [
         data: { 
             authenticatedRole: [1,2,3]
         } },
+        
     ]
-     },
+    },
+    { path: 'view-summary', component: ViewSummaryComponent },
     // otherwise redirect to home
     { path: '**', redirectTo: '' }
 ];
