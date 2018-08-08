@@ -22,27 +22,27 @@ export class ViewSummaryComponent implements OnInit {
 	  },
 	  {
 	  	name:"National Capacity",
-	  	span:1
+	  	span:3
 	  },
 	  {
 	  	name:"Finance",
-	  	span:1
+	  	span:4
 	  },
 	  {
 	  	name:"Policy & Institutional",
-	  	span:1
+	  	span:3
 	  },
 	  {
 	  	name:"Gender Mainstreaming",
-	  	span:1
+	  	span:3
 	  },
 	  {
 	  	name:"DRR/Resilience",
-	  	span:1
+	  	span:3
 	  },
 	  {
 	  	name:"Transparency",
-	  	span:1
+	  	span:3
 	  },
   ];
 

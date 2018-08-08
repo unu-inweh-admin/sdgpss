@@ -28,7 +28,25 @@
         <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
         <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
       <![endif]-->
+      <style type="text/css">
+        .content-section table thead {background: transparent;}
+        .content-section table thead th{color: #1f497d; font-size: 14px; font-weight: 600; }
+        .content-section table thead th {border: none; border-bottom: 2px solid #1f497d;}
+        .content-section table thead tr th.border-none{border: none; color: #1f497d}
+        .content-section table tbody tr td.border-none{border: none; color: #1f497d}
+        .content-section table tbody tr td:not(.border-none):first-child{
+           background: #d9eefd;
+        }
 
+        .content-section table tbody tr td.blue{
+           background: #d9eefd;
+        }
+
+        .content-section table tbody tr td.green{
+           background: #46c389;
+           color: white;
+        }
+      </style>
     </head>
 
     <body>
@@ -62,28 +80,120 @@
       <a class="btn-sg btn btn-primary" style="margin: 15px 0; min-width: 150px"> Generate PDF
       </a>
     </div>
-    <div  *ngIf="sdgcomponent$ | async as sdgcomponent">
-      <section class="content-section">
-        <table class="table table-striped capacity-table table-bordered" border="0" >
+    <div  *ngIf="sdgcomponent$ | async as sdgcomponent" style="width: 100% ;overflow-y: auto;">
+      <section class="content-section" style="padding-top: 0px">
+        <table class="table table-bordered" style=" border-collapse: separate; border: none; ">
           <thead>
-          <tr>
-            <th class="rowspan" rowspan="3">Water-related SDG Targets </th>
-            <th class="rowspan" rowspan="3">National Aspiration</th>
-            <th [attr.colspan]="heading.span" class="text-center first-row" *ngFor="let heading of columnHeading;">{{heading.name}}</th>
-          </tr>
-          <tr>
-            <th [attr.colspan]="qct.span" class="text-center" *ngFor="let qct of qctypes;">{{qct.name}}</th>
-          </tr>
-          <tr>
-            <th *ngFor="let qt of qtypes; let i = index">{{qt.display_text}}</th>
-          </tr>
-          </thead>
+            <tr class="row-name ">
+              <th colspan="2">Water-related SDG Targets</th>
+              <th>National Aspiration</th>
+              <ng-container *ngFor="let heading of columnHeading; let i = index">
+                <th class="border-none"></th>
+                <th [attr.colspan]="heading.span">{{heading.name}}</th>
+              </ng-container>
+            </tr>
+          </thead>   
           <tbody>
-          <tr *ngFor="let r of rows; let i = index">
-            <th *ngIf="r.rowspan" [attr.rowspan]="r.rowspan">{{r.catname}}</th>
-            <th>{{r.subcatname}}</th>
-            <td *ngFor = "let rs of r.resultsarr;">{{rs.value}}</td>
-          </tr>
+            <tr>
+              <td class="border-none"></td>
+              <td class="border-none"></td>
+
+              <td class="border-none"></td>
+              <td class="border-none"></td>
+              <td class="border-none">% Goal</td>
+              <td class="border-none"></td>
+              <td class="border-none">Overall current capacity</td>
+              <td class="border-none">Strength-ening mechanisms</td>
+              <td class="border-none">Overall Progress</td>
+              <td class="border-none"></td>
+              <td class="border-none">Adequacy
+              of financial flows</td>
+              <td class="border-none">Accounta-bility</td>
+              <td class="border-none">Funding Sources</td>
+              <td class="border-none">Financing for equity</td>
+              <td class="border-none"></td>
+              <td class="border-none">Policy for equity</td>
+              <td class="border-none">Coordination &amp; cooperation</td>
+              <td class="border-none">Awareness</td>
+              <td class="border-none"></td>
+              <td class="border-none">National policy</td>
+              <td class="border-none">Governance</td>
+              <td class="border-none">Organisation main-streaming</td>
+              <td class="border-none"></td>
+              <td class="border-none">Strategies</td>
+              <td class="border-none">Information and Assessments</td>
+              <td class="border-none">Infra-structure</td>
+              <td class="border-none"></td>
+              <td class="border-none">Policy and Integrity</td>
+              <td class="border-none">Public Sector Integrity</td>
+              <td class="border-none">Whistle-blower Protection</td>
+            </tr>
+            <tr>
+              <td>6.1</td>
+              <td style="min-width: 300px;">By 2030, achieve universal and equitable access to safe and affordable drinking water for all</td>
+
+              <td style="min-width: 106px;"> No aspiration</td>
+              <td class="border-none"></td>
+              <td class="blue">0%</td>
+              <td class="border-none"></td>
+              <td class="green">Significant </td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>0</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+            </tr>
+            <tr>
+              <td>6.2</td>
+              <td style="min-width: 300px;">By 2030, achieve access to adequate and equitable sanitation and hygiene for all and end open defecation, paying special attention to the needs of women and girls and those in vulnerable situations </td>
+
+              <td> No aspiration</td>
+              <td class="border-none"></td>
+              <td class="blue">0%</td>
+              <td class="border-none"></td>
+              <td class="green">Significant </td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>0</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+            </tr>
           </tbody>
         </table>
       </section>
