@@ -15,8 +15,51 @@ import { environment } from '../../environments/environment';
 export class ViewSummaryComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<ResultData[]>;
+  columnHeading : Array<any>=[
+	  {
+	  	name:"Status",
+	  	span:1
+	  },
+	  {
+	  	name:"National Capacity",
+	  	span:1
+	  },
+	  {
+	  	name:"Finance",
+	  	span:1
+	  },
+	  {
+	  	name:"Policy & Institutional",
+	  	span:1
+	  },
+	  {
+	  	name:"Gender Mainstreaming",
+	  	span:1
+	  },
+	  {
+	  	name:"DRR/Resilience",
+	  	span:1
+	  },
+	  {
+	  	name:"Transparency",
+	  	span:1
+	  },
+  ];
+
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private sdgComponentService: SDGComponentService,
+    private alertService: AlertService,
+    private resultService: ResultService) { }
 
   ngOnInit() {
-
+	this.sdgcomponent$ = this.sdgComponentService.getAll(1);
+    this.sdgcomponent$
+    .subscribe(
+       data => {
+       		console.log(data)
+       }
+       )
   }
 }

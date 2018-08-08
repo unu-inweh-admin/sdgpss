@@ -33,6 +33,7 @@
 
     <body>
     <!-- Navigation -->
+
     <nav class="navbar navbar-custom " role="navigation">
         <div class="container">
             <div class="navbar-header">
@@ -55,14 +56,20 @@
         </div>
         <!-- /.container -->
     </nav>
-    <!-- <div  *ngIf="sdgcomponent$ | async as sdgcomponent">
+    <div class="col-sg-12" style="float: right; padding-right: 5px">
+      <a class="btn-sg btn btn-info" style="margin: 15px 0; min-width: 150px;" (click) = "backButtonClick()"> Modify Summary View
+      </a>
+      <a class="btn-sg btn btn-primary" style="margin: 15px 0; min-width: 150px"> Generate PDF
+      </a>
+    </div>
+    <div  *ngIf="sdgcomponent$ | async as sdgcomponent">
       <section class="content-section">
         <table class="table table-striped capacity-table table-bordered" border="0" >
           <thead>
           <tr>
             <th class="rowspan" rowspan="3">Water-related SDG Targets </th>
-            <th class="rowspan" rowspan="3">National SDG indicator</th>
-            <th [attr.colspan]="qcg.span" class="text-center first-row" *ngFor="let qcg of qcgroups;">{{qcg.name}}</th>
+            <th class="rowspan" rowspan="3">National Aspiration</th>
+            <th [attr.colspan]="heading.span" class="text-center first-row" *ngFor="let heading of columnHeading;">{{heading.name}}</th>
           </tr>
           <tr>
             <th [attr.colspan]="qct.span" class="text-center" *ngFor="let qct of qctypes;">{{qct.name}}</th>
@@ -80,7 +87,7 @@
           </tbody>
         </table>
       </section>
-    </div> -->
+    </div>
 
   <!-- jQuery -->
   <script src="/assets/vendor/jquery/jquery.js"></script>
