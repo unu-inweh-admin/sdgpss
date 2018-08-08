@@ -207,7 +207,7 @@ export class ResilienceQuestComponent implements OnInit {
       //console.log(this.values)
       if (typeof(this.values[i]) != "undefined"){
     this.sel[i]={
-          user: user.id,
+          //team: user.team,
           question: i,
           value: this.values[i].value,
           value_weight: this.values[i].wt
@@ -217,7 +217,7 @@ export class ResilienceQuestComponent implements OnInit {
     }
 
       console.log(this.sel);
-    this.resultService.create({user: user.id, data: this.sel, component: 5})
+    this.resultService.create(this.sel, 5)
     .subscribe(
       data => {
         this.loading=false;

@@ -18,7 +18,7 @@ export class ResultService {
         }
         let params = new HttpParams();
         params = params.append('component', String(component_id));
-        params = params.append('user', user.id);
+        params = params.append('team', user.team);
         return this.http.get<Result[]>(URL+'pss_app/result/', {params: params});
     }
 
@@ -29,7 +29,7 @@ export class ResultService {
         }
         let params = new HttpParams();
         params = params.append('component', String(component_id));
-        params = params.append('user', user.id);
+        params = params.append('team', user.team);
         return this.http.get<ResultData[]>(URL+'pss_app/result1/', {params: params});
     }
 
@@ -37,8 +37,13 @@ export class ResultService {
     //     return this.http.get('/api/users/' + id);
     // }
 
-    create(obj: any) {
-        return this.http.post(URL+'pss_app/result/', obj);
+    create(objResult: any, component: number) {
+        let user: any ;
+        if (localStorage.getItem('currentUserId')) {
+            user = JSON.parse(localStorage.getItem('currentUserId'));
+        }
+        var data = {team: user.team, component: component, data: objResult};
+        return this.http.post(URL+'pss_app/result/', data);
     }
 
     // update(user: User) {
