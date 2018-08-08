@@ -61,7 +61,6 @@ export class StatusQuestComponent implements OnInit {
             ordered_categories[i].sub_category = oc_osc;
           }
 
-debugger;
           for(var i = 0; i< cl; i++){
             var oc_sc = ordered_categories[i].sub_category;
             for(var j = 0; j< oc_sc.length; j++){
