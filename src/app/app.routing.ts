@@ -3,7 +3,9 @@
 import { HomeComponent } from './home/index';
 import { LoginComponent } from './login/index';
 import { RegisterComponent } from './register/index';
-import { AuthGuard } from './_guards/index';
+
+import { AuthGuard, RoleGuard } from './_guards/index';
+
 import { IntroductionComponent } from './introduction/introduction.component';
 import { IntroHomeComponent } from './introduction/intro-home/intro-home.component';
 import { OverviewComponent } from './introduction/overview/overview.component';
@@ -46,6 +48,7 @@ import { TransparencyReportComponent } from './sdg/transparency-report/transpare
 import { StatusReportComponent } from './sdg/status-report/status-report.component';
 import { StatusDataComponent } from './sdg/status-data/status-data.component';
 import { StatusQuestComponent } from './sdg/status-quest/status-quest.component';
+import { ViewSummaryComponent } from './view-summary/view-summary.component';
 
 const appRoutes: Routes = [
     { path: 'admin', component: AdminComponent },
@@ -56,50 +59,139 @@ const appRoutes: Routes = [
     { path: 'password/reset/confirm/:uid/:token', component: ConfirmPasswordComponent },
     { path: 'introduction', component: IntroductionComponent, canActivate: [AuthGuard],
     children: [
-    { path: 'intro-home', component: IntroHomeComponent , canActivate: [AuthGuard] },
-    { path: 'overview', component: OverviewComponent, canActivate: [AuthGuard] },
-    { path: 'summary', component: SummaryComponent, canActivate: [AuthGuard] },
-    { path: 'four-element', component: FourElementComponent,
-    children: [
-        { path: 'resource', component: ResourceElementComponent },
-        { path: 'questionnaire', component: QuestionnaireElementComponent },
-        { path: 'data', component: DataElementComponent },
-        { path: 'reporting', component: ReportingComponent }
-    ]},
+        { path: 'intro-home', component: IntroHomeComponent , canActivate: [AuthGuard] },
+        { path: 'overview', component: OverviewComponent, canActivate: [AuthGuard] },
+        { path: 'summary', component: SummaryComponent, canActivate: [AuthGuard] },
+        { path: 'four-element', component: FourElementComponent,
+        children: [
+            { path: 'resource', component: ResourceElementComponent },
+            { path: 'questionnaire', component: QuestionnaireElementComponent },
+            { path: 'data', component: DataElementComponent },
+            { path: 'reporting', component: ReportingComponent }
+        ]},
     ]},
     { path: 'sdg', component: SdgComponent, canActivate: [AuthGuard],
     children: [
-        { path: 'sdg-home', component: SdgHomeComponent },
-        { path: 'capacity-quest', component: CapacityQuestComponent },
-        { path: 'capacity-resource', component: CapacityResourceComponent },
-        { path: 'status', component: StatusComponent },
-        { path: 'finance', component: FinanceComponent },
-        { path: 'gender', component: GenderComponent },
-        { path: 'policy', component: PolicyComponent },
-        { path: 'resilience', component: ResilienceComponent },
-        { path: 'capacity-data', component: CapacityDataComponent },
-        { path: 'capacity-report', component: CapacityReportComponent },
-        { path: 'finance-quest', component: FinanceQuestComponent },
-        { path: 'finance-data', component: FinanceDataComponent },
-        { path: 'finance-report', component: FinanceReportComponent },
-        { path: 'policy-quest', component: PolicyQuestComponent },
-        { path: 'policy-data', component: PolicyDataComponent },
-        { path: 'policy-report', component: PolicyReportComponent },
-        { path: 'gender-quest', component: GenderQuestComponent },
-        { path: 'gender-data', component: GenderDataComponent },
-        { path: 'gender-report', component: GenderReportComponent },
-        { path: 'resilience-quest', component: ResilienceQuestComponent },
-        { path: 'resilience-data', component: ResilienceDataComponent },
-        { path: 'resilience-report', component: ResilienceReportComponent },
-        { path: 'transparency', component: TransparencyComponent },
-        { path: 'transparency-quest', component: TransparencyQuestComponent },
-        { path: 'transparency-data', component: TransparencyDataComponent },
-        { path: 'transparency-report', component: TransparencyReportComponent },
-        { path: 'status-quest', component: StatusQuestComponent },
-        { path: 'status-data', component: StatusDataComponent },
-        { path: 'status-report', component: StatusReportComponent },
+        { path: 'sdg-home', component: SdgHomeComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'capacity-quest', component: CapacityQuestComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,3]
+        }  },
+        { path: 'capacity-resource', component: CapacityResourceComponent , canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        }},
+        { path: 'status', component: StatusComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'finance', component: FinanceComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'gender', component: GenderComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'policy', component: PolicyComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'resilience', component: ResilienceComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'capacity-data', component: CapacityDataComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'capacity-report', component: CapacityReportComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'finance-quest', component: FinanceQuestComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,3]
+        }  },
+        { path: 'finance-data', component: FinanceDataComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'finance-report', component: FinanceReportComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'policy-quest', component: PolicyQuestComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,3]
+        }  },
+        { path: 'policy-data', component: PolicyDataComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'policy-report', component: PolicyReportComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'gender-quest', component: GenderQuestComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,3]
+        }  },
+        { path: 'gender-data', component: GenderDataComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'gender-report', component: GenderReportComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'resilience-quest', component: ResilienceQuestComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,3]
+        }  },
+        { path: 'resilience-data', component: ResilienceDataComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'resilience-report', component: ResilienceReportComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'transparency', component: TransparencyComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        }  },
+        { path: 'transparency-quest', component: TransparencyQuestComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,3]
+        } },
+        { path: 'transparency-data', component: TransparencyDataComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'transparency-report', component: TransparencyReportComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'status-quest', component: StatusQuestComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,3]
+        }  },
+        { path: 'status-data', component: StatusDataComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'status-report', component: StatusReportComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        
     ]
-     },
+    },
+    { path: 'view-summary', component: ViewSummaryComponent },
     // otherwise redirect to home
     { path: '**', redirectTo: '' }
 ];

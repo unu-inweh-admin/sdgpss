@@ -160,7 +160,7 @@ export class FinanceQuestComponent implements OnInit {
       //console.log(this.values)
       if (typeof(this.values[i]) != "undefined"){
     this.sel[i]={
-          user: user.id,
+          //user: user.id,
           question: i,
           value: this.values[i].value,
           value_weight: this.values[i].wt
@@ -170,7 +170,7 @@ export class FinanceQuestComponent implements OnInit {
     }
 
       console.log(this.sel);
-    this.resultService.create({user: user.id, data: this.sel, component: COMP})
+    this.resultService.create(this.sel, COMP)
     .subscribe(
       data => {
         this.router.navigateByUrl('/sdg/finance');

@@ -150,7 +150,6 @@ export class CapacityQuestComponent implements OnInit {
     for(var i = 0; i< this.values.length; i++){
       if (typeof(this.values[i]) != "undefined"){
         this.answers[i]={
-              user: user.id,
               question: i,
               value: this.values[i].value,
               value_weight: this.values[i].wt
@@ -159,7 +158,7 @@ export class CapacityQuestComponent implements OnInit {
     }
 
     console.log(this.answers);
-    this.resultService.create({user: user.id, data: this.answers, component: 1})
+    this.resultService.create(this.answers, COMP)
     .subscribe(
       data => {
         this.router.navigateByUrl('/sdg/capacity-resource');

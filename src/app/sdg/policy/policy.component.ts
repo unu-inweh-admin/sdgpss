@@ -8,9 +8,12 @@ import { Router } from '@angular/router';
 })
 export class PolicyComponent implements OnInit {
 
+
+  userRole: boolean;
   constructor(private router: Router) { }
 
   ngOnInit() {
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
   }
 
   quesBtnClick(){

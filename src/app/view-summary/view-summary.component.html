@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+  <title>SDG - Policy Support System</title>
+
+  <!-- Bootstrap Core CSS -->
+  <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom Fonts -->
+  <link href="/assets/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+
+  <!-- Theme CSS -->
+  <link href="/assets/css/style.css" rel="stylesheet">
+
+  <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+  <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+      <![endif]-->
+      <style type="text/css">
+        .content-section table thead {background: transparent;}
+        .content-section table thead th{color: #1f497d; font-size: 14px; font-weight: 600; }
+        .content-section table thead th {border: none; border-bottom: 2px solid #1f497d;}
+        .content-section table thead tr th.border-none{border: none; color: #1f497d}
+        .content-section table tbody tr td.border-none{border: none; color: #1f497d}
+        .content-section table tbody tr td:not(.border-none):first-child{
+           background: #d9eefd;
+        }
+
+        .content-section table tbody tr td.blue{
+           background: #d9eefd;
+        }
+
+        .content-section table tbody tr td.green{
+           background: #46c389;
+           color: white;
+        }
+      </style>
+    </head>
+
+    <body>
+    <!-- Navigation -->
+
+    <nav class="navbar navbar-custom " role="navigation">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-main-collapse">
+                    Menu <i class="fa fa-bars"></i>
+                </button>
+            </div>
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse navbar-main-collapse">
+                <ul class="nav navbar-nav">
+                     <li>
+                        <a class="page-scroll"  routerLink="/sdg/sdg-home" routerLinkActive="active">Home</a>
+                    </li>
+                     <li>
+                        <a class="page-scroll" routerLinkActive="active">Summary View: Sustainable Development Goal 6, Evidence Base</a>
+                    </li>
+                </ul>
+            </div>
+            <!-- /.navbar-collapse -->
+        </div>
+        <!-- /.container -->
+    </nav>
+    <div class="col-sg-12" style="float: right; padding-right: 5px">
+      <a class="btn-sg btn btn-info" style="margin: 15px 0; min-width: 150px;" (click) = "backButtonClick()"> Modify Summary View
+      </a>
+      <a class="btn-sg btn btn-primary" style="margin: 15px 0; min-width: 150px"> Generate PDF
+      </a>
+    </div>
+    <div  *ngIf="sdgcomponent$ | async as sdgcomponent" style="width: 100% ;overflow-y: auto;">
+      <section class="content-section" style="padding-top: 0px">
+        <table class="table table-bordered" style=" border-collapse: separate; border: none; ">
+          <thead>
+            <tr class="row-name ">
+              <th colspan="2">Water-related SDG Targets</th>
+              <th>National Aspiration</th>
+              <ng-container *ngFor="let heading of columnHeading; let i = index">
+                <th class="border-none"></th>
+                <th [attr.colspan]="heading.span">{{heading.name}}</th>
+              </ng-container>
+            </tr>
+          </thead>   
+          <tbody>
+            <tr>
+              <td class="border-none"></td>
+              <td class="border-none"></td>
+
+              <td class="border-none"></td>
+              <td class="border-none"></td>
+              <td class="border-none">% Goal</td>
+              <td class="border-none"></td>
+              <td class="border-none">Overall current capacity</td>
+              <td class="border-none">Strength-ening mechanisms</td>
+              <td class="border-none">Overall Progress</td>
+              <td class="border-none"></td>
+              <td class="border-none">Adequacy
+              of financial flows</td>
+              <td class="border-none">Accounta-bility</td>
+              <td class="border-none">Funding Sources</td>
+              <td class="border-none">Financing for equity</td>
+              <td class="border-none"></td>
+              <td class="border-none">Policy for equity</td>
+              <td class="border-none">Coordination &amp; cooperation</td>
+              <td class="border-none">Awareness</td>
+              <td class="border-none"></td>
+              <td class="border-none">National policy</td>
+              <td class="border-none">Governance</td>
+              <td class="border-none">Organisation main-streaming</td>
+              <td class="border-none"></td>
+              <td class="border-none">Strategies</td>
+              <td class="border-none">Information and Assessments</td>
+              <td class="border-none">Infra-structure</td>
+              <td class="border-none"></td>
+              <td class="border-none">Policy and Integrity</td>
+              <td class="border-none">Public Sector Integrity</td>
+              <td class="border-none">Whistle-blower Protection</td>
+            </tr>
+            <tr>
+              <td>6.1</td>
+              <td style="min-width: 300px;">By 2030, achieve universal and equitable access to safe and affordable drinking water for all</td>
+
+              <td style="min-width: 106px;"> No aspiration</td>
+              <td class="border-none"></td>
+              <td class="blue">0%</td>
+              <td class="border-none"></td>
+              <td class="green">Significant </td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>0</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+            </tr>
+            <tr>
+              <td>6.2</td>
+              <td style="min-width: 300px;">By 2030, achieve access to adequate and equitable sanitation and hygiene for all and end open defecation, paying special attention to the needs of women and girls and those in vulnerable situations </td>
+
+              <td> No aspiration</td>
+              <td class="border-none"></td>
+              <td class="blue">0%</td>
+              <td class="border-none"></td>
+              <td class="green">Significant </td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>0</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td class="border-none"></td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+              <td>Inadequate</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+  <!-- jQuery -->
+  <script src="/assets/vendor/jquery/jquery.js"></script>
+
+  <!-- Bootstrap Core JavaScript -->
+  <script src="/assets/vendor/bootstrap/js/bootstrap.min.js"></script>
+
+  <!-- Plugin JavaScript -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.3/jquery.easing.min.js"></script>
+
+  <!-- Google Maps API Key - Use your own API key to enable the map feature. More information on the Google Maps API can be found at https://developers.google.com/maps/ -->
+  <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCRngKslUGJTlibkQ3FkfTxj3Xss1UlZDA&sensor=false"></script>
+
+  <!-- Theme JavaScript -->
+  <script src="/assets/js/custom.min.js"></script>
+
+</body>
+
+</html>

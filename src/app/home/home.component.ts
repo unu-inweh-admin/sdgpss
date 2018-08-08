@@ -35,4 +35,7 @@ export class HomeComponent implements OnInit {
     compBtnClick(){
         this.router.navigateByUrl('/sdg/sdg-home')
     }
+    viewSummaryBtnClick(){
+        this.router.navigateByUrl('/view-summary')
+    }
 }

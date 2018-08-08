@@ -6,6 +6,8 @@ import { SDGComponent, Result } from '../../_models/index';
 import { Observable } from 'rxjs/Rx';
 import { environment } from '../../../environments/environment';
 
+var COMP = environment.component.gender;
+
 interface ValWt {
   value?: string;
   wt: number;
@@ -44,7 +46,7 @@ export class GenderQuestComponent implements OnInit {
     private resultService: ResultService) { }
 
   ngOnInit() {
-    this.sdgcomponent$ = this.sdgComponentService.getAll(environment.component.gender);
+    this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
       .subscribe(data => {
 
@@ -200,7 +202,7 @@ export class GenderQuestComponent implements OnInit {
     for(var i = 0; i< this.values.length; i++){
       if (typeof(this.values[i]) != "undefined"){
     this.answers[i]={
-          user: user.id,
+          //user: user.id,
           question: i,
           value: this.values[i].value,
           value_weight: this.values[i].wt
@@ -210,7 +212,7 @@ export class GenderQuestComponent implements OnInit {
     }
 
       console.log(this.answers);
-    this.resultService.create({user: user.id, data: this.answers, component: environment.component.gender})
+    this.resultService.create(this.answers, COMP)
     .subscribe(
       data => {
         this.loading=false;

@@ -163,7 +163,7 @@ export class StatusQuestComponent implements OnInit {
     for(var i = 0; i< this.values.length; i++){
       if (typeof(this.values[i]) != "undefined"){
     this.answers[i]={
-          user: user.id,
+          //user: user.id,
           question: i,
           value: this.values[i].value,
           value_weight: this.values[i].wt,
@@ -172,7 +172,7 @@ export class StatusQuestComponent implements OnInit {
       }
     }
 
-    this.resultService.create({user: user.id, data: this.answers, component: COMP})
+    this.resultService.create(this.answers, COMP)
     .subscribe(
       data => {
         this.router.navigateByUrl('/sdg/status');
