@@ -80,16 +80,16 @@
       <a class="btn-sg btn btn-primary" style="margin: 15px 0; min-width: 150px"> Generate PDF
       </a>
     </div>
-    <div  *ngIf="sdgcomponent$ | async as sdgcomponent" style="width: 100% ;overflow-y: auto;">
+    <div  *ngIf="summaryColumns$ | async as summaryColumns" style="width: 100% ;overflow-y: auto;">
       <section class="content-section" style="padding-top: 0px">
         <table class="table table-bordered" style=" border-collapse: separate; border: none; ">
           <thead>
             <tr class="row-name ">
               <th colspan="2">Water-related SDG Targets</th>
               <th>National Aspiration</th>
-              <ng-container *ngFor="let heading of columnHeading; let i = index">
+              <ng-container *ngFor="let component of columnHeading">
                 <th class="border-none"></th>
-                <th [attr.colspan]="heading.span">{{heading.name}}</th>
+                <th [attr.colspan]="summaryData[component].span">{{component}}</th>
               </ng-container>
             </tr>
           </thead>   
@@ -97,17 +97,20 @@
             <tr>
               <td class="border-none"></td>
               <td class="border-none"></td>
-
               <td class="border-none"></td>
-              <td class="border-none"></td>
-              <td class="border-none">% Goal</td>
+              <ng-container *ngFor="let component of columnHeading">
+                <td class="border-none"></td>
+                  <ng-container *ngFor="let subComponent of summaryData[component].subComponents">
+                    <td class="border-none">{{subComponent}}</td>
+                  </ng-container>
+              </ng-container>
+<!--               <td class="border-none">% Goal</td>
               <td class="border-none"></td>
               <td class="border-none">Overall current capacity</td>
               <td class="border-none">Strength-ening mechanisms</td>
               <td class="border-none">Overall Progress</td>
               <td class="border-none"></td>
-              <td class="border-none">Adequacy
-              of financial flows</td>
+              <td class="border-none">Adequacy of financial flows</td>
               <td class="border-none">Accounta-bility</td>
               <td class="border-none">Funding Sources</td>
               <td class="border-none">Financing for equity</td>
@@ -126,7 +129,7 @@
               <td class="border-none"></td>
               <td class="border-none">Policy and Integrity</td>
               <td class="border-none">Public Sector Integrity</td>
-              <td class="border-none">Whistle-blower Protection</td>
+              <td class="border-none">Whistle-blower Protection</td> -->
             </tr>
             <tr>
               <td>6.1</td>

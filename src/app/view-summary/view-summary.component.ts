@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../_models/index';
-import { AlertService, SDGComponentService, ResultService } from '../_services/index';
+import { AlertService, SDGComponentService, ResultService, SummaryService } from '../_services/index';
 import { Observable } from 'rxjs/Rx';
 import { environment } from '../../environments/environment';
 
@@ -15,51 +15,83 @@ import { environment } from '../../environments/environment';
 export class ViewSummaryComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<ResultData[]>;
-  columnHeading : Array<any>=[
-	  {
+  summaryColumns$ : Observable<any>;
+  columnHeading: Array<any>;
+  summaryData : Object = {
+	  "Status": {
 	  	name:"Status",
-	  	span:1
+	  	span:1,
+	  	subComponents: ["% Goal"]
 	  },
-	  {
+	  "National Capacity": {
 	  	name:"National Capacity",
-	  	span:3
+	  	span:3,
+	  	subComponents: ["Overall current capacity", "Strength-ening mechanisms", "Overall Progress"]
 	  },
-	  {
+	  "Finance":{
 	  	name:"Finance",
-	  	span:4
+	  	span:4,
+	  	subComponents: ["Adequacy of financial flows", "Accounta-bility", "Funding Sources", "Financing for equity"]
 	  },
-	  {
+	  "Policy & Institutional":{
 	  	name:"Policy & Institutional",
-	  	span:3
+	  	span:3,
+	  	subComponents: ["Policy for equity", "Coordination &amp; cooperationy", "Awareness"]
 	  },
-	  {
+	  "Gender Mainstreaming":{
 	  	name:"Gender Mainstreaming",
-	  	span:3
+	  	span:3,
+	  	subComponents: ["National policy", "Governance", "Organisation main-streaming"]
 	  },
-	  {
-	  	name:"DRR/Resilience",
-	  	span:3
+	  "DRR/Resilience":{
+	  	// name:"DRR/Resilience",
+	  	// span:3,
+	  	// subComponents: ["Strategies", "Information and Assessments", "Infra-structure"]
 	  },
-	  {
+	  "Transparency":{
 	  	name:"Transparency",
-	  	span:3
+	  	span:3,
+	  	subComponents: ["Policy and Integrity", "Public Sector Integrity", "Whistle-blower Protection"]
 	  },
-  ];
+  };
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private sdgComponentService: SDGComponentService,
     private alertService: AlertService,
-    private resultService: ResultService) { }
+    private resultService: ResultService,
+    private summaryService: SummaryService) { }
 
   ngOnInit() {
-	this.sdgcomponent$ = this.sdgComponentService.getAll(1);
-    this.sdgcomponent$
+	this.summaryColumns$ = this.summaryService.getAll();
+    this.summaryColumns$
     .subscribe(
        data => {
-       		console.log(data)
+       		this.extractComponents(data)
        }
-       )
+    )
   }
+  extractComponents(data) {
+  		let tsv = data[2].tsv
+   		for (let colm of tsv){
+   			let type, componentName, componentId;
+   			if (colm.question_category_type !== null)
+   				type = colm.question_category_type;
+   			if (colm.question_type !== null)
+   				type = colm.question_type;
+			componentName = type.component.name;
+			componentId = type.component.id;
+			this.summaryData[componentName]["id"] = componentId
+			if (this.summaryData[componentName]["span"] === undefined)
+				this.summaryData[componentName]["span"] = 1;
+			else
+				this.summaryData[componentName]["span"] += 1;
+			if (this.summaryData[componentName]["subComponents"] === undefined)
+				this.summaryData[componentName]["subComponents"] = [colm.display_text]
+			else
+				this.summaryData[componentName]["subComponents"].push(colm.display_text)			
+   		}
+  	  	this.columnHeading = Object.keys(this.summaryData);
+  	}
 }
