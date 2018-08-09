@@ -9,4 +9,6 @@ export class Result{
     // question_category : number;
     // question_category_type : number;
     // question_type:number;
+    question_type_order:number;
+    question_grp:number;
   }

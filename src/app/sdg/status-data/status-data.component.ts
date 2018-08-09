@@ -7,6 +7,33 @@ import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.status;
 
+interface Row {
+  catid:number;
+  scatid:number;
+  qcatid:number;
+  cat:string;
+  cspan:number;
+  scat:string;
+  scspan:number;
+  qcat:string;
+  qcspan:number;
+  nasiv:number;
+  nasivspan:number;
+  ssim:string;
+  ssimspan:number;
+  unit1:string;
+  unit1span:number;
+  ques:string;
+  unit2:string;
+  baseline:number;
+  current:number;
+  aspiration:number;
+  change_16_17:number;
+  changespan:number;
+  percent_of_2030:number;
+  percentspan:number;
+}
+
 @Component({
   selector: 'app-status-data',
   templateUrl: './status-data.component.html',
@@ -14,14 +41,12 @@ var COMP = environment.component.status;
 })
 export class StatusDataComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent>;
-  results$ : Observable<ResultData[]>;
-  // result : Result[];
-  // sel: Array<Result> = [];
+  results$ : Observable<Result[]>;
   qcgroups : Array<QuestionCategoryGroup>=[];
   qctypes : Array<QuestionCategoryType>=[];
   qtypes : Array<QuestionType>=[];
-  rows: Array<Object>=[];
-  rows_final: Array<Object>=[];
+  rows: Array<Row>=[];
+  rows_final: Array<Row>=[];
   qtindexobj: Object;
 
   constructor(
@@ -119,30 +144,30 @@ export class StatusDataComponent implements OnInit {
                   if(!rows1[cg]){
                   //add a row indexed by question group as soon as the first question from this group is encountered
                     rows1[cg] = {
-                      "catid":cc.id,
-                      "scatid":csc.id,
-                      "qcatid":cqc.id,
-                      "cat":cc.name,
-                      "cspan":1,
-                      "scat":csc.name,
-                      "scspan":1,
-                      "qcat":cqc.name,
-                      "qcspan":1,
-                      "nasiv":0,
-                      "nasivspan":1,
-                      "ssim":'',
-                      "ssimspan":1,
-                      "unit1":'',
-                      "unit1span":1,
-                      "ques":cq.question_text,
-                      "unit2":'',
-                      "baseline":'',
-                      "current":'',
-                      "aspiration":'',
-                      "change_16_17":0,
-                      "changespan":1,
-                      "percent_of_2030":0,
-                      "percentspan":1
+                      catid:cc.id,
+                      scatid:csc.id,
+                      qcatid:cqc.id,
+                      cat:cc.name,
+                      cspan:1,
+                      scat:csc.name,
+                      scspan:1,
+                      qcat:cqc.name,
+                      qcspan:1,
+                      nasiv:0,
+                      nasivspan:1,
+                      ssim:'',
+                      ssimspan:1,
+                      unit1:'',
+                      unit1span:1,
+                      ques:cq.question_text,
+                      unit2:'',
+                      baseline:0,
+                      current:0,
+                      aspiration:0,
+                      change_16_17:0,
+                      changespan:1,
+                      percent_of_2030:0,
+                      percentspan:1
                     }
                     //keep span values for each or c,sc and qc in separate objects
                     cspans[cc.id]++;
@@ -173,40 +198,7 @@ export class StatusDataComponent implements OnInit {
             }
           }
 
-rows1[3].nasiv = rows1[3].aspiration/rows1[1].aspiration;
-rows1[5].nasiv = rows1[5].aspiration/rows1[1].aspiration + rows1[6].aspiration/rows1[1].aspiration;
-rows1[5].nasivspan = 2;
-rows1[7].nasiv = (rows1[10].aspiration/rows1[9].aspiration + rows1[11].aspiration/100)/2;
-rows1[7].nasivspan = 4;
-rows1[12].nasiv = rows1[13].aspiration/rows1[12].aspiration;
-rows1[12].nasivspan = 2;
-rows1[14].nasiv =(((
-(rows1[14].aspiration/rows1[15].aspiration)-
-(rows1[14].baseline/rows1[15].baseline))/
-(rows1[14].baseline/rows1[15].baseline))+
-((
-((rows1[16].aspiration*(1-rows1[17].aspiration))/rows1[18].aspiration)-
-((rows1[16].baseline*(1-rows1[17].baseline))/rows1[18].baseline))/
-((rows1[16].baseline*(1-rows1[17].baseline))/rows1[18].baseline))+
-((
-(rows1[19].aspiration/rows1[20].aspiration)-
-(rows1[19].baseline/rows1[20].baseline))/
-(rows1[19].baseline/rows1[20].baseline))
-)/3;
-rows1[14].nasivspan = 7;
-rows1[21].nasiv =(rows1[22].aspiration/(rows1[21].aspiration-rows1[23].aspiration));
-rows1[21].nasivspan = 3;
-rows1[24].nasiv =((rows1[24].aspiration+rows1[25].aspiration+rows1[26].aspiration+rows1[27].aspiration)/4)/100;
-rows1[28].nasiv =rows1[28].aspiration/rows1[29].aspiration;
-rows1[28].nasivspan = 2;
-rows1[30].nasiv =((((rows1[32].aspiration-
-rows1[32].baseline)/rows1[32].baseline)+
-(((rows1[33].aspiration+rows1[34].aspiration+rows1[35].aspiration)-
-(rows1[33].baseline+rows1[34].baseline+rows1[35].baseline))/
-(rows1[33].baseline+rows1[34].baseline+rows1[35].baseline))+
-((rows1[36].aspiration-rows1[36].baseline))))/3;
-rows1[30].nasivspan = 5;
-rows1[35].nasiv = '';
+
 
 
 rows1[3].ssim = 'Percentage population using safely managed drinking water services';
@@ -265,137 +257,239 @@ rows1[31].unit1span = 3;
 rows1[34].unit1 = '%';
 rows1[35].unit1 = '%';
 
+rows1[1].unit2 = '000,000 people';
+rows1[3].unit2 = '000,000 people';
+rows1[5].unit2 = '000,000 people';
+rows1[6].unit2 = '000,000 people';
+rows1[2].unit2 = '% pop.';
+rows1[4].unit2 = '% pop.';
+rows1[7].unit2 = '109 m3';
+rows1[8].unit2 = '109 m3';
+rows1[9].unit2 = '109 m3';
+rows1[10].unit2 = '109 m3';
+rows1[11].unit2 = '109 m3';
+rows1[12].unit2 = '#';
+rows1[13].unit2 = '#';
+rows1[14].unit2 = 'USD 000,000';
+rows1[15].unit2 = '000,000 m3';
+rows1[16].unit2 = 'USD 000,000';
+rows1[17].unit2 = '%';
+rows1[18].unit2 = '000,000 m3';
+rows1[19].unit2 = 'USD 000,000';
+rows1[20].unit2 = '000,000 m3';
+rows1[21].unit2 = '109 m3';
+rows1[22].unit2 = '109 m3';
+rows1[23].unit2 = '109 m3';
+rows1[24].unit2 = 'score (1-100)';
+rows1[25].unit2 = 'score (1-100)';
+rows1[26].unit2 = 'score (1-100)';
+rows1[27].unit2 = 'score (1-100)';
+rows1[28].unit2 = 'km2';
+rows1[29].unit2 = 'km2';
+rows1[30].unit2 = 'km2';
+rows1[31].unit2 = 'mm3';
+rows1[32].unit2 = 'mm3';
+rows1[33].unit2 = 'mm3';
+rows1[34].unit2 = '%';
+rows1[35].unit2 = '%';
 
 
+          console.log(rows1);
+          this.rows = rows1;
+
+          this.results$
+            .subscribe(
+              data => {
+              debugger;
+
+                for(var i=0;i<data.length;i++){
+                  var res = data[i];
+                  if(res.question_type_order==1)
+                    this.rows[res.question_grp]['baseline'] = parseInt(res.value);
+                  if(res.question_type_order==2)
+                    this.rows[res.question_grp]['current'] = parseInt(res.value);
+                  if(res.question_type_order==3)
+                    this.rows[res.question_grp]['aspiration'] = parseInt(res.value);
+                }
+var rows1 = this.rows;
+//column4:National Aspiration-SDG indicator value (nasiv)
+rows1[3].nasiv = rows1[3].aspiration/rows1[1].aspiration;
+rows1[5].nasiv = rows1[5].aspiration/rows1[1].aspiration + rows1[6].aspiration/rows1[1].aspiration;
+rows1[5].nasivspan = 2;
+rows1[7].nasiv = (rows1[10].aspiration/rows1[9].aspiration + rows1[11].aspiration/100)/2;
+rows1[7].nasivspan = 4;
+rows1[12].nasiv = rows1[13].aspiration/rows1[12].aspiration;
+rows1[12].nasivspan = 2;
+rows1[14].nasiv =(((
+(rows1[14].aspiration/rows1[15].aspiration)-
+(rows1[14].baseline/rows1[15].baseline))/
+(rows1[14].baseline/rows1[15].baseline))+
+((
+((rows1[16].aspiration*(1-rows1[17].aspiration))/rows1[18].aspiration)-
+((rows1[16].baseline*(1-rows1[17].baseline))/rows1[18].baseline))/
+((rows1[16].baseline*(1-rows1[17].baseline))/rows1[18].baseline))+
+((
+(rows1[19].aspiration/rows1[20].aspiration)-
+(rows1[19].baseline/rows1[20].baseline))/
+(rows1[19].baseline/rows1[20].baseline))
+)/3;
+rows1[14].nasivspan = 7;
+rows1[21].nasiv =(rows1[22].aspiration/(rows1[21].aspiration-rows1[23].aspiration));
+rows1[21].nasivspan = 3;
+rows1[24].nasiv =((rows1[24].aspiration+rows1[25].aspiration+rows1[26].aspiration+rows1[27].aspiration)/4)/100;
+rows1[28].nasiv =rows1[28].aspiration/rows1[29].aspiration;
+rows1[28].nasivspan = 2;
+rows1[30].nasiv =((((rows1[32].aspiration-
+rows1[32].baseline)/rows1[32].baseline)+
+(((rows1[33].aspiration+rows1[34].aspiration+rows1[35].aspiration)-
+(rows1[33].baseline+rows1[34].baseline+rows1[35].baseline))/
+(rows1[33].baseline+rows1[34].baseline+rows1[35].baseline))+
+((rows1[36].aspiration-rows1[36].baseline))))/3;
+rows1[30].nasivspan = 5;
+rows1[35].nasiv = 0;
+
+//column12: Change between 2017 & 2016 baseline (change_16_17)
 if((rows1[6].baseline+rows1[6].current)==0)
-rows1[3].change_16_17 = 9999;
+  rows1[3].change_16_17 = 9999;
 else
-rows1[3].change_16_17 = (rows1[6].current/rows1[5].current)-
-(rows1[6].baseline/rows1[5].baseline));
+  rows1[3].change_16_17 =
+  (rows1[6].current/rows1[5].current)-
+  (rows1[6].baseline/rows1[5].baseline);
 
 if((rows1[7].baseline+rows1[7].current+rows1[7].aspiration)==0)
-rows1[5].change_16_17 = 9999;
+  rows1[5].change_16_17 = 9999;
 else
-rows1[5].change_16_17 = (rows1[7].current/rows1[5].current)-
-(rows1[7].baseline/rows1[5].baseline));
+  rows1[5].change_16_17 =
+  (rows1[7].current/rows1[5].current)-
+  (rows1[7].baseline/rows1[5].baseline);
 
-rows1[5].change_16_17span = 2;
+rows1[5].changespan = 2;
 
 if((rows1[8].baseline+rows1[8].current+rows1[8].aspiration)==0)
-rows1[6].change_16_17 = 9999;
+  rows1[6].change_16_17 = 9999;
 else
-rows1[6].change_16_17 = (rows1[8].current/rows1[5].current)-
-(rows1[8].baseline/rows1[5].baseline));
+  rows1[6].change_16_17 =
+  (rows1[8].current/rows1[5].current)-
+  (rows1[8].baseline/rows1[5].baseline);
 
 if((rows1[13].baseline+rows1[13].current+rows1[14].baseline+rows1[14].current)==0)
-rows1[7].change_16_17 =9999;
+  rows1[7].change_16_17 =9999;
 else
-rows1[7].change_16_17 =(rows1[14].current/rows1[13].current)-
-(rows1[14].baseline/rows1[13].baseline));
+  rows1[7].change_16_17 =
+  (rows1[14].current/rows1[13].current)-
+  (rows1[14].baseline/rows1[13].baseline);
 
-rows1[7].change_16_17span = 4;
+rows1[7].changespan = 4;
 
 if((rows1[15].baseline+rows1[15].current)==0)
-rows1[11].change_16_17 = 9999;
+  rows1[11].change_16_17 = 9999;
 else
-rows1[11].change_16_17 = (rows1[15].current-rows1[15].baseline)/100);
+  rows1[11].change_16_17 = (rows1[15].current-rows1[15].baseline)/100;
 
 if((rows1[16].baseline+rows1[16].current+rows1[17].baseline+rows1[17].current)==0)
-rows1[12].change_16_17 = 9999;
+  rows1[12].change_16_17 = 9999;
 else
- rows1[12].change_16_17 = (rows1[16].current/rows1[17].current)-
- (rows1[16].baseline/rows1[17].baseline));
+ rows1[12].change_16_17 =
+ (rows1[16].current/rows1[17].current)-
+ (rows1[16].baseline/rows1[17].baseline);
 
-rows1[12].change_16_17span = 2;
+rows1[12].changespan = 2;
 
 if((rows1[18].baseline+rows1[18].current+rows1[19].baseline+rows1[19].current)==0)
-rows1[14].change_16_17 = 9999;
+  rows1[14].change_16_17 = 9999;
 else
-rows1[14].change_16_17 = ((rows1[18].current/rows1[19].current)-
-(rows1[18].baseline/rows1[19].baseline))/(rows1[18].baseline/rows1[19].baseline));
+  rows1[14].change_16_17 =
+  ((rows1[18].current/rows1[19].current)-
+  (rows1[18].baseline/rows1[19].baseline))
+  /(rows1[18].baseline/rows1[19].baseline);
 
-rows1[14].change_16_17span = 2;
+rows1[14].changespan = 2;
 
 if((rows1[20].baseline+rows1[20].current+rows1[21].baseline+rows1[21].current+rows1[22].baseline+rows1[22].current)==0)
-rows1[16].change_16_17 = 9999;
+  rows1[16].change_16_17 = 9999;
 else
-rows1[16].change_16_17 = (((rows1[20].current*(1-rows1[21].current))/rows1[22].current)-
-((rows1[20].baseline*(1-rows1[21].baseline))/rows1[22].baseline))/
-((rows1[20].baseline*(1-rows1[21].baseline))/rows1[22].baseline));
+  rows1[16].change_16_17 =
+  (((rows1[20].current*(1-rows1[21].current))/rows1[22].current)-
+  ((rows1[20].baseline*(1-rows1[21].baseline))/rows1[22].baseline))/
+  ((rows1[20].baseline*(1-rows1[21].baseline))/rows1[22].baseline);
 
-rows1[16].change_16_17span = 3;
+rows1[16].changespan = 3;
 
 if((rows1[23].baseline+rows1[23].current+rows1[24].baseline+rows1[24].current)==0)
-rows1[19].change_16_17 = 9999;
+  rows1[19].change_16_17 = 9999;
 else
-rows1[19].change_16_17 = ((rows1[23].current/rows1[24].current)-(rows1[23].baseline/
-rows1[24].baseline))/(rows1[23].baseline/rows1[24].baseline));
+  rows1[19].change_16_17 =
+  ((rows1[23].current/rows1[24].current)-
+  (rows1[23].baseline/rows1[24].baseline))/
+  (rows1[23].baseline/rows1[24].baseline);
 
-rows1[19].change_16_17span = 2;
+rows1[19].changespan = 2;
 
 if((rows1[25].baseline+rows1[25].current+rows1[26].baseline+rows1[26].current+rows1[27].baseline+rows1[27].current)==0)
-rows1[21].change_16_17 = 9999;
+  rows1[21].change_16_17 = 9999;
 else
-rows1[21].change_16_17 = ((rows1[26].current/(rows1[25].current-rows1[27].current))-
-(rows1[26].baseline/(rows1[25].baseline-rows1[27].baseline))));
+  rows1[21].change_16_17 =
+  ((rows1[26].current/(rows1[25].current-rows1[27].current))-
+  (rows1[26].baseline/(rows1[25].baseline-rows1[27].baseline)));
 
-rows1[21].change_16_17span = 3;
+rows1[21].changespan = 3;
 
 if((rows1[28].baseline+rows1[28].current)==0)
-rows1[24].change_16_17 = 9999;
+  rows1[24].change_16_17 = 9999;
 else
-rows1[24].change_16_17 = ((rows1[28].current-rows1[28].baseline)/100));
+  rows1[24].change_16_17 = (rows1[28].current-rows1[28].baseline)/100;
 
 if((rows1[29].baseline+rows1[29].current)==0)
-rows1[25].change_16_17 = 9999;
+  rows1[25].change_16_17 = 9999;
 else
-rows1[25].change_16_17 = (rows1[29].current-rows1[29].baseline)/100);
+  rows1[25].change_16_17 = (rows1[29].current-rows1[29].baseline)/100;
 
 if((rows1[30].baseline+rows1[30].current)==0)
-rows1[26].change_16_17 = 9999;
+  rows1[26].change_16_17 = 9999;
 else
-rows1[26].change_16_17 = (rows1[30].current-rows1[30].baseline)/100)
+  rows1[26].change_16_17 = (rows1[30].current-rows1[30].baseline)/100;
 
 if((rows1[31].baseline+rows1[31].current)==0)
-rows1[27].change_16_17 =9999;
+  rows1[27].change_16_17 = 9999;
 else
-rows1[27].change_16_17 =(rows1[31].current-rows1[31].baseline)/100);
+  rows1[27].change_16_17 = (rows1[31].current-rows1[31].baseline)/100;
 
 if((rows1[32].baseline+rows1[32].current)==0)
-rows1[28].change_16_17 =9999;
+  rows1[28].change_16_17 = 9999;
 else
-rows1[28].change_16_17 =(rows1[32].current/rows1[33].current)-
-(rows1[32].baseline/rows1[33].baseline));
+  rows1[28].change_16_17 =
+  (rows1[32].current/rows1[33].current)-
+  (rows1[32].baseline/rows1[33].baseline);
 
-rows1[28].change_16_17span = 2;
+rows1[28].changespan = 2;
 
 if((rows1[36].baseline+rows1[36].current)==0)
-rows1[30].change_16_17 =9999;
+  rows1[30].change_16_17 =9999;
 else
-rows1[30].change_16_17 =(0-(rows1[36].baseline-rows1[36].current))/rows1[36].baseline);
+  rows1[30].change_16_17 =
+  (0-(rows1[36].baseline-rows1[36].current))/rows1[36].baseline;
 
 if((rows1[37].baseline+rows1[37].current+rows1[38].baseline+rows1[38].current+rows1[39].baseline+rows1[39].current)==0)
-rows1[31].change_16_17 = 9999;
+  rows1[31].change_16_17 = 9999;
 else
-rows1[31].change_16_17 = (((rows1[37].current+rows1[38].current+rows1[39].current)-
-(rows1[37].baseline+rows1[38].baseline+rows1[39].baseline))/
-(rows1[37].baseline+rows1[38].baseline+rows1[39].baseline)))
+  rows1[31].change_16_17 =
+  ((rows1[37].current+rows1[38].current+rows1[39].current)-
+  (rows1[37].baseline+rows1[38].baseline+rows1[39].baseline))/
+  (rows1[37].baseline+rows1[38].baseline+rows1[39].baseline);
 
-rows1[31].change_16_17span = 3;
+rows1[31].changespan = 3;
 
 if((rows1[40].baseline+rows1[40].current)==0)
-rows1[34].change_16_17 = 9999;
+  rows1[34].change_16_17 = 9999;
 else
-rows1[34].change_16_17 = (rows1[40].current-rows1[40].baseline));
+  rows1[34].change_16_17 = rows1[40].current-rows1[40].baseline;
 
 if((rows1[41].baseline+rows1[41].current)==0)
-rows1[35].change_16_17 = 9999;
+  rows1[35].change_16_17 = 9999;
 else
-rows1[35].change_16_17 = (0-(rows1[41].current-rows1[41].baseline)));
+  rows1[35].change_16_17 = 0-(rows1[41].current-rows1[41].baseline);
 
-
-
-
+//column13:Percentage of 2030 National aspiration [column D] achieved in 2017 (percent_of_2030)
 if(rows1[3].current==0 && rows1[3].aspiration==0)
   rows1[3].percent_of_2030 = 9999;
 else
@@ -408,47 +502,49 @@ else
   (((rows1[5].current/rows1[1].current)/(rows1[5].aspiration/rows1[1].aspiration))+
   ((rows1[6].current/rows1[1].current)/(rows1[6].aspiration/rows1[1].aspiration)))/2;
 
-rows1[5].percent_of_2030span = 2;
+rows1[5].percentspan = 2;
 
 if((rows1[9].current+rows1[9].aspiration+rows1[10].current+rows1[10].aspiration+rows1[11].current+rows1[11].aspiration) == 0)
   rows1[7].percent_of_2030 = 9999;
 else
   rows1[7].percent_of_2030 =
   ((rows1[10].current/rows1[9].current)/(rows1[10].aspiration/rows1[9].aspiration)+
-  ((rows1[11].current/rows1[11].aspiration)/100))/2
+  ((rows1[11].current/rows1[11].aspiration)/100))/2;
 
-rows1[7].percent_of_2030span = 4;
+rows1[7].percentspan = 4;
 
 if((rows1[12].current+rows1[12].aspiration+rows1[13].current+rows1[13].aspiration)==0)
-rows1[12].percent_of_2030 = 9999;
+  rows1[12].percent_of_2030 = 9999;
 else
-rows1[12].percent_of_2030 =
-(rows1[12].current/rows1[13].current)/(rows1[12].aspiration/rows1[13].aspiration)
-rows1[12].percent_of_2030span = 2;
+  rows1[12].percent_of_2030 =
+  (rows1[12].current/rows1[13].current)/
+  (rows1[12].aspiration/rows1[13].aspiration);
+
+rows1[12].percentspan = 2;
 
 rows1[14].percent_of_2030 =((((
-(rows1[14].current/rows1[15].current)-
-(rows1[14].baseline/rows1[15].baseline))/
-(rows1[14].baseline/rows1[15].baseline))+
-((
-((rows1[16].current*(1-rows1[17].current))/rows1[18].current)-
-((rows1[16].baseline*(1-rows1[17].baseline))/rows1[18].baseline))/
-((rows1[16].baseline*(1-rows1[17].baseline))/rows1[18].baseline))+
-((
-(rows1[19].current/rows1[20].current)-
-(rows1[19].baseline/rows1[20].baseline))/
-(rows1[19].baseline/rows1[20].baseline)))/3)/
-rows1[14].nasiv
+  (rows1[14].current/rows1[15].current)-
+  (rows1[14].baseline/rows1[15].baseline))/
+  (rows1[14].baseline/rows1[15].baseline))+
+  ((
+  ((rows1[16].current*(1-rows1[17].current))/rows1[18].current)-
+  ((rows1[16].baseline*(1-rows1[17].baseline))/rows1[18].baseline))/
+  ((rows1[16].baseline*(1-rows1[17].baseline))/rows1[18].baseline))+
+  ((
+  (rows1[19].current/rows1[20].current)-
+  (rows1[19].baseline/rows1[20].baseline))/
+  (rows1[19].baseline/rows1[20].baseline)))/3)/
+  rows1[14].nasiv;
 
-rows1[14].percent_of_2030span = 7;
+rows1[14].percentspan = 7;
 
 if((rows1[21].current+rows1[21].aspiration+rows1[22].current+rows1[22].aspiration+rows1[23].current+rows1[23].aspiration)==0)
   rows1[21].percent_of_2030 = 9999;
 else
   rows1[21].percent_of_2030 =
-  (rows1[22].current/(rows1[21].current-rows1[23].current))/rows1[21].nasiv;
+  (rows1[22].current/(rows1[21].current - rows1[23].current))/rows1[21].nasiv;
 
-rows1[21].percent_of_2030span = 3;
+rows1[21].percentspan = 3;
 
 if((rows1[24].current+rows1[24].aspiration+
 rows1[25].current+rows1[25].aspiration+
@@ -457,52 +553,29 @@ rows1[27].current+rows1[27].aspiration)==0)
   rows1[24].percent_of_2030 = 9999;
 else
   rows1[24].percent_of_2030 =
-  (((rows1[24].current+rows1[25].current+rows1[26].current+rows1[27].current)/4)/rows1[24].nasiv)/100
+  (((rows1[24].current+rows1[25].current+rows1[26].current+rows1[27].current)/4)/rows1[24].nasiv)/100;
 
 if((rows1[28].current+rows1[28].aspiration+rows1[29].current+rows1[29].aspiration)==0)
   rows1[28].percent_of_2030 = 9999;
 else
   rows1[28].percent_of_2030 =
-  (rows1[28].current/rows1[29].current)/rows1[28].nasiv
+  (rows1[28].current/rows1[29].current)/rows1[28].nasiv;
 
-rows1[28].percent_of_2030span = 2;
+rows1[28].percentspan = 2;
 
 rows1[30].percent_of_2030 =((((rows1[32].current-rows1[32].baseline)/rows1[32].baseline)+
 (((rows1[33].current+rows1[34].current+rows1[35].current)-
 (rows1[33].baseline+rows1[34].baseline+rows1[35].baseline))/
 (rows1[33].baseline+rows1[34].baseline+rows1[35].baseline))+
-(rows1[36].current-rows1[36].baseline))/3)/rows1[32].nasiv
+(rows1[36].current-rows1[36].baseline))/3)/rows1[32].nasiv;
 
-rows1[30].percent_of_2030span = 5;
+rows1[30].percentspan = 5;
 
-rows1[35].percent_of_2030 = '';
-
-
+rows1[35].percent_of_2030 = 0;
 
 
-
-          rows1.splice(0,1);
-          console.log(rows1);
-          this.rows = rows1;
-
-          this.results$
-            .subscribe(
-              data => {
-              debugger;
-
-                for(var i=0;i<data.length;i++){
-                  var res = data[i];
-                  if(res.question_type_order==1)
-                    this.rows[res.question_grp-1].baseline = res;
-                  if(res.question_type_order==2)
-                    this.rows[res.question_grp-1].current= res;
-                  if(res.question_type_order==3)
-                    this.rows[res.question_grp-1].aspiration = res;
-                }
-
-                this.rows_final = this.rows;
-                var rowss = this.rows;
-                console.log(rowss);
+                this.rows_final = rows1;
+                console.log(rows1);
               },
               error => {
                 this.alertService.error(error);

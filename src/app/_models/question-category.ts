@@ -2,6 +2,7 @@ import {Question} from "./question";
 
 
 export class QuestionCategory {
+    id:number;
     name: string;
     question_type: string;
     option1: string;
