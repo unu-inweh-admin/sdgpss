@@ -21,9 +21,8 @@ export class StatusDataComponent implements OnInit {
   qctypes : Array<QuestionCategoryType>=[];
   qtypes : Array<QuestionType>=[];
   rows: Array<Object>=[];
-  rowsobj: Object;
+  rows_final: Array<Object>=[];
   qtindexobj: Object;
-  qtindexrevarr: Array<Object>;
 
   constructor(
     private route: ActivatedRoute,
@@ -34,152 +33,476 @@ export class StatusDataComponent implements OnInit {
 
   ngOnInit() {
 
-    this.results$ = this.resultService.getResultData(COMP);
+    this.results$ = this.resultService.getAll(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
       .subscribe(
         data => {
-          var qtindex = 0;
-          var qtindexobj = {};
-          var qtindexrevarr = [];
-          var qct = data['question_category_type'];
-          this.qctypes = Array.apply(null, Array(qct.length)).map(function () {});
+          var categories = data.category;
+          var ordered_categories = [];
+          var cl = categories.length;
 
-          //create an array of question category types using order as array index
-          for (var i=0; i < qct.length; i++){
-            var span = qct[i].question_type.length;
-            if(qct[i].average)
-              span += 1;
-            if(qct[i].positive_response_percent)
-              span += 1;
-            this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"question_type":qct[i].question_type,
-              "category_group":qct[i].category_group, "order":qct[i].order,
-              "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
+          //reordering categories based on order field in each categrory
+          for(var i = 0; i< cl; i++){
+            ordered_categories[categories[i].order-1] = categories[i];
           }
 
-          //create an array of question category type groups
-          var qcgroup=this.qctypes[0].category_group;
-          var groupspan=0;
-          for (var i=0; i < this.qctypes.length; i++){
-            if(this.qctypes[i].category_group == qcgroup){
-              groupspan += this.qctypes[i].span;
+          //reordering sub_categories based on order field in each sub_categrory
+          for(var i = 0; i< cl; i++){
+            var oc_sc = ordered_categories[i].sub_category;
+            var oc_osc = [];
+            for(var j = 0; j< oc_sc.length; j++){
+              oc_osc[oc_sc[j].order-1] = oc_sc[j];
             }
-            else{
-              this.qcgroups.push({"name":qcgroup,"span":groupspan});
-              qcgroup = this.qctypes[i].category_group;
-              groupspan = this.qctypes[i].span;
+            ordered_categories[i].sub_category = oc_osc;
+          }
+
+          for(var i = 0; i< cl; i++){
+            var oc_sc = ordered_categories[i].sub_category;
+            for(var j = 0; j< oc_sc.length; j++){
+              var qc = oc_sc[j].question_category;
+              var oqc = [],oqc1 = [];
+              for(var k = 0; k < qc.length; k++){
+                oqc[qc[k].order-1] = qc[k];
+              }
+                var oqci=0;
+                while(!oqc[oqci]) oqci++;
+                for (var m=0; m < (oqc.length-oqci); m++)
+                oqc1[m] = oqc[m+oqci];
+              ordered_categories[i].sub_category[j].question_category = oqc1;
             }
           }
-          this.qcgroups.push({"name":qcgroup,"span":groupspan});
 
-          //create an array of question types using order as array index going through all qctypes and all qtypes within each qctype
-          for (var i=0; i < this.qctypes.length; i++){
-
-            var qctypeobj = this.qctypes[i];
-            var qtarr = this.qctypes[i].question_type;
-
-            //create an array of qtypes in one qctype
-            var arr = Array.apply(null, Array(qtarr.length)).map(function () {});
-            for (var j=0; j < qtarr.length; j++)
-              arr[qtarr[j].order-1] = {id:qtarr[j].id,"name":qtarr[j].name,order:qtarr[j].order};
-
-            //add above qtypes into the lookup table for qtypeid => qtypeindex (column order)
-            //and reverse lookup columnorder => qtype
-            for (var k=0; k < arr.length; k++){
-              this.qtypes.push(arr[k]);
-              qtindexobj[arr[k].id] = qtindex;
-              qtindexrevarr[qtindex] = arr[k].name;
-              qtindex++;
-            }
-
-//            move qtindex forward to add columns for avearage and response if needed
-             if(qctypeobj.average){
-               this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order});
-               qtindexrevarr[qtindex] = "Average";
-               qtindex++;
-             }
-             if(qctypeobj.positive_response_percent){
-               this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order});
-               qtindexrevarr[qtindex] = "Response";
-               qtindex++;
-             }
-
-          }
-          this.qtindexobj = qtindexobj;
-          this.qtindexrevarr = qtindexrevarr;
-
-          var ctar = data['category'];
-          var rows = {};
-          var row = {};
-          for (var c = 0; c < ctar.length; c++){
-            var ct = ctar[c];
-            row["catname"] = ct.name;
-            var scl = ct.sub_category.length;
-            row["rowspan"] = scl;
-            var catrow1 = true;
-            for (var sc = 0; sc < scl; sc++){
-              var newrow = {catname:row["catname"], rowspan:row["rowspan"]};
-              var sct = ct.sub_category[sc];
-              newrow["subcatname"] = sct.name;
-              newrow["catrow"] = catrow1;
-              if(!catrow1)
-                newrow["rowspan"] = 0;
-              catrow1 = false;
-              var resultsarr = Array.apply(null, Array(qtindex)).map(function () {});
-              newrow["resultsarr"] = resultsarr;
-              rows[sct.id] = newrow;
+          for(var i = 0; i< cl; i++){
+            var oc_sc = ordered_categories[i].sub_category;
+            for(var j = 0; j< oc_sc.length; j++){
+              var qc = oc_sc[j].question_category;
+              for(var k = 0; k < qc.length; k++){
+                var q = qc[k].question;
+                var oq = [], oq1=[];
+                for(var l = 0; l < q.length; l++){
+                  var qn = q[l];
+                  var idx = qn.question_grp * 3 + qn.order -1;
+                  oq[idx] = q[l];
+                }
+                var oqi=0;
+                while(!oq[oqi]) oqi++;
+                for (var m=0; m < (oq.length-oqi); m++)
+                oq1[m] = oq[m+oqi];
+                ordered_categories[i].sub_category[j].question_category[k].question = oq1;
+              }
             }
           }
-          this.rowsobj = rows;
+          data.category = ordered_categories;
+          var cspans = {}, scspans = {}, qcspans = {};
+          var rows1 = [];
+          debugger;
+          for(var i = 0; i < data.category.length; i++){
+            var cc = data.category[i];
+            console.log(cc);
+            cspans[cc.id] = 0;
+
+            for(var j = 0; j < cc.sub_category.length; j++){
+              var csc = data.category[i].sub_category[j]
+              scspans[csc.id] = 0;
+
+              for(var k = 0; k < csc.question_category.length; k++){
+                var cqc = data.category[i].sub_category[j].question_category[k];
+                qcspans[cqc.id] = 0;
+                var qcat_qtype = cqc.question_type;
+                var qgroup = 0;
+
+                for(var l = 0; l < cqc.question.length; l++){
+                  var cq = cqc.question[l];
+                  var cg = cq.question_grp;
+
+                  if(!rows1[cg]){
+                  //add a row indexed by question group as soon as the first question from this group is encountered
+                    rows1[cg] = {
+                      "catid":cc.id,
+                      "scatid":csc.id,
+                      "qcatid":cqc.id,
+                      "cat":cc.name,
+                      "cspan":1,
+                      "scat":csc.name,
+                      "scspan":1,
+                      "qcat":cqc.name,
+                      "qcspan":1,
+                      "nasiv":0,
+                      "nasivspan":1,
+                      "ssim":'',
+                      "ssimspan":1,
+                      "unit1":'',
+                      "unit1span":1,
+                      "ques":cq.question_text,
+                      "unit2":'',
+                      "baseline":'',
+                      "current":'',
+                      "aspiration":'',
+                      "change_16_17":0,
+                      "changespan":1,
+                      "percent_of_2030":0,
+                      "percentspan":1
+                    }
+                    //keep span values for each or c,sc and qc in separate objects
+                    cspans[cc.id]++;
+                    scspans[csc.id]++;
+                    qcspans[cqc.id]++;
+                  }
+                }
+              }
+            }
+          }
+          for (var r = 1; r < rows1.length; r++){
+          //assign span values for category c, subcategory sc and quesion category qc when unused
+          //(i.e. in the first row for each of c,sc and qc) and make them zero after using them once
+
+            if(cspans[rows1[r].catid]){
+              rows1[r].cspan = cspans[rows1[r].catid];
+              cspans[rows1[r].catid] = 0;
+            }
+
+            if(scspans[rows1[r].scatid]){
+              rows1[r].scspan = scspans[rows1[r].scatid];
+              scspans[rows1[r].scatid] = 0;
+            }
+
+            if(qcspans[rows1[r].qcatid]){
+              rows1[r].qcspan = qcspans[rows1[r].qcatid];
+              qcspans[rows1[r].qcatid] = 0;
+            }
+          }
+
+rows1[3].nasiv = rows1[3].aspiration/rows1[1].aspiration;
+rows1[5].nasiv = rows1[5].aspiration/rows1[1].aspiration + rows1[6].aspiration/rows1[1].aspiration;
+rows1[5].nasivspan = 2;
+rows1[7].nasiv = (rows1[10].aspiration/rows1[9].aspiration + rows1[11].aspiration/100)/2;
+rows1[7].nasivspan = 4;
+rows1[12].nasiv = rows1[13].aspiration/rows1[12].aspiration;
+rows1[12].nasivspan = 2;
+rows1[14].nasiv =(((
+(rows1[14].aspiration/rows1[15].aspiration)-
+(rows1[14].baseline/rows1[15].baseline))/
+(rows1[14].baseline/rows1[15].baseline))+
+((
+((rows1[16].aspiration*(1-rows1[17].aspiration))/rows1[18].aspiration)-
+((rows1[16].baseline*(1-rows1[17].baseline))/rows1[18].baseline))/
+((rows1[16].baseline*(1-rows1[17].baseline))/rows1[18].baseline))+
+((
+(rows1[19].aspiration/rows1[20].aspiration)-
+(rows1[19].baseline/rows1[20].baseline))/
+(rows1[19].baseline/rows1[20].baseline))
+)/3;
+rows1[14].nasivspan = 7;
+rows1[21].nasiv =(rows1[22].aspiration/(rows1[21].aspiration-rows1[23].aspiration));
+rows1[21].nasivspan = 3;
+rows1[24].nasiv =((rows1[24].aspiration+rows1[25].aspiration+rows1[26].aspiration+rows1[27].aspiration)/4)/100;
+rows1[28].nasiv =rows1[28].aspiration/rows1[29].aspiration;
+rows1[28].nasivspan = 2;
+rows1[30].nasiv =((((rows1[32].aspiration-
+rows1[32].baseline)/rows1[32].baseline)+
+(((rows1[33].aspiration+rows1[34].aspiration+rows1[35].aspiration)-
+(rows1[33].baseline+rows1[34].baseline+rows1[35].baseline))/
+(rows1[33].baseline+rows1[34].baseline+rows1[35].baseline))+
+((rows1[36].aspiration-rows1[36].baseline))))/3;
+rows1[30].nasivspan = 5;
+rows1[35].nasiv = '';
+
+
+rows1[3].ssim = 'Percentage population using safely managed drinking water services';
+rows1[5].ssim = 'Percentage of population using safely managed sanitation and hygiene services';
+rows1[5].ssimspan = 2;
+rows1[7].ssim = 'Percentage of (hazardous) wastewater from economic activities that is safely treated';
+rows1[7].ssimspan = 4;
+rows1[11].ssim = 'Percentage of wastewater from households [sewerage and faecal sludge] that is safely treated';
+rows1[12].ssim = 'Percentage of water bodies with good quality';
+rows1[12].ssimspan = 2;
+rows1[14].ssim = 'Change in water use efficiency of industries (including power production)';
+rows1[14].ssimspan = 2;
+rows1[16].ssim = 'Change in water use efficiency of irrigated agriculture';
+rows1[16].ssimspan = 3;
+rows1[19].ssim = 'Change in water use efficiency of water service sectors';
+rows1[19].ssimspan = 2;
+rows1[21].ssim = 'Reduction in percentage of freshwater withdrawal compared to available freshwater resources';
+rows1[21].ssimspan = 3;
+rows1[24].ssim = 'Improvement in policy, legal and strategic planning tools i.e. enabling environment';
+rows1[25].ssim = 'Improvement in institutions and participation';
+rows1[26].ssim = 'Improvement in management instruments';
+rows1[27].ssim = 'Improvement in financing';
+rows1[28].ssim = 'Percentage of total surface area of transboundary basins that have an operational arrangement for water cooperation';
+rows1[28].ssimspan = 2;
+rows1[30].ssim = 'Percentage change in wetland spatial extent';
+rows1[31].ssim = 'Percentage change in wetland quality (wetland health or state)';
+rows1[31].ssimspan = 3;
+rows1[34].ssim = 'Percentage change in inland open water [lakes, reservoirs and rivers] quality over time [see 6.3.2]';
+rows1[35].ssim = 'Percentage change in groundwater quality over time';
+
+rows1[3].unit1 = '%';
+rows1[5].unit1 = '%';
+rows1[5].unit1span = 2;
+rows1[7].unit1 = '%';
+rows1[7].unit1span = 4;
+rows1[11].unit1 = '%';
+rows1[12].unit1 = '%';
+rows1[12].unit1span = 2;
+rows1[14].unit1 = 'USD/m3';
+rows1[14].unit1span = 2;
+rows1[16].unit1 = 'USD/m3';
+rows1[16].unit1span = 3;
+rows1[19].unit1 = 'USD/m3';
+rows1[19].unit1span = 2;
+rows1[21].unit1 = '%';
+rows1[21].unit1span = 3;
+rows1[24].unit1 = 'score (1-100)';
+rows1[25].unit1 = 'score (1-100)';
+rows1[26].unit1 = 'score (1-100)';
+rows1[27].unit1 = 'score (1-100)';
+rows1[28].unit1 = '(km2)';
+rows1[28].unit1span = 2;
+rows1[30].unit1 = '%';
+rows1[31].unit1 = '%';
+rows1[31].unit1span = 3;
+rows1[34].unit1 = '%';
+rows1[35].unit1 = '%';
+
+
+
+if((rows1[6].baseline+rows1[6].current)==0)
+rows1[3].change_16_17 = 9999;
+else
+rows1[3].change_16_17 = (rows1[6].current/rows1[5].current)-
+(rows1[6].baseline/rows1[5].baseline));
+
+if((rows1[7].baseline+rows1[7].current+rows1[7].aspiration)==0)
+rows1[5].change_16_17 = 9999;
+else
+rows1[5].change_16_17 = (rows1[7].current/rows1[5].current)-
+(rows1[7].baseline/rows1[5].baseline));
+
+rows1[5].change_16_17span = 2;
+
+if((rows1[8].baseline+rows1[8].current+rows1[8].aspiration)==0)
+rows1[6].change_16_17 = 9999;
+else
+rows1[6].change_16_17 = (rows1[8].current/rows1[5].current)-
+(rows1[8].baseline/rows1[5].baseline));
+
+if((rows1[13].baseline+rows1[13].current+rows1[14].baseline+rows1[14].current)==0)
+rows1[7].change_16_17 =9999;
+else
+rows1[7].change_16_17 =(rows1[14].current/rows1[13].current)-
+(rows1[14].baseline/rows1[13].baseline));
+
+rows1[7].change_16_17span = 4;
+
+if((rows1[15].baseline+rows1[15].current)==0)
+rows1[11].change_16_17 = 9999;
+else
+rows1[11].change_16_17 = (rows1[15].current-rows1[15].baseline)/100);
+
+if((rows1[16].baseline+rows1[16].current+rows1[17].baseline+rows1[17].current)==0)
+rows1[12].change_16_17 = 9999;
+else
+ rows1[12].change_16_17 = (rows1[16].current/rows1[17].current)-
+ (rows1[16].baseline/rows1[17].baseline));
+
+rows1[12].change_16_17span = 2;
+
+if((rows1[18].baseline+rows1[18].current+rows1[19].baseline+rows1[19].current)==0)
+rows1[14].change_16_17 = 9999;
+else
+rows1[14].change_16_17 = ((rows1[18].current/rows1[19].current)-
+(rows1[18].baseline/rows1[19].baseline))/(rows1[18].baseline/rows1[19].baseline));
+
+rows1[14].change_16_17span = 2;
+
+if((rows1[20].baseline+rows1[20].current+rows1[21].baseline+rows1[21].current+rows1[22].baseline+rows1[22].current)==0)
+rows1[16].change_16_17 = 9999;
+else
+rows1[16].change_16_17 = (((rows1[20].current*(1-rows1[21].current))/rows1[22].current)-
+((rows1[20].baseline*(1-rows1[21].baseline))/rows1[22].baseline))/
+((rows1[20].baseline*(1-rows1[21].baseline))/rows1[22].baseline));
+
+rows1[16].change_16_17span = 3;
+
+if((rows1[23].baseline+rows1[23].current+rows1[24].baseline+rows1[24].current)==0)
+rows1[19].change_16_17 = 9999;
+else
+rows1[19].change_16_17 = ((rows1[23].current/rows1[24].current)-(rows1[23].baseline/
+rows1[24].baseline))/(rows1[23].baseline/rows1[24].baseline));
+
+rows1[19].change_16_17span = 2;
+
+if((rows1[25].baseline+rows1[25].current+rows1[26].baseline+rows1[26].current+rows1[27].baseline+rows1[27].current)==0)
+rows1[21].change_16_17 = 9999;
+else
+rows1[21].change_16_17 = ((rows1[26].current/(rows1[25].current-rows1[27].current))-
+(rows1[26].baseline/(rows1[25].baseline-rows1[27].baseline))));
+
+rows1[21].change_16_17span = 3;
+
+if((rows1[28].baseline+rows1[28].current)==0)
+rows1[24].change_16_17 = 9999;
+else
+rows1[24].change_16_17 = ((rows1[28].current-rows1[28].baseline)/100));
+
+if((rows1[29].baseline+rows1[29].current)==0)
+rows1[25].change_16_17 = 9999;
+else
+rows1[25].change_16_17 = (rows1[29].current-rows1[29].baseline)/100);
+
+if((rows1[30].baseline+rows1[30].current)==0)
+rows1[26].change_16_17 = 9999;
+else
+rows1[26].change_16_17 = (rows1[30].current-rows1[30].baseline)/100)
+
+if((rows1[31].baseline+rows1[31].current)==0)
+rows1[27].change_16_17 =9999;
+else
+rows1[27].change_16_17 =(rows1[31].current-rows1[31].baseline)/100);
+
+if((rows1[32].baseline+rows1[32].current)==0)
+rows1[28].change_16_17 =9999;
+else
+rows1[28].change_16_17 =(rows1[32].current/rows1[33].current)-
+(rows1[32].baseline/rows1[33].baseline));
+
+rows1[28].change_16_17span = 2;
+
+if((rows1[36].baseline+rows1[36].current)==0)
+rows1[30].change_16_17 =9999;
+else
+rows1[30].change_16_17 =(0-(rows1[36].baseline-rows1[36].current))/rows1[36].baseline);
+
+if((rows1[37].baseline+rows1[37].current+rows1[38].baseline+rows1[38].current+rows1[39].baseline+rows1[39].current)==0)
+rows1[31].change_16_17 = 9999;
+else
+rows1[31].change_16_17 = (((rows1[37].current+rows1[38].current+rows1[39].current)-
+(rows1[37].baseline+rows1[38].baseline+rows1[39].baseline))/
+(rows1[37].baseline+rows1[38].baseline+rows1[39].baseline)))
+
+rows1[31].change_16_17span = 3;
+
+if((rows1[40].baseline+rows1[40].current)==0)
+rows1[34].change_16_17 = 9999;
+else
+rows1[34].change_16_17 = (rows1[40].current-rows1[40].baseline));
+
+if((rows1[41].baseline+rows1[41].current)==0)
+rows1[35].change_16_17 = 9999;
+else
+rows1[35].change_16_17 = (0-(rows1[41].current-rows1[41].baseline)));
+
+
+
+
+if(rows1[3].current==0 && rows1[3].aspiration==0)
+  rows1[3].percent_of_2030 = 9999;
+else
+  rows1[3].percent_of_2030 = (rows1[3].current/rows1[1].current)/rows1[3].nasiv;
+
+if((rows1[5].current+rows1[5].aspiration+rows1[6].current+rows1[6].aspiration)==0)
+  rows1[5].percent_of_2030 = 9999;
+else
+  rows1[5].percent_of_2030 =
+  (((rows1[5].current/rows1[1].current)/(rows1[5].aspiration/rows1[1].aspiration))+
+  ((rows1[6].current/rows1[1].current)/(rows1[6].aspiration/rows1[1].aspiration)))/2;
+
+rows1[5].percent_of_2030span = 2;
+
+if((rows1[9].current+rows1[9].aspiration+rows1[10].current+rows1[10].aspiration+rows1[11].current+rows1[11].aspiration) == 0)
+  rows1[7].percent_of_2030 = 9999;
+else
+  rows1[7].percent_of_2030 =
+  ((rows1[10].current/rows1[9].current)/(rows1[10].aspiration/rows1[9].aspiration)+
+  ((rows1[11].current/rows1[11].aspiration)/100))/2
+
+rows1[7].percent_of_2030span = 4;
+
+if((rows1[12].current+rows1[12].aspiration+rows1[13].current+rows1[13].aspiration)==0)
+rows1[12].percent_of_2030 = 9999;
+else
+rows1[12].percent_of_2030 =
+(rows1[12].current/rows1[13].current)/(rows1[12].aspiration/rows1[13].aspiration)
+rows1[12].percent_of_2030span = 2;
+
+rows1[14].percent_of_2030 =((((
+(rows1[14].current/rows1[15].current)-
+(rows1[14].baseline/rows1[15].baseline))/
+(rows1[14].baseline/rows1[15].baseline))+
+((
+((rows1[16].current*(1-rows1[17].current))/rows1[18].current)-
+((rows1[16].baseline*(1-rows1[17].baseline))/rows1[18].baseline))/
+((rows1[16].baseline*(1-rows1[17].baseline))/rows1[18].baseline))+
+((
+(rows1[19].current/rows1[20].current)-
+(rows1[19].baseline/rows1[20].baseline))/
+(rows1[19].baseline/rows1[20].baseline)))/3)/
+rows1[14].nasiv
+
+rows1[14].percent_of_2030span = 7;
+
+if((rows1[21].current+rows1[21].aspiration+rows1[22].current+rows1[22].aspiration+rows1[23].current+rows1[23].aspiration)==0)
+  rows1[21].percent_of_2030 = 9999;
+else
+  rows1[21].percent_of_2030 =
+  (rows1[22].current/(rows1[21].current-rows1[23].current))/rows1[21].nasiv;
+
+rows1[21].percent_of_2030span = 3;
+
+if((rows1[24].current+rows1[24].aspiration+
+rows1[25].current+rows1[25].aspiration+
+rows1[26].current+rows1[26].aspiration+
+rows1[27].current+rows1[27].aspiration)==0)
+  rows1[24].percent_of_2030 = 9999;
+else
+  rows1[24].percent_of_2030 =
+  (((rows1[24].current+rows1[25].current+rows1[26].current+rows1[27].current)/4)/rows1[24].nasiv)/100
+
+if((rows1[28].current+rows1[28].aspiration+rows1[29].current+rows1[29].aspiration)==0)
+  rows1[28].percent_of_2030 = 9999;
+else
+  rows1[28].percent_of_2030 =
+  (rows1[28].current/rows1[29].current)/rows1[28].nasiv
+
+rows1[28].percent_of_2030span = 2;
+
+rows1[30].percent_of_2030 =((((rows1[32].current-rows1[32].baseline)/rows1[32].baseline)+
+(((rows1[33].current+rows1[34].current+rows1[35].current)-
+(rows1[33].baseline+rows1[34].baseline+rows1[35].baseline))/
+(rows1[33].baseline+rows1[34].baseline+rows1[35].baseline))+
+(rows1[36].current-rows1[36].baseline))/3)/rows1[32].nasiv
+
+rows1[30].percent_of_2030span = 5;
+
+rows1[35].percent_of_2030 = '';
+
+
+
+
+
+          rows1.splice(0,1);
+          console.log(rows1);
+          this.rows = rows1;
+
           this.results$
             .subscribe(
               data => {
+              debugger;
+
                 for(var i=0;i<data.length;i++){
                   var res = data[i];
-                  if(res.question_category_type_name=='2. What proportion of lead Government Ministries/institutions are considering structural or other changes in order to better achieve this indicator?')
-                    res.value = res.value.toString() + '%';
-                  if(res.question_category_type_name=='9. At central Government level, what are the main governance challenges in water policy-making?')
-                    if(res.value == 'Unknown')
-                      res.value = 'N/A';
-                  if(res.display_value)
-                    res.value=res.display_value;
-
-                  var colidx = this.qtindexobj[res.question_type];
-                  this.rowsobj[res.sub_category].resultsarr[colidx] = res;
+                  if(res.question_type_order==1)
+                    this.rows[res.question_grp-1].baseline = res;
+                  if(res.question_type_order==2)
+                    this.rows[res.question_grp-1].current= res;
+                  if(res.question_type_order==3)
+                    this.rows[res.question_grp-1].aspiration = res;
                 }
 
-                //go through each row to calculate aggregate columns
-                var data_valid;
-                for(var ri in this.rowsobj){
-                  data_valid = true;
-                  var rowresults = this.rowsobj[ri].resultsarr;
-                  var all_3 = true, count_1 = 0, count_non_empty = 0;
-                  var response5_value=0, response5 = false, response14 = 0;
-                  var curr_qcat_name = '', curr_qtype_name = '';
-                  //go through each result in the row, compute aggregate (average, proportion etc)
-                  //at the end of results in a question category and save them
-                  for(var rri = 0; rri < rowresults.length; rri++){
-
-                    var resobj = rowresults[rri];
-                    if(resobj){
-                      curr_qcat_name = resobj.question_category_type_name;
-                      curr_qtype_name = resobj.question_type_name;
-                    }
-
-                    if(curr_qcat_name == 'p14'){
-
-                    }
-                  }
-
-                  for(var rri = 0; rri < rowresults.length; rri++){
-                    if(!rowresults[rri])
-                      data_valid = false;
-                  }
-                  if(data_valid)
-                    this.rows.push(this.rowsobj[ri]);
-                }
-
-                console.log(this.rows);
+                this.rows_final = this.rows;
+                var rowss = this.rows;
+                console.log(rowss);
               },
               error => {
                 this.alertService.error(error);
