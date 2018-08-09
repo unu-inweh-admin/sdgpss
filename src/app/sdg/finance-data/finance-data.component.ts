@@ -17,8 +17,9 @@ export class FinanceDataComponent implements OnInit {
   results$ : Observable<ResultData[]>;
   // result : Result[];
   // sel: Array<Result> = [];
+  qcgroups : Array<QuestionCategoryGroup>=[];
   qctypes : Array<any>=[];
-  qtypes : Array<QuestionType>=[];
+  qtypes : Array<any>=[];
   rows: Array<Object>=[];
   rowsobj: Object;
   qtindexobj: Object;
@@ -87,6 +88,22 @@ export class FinanceDataComponent implements OnInit {
             this.qctypes.splice(f13_qct_pos+3,0,f13_qct1);
           }
 
+
+          //create an array of question category type groups
+          var qcgroup=this.qctypes[0].category_group;
+          var groupspan=0;
+          for (var i=0; i < this.qctypes.length; i++){
+            if(this.qctypes[i].category_group == qcgroup){
+              groupspan += this.qctypes[i].span;
+            }
+            else{
+              this.qcgroups.push({"name":qcgroup,"span":groupspan});
+              qcgroup = this.qctypes[i].category_group;
+              groupspan = this.qctypes[i].span;
+            }
+          }
+          this.qcgroups.push({"name":qcgroup,"span":groupspan});
+
          //create an array of question types using order as array index going through all qctypes and all qtypes within each qctype
           for (var i=0; i < this.qctypes.length; i++){
 
@@ -96,7 +113,7 @@ export class FinanceDataComponent implements OnInit {
             //create an array of qtypes in one qctype
             var arr = Array.apply(null, Array(qtarr.length)).map(function () {});
             for (var j=0; j < qtarr.length; j++)
-              arr[qtarr[j].order-1] = {id:qtarr[j].id,"name":qtarr[j].name,order:qtarr[j].order};
+              arr[qtarr[j].order-1] = {id:qtarr[j].id,"name":qtarr[j].name,order:qtarr[j].order, display_text: qtarr[j].display_text};
 
             //add above qtypes into the lookup table for qtypeid => qtypeindex (column order)
             //and reverse lookup columnorder => qtype
@@ -119,26 +136,26 @@ export class FinanceDataComponent implements OnInit {
               qtindex++;
             }
             if (qctypeobj.name == "f3"){
-              this.qtypes.push({id:0,"name":"Gap in funding - 2016 ('000,000 USD)",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0,"name":"Gap in funding - 2016 ('000,000 USD)",order:this.qtypes[this.qtypes.length-1].order, display_text: "Gap in funding - 2016 (000,000 USD)"});
               qtindexrevarr[qtindex] = "Gap in funding - 2016 ('000,000 USD)";
               qtindex++;
-              this.qtypes.push({id:0,"name":"Total available funds as % of funds needed in 2016",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0,"name":"Total available funds as % of funds needed in 2016",order:this.qtypes[this.qtypes.length-1].order, display_text: "Total available funds as % of funds needed in 2016"});
               qtindexrevarr[qtindex] = "Total available funds as % of funds needed in 2016";
               qtindex++;
             } else if (qctypeobj.name == "f11"){
-              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'financial flows'",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'financial flows'",order:this.qtypes[this.qtypes.length-1].order, display_text: "Proportion of positive responses for 'financial flows'"});
               qtindexrevarr[qtindex] = "Proportion of positive responses for 'financial flows'";
               qtindex++;
             } else if (qctypeobj.name == "f13"){
-              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'accountability'",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'accountability'",order:this.qtypes[this.qtypes.length-1].order, display_text: "Proportion of positive responses for 'accountability'"});
               qtindexrevarr[qtindex] = "Proportion of positive responses for 'accountability'";
               qtindex++;
             } else if (qctypeobj.name == "f18"){
-              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'funding sources'",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'funding sources'",order:this.qtypes[this.qtypes.length-1].order, display_text: "Proportion of positive responses for 'funding sources'"});
               qtindexrevarr[qtindex] = "Proportion of positive responses for 'funding sources'";
               qtindex++;
             } else if (qctypeobj.name == "f20"){
-              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'funding for equity'",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'funding for equity'",order:this.qtypes[this.qtypes.length-1].order, display_text: "Proportion of positive responses for 'funding equity'"});
               qtindexrevarr[qtindex] = "Proportion of positive responses for 'funding for equity'";
               qtindex++;
             }
