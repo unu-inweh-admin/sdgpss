@@ -55,24 +55,24 @@ export class FinanceDataComponent implements OnInit {
             if(span > 1) span += 1;
 
             this.qctypes[qct[i].order-1] = {"name":qct[i].name,"display_text":qct[i].display_text,"span":span,"question_type":qct[i].question_type,
-              "category_group":'', "order":qct[i].order,
+              "category_group":qct[i].category_group, "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
             if (qct[i].name == "f3"){
               af_qct = {"name":"af","display_text":"Gap in funding - 2016 ('000,000 USD)","span":span,"question_type":"",
-              "category_group":'', "order":qct[i].order,
+              "category_group":'Adequacy of financial flows to meet target in 2016', "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
               nf_qct = {"name":"nf","display_text":"Total available funds as % of funds needed in 2016","span":span,"question_type":"",
-              "category_group":'', "order":qct[i].order,
+              "category_group":'Adequacy of financial flows to meet target in 2016', "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
               af_qct_pos = qct[i].order;
             } else if (qct[i].name == "f11"){
               f11_qct1 = {"name":"","display_text":"Proportion of positive responses for 'financial flows'","span":span,"question_type":"",
-              "category_group":'', "order":qct[i].order,
+              "category_group":'Adequacy of financial flows to meet target in 2016', "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
               f11_qct_pos = qct[i].order;
             } else if (qct[i].name == "f18"){
               f13_qct1 = {"name":"","display_text":"Proportion of positive responses for 'funding sources'","span":span,"question_type":"",
-              "category_group":'', "order":qct[i].order,
+              "category_group":'Attracting funding sources in 2016', "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
               f13_qct_pos = qct[i].order;
             }
@@ -88,7 +88,7 @@ export class FinanceDataComponent implements OnInit {
             this.qctypes.splice(f13_qct_pos+3,0,f13_qct1);
           }
 
-
+debugger;
           //create an array of question category type groups
           var qcgroup=this.qctypes[0].category_group;
           var groupspan=0;
