@@ -42,12 +42,16 @@ export class PolicyDataComponent implements OnInit {
           var qtindex = 0;
           var qtindexobj = {};
           var qtindexrevarr = [];
-          var qct = data['question_category_type'];
+          var qct : any = data['question_category_type'];
           this.qctypes = Array.apply(null, Array(qct.length)).map(function () {});
 
           //create an array of question category types using order as array index
           for (var i=0; i < qct.length; i++){
-            var span = qct[i].question_type.length;
+            let span;
+            if (qct[i].name=="p14")
+              span=1;
+            else
+              span = qct[i].question_type.length;
             if(qct[i].average)
               span += 1;
             if(qct[i].positive_response_percent)
@@ -81,15 +85,20 @@ export class PolicyDataComponent implements OnInit {
             //create an array of qtypes in one qctype
             var arr = Array.apply(null, Array(qtarr.length)).map(function () {});
             for (var j=0; j < qtarr.length; j++)
-              arr[qtarr[j].order-1] = {id:qtarr[j].id,"name":qtarr[j].name,order:qtarr[j].order};
+              if(this.qctypes[i].name=="p14" && qtarr[j].name=="Other")
+                continue;
+              else
+                arr[qtarr[j].order-1] = {id:qtarr[j].id,"name":qtarr[j].name,order:qtarr[j].order};
 
             //add above qtypes into the lookup table for qtypeid => qtypeindex (column order)
             //and reverse lookup columnorder => qtype
             for (var k=0; k < arr.length; k++){
-              this.qtypes.push(arr[k]);
-              qtindexobj[arr[k].id] = qtindex;
-              qtindexrevarr[qtindex] = arr[k].name;
-              qtindex++;
+              if(arr[k] != undefined){
+                this.qtypes.push(arr[k]);
+                qtindexobj[arr[k].id] = qtindex;
+                qtindexrevarr[qtindex] = arr[k].name;
+                qtindex++;
+              }
             }
 
 //            move qtindex forward to add columns for avearage and response if needed
