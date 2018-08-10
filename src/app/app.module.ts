@@ -13,7 +13,7 @@ import { routing }  from './app.routing';
 import { AlertComponent } from './_directives/index';
 import { AuthGuard, RoleGuard } from './_guards/index';
 import { JwtInterceptor } from './_helpers/index';
-import { AlertService, AuthenticationService, UserService, SDGComponentService, ResultService } from './_services/index';
+import { AlertService, AuthenticationService, UserService, SDGComponentService, ResultService, SummaryService } from './_services/index';
 import { HomeComponent } from './home/index';
 import { LoginComponent } from './login/index';
 import { RegisterComponent } from './register/index';
@@ -134,6 +134,7 @@ import { ViewSummaryComponent } from './view-summary/view-summary.component';
         UserService,
         SDGComponentService,
         ResultService,
+        SummaryService,
 /*        {
             provide: HTTP_INTERCEPTORS,
             //useClass: JwtInterceptor,
