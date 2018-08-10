@@ -12,6 +12,6 @@ export class SummaryService {
     constructor(private http: HttpClient) { }
 
     getAll() {
-        return this.http.get<SDGComponent>(URL+'pss_app/listSummaryColumns/');
+        return this.http.get<SDGComponent>(URL+'pss_app/team-summary-headings/');
     }
 }
