@@ -319,7 +319,26 @@ a:hover, a:focus {
     -moz-transform: scale(1);
     transform: scale(1);
 }
-}.content-section {
+}
+/*following five classes are for coloring cells in status-see-data*/
+.content-section table tbody tr td.blue1{
+  background-color: rgb(22,54,92);
+  color: white;
+}
+.content-section table tbody tr td.blue2{
+  background-color: rgb(31,73,125);
+  color: white;
+}
+.content-section table tbody tr td.blue3{
+  background-color: rgb(141,180,226);
+}
+.content-section table tbody tr td.blue4{
+  background-color: rgb(197,217,241);
+}
+.content-section table tbody tr td.gray1{
+  background-color: rgb(216,216,216);
+}
+.content-section {
     padding-top: 50px;
     padding-bottom: 50px;
 }
