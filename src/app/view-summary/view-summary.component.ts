@@ -68,13 +68,13 @@ export class ViewSummaryComponent implements OnInit {
     this.summaryColumns$
     .subscribe(
        data => {
-       		this.extractComponents(data)
+       		this.extractColumns(data)
        }
     )
   }
-  extractComponents(data) {
-  		let tsv = data[2].tsv
-   		for (let colm of tsv){
+  extractColumns(data) {
+  		let tsch = data[2].tsch
+   		for (let colm of tsch){
    			let type, componentName, componentId;
    			if (colm.question_category_type !== null)
    				type = colm.question_category_type;
