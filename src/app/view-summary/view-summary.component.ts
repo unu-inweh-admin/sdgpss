@@ -17,41 +17,53 @@ export class ViewSummaryComponent implements OnInit {
   results$ : Observable<ResultData[]>;
   summaryColumns$ : Observable<any>;
   columnHeading: Array<any>;
+  rowHeadings: Array<any>;
+  objectKeys : Object;
   summaryData : Object = {
+  	  "Water-related SDG Targets": {
+  	  	name: "Water-related SDG Targets",
+  	  	span: 2,
+  	  	subComponents: {"id":{"6.1":{},"6.2":{}},"targets":{}}
+  	  },
+  	  "National Aspiration": {
+  	  	name: "National Aspiration",
+  	  	span: 1,
+  	  	subComponents: {"aspiration":{}}
+  	  },
 	  "Status": {
-	  	name:"Status",
-	  	span:1,
-	  	subComponents: ["% Goal"]
+	  	name: "Status",
+	  	span: 1,
+	  	subComponents: {"% Goal":{}}
 	  },
 	  "National Capacity": {
-	  	name:"National Capacity",
-	  	span:3,
-	  	subComponents: ["Overall current capacity", "Strength-ening mechanisms", "Overall Progress"]
+	  	name: "National Capacity",
+	  	span: 3,
+	  	subComponents: {"Overall current capacity":{}, "Strength-ening mechanisms":{}, "Overall Progress":{}}
 	  },
-	  "Finance":{
-	  	name:"Finance",
-	  	span:4,
-	  	subComponents: ["Adequacy of financial flows", "Accounta-bility", "Funding Sources", "Financing for equity"]
+	  "Finance": {
+	  	name: "Finance",
+	  	span: 4,
+	  	subComponents: {"Adequacy of financial flows":{}, "Accounta-bility":{}, "Funding Sources":{}, "Financing for equity":{}}
 	  },
-	  "Policy & Institutional":{
-	  	name:"Policy & Institutional",
-	  	span:3,
-	  	subComponents: ["Policy for equity", "Coordination &amp; cooperationy", "Awareness"]
+	  "Policy & Institutional": {
+	  	name: "Policy & Institutional",
+	  	span: 3,
+	  	subComponents: {"Policy for equity":{}, "Coordination &amp; cooperationy":{}, "Awareness":{}}
 	  },
-	  "Gender Mainstreaming":{
-	  	name:"Gender Mainstreaming",
-	  	span:3,
-	  	subComponents: ["National policy", "Governance", "Organisation main-streaming"]
+	  "Gender Mainstreaming": {
+	  	name: "Gender Mainstreaming",
+	  	span: 3,
+	  	subComponents: {"National policy":{}, "Governance":{}, "Organisation main-streaming":{}}
 	  },
-	  "DRR/Resilience":{
-	  	// name:"DRR/Resilience",
-	  	// span:3,
-	  	// subComponents: ["Strategies", "Information and Assessments", "Infra-structure"]
+	  "DRR/Resilience": {
+	  	// name: "DRR/Resilience",
+	  	// span: 3,
+	  	// subComponents: {"Strategies":{}, "Information and Assessments":{}, "Infra-structure":{}}
 	  },
-	  "Transparency":{
-	  	name:"Transparency",
-	  	span:3,
-	  	subComponents: ["Policy and Integrity", "Public Sector Integrity", "Whistle-blower Protection"]
+	  "Transparency": {
+	  	name: "Transparency",
+	  	span: 3,
+	  	subComponents: {"Policy and Integrity":{}, "Public Sector Integrity":{}, "Whistle-blower Protection":{}}
 	  },
   };
 
@@ -64,22 +76,24 @@ export class ViewSummaryComponent implements OnInit {
     private summaryService: SummaryService) { }
 
   ngOnInit() {
+  	this.objectKeys = Object.keys;
 	this.summaryColumns$ = this.summaryService.getAll();
     this.summaryColumns$
     .subscribe(
        data => {
-       		this.extractColumns(data)
+       		this.extractColumns(data);
+       		this.extractRows(data);
        }
     )
   }
   extractColumns(data) {
-  		let tsch = data[2].tsch
-   		for (let colm of tsch){
-   			let type, componentName, componentId;
-   			if (colm.question_category_type !== null)
-   				type = colm.question_category_type;
-   			if (colm.question_type !== null)
-   				type = colm.question_type;
+  		let tsch = data[2].tsch;
+		for (let colm of tsch){
+			let type, componentName, componentId;
+			if (colm.question_category_type !== null)
+				type = colm.question_category_type;
+			if (colm.question_type !== null)
+				type = colm.question_type;
 			componentName = type.component.name;
 			componentId = type.component.id;
 			this.summaryData[componentName]["id"] = componentId
@@ -87,11 +101,17 @@ export class ViewSummaryComponent implements OnInit {
 				this.summaryData[componentName]["span"] = 1;
 			else
 				this.summaryData[componentName]["span"] += 1;
-			if (this.summaryData[componentName]["subComponents"] === undefined)
-				this.summaryData[componentName]["subComponents"] = [colm.display_text]
-			else
-				this.summaryData[componentName]["subComponents"].push(colm.display_text)			
-   		}
+			if (this.summaryData[componentName]["subComponents"] === undefined) {
+				this.summaryData[componentName]["subComponents"] = {}
+				this.summaryData[componentName]["subComponents"][colm.display_text] = {}
+			} else {
+				this.summaryData[componentName]["subComponents"][colm.display_text] = {}
+			}
+		}
   	  	this.columnHeading = Object.keys(this.summaryData);
-  	}
+   }
+   extractRows(data){
+        let tsrh = data[3].tsrh;
+        this.rowHeadings = tsrh;
+   }
 }
