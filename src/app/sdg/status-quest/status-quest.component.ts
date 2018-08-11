@@ -136,7 +136,7 @@ export class StatusQuestComponent implements OnInit {
                   this.status_comp.category[i].sub_category[j].question_category[k].question[l].grp=false;
 
                 this.quesid_grp[q_qgroup].push(question_id);
-                this.values[question_id]= {'value':'', 'wt':1, 'detail_value':'', 'display_value':''};
+                this.values[question_id]= {'value':'1', 'wt':1, 'detail_value':'', 'display_value':''};
 
               }
             }
