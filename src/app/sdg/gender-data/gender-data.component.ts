@@ -16,7 +16,7 @@ export class GenderDataComponent implements OnInit {
   // result : Result[];
   // sel: Array<Result> = [];
   qcgroups : Array<QuestionCategoryGroup>=[];
-  qctypes : Array<QuestionCategoryType>=[];
+  qctypes : Array<any>=[];
   qtypes : Array<QuestionType>=[];
   rows: any=[];
   rowsobj: Object;
@@ -40,7 +40,7 @@ export class GenderDataComponent implements OnInit {
           var qtindex = 0;
           var qtindexobj = {};
           var qtindexrevarr = [];
-          var qct = data['question_category_type'];
+          var qct : any = data['question_category_type'];
           this.qctypes = Array.apply(null, Array(qct.length)).map(function () {});
           //create an array of question category types using order as array index
           var empty_qct_pos,empty_qct;
@@ -53,12 +53,14 @@ export class GenderDataComponent implements OnInit {
                       || qct[i].name == "g10"){
               span = 1;
             }
+            else if (qct[i].name=="g3")
+              span = 5;
             if(qct[i].average)
               span += 1;
             if(qct[i].positive_response_percent)
               span += 1;
             this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"question_type":qct[i].question_type,
-              "category_group":qct[i].category_group, "order":qct[i].order,
+              "category_group":qct[i].category_group, "order":qct[i].order, "display_text": qct[i].display_text,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
             if (qct[i].name == "g3"){
               empty_qct_pos = qct[i].order;
@@ -141,7 +143,7 @@ export class GenderDataComponent implements OnInit {
               qtindex++;
             }
             //move qtindex forward to add columns for proportions if needed
-            if(qctypeobj.name == ""){
+            if(qctypeobj.name == "g3"){
               this.qtypes.push({id:0,"name":"Proportion of positive responses for 'Gender-specific commitments in National policies'",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "Proportion of positive responses for 'Gender-specific commitments in National policies'";
               qtindex++;
@@ -368,7 +370,9 @@ export class GenderDataComponent implements OnInit {
                   });
                   for(var rri = 0; rri < rowresults.length; rri++){
                     if(!rowresults[rri])
-                      data_valid = false;
+                      {rowresults[rri]="not entered";
+                        //data_valid = false;
+                      debugger;}
                   }
                   if(data_valid)
                     this.rows.push(this.rowsobj[ri]);
