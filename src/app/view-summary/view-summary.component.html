@@ -30,18 +30,13 @@
       <![endif]-->
       <style type="text/css">
         .content-section table thead {background: transparent;}
-        .content-section table thead th{color: #1f497d; font-size: 14px; font-weight: 600; }
+        .content-section table thead th {color: #1f497d; font-size: 14px; font-weight: 600; }
         .content-section table thead th {border: none; border-bottom: 2px solid #1f497d;}
         .content-section table thead tr th.border-none{border: none; color: #1f497d}
         .content-section table tbody tr td.border-none{border: none; color: #1f497d}
-        .content-section table tbody tr td:not(.border-none):first-child{
-           background: #d9eefd;
-        }
-
         .content-section table tbody tr td.blue{
            background: #d9eefd;
         }
-
         .content-section table tbody tr td.green{
            background: #46c389;
            color: white;
@@ -85,92 +80,62 @@
         <table class="table table-bordered" style=" border-collapse: separate; border: none; ">
           <thead>
             <tr class="row-name ">
-              <th colspan="2">Water-related SDG Targets</th>
-              <th>National Aspiration</th>
-              <ng-container *ngFor="let component of columnHeading">
-                <th class="border-none"></th>
+              <ng-container *ngFor="let component of columnHeading; let i = index">
+                <th class="border-none" *ngIf="i !== 1" ></th>
                 <th [attr.colspan]="summaryData[component].span">{{component}}</th>
               </ng-container>
+              <th class="border-none"></th>
             </tr>
           </thead>   
           <tbody>
             <tr>
-              <td class="border-none"></td>
-              <td class="border-none"></td>
-              <td class="border-none"></td>
-              <ng-container *ngFor="let component of columnHeading">
-                <td class="border-none"></td>
-                  <ng-container *ngFor="let subComponent of summaryData[component].subComponents">
-                    <td class="border-none">{{subComponent}}</td>
+              <ng-container *ngFor="let component of columnHeading; let i = index">
+                <td class="border-none" *ngIf="i !== 1" ></td>
+                  <ng-container *ngFor="let subComponent of objectKeys(summaryData[component].subComponents)">
+                    <td class="border-none">
+                      <span *ngIf="i >= 2">{{subComponent}}</span>
+                    </td>
                   </ng-container>
               </ng-container>
             </tr>
-            <tr>
-              <td>6.1</td>
-              <td style="min-width: 300px;">By 2030, achieve universal and equitable access to safe and affordable drinking water for all</td>
-
-              <td style="min-width: 106px;"> No aspiration</td>
-              <td class="border-none"></td>
-              <td class="blue">0%</td>
-              <td class="border-none"></td>
-              <td class="green">Significant </td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td class="border-none"></td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td class="border-none"></td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td class="border-none"></td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td>0</td>
-              <td class="border-none"></td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td class="border-none"></td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-            </tr>
-            <tr>
-              <td>6.2</td>
-              <td style="min-width: 300px;">By 2030, achieve access to adequate and equitable sanitation and hygiene for all and end open defecation, paying special attention to the needs of women and girls and those in vulnerable situations </td>
-
-              <td> No aspiration</td>
-              <td class="border-none"></td>
-              <td class="blue">0%</td>
-              <td class="border-none"></td>
-              <td class="green">Significant </td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td class="border-none"></td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td class="border-none"></td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td class="border-none"></td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td>0</td>
-              <td class="border-none"></td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td class="border-none"></td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-              <td>Inadequate</td>
-            </tr>
+            <ng-container *ngFor="let category of rowHeadings">
+              <ng-container *ngFor="let sub_category of category.sub_category; let i = index">
+                <tr>
+                  <td class="border-none"></td>
+                  <td class="blue" *ngIf="i == 0" [attr.rowspan]="category.sub_category.length">{{category.label_id}}</td>
+                  <td  *ngIf="i == 0" [attr.rowspan]="category.sub_category.length" style="min-width: 300px;">{{category.name}}</td>
+                  <td style="min-width: 106px;"> No aspiration</td>
+                  <td class="border-none"></td>
+                  <td class="blue">0%</td>
+                  <td class="border-none"></td>
+                  <td class="green">Significant </td>
+                  <td>Inadequate</td>
+                  <td>Inadequate</td>
+                  <td class="border-none"></td>
+                  <td>Inadequate</td>
+                  <td>Inadequate</td>
+                  <td>Inadequate</td>
+                  <td>Inadequate</td>
+                  <td class="border-none"></td>
+                  <td>Inadequate</td>
+                  <td>Inadequate</td>
+                  <td>Inadequate</td>
+                  <td class="border-none"></td>
+                  <td>Inadequate</td>
+                  <td>Inadequate</td>
+                  <td>0</td>
+                  <td class="border-none"></td>
+                  <td>Inadequate</td>
+                  <td>Inadequate</td>
+                  <td>Inadequate</td>
+                  <td class="border-none"></td>
+                  <td>Inadequate</td>
+                  <td>Inadequate</td>
+                  <td>Inadequate</td>
+                  <td class="border-none"></td>
+                </tr>
+              </ng-container>
+            </ng-container>
           </tbody>
         </table>
       </section>
