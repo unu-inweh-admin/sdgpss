@@ -6,6 +6,9 @@ import { Observable } from 'rxjs/Rx';
 import { environment } from '../../../environments/environment';
 import { Chart } from 'chart.js';
 import 'chartjs-plugin-datalabels';
+import * as $ from 'jquery';
+//import * as jsPDF from 'jspdf';
+
 
 var COMP = environment.component.status;
 
@@ -131,7 +134,7 @@ export class StatusReportComponent implements OnInit {
           var rows1 = [];
           var cat_class = ['blue1','blue2'];
           var scat_class = ['blue3','blue4'];
-          debugger;
+//          debugger;
           for(var i = 0; i < data.category.length; i++){
             var cc = data.category[i];
             console.log(cc);
@@ -340,7 +343,7 @@ rows1[35].unit2 = '%';
           this.results$
             .subscribe(
               data => {
-              debugger;
+//              debugger;
 
                 for(var i=0;i<data.length;i++){
                   var res = data[i];
@@ -1111,6 +1114,11 @@ this.chart5 = new Chart('canvas5', {
                 rows2.splice(0,1);
                 this.rows_final = rows2;
                 console.log(rows2);
+
+//                document.getElementById("chart2").style.pageBreakAfter = "always";
+
+
+
               },
               error => {
                 this.alertService.error(error);
@@ -1168,4 +1176,50 @@ this.chart5 = new Chart('canvas5', {
     this.router.navigateByUrl('/sdg/status')
   }
 
+exportBtnClick(){
+debugger;
+//$('#downloadPdf').click(function(event) {
+  // get size of report page
+  var reportPageHeight = $('.sdg-status').innerHeight();
+  var reportPageWidth = $('.sdg-status').innerWidth();
+
+  // create a new canvas object that we will populate with all other canvas objects
+  var pdfCanvas = $('<canvas />').attr({
+    id: "canvaspdf",
+    width: reportPageWidth,
+    height: reportPageHeight
+  });
+
+  // keep track canvas position
+  var pdfctx = $(pdfCanvas)[0].getContext('2d');
+  var pdfctxX = 0;
+  var pdfctxY = 0;
+  var buffer = 100;
+
+  // for each chart.js chart
+  $("canvas").each(function(index) {
+    // get the chart height/width
+    var canvasHeight = $(this).innerHeight();
+    var canvasWidth = $(this).innerWidth();
+
+    // draw the chart into the new canvas
+    pdfctx.drawImage($(this)[0], pdfctxX, pdfctxY, canvasWidth, canvasHeight);
+    pdfctxX += canvasWidth + buffer;
+
+    // our report page is in a grid pattern so replicate that in the new canvas
+    if (index % 2 === 1) {
+      pdfctxX = 0;
+      pdfctxY += canvasHeight + buffer;
+    }
+  });
+
+  // create new pdf and add our new canvas as an image
+  var pdf = new jsPDF('l', 'pt', [reportPageWidth, reportPageHeight]);
+  pdf.addImage($(pdfCanvas)[0], 'PNG', 0, 0);
+
+  // download the pdf
+  pdf.save('filename.pdf');
+//});
+
+}
 }

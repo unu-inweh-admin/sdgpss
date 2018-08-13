@@ -25,8 +25,8 @@
   <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
   <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
     <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+  <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+  <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
       <![endif]-->
 
     </head>
@@ -46,20 +46,23 @@
                 <a (click) = "capacityBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
                   <span>Back to<br/>Resources</span>
                 </a>
+                <a (click) = "exportBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
+                  <span>Export to pdf</span>
+                </a>
               </div>
-                <div *ngIf="chart1">
+                <div *ngIf="chart1" id="chart1" class="chartdiv" style="page-break-after:always;">
 				          <canvas id="canvas1">{{ chart1 }}</canvas>
                 </div>
-                <div *ngIf="chart2">
+                <div *ngIf="chart2" id="chart2" class="chartdiv" style="page-break-after:always;">
                   <canvas id="canvas2">{{ chart2 }}</canvas>
                 </div>
-                <div *ngIf="chart3">
+                <div *ngIf="chart3" id="chart3" class="chartdiv" style="page-break-after:always;">
                   <canvas id="canvas3">{{ chart3 }}</canvas>
                 </div>
-                <div *ngIf="chart4">
+                <div *ngIf="chart4" id="chart4" class="chartdiv" style="page-break-after:always;">
                   <canvas id="canvas4">{{ chart4 }}</canvas>
                 </div>
-                <div *ngIf="chart5">
+                <div *ngIf="chart5" id="chart5" class="chartdiv" style="page-break-after:always;">
                   <canvas id="canvas5">{{ chart5 }}</canvas>
                 </div>
 
@@ -67,7 +70,7 @@
           </div>
         </div>
       </div>
-	</header>
+	  </header>
 
 <!-- jQuery -->
 <script src="/assets/vendor/jquery/jquery.js"></script>
