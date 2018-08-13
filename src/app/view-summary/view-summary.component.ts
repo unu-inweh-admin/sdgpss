@@ -21,50 +21,339 @@ export class ViewSummaryComponent implements OnInit {
   objectKeys : Object;
   summaryData : Object = {
   	  "Water-related SDG Targets": {
-  	  	name: "Water-related SDG Targets",
-  	  	span: 2,
-  	  	subComponents: {"id":{"6.1":{},"6.2":{}},"targets":{}}
+  	  	"name": "Water-related SDG Targets",
+  	  	"span": 2,
+  	  	"subComponents": {"id":{},"targets":{}}
   	  },
   	  "National Aspiration": {
-  	  	name: "National Aspiration",
-  	  	span: 1,
-  	  	subComponents: {"aspiration":{}}
+  	  	"name": "National Aspiration",
+  	  	"span": 1,
+  	  	"subComponents": {
+  	  		"Aspiration":{
+  	  			"R6.1.1": {
+  	  				"class": "blue",
+  	  				"result": "No aspiration"
+  	  			},
+  	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+  	  		}
+  	  	}
   	  },
 	  "Status": {
-	  	name: "Status",
-	  	span: 1,
-	  	subComponents: {"% Goal":{}}
+	  	"name": "Status",
+	  	"span": 1,
+	  	"subComponents": {
+	  		"% Goal":{
+	  			"R6.1.1":{
+	  				"class":"blue",
+	  				"result":"No evidence"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+  			}
+  		}
 	  },
 	  "National Capacity": {
-	  	name: "National Capacity",
-	  	span: 3,
-	  	subComponents: {"Overall current capacity":{}, "Strength-ening mechanisms":{}, "Overall Progress":{}}
+	  	"name": "National Capacity",
+	  	"span": 3,
+	  	"subComponents": {
+	  		"Overall current capacity":{
+	  			"R6.1.1":{
+	  				"class":"green",
+	  				"result":"Significant"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		}, "Strength-ening mechanisms":{
+	  			"R6.1.1":{
+	  				"class":"blue",
+	  				"result":"No evidence"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		}, "Overall Progress":{
+	  			"R6.1.1":{
+	  				"class":"blue",
+	  				"result":"No evidence"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		}
+	  	}
 	  },
 	  "Finance": {
-	  	name: "Finance",
-	  	span: 4,
-	  	subComponents: {"Adequacy of financial flows":{}, "Accounta-bility":{}, "Funding Sources":{}, "Financing for equity":{}}
+	  	"name": "Finance",
+	  	"span": 4,
+	  	"subComponents": {
+	  		"Adequacy of financial flows":{
+	  			"R6.1.1":{
+	  				"class":"blue",
+	  				"result":"No evidence"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		}, "Accounta-bility":{
+	  			"R6.1.1":{
+	  				"class":"blue",
+	  				"result":"No evidence"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		}, "Funding Sources":{
+	  			"R6.1.1":{
+	  				"class":"blue",
+	  				"result":"No evidence"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		}, "Financing for equity":{
+	  			"R6.1.1":{
+	  				"class":"blue",
+	  				"result":"No evidence"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		}
+	  	}
 	  },
 	  "Policy & Institutional": {
-	  	name: "Policy & Institutional",
-	  	span: 3,
-	  	subComponents: {"Policy for equity":{}, "Coordination &amp; cooperationy":{}, "Awareness":{}}
+	  	"name": "Policy & Institutional",
+	  	"span": 3,
+	  	"subComponents": {
+	  		"Policy for equity":{
+	  			"R6.1.1":{
+	  				"class":"blue",
+	  				"result":"No evidence"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		}, "Coordination &amp; cooperationy":{
+	  			"R6.1.1":{
+	  				"class":"red",
+	  				"result":"Inadequate"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		}, "Awareness":{
+	  			"R6.1.1":{
+	  				"class":"blue",
+	  				"result":"No evidence"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		}
+	  	}
 	  },
 	  "Gender Mainstreaming": {
-	  	name: "Gender Mainstreaming",
-	  	span: 3,
-	  	subComponents: {"National policy":{}, "Governance":{}, "Organisation main-streaming":{}}
+	  	"name": "Gender Mainstreaming",
+	  	"span": 3,
+	  	"subComponents": {
+	  		"National policy":{
+	  			"R6.1.1":{
+	  				"class":"blue",
+	  				"result":"No evidence"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		}, "Governance":{
+	  			"R6.1.1":{
+	  				"class":"blue",
+	  				"result":"No evidence"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		}, "Organisation main-streaming":{
+	  			"R6.1.1":{
+	  				"class":"blue",
+	  				"result":"No evidence"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		}
+	  	}
 	  },
 	  "DRR/Resilience": {
-	  	// name: "DRR/Resilience",
-	  	// span: 3,
-	  	// subComponents: {"Strategies":{}, "Information and Assessments":{}, "Infra-structure":{}}
+	  	"name": "DRR/Resilience",
+	  	"span": 3,
+	  	"subComponents": {
+	  		"Strategies":{
+	  			"R6.1.1":{
+	  				"class":"blue",
+	  				"result":"No evidence"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		}, "Information and Assessments":{
+	  			"R6.1.1":{
+	  				"class":"blue",
+	  				"result":"No evidence"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		}, "Infra-structure":{
+	  			"R6.1.1":{
+	  				"class":"",
+	  				"result":"Adequate"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		}
+	  	}
 	  },
 	  "Transparency": {
-	  	name: "Transparency",
-	  	span: 3,
-	  	subComponents: {"Policy and Integrity":{}, "Public Sector Integrity":{}, "Whistle-blower Protection":{}}
-	  },
+	  	"name": "Transparency",
+	  	"span": 3,
+	  	"subComponents": {
+	  		"Policy and Integrity":{
+	  			"R6.1.1":{
+	  				"class":"blue",
+	  				"result":"No evidence"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		},"Public Sector Integrity":{
+	  			"R6.1.1":{
+	  				"class":"blue",
+	  				"result":"No evidence"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		}, "Whistle-blower Protection":{
+	  			"R6.1.1":{
+	  				"class":"blue",
+	  				"result":"No evidence"
+	  			},
+	  			"R6.2.1": {},
+	  			"R6.3.1": {},
+	  			"R6.3.2": {},
+	  			"R6.4.1": {},
+	  			"R6.4.2": {},
+	  			"R6.5.1": {},
+	  			"R6.5.2": {},
+	  			"R6.6.1": {}
+	  		}
+	  	}
+	  }
   };
 
   constructor(
@@ -88,26 +377,26 @@ export class ViewSummaryComponent implements OnInit {
   }
   extractColumns(data) {
   		let tsch = data[2].tsch;
-		for (let colm of tsch){
-			let type, componentName, componentId;
-			if (colm.question_category_type !== null)
-				type = colm.question_category_type;
-			if (colm.question_type !== null)
-				type = colm.question_type;
-			componentName = type.component.name;
-			componentId = type.component.id;
-			this.summaryData[componentName]["id"] = componentId
-			if (this.summaryData[componentName]["span"] === undefined)
-				this.summaryData[componentName]["span"] = 1;
-			else
-				this.summaryData[componentName]["span"] += 1;
-			if (this.summaryData[componentName]["subComponents"] === undefined) {
-				this.summaryData[componentName]["subComponents"] = {}
-				this.summaryData[componentName]["subComponents"][colm.display_text] = {}
-			} else {
-				this.summaryData[componentName]["subComponents"][colm.display_text] = {}
-			}
-		}
+		// for (let colm of tsch){
+		// 	let type, componentName, componentId;
+		// 	if (colm.question_category_type !== null)
+		// 		type = colm.question_category_type;
+		// 	if (colm.question_type !== null)
+		// 		type = colm.question_type;
+		// 	componentName = type.component.name;
+		// 	componentId = type.component.id;
+		// 	this.summaryData[componentName]["id"] = componentId
+		// 	if (this.summaryData[componentName]["span"] === undefined)
+		// 		this.summaryData[componentName]["span"] = 1;
+		// 	else
+		// 		this.summaryData[componentName]["span"] += 1;
+		// 	if (this.summaryData[componentName]["subComponents"] === undefined) {
+		// 		this.summaryData[componentName]["subComponents"] = {}
+		// 		this.summaryData[componentName]["subComponents"][colm.display_text] = {}
+		// 	} else {
+		// 		this.summaryData[componentName]["subComponents"][colm.display_text] = {}
+		// 	}
+		// }
   	  	this.columnHeading = Object.keys(this.summaryData);
    }
    extractRows(data){

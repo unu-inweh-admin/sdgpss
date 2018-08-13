@@ -41,6 +41,10 @@
            background: #46c389;
            color: white;
         }
+        .content-section table tbody tr td.red{
+           background: #CC4E49;
+           color: white;
+        }
       </style>
     </head>
 
@@ -79,6 +83,7 @@
       <section class="content-section" style="padding-top: 0px">
         <table class="table table-bordered" style=" border-collapse: separate; border: none; ">
           <thead>
+            <!-- Components -->
             <tr class="row-name ">
               <ng-container *ngFor="let component of columnHeading; let i = index">
                 <th class="border-none" *ngIf="i !== 1" ></th>
@@ -88,24 +93,38 @@
             </tr>
           </thead>   
           <tbody>
+            <!-- Sub Components -->
             <tr>
               <ng-container *ngFor="let component of columnHeading; let i = index">
                 <td class="border-none" *ngIf="i !== 1" ></td>
-                  <ng-container *ngFor="let subComponent of objectKeys(summaryData[component].subComponents)">
-                    <td class="border-none">
-                      <span *ngIf="i >= 2">{{subComponent}}</span>
-                    </td>
-                  </ng-container>
+                <ng-container *ngFor="let subComponent of objectKeys(summaryData[component].subComponents)">
+                  <td class="border-none">
+                    <span *ngIf="i >= 2">{{subComponent}}</span>
+                  </td>
+                </ng-container>
               </ng-container>
             </tr>
             <ng-container *ngFor="let category of rowHeadings">
               <ng-container *ngFor="let sub_category of category.sub_category; let i = index">
+                <!-- Results -->
                 <tr>
+                  <!-- Water-related SDG Targets -->
                   <td class="border-none"></td>
                   <td class="blue" *ngIf="i == 0" [attr.rowspan]="category.sub_category.length">{{category.label_id}}</td>
                   <td  *ngIf="i == 0" [attr.rowspan]="category.sub_category.length" style="min-width: 300px;">{{category.name}}</td>
-                  <td style="min-width: 106px;"> No aspiration</td>
-                  <td class="border-none"></td>
+                  <!-- Dynamic results -->
+                  <ng-container *ngFor="let component of columnHeading; let i = index">
+                    <ng-container *ngIf="i >= 1">
+                      <td class="border-none" *ngIf="i !== 1" ></td>
+                      <ng-container *ngFor="let subComponent of objectKeys(summaryData[component].subComponents)">
+                      <td class="{{summaryData[component].subComponents[subComponent][sub_category.label_id].class}}" style="min-width: 106px;">
+                        {{summaryData[component].subComponents[subComponent][sub_category.label_id].result}}
+                      </td>
+                      </ng-container>
+                    </ng-container>
+                  </ng-container>
+
+<!--                   <td class="border-none"></td>
                   <td class="blue">0%</td>
                   <td class="border-none"></td>
                   <td class="green">Significant </td>
@@ -132,7 +151,7 @@
                   <td>Inadequate</td>
                   <td>Inadequate</td>
                   <td>Inadequate</td>
-                  <td class="border-none"></td>
+                  <td class="border-none"></td> -->
                 </tr>
               </ng-container>
             </ng-container>
