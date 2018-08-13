@@ -4,6 +4,8 @@ import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCatego
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Rx';
 import { environment } from '../../../environments/environment';
+import { Chart } from 'chart.js';
+import 'chartjs-plugin-datalabels';
 
 var COMP = environment.component.status;
 
@@ -50,7 +52,11 @@ export class StatusReportComponent implements OnInit {
   rows: Array<Row>=[];
   rows_final: Array<Row>=[];
   qtindexobj: Object;
-
+  chart1 = [];
+  chart2 = [];
+  chart3 = [];
+  chart4 = [];
+  chart5 = [];
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -654,8 +660,453 @@ rows2[6].scat_class = 'gray1';
 rows2[6].cspan = 0;
 rows2[6].scspan = 0;
 
+var chart1_bar_ylabels = ['Baseline (2016)', 'Current (2017)'];
+var q6=(rows2[2].baseline/rows2[1].baseline)*100;
+var r6=(rows2[2].current/rows2[1].current)*100;
+var chart1_bar_values = [q6,r6];
+var chart1_bar_ytitle = '';
+var chart1_bar_xtitle = 'Proportion of population (%)';
 
 
+var chart2_bar_ylabels = ['Baseline (2016)', 'Current (2017)'];
+var q7=(rows2[3].baseline/rows2[1].baseline)*100;
+var r7=(rows2[3].current/rows2[1].current)*100;
+var chart2_bar_values = [q7,r7];
+var chart2_bar_ytitle = '';
+var chart2_bar_xtitle = 'Proportion of population (%)';
+
+
+var chart3_pie_legend_values = [
+'Water use efficiency of industries',
+'Water use efficiency of irrigated agriculture',
+'Water use efficiency of municipal water supply'];
+var chart3_bar_ytitle = '';
+var chart3_bar_xtitle = '';
+var chart3_pie_values = [50,80,60];
+
+var chart4_bar_ylabels = ['Score (1-100)','Score (1-100)','Score (1-100)','Score (1-100)'];
+var chart4_bar_ytitle = 'Aspects of IWRM';
+var chart4_bar_xtitle = 'Degree of implementation (%)';
+var i28=rows2[24].baseline;
+var i29=rows2[25].baseline;
+var i30=rows2[26].baseline;
+var i31=rows2[27].baseline;
+var j28=rows2[24].current;
+var j29=rows2[25].current;
+var j30=rows2[26].current;
+var j31=rows2[27].current;
+var chart4_bar_values1 = [i28,i29,i30,i31];
+var chart4_bar_values2 = [j28,j29,j30,j31];
+
+
+var chart5_bar_ytitle = '';
+var chart5_bar_xtitle = '';
+var y1 = this.formatLabel(rows2[2].ques,50);
+var y2 = this.formatLabel(rows2[3].ques,50);
+var y3 = this.formatLabel(rows2[4].ques,50);
+var i6=rows2[2].baseline;
+var i7=rows2[3].baseline;
+var i8=rows2[4].baseline;
+var j6=rows2[2].current;
+var j7=rows2[3].current;
+var j8=rows2[4].current;
+var chart5_bar_ylabels = [y1,y2,y3];
+var chart5_bar_values1 = [i6,i7,i8];
+var chart5_bar_values2 = [j6,j7,j8];
+
+
+//var ctx = $('#canvas1');
+//var ctx = document.getElementById("canvas1");
+//ctx.height=200;
+
+this.chart1 = new Chart('canvas1', {
+          type: 'horizontalBar',
+          data:{
+            labels: chart1_bar_ylabels,
+            datasets: [{
+                label: 'Percentage',
+                data: chart1_bar_values,
+                borderWidth: 1,
+                backgroundColor: 'rgb(36,148,104)',
+                datalabels : {
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                }
+            }]
+          },
+          options: {
+          responsive: true,
+//          maintainAspectRatio: false,
+          tooltips: true,
+            plugins: {
+              datalabels: {
+                display: false
+              }
+            },
+            layout: {
+                padding: {
+                    left: 150,
+                    right: 150,
+                    top: 50,
+                    bottom: 50
+                }
+            },
+            title : {
+              display: true,
+              fontSize: 20,
+              text: '6.1.1 Proportion of population using improved drinking water sources, 2016 and 2017 (percentage)'
+            },
+            legend: {
+              display: false
+            },
+            scales: {
+              xAxes: [{
+                display: true,
+                ticks: {
+                    beginAtZero:true,
+                    callback: function(value, index, values) {
+                        return value + '%';
+                    },
+                    stepSize: 20
+                },
+                scaleLabel: {
+                    display: true,
+                    labelString: chart1_bar_xtitle
+                }
+              }],
+              yAxes: [{
+//                barThickness:50, both work
+                barPercentage: 0.5,
+                display: true,
+              }],
+            },
+          gridLines: {
+            display: false
+          },
+          }
+        });
+
+this.chart2 = new Chart('canvas2', {
+          type: 'horizontalBar',
+          data:{
+            labels: chart2_bar_ylabels,
+            datasets: [{
+                label: 'Percentage',
+                data: chart2_bar_values,
+                borderWidth: 1,
+                backgroundColor: 'rgb(36,148,104)',
+                datalabels : {
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                }
+            }]
+          },
+          options: {
+          tooltips: true,
+            plugins: {
+              datalabels: {
+                display: false
+              }
+            },
+            layout: {
+                padding: {
+                    left: 150,
+                    right: 150,
+                    top: 50,
+                    bottom: 50
+                }
+            },
+            responsive: true,
+            title : {
+              display: true,
+              fontSize: 20,
+              text: '6.2.1 Proportion of population using improved sanitation services, 2016 and 2017 (percentage)'
+            },
+            legend: {
+              display: false
+            },
+            scales: {
+              xAxes: [{
+                display: true,
+                ticks: {
+                    beginAtZero:true,
+                    callback: function(value, index, values) {
+                        return value + '%';
+                    },
+                    stepSize: 20
+                },
+                scaleLabel: {
+                    display: true,
+                    labelString: chart2_bar_xtitle
+                }
+              }],
+              yAxes: [{
+                barPercentage: 0.5,
+//                categoryPercentage: 0.2,
+                display: true,
+              }],
+            },
+          gridLines: {
+            display: false
+          },
+          }
+        });
+
+this.chart3 = new Chart('canvas3', {
+          type: 'pie',
+          data:{
+            labels: chart3_pie_legend_values,
+
+            datasets: [{
+
+                data: chart3_pie_values,
+                backgroundColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 159, 64, 1)'
+                ],
+
+            }],
+          },
+          options: {
+            plugins: {
+              datalabels: {
+                display: true
+              }
+            },
+            layout: {
+                padding: {
+                    left: 150,
+                    right: 150,
+                    top: 50,
+                    bottom: 50
+                }
+            },
+            responsive: true,
+            title : {
+              display: true,
+              fontSize: 25,
+              text: 'Change in Water Use Efficiency, 2016 to 2017'
+            },
+
+            legend: {
+              display: true,
+              position: 'right',
+            },
+          }
+        });
+
+this.chart4 = new Chart('canvas4', {
+          type: 'horizontalBar',
+          data:{
+            labels: chart4_bar_ylabels,
+            datasets: [{
+                label: 'Current (2017)',
+                data: chart4_bar_values1,
+                borderWidth: 1,
+                backgroundColor: 'rgb(36,148,104)',
+                datalabels : {
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                }
+            },
+            {
+                label: 'Baseline (2016)',
+                data: chart4_bar_values2,
+                borderWidth: 1,
+                backgroundColor: 'rgb(136,193,164)',
+                datalabels : {
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                }
+            }]
+          },
+          options: {
+          tooltips: true,
+            plugins: {
+              datalabels: {
+                display: false
+              }
+            },
+            layout: {
+                padding: {
+                    left: 50,
+                    right: 50,
+                    top: 50,
+                    bottom: 50
+                }
+            },
+            responsive: true,
+            title : {
+              display: true,
+              fontSize: 20,
+              text: 'Degree of National Integrated Water Resources Management (IWRM) implementation, 2017 (percentage)'
+            },
+            legend: {
+              display: true,
+              position: 'right',
+            },
+            scales: {
+              xAxes: [{
+                display: true,
+                ticks: {
+                    beginAtZero:true,
+                    callback: function(value, index, values) {
+                        return value + '%';
+                    },
+                    stepSize: 20
+                },
+                scaleLabel: {
+                    display: true,
+                    labelString: chart4_bar_xtitle
+                }
+              }],
+              yAxes: [{
+                display: true,
+                scaleLabel: {
+                    display: true,
+                    labelString: chart4_bar_ytitle
+                }
+              }],
+            },
+          gridLines: {
+            display: false
+          },
+          }
+        });
+
+this.chart5 = new Chart('canvas5', {
+          type: 'horizontalBar',
+          data:{
+            labels: chart5_bar_ylabels,
+            datasets: [
+            {
+                label: 'Baseline (2016)',
+                data: chart5_bar_values1,
+                borderWidth: 1,
+                backgroundColor: 'rgb(136,193,164)',
+                datalabels : {
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                }
+            },
+            {
+                label: 'Current (2017)',
+                data: chart5_bar_values2,
+                borderWidth: 1,
+                backgroundColor: 'rgb(36,148,104)',
+                datalabels : {
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                }
+            }]
+          },
+          options: {
+          tooltips: true,
+            plugins: {
+              datalabels: {
+                display: false
+              }
+            },
+            layout: {
+                padding: {
+                    left: 50,
+                    right: 50,
+                    top: 50,
+                    bottom: 50
+                }
+            },
+            responsive: true,
+            title : {
+              display: true,
+              fontSize: 20,
+              text: '6.2.1 Proportion of population using improved sanitation services, 2016 and 2017 (percentage)'
+            },
+            legend: {
+              display: true,
+              position: 'bottom',
+            },
+            scales: {
+              xAxes: [{
+                display: true,
+                ticks: {
+                    beginAtZero:true,
+                    callback: function(value, index, values) {
+                        return value + '%';
+                    },
+                    stepSize: 20
+                },
+                scaleLabel: {
+                    display: false,
+                    labelString: 'this label shows, set display true'
+                }
+              }],
+              yAxes: [{
+                display: true,
+              }],
+            },
+          gridLines: {
+            display: false
+          },
+          },
+        });
 
                 rows2.splice(0,1);
                 this.rows_final = rows2;
@@ -669,6 +1120,50 @@ rows2[6].scspan = 0;
           this.alertService.error(error);
         });
   }
+    formatLabel(str, maxwidth){
+    var sections = [];
+    var words = str.split(" ");
+    var temp = "";
+
+    words.forEach(function(item, index){
+        if(temp.length > 0)
+        {
+            var concat = temp + ' ' + item;
+
+            if(concat.length > maxwidth){
+                sections.push(temp);
+                temp = "";
+            }
+            else{
+                if(index == (words.length-1))
+                {
+                    sections.push(concat);
+                    return;
+                }
+                else{
+                    temp = concat;
+                    return;
+                }
+            }
+        }
+
+        if(index == (words.length-1))
+        {
+            sections.push(item);
+            return;
+        }
+
+        if(item.length < maxwidth) {
+            temp = item;
+        }
+        else {
+            sections.push(item);
+        }
+
+    });
+
+    return sections;
+}
   policyBtnClick(){
     this.router.navigateByUrl('/sdg/status')
   }
