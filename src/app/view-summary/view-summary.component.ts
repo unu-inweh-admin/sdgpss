@@ -263,50 +263,50 @@ export class ViewSummaryComponent implements OnInit {
 	  	}
 	  },
 	  "DRR/Resilience": {
-	  	"name": "DRR/Resilience",
-	  	"span": 3,
-	  	"subComponents": {
-	  		"Strategies":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}, "Information and Assessments":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}, "Infra-structure":{
-	  			"R6.1.1":{
-	  				"class":"",
-	  				"result":"Adequate"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}
-	  	}
+	  // 	"name": "DRR/Resilience",
+	  // 	"span": 3,
+	  // 	"subComponents": {
+	  // 		"Strategies":{
+	  // 			"R6.1.1":{
+	  // 				"class":"blue",
+	  // 				"result":"No evidence"
+	  // 			},
+	  // 			"R6.2.1": {},
+	  // 			"R6.3.1": {},
+	  // 			"R6.3.2": {},
+	  // 			"R6.4.1": {},
+	  // 			"R6.4.2": {},
+	  // 			"R6.5.1": {},
+	  // 			"R6.5.2": {},
+	  // 			"R6.6.1": {}
+	  // 		}, "Information and Assessments":{
+	  // 			"R6.1.1":{
+	  // 				"class":"blue",
+	  // 				"result":"No evidence"
+	  // 			},
+	  // 			"R6.2.1": {},
+	  // 			"R6.3.1": {},
+	  // 			"R6.3.2": {},
+	  // 			"R6.4.1": {},
+	  // 			"R6.4.2": {},
+	  // 			"R6.5.1": {},
+	  // 			"R6.5.2": {},
+	  // 			"R6.6.1": {}
+	  // 		}, "Infra-structure":{
+	  // 			"R6.1.1":{
+	  // 				"class":"",
+	  // 				"result":"Adequate"
+	  // 			},
+	  // 			"R6.2.1": {},
+	  // 			"R6.3.1": {},
+	  // 			"R6.3.2": {},
+	  // 			"R6.4.1": {},
+	  // 			"R6.4.2": {},
+	  // 			"R6.5.1": {},
+	  // 			"R6.5.2": {},
+	  // 			"R6.6.1": {}
+	  // 		}
+	  // 	}
 	  },
 	  "Transparency": {
 	  	"name": "Transparency",
@@ -377,26 +377,46 @@ export class ViewSummaryComponent implements OnInit {
   }
   extractColumns(data) {
   		let tsch = data[2].tsch;
-		// for (let colm of tsch){
-		// 	let type, componentName, componentId;
-		// 	if (colm.question_category_type !== null)
-		// 		type = colm.question_category_type;
-		// 	if (colm.question_type !== null)
-		// 		type = colm.question_type;
-		// 	componentName = type.component.name;
-		// 	componentId = type.component.id;
-		// 	this.summaryData[componentName]["id"] = componentId
-		// 	if (this.summaryData[componentName]["span"] === undefined)
-		// 		this.summaryData[componentName]["span"] = 1;
-		// 	else
-		// 		this.summaryData[componentName]["span"] += 1;
-		// 	if (this.summaryData[componentName]["subComponents"] === undefined) {
-		// 		this.summaryData[componentName]["subComponents"] = {}
-		// 		this.summaryData[componentName]["subComponents"][colm.display_text] = {}
-		// 	} else {
-		// 		this.summaryData[componentName]["subComponents"][colm.display_text] = {}
-		// 	}
-		// }
+		for (let colm of tsch){
+			let type, componentName, componentId;
+			if (colm.question_category_type !== null)
+				type = colm.question_category_type;
+			if (colm.question_type !== null)
+				type = colm.question_type;
+			componentName = type.component.name;
+			componentId = type.component.id;
+			this.summaryData[componentName]["id"] = componentId
+			if (this.summaryData[componentName]["span"] === undefined)
+				this.summaryData[componentName]["span"] = 1;
+			else
+				this.summaryData[componentName]["span"] += 1;
+			if (this.summaryData[componentName]["subComponents"] === undefined) {
+				this.summaryData[componentName]["subComponents"] = {}
+				this.summaryData[componentName]["subComponents"][colm.display_text] = {
+					"R6.1.1": {},
+					"R6.2.1": {},
+		  			"R6.3.1": {},
+		  			"R6.3.2": {},
+		  			"R6.4.1": {},
+		  			"R6.4.2": {},
+		  			"R6.5.1": {},
+		  			"R6.5.2": {},
+		  			"R6.6.1": {}
+		  		}
+			} else {
+				this.summaryData[componentName]["subComponents"][colm.display_text] = {
+					"R6.1.1": {},
+					"R6.2.1": {},
+		  			"R6.3.1": {},
+		  			"R6.3.2": {},
+		  			"R6.4.1": {},
+		  			"R6.4.2": {},
+		  			"R6.5.1": {},
+		  			"R6.5.2": {},
+		  			"R6.6.1": {}
+				}
+			}
+		}
   	  	this.columnHeading = Object.keys(this.summaryData);
    }
    extractRows(data){
