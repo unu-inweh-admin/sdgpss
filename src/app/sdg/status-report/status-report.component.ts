@@ -7,8 +7,8 @@ import { environment } from '../../../environments/environment';
 import { Chart } from 'chart.js';
 import 'chartjs-plugin-datalabels';
 import * as $ from 'jquery';
-//import * as jsPDF from 'jspdf';
-
+import * as jsPDF from 'jspdf';
+import * as html2canvas from 'html2canvas';
 
 var COMP = environment.component.status;
 
@@ -747,6 +747,7 @@ this.chart1 = new Chart('canvas1', {
             }]
           },
           options: {
+//          animation: true,
           responsive: true,
 //          maintainAspectRatio: false,
           tooltips: true,
@@ -1176,11 +1177,59 @@ this.chart5 = new Chart('canvas5', {
     this.router.navigateByUrl('/sdg/status')
   }
 
+
 exportBtnClick(){
+
+  debugger;
+  var c = document.querySelector('#canvas1');
+  var ctx=c.getContext("2d");
+  ctx.rotate(90*Math.PI/180);
+	var ci = c.toDataURL("image/png", 1.0);
+
+  	//creates PDF from img
+	var doc = new jsPDF('landscape');
+	doc.addImage(ci, 'JPEG', 10, 10 );
+	doc.save('new-canvas.pdf');
+}
+
+exportBtnClick2(){
+
+  debugger;
+  var pdf = new jsPDF({
+    orientation: 'landscape',
+    unit: 'in',
+    format: [8, 10]
+  });
+
+  var pagenum = 1;
+  // for each chart.js chart
+//  $("canvas").each(function(index) {
+//      // get the chart height/width
+//      var canvasHeight = $(this).innerHeight();
+//      var canvasWidth = $(this).innerWidth();
+
+      html2canvas($("#canvas1")[0]).then( (canvas1) => {
+              if(pagenum>1)
+                pdf.addPage();
+              var imgData = canvas1.toDataURL('image/png');
+              console.log(imgData);
+              pdf.addImage(imgData, 'PNG', 10, 10);
+              if(pagenum==1)
+                pdf.save('filename.pdf');
+          }
+      );
+//      pagenum++;
+//
+//    });
+}
+
+
+exportBtnClick1(){
 debugger;
 //$('#downloadPdf').click(function(event) {
   // get size of report page
   var reportPageHeight = $('.sdg-status').innerHeight();
+  reportPageHeight = 5000;
   var reportPageWidth = $('.sdg-status').innerWidth();
 
   // create a new canvas object that we will populate with all other canvas objects
@@ -1214,7 +1263,15 @@ debugger;
   });
 
   // create new pdf and add our new canvas as an image
-  var pdf = new jsPDF('l', 'pt', [reportPageWidth, reportPageHeight]);
+
+  // Landscape export, 2×4 inches
+
+  var pdf = new jsPDF({
+  orientation: 'landscape',
+  unit: 'in',
+  format: [4, 2]
+});
+  pdf.addPage();
   pdf.addImage($(pdfCanvas)[0], 'PNG', 0, 0);
 
   // download the pdf

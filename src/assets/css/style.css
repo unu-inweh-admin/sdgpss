@@ -120,7 +120,8 @@ a:hover, a:focus {
 .intro .intro-body .brand-heading {
     font-size: 40px;
     text-align: center;
-    margin-bottom: 50px;
+    padding: 30px 0;
+    margin: 0;
 }
 .intro .intro-body .intro-text {
     font-size: 18px;
@@ -131,9 +132,10 @@ a:hover, a:focus {
     height: 100%;
     max-height: 520px;
     padding: 0;
+    min-height: 520px;
 }
 .intro .intro-body {
-    padding-top: 150px;
+    padding-top: 130px;
 }
 .intro .intro-body .brand-heading {
     font-size: 40px;
@@ -479,7 +481,7 @@ a:hover, a:focus {
     color: #fff;
     background-color: #3b8aab;
 }
-.btn-default.btn-radius{
+.btn.btn-radius{
     border-radius: 50px;
 }
 .btn-primary {
@@ -516,6 +518,6 @@ body {
 
 .brand-heading-text{
     background: rgba(0, 0, 0, 0.2);
-    padding: 40px 15px 0px 15px;
+    padding: 0px 15px 0px 15px;
 }
 
