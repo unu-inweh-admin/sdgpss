@@ -187,7 +187,7 @@ export class ResilienceDataComponent implements OnInit {
                       else if (this.qtindexrevarr[rri] == 'Response'){
                         //var avg_weight = weight_sum/qcat_count;
                         var avg_value;
-                        if(count_unknown==7)
+                        if(count_unknown==3)
                           avg_value = 9999;
                         else
                           {avg_value = count_yes/(count_non_empty-1);

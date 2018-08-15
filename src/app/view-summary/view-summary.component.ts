@@ -13,12 +13,13 @@ import { environment } from '../../environments/environment';
 
 
 export class ViewSummaryComponent implements OnInit {
-  sdgcomponent$ : Observable<SDGComponent>;
-  results$ : Observable<ResultData[]>;
   summaryColumns$ : Observable<any>;
   columnHeading: Array<any>;
   rowHeadings: Array<any>;
   objectKeys : Object;
+
+  drrResults$ : Observable<ResultData[]>;
+
   summaryData : Object = {
   	  "Water-related SDG Targets": {
   	  	"name": "Water-related SDG Targets",
@@ -372,6 +373,7 @@ export class ViewSummaryComponent implements OnInit {
        data => {
        		this.extractColumns(data);
        		this.extractRows(data);
+       		this.calculateDRR();
        }
     )
   }
@@ -423,4 +425,90 @@ export class ViewSummaryComponent implements OnInit {
         let tsrh = data[3].tsrh;
         this.rowHeadings = tsrh;
    }
+   calculateDRR(){
+	    this.drrResults$ = this.resultService.getSummaryResults(5);
+	    this.drrResults$.subscribe(
+        	data => {
+          		let curr_qcat_name;
+          		let count_obj = {
+            		"count_non_empty": 0,
+            		"count_unknown": 0,
+            		"count_yes": 0
+            	}
+            	let value_obj = {
+            		"r11_value": 0, 
+            		"r12_value": 0
+            	}
+          		for(let row of data){
+                  	curr_qcat_name = row.question_category_group;
+                    if(curr_qcat_name == 'Disaster Risk Reduction Strategies'){
+                      	this.calculateDRRStrategies(row, count_obj);
+                	}
+                	else if(curr_qcat_name == 'Disaster Risk Information and Assessments'){
+                      	this.calculateDRRAssessments(row, count_obj);
+                	}
+                    else if(curr_qcat_name == 'Infrastructure'){
+                    	this.calculateDRRInfrastructure(row, value_obj);
+                    }
+              	}
+        	}
+    	)
+   	}
+   	calculateDRRStrategies(row, count_obj){
+   		count_obj.count_non_empty++;
+      	if(row.value == 'Unknown'){
+        	count_obj.count_unknown++;
+      	}
+      	else if(row.value == 'Yes'){
+        	count_obj.count_yes++;
+      	}
+      	if (row.question_category_type_name == 'r7'){
+        	let avg_value;
+        	if(count_obj.count_unknown == 7)
+          		avg_value = 9999;
+        	else{
+        		avg_value = count_obj.count_yes/(count_obj.count_non_empty);
+          		avg_value *= 100;
+      		}
+			count_obj.count_unknown = 0; 
+            count_obj.count_yes = 0;
+            count_obj.count_non_empty = 0;
+
+            this.summaryData["DRR/Resilience"]["subComponents"]["Strategies"][row.sub_category]["result"] = avg_value.toFixed(2) + "%";
+		}
+   	}
+   	calculateDRRAssessments(row, count_obj){
+		count_obj.count_non_empty++;
+		if(row.value=='Unknown'){
+			count_obj.count_unknown++;
+		}
+		else if(row.value=='Yes'){
+			count_obj.count_yes++;
+		}
+		if (row.question_category_type_name == 'r10'){
+			let avg_value;
+			if(count_obj.count_unknown == 3)
+				avg_value = 9999;
+			else {
+				avg_value = count_obj.count_yes/(count_obj.count_non_empty);
+				avg_value *= 100;
+			}
+			count_obj.count_unknown = 0;
+			count_obj.count_yes = 0;
+			count_obj.count_non_empty = 0;
+			this.summaryData["DRR/Resilience"]["subComponents"]["Information and Assessments"][row.sub_category]["result"] = avg_value.toFixed(2) + "%";
+		}
+   	}
+   	calculateDRRInfrastructure(row, value_obj){
+		if(row.question_type_name == 'r11'){
+			value_obj.r11_value = Number(row.value);
+		}
+		else if(row.question_type_name == 'r12'){
+			value_obj.r12_value = Number(row.value);
+		}
+		if (row.question_category_type_name == 'r15'){
+			let avg_value = ((100-value_obj.r11_value)+value_obj.r12_value)/2;
+			this.summaryData["DRR/Resilience"]["subComponents"]["Infra-structure"][row.sub_category]["result"] = avg_value.toFixed(2) + "%";
+		}
+   	}
 }

@@ -33,6 +33,17 @@ export class ResultService {
         return this.http.get<ResultData[]>(URL+'pss_app/result1/', {params: params});
     }
 
+    getSummaryResults(component_id: Number) {
+        let user: any ;
+        if (localStorage.getItem('currentUserId')) {
+            user = JSON.parse(localStorage.getItem('currentUserId'));
+        }
+        let params = new HttpParams();
+        params = params.append('component', String(component_id));
+        params = params.append('team', user.team);
+        return this.http.get<ResultData[]>(URL+'pss_app/team-summary-results/', {params: params});
+    }
+
     // getById(id: number) {
     //     return this.http.get('/api/users/' + id);
     // }
