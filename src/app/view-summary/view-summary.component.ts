@@ -425,6 +425,26 @@ export class ViewSummaryComponent implements OnInit {
         let tsrh = data[3].tsrh;
         this.rowHeadings = tsrh;
    }
+   generateResult(avg_value){
+   		let result_obj = { 
+   			"class":"",
+			"result":""
+		}
+		if (avg_value === 9999){
+			result_obj.class = "blue"
+			result_obj.result = "No evidence"
+		} else if(avg_value > 66){
+			result_obj.class = "green"
+			result_obj.result = "Significant"
+		} else if(avg_value > 33){
+			result_obj.class = ""
+			result_obj.result = "Adequate"
+		} else if(avg_value >= 0){
+			result_obj.class = "red"
+			result_obj.result = "Inadequate"
+		}
+		return result_obj
+   }
    calculateDRR(){
 	    this.drrResults$ = this.resultService.getSummaryResults(5);
 	    this.drrResults$.subscribe(
@@ -473,8 +493,8 @@ export class ViewSummaryComponent implements OnInit {
 			count_obj.count_unknown = 0; 
             count_obj.count_yes = 0;
             count_obj.count_non_empty = 0;
-
-            this.summaryData["DRR/Resilience"]["subComponents"]["Strategies"][row.sub_category]["result"] = avg_value.toFixed(2) + "%";
+            let result = this.generateResult(avg_value);
+            this.summaryData["DRR/Resilience"]["subComponents"]["Strategies"][row.sub_category] = result;
 		}
    	}
    	calculateDRRAssessments(row, count_obj){
@@ -496,7 +516,8 @@ export class ViewSummaryComponent implements OnInit {
 			count_obj.count_unknown = 0;
 			count_obj.count_yes = 0;
 			count_obj.count_non_empty = 0;
-			this.summaryData["DRR/Resilience"]["subComponents"]["Information and Assessments"][row.sub_category]["result"] = avg_value.toFixed(2) + "%";
+            let result = this.generateResult(avg_value);
+			this.summaryData["DRR/Resilience"]["subComponents"]["Information and Assessments"][row.sub_category] = result;
 		}
    	}
    	calculateDRRInfrastructure(row, value_obj){
@@ -508,7 +529,8 @@ export class ViewSummaryComponent implements OnInit {
 		}
 		if (row.question_category_type_name == 'r15'){
 			let avg_value = ((100-value_obj.r11_value)+value_obj.r12_value)/2;
-			this.summaryData["DRR/Resilience"]["subComponents"]["Infra-structure"][row.sub_category]["result"] = avg_value.toFixed(2) + "%";
+	        let result = this.generateResult(avg_value);
+			this.summaryData["DRR/Resilience"]["subComponents"]["Infra-structure"][row.sub_category] = result;
 		}
    	}
 }
