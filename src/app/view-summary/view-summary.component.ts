@@ -377,7 +377,6 @@ export class ViewSummaryComponent implements OnInit {
        		this.extractRows(data);
        		this.calculateDRR();
        		this.calculateIntegrity();
-       		console.log(this.qcgToSSC)
        }
     )
   }
@@ -506,7 +505,8 @@ export class ViewSummaryComponent implements OnInit {
             count_obj.count_non_empty = 0;
             let result = this.generateResult(avg_value);
             let sub_category = row.sub_category.substring(1);
-            this.summaryData["DRR/Resilience"]["subComponents"]["Strategies"][sub_category] = result;
+			if(this.qcgToSSC[row.question_category_group] !== undefined)
+  				this.summaryData["DRR/Resilience"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
 		}
    	}
    	calculateDRRAssessments(row, count_obj){
@@ -530,7 +530,8 @@ export class ViewSummaryComponent implements OnInit {
 			count_obj.count_non_empty = 0;
             let result = this.generateResult(avg_value);
             let sub_category = row.sub_category.substring(1);
-			this.summaryData["DRR/Resilience"]["subComponents"]["Information and Assessments"][sub_category] = result;
+			if(this.qcgToSSC[row.question_category_group] !== undefined)
+  				this.summaryData["DRR/Resilience"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
 		}
    	}
    	calculateDRRInfrastructure(row, value_obj){
@@ -544,7 +545,8 @@ export class ViewSummaryComponent implements OnInit {
 			let avg_value = ((100-value_obj.r11_value)+value_obj.r12_value)/2;
 	        let result = this.generateResult(avg_value);
             let sub_category = row.sub_category.substring(1);
-			this.summaryData["DRR/Resilience"]["subComponents"]["Infra-structure"][sub_category] = result;
+            if(this.qcgToSSC[row.question_category_group] !== undefined)
+  				this.summaryData["DRR/Resilience"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
 		}
    	}
 
