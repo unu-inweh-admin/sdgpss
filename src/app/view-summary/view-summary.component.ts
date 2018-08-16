@@ -585,7 +585,8 @@ export class ViewSummaryComponent implements OnInit {
 							let sub_category = String(row.sub_category)
 	        				sub_category = sub_category.substring(1);
 	        				let result = this.generateResult(avg_value);
-	              			this.summaryData["Integrity"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+	        				if(this.qcgToSSC[row.question_category_group] !== undefined)
+	              				this.summaryData["Integrity"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
 							count_obj.count_yes = 0;
 							count_obj.count_3_5 = 0;
 	                      	count_obj.count_non_empty = 0;
