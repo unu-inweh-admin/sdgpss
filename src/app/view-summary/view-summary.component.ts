@@ -17,8 +17,10 @@ export class ViewSummaryComponent implements OnInit {
   columnHeading: Array<any>;
   rowHeadings: Array<any>;
   objectKeys : Object;
+  qcgToSSC : Object = {};
 
   drrResults$ : Observable<ResultData[]>;
+  integrityResults$ : Observable<ResultData[]>;
 
   summaryData : Object = {
   	  "Water-related SDG Targets": {
@@ -31,18 +33,18 @@ export class ViewSummaryComponent implements OnInit {
   	  	"span": 1,
   	  	"subComponents": {
   	  		"Aspiration":{
-  	  			"R6.1.1": {
+  	  			"6.1.1": {
   	  				"class": "blue",
   	  				"result": "No aspiration"
   	  			},
-  	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
+  	  			"6.2.1": {},
+	  			"6.3.1": {},
+	  			"6.3.2": {},
+	  			"6.4.1": {},
+	  			"6.4.2": {},
+	  			"6.5.1": {},
+	  			"6.5.2": {},
+	  			"6.6.1": {}
   	  		}
   	  	}
   	  },
@@ -51,18 +53,18 @@ export class ViewSummaryComponent implements OnInit {
 	  	"span": 1,
 	  	"subComponents": {
 	  		"% Goal":{
-	  			"R6.1.1":{
+	  			"6.1.1":{
 	  				"class":"blue",
 	  				"result":"No evidence"
 	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
+	  			"6.2.1": {},
+	  			"6.3.1": {},
+	  			"6.3.2": {},
+	  			"6.4.1": {},
+	  			"6.4.2": {},
+	  			"6.5.1": {},
+	  			"6.5.2": {},
+	  			"6.6.1": {}
   			}
   		}
 	  },
@@ -71,44 +73,44 @@ export class ViewSummaryComponent implements OnInit {
 	  	"span": 3,
 	  	"subComponents": {
 	  		"Overall current capacity":{
-	  			"R6.1.1":{
+	  			"6.1.1":{
 	  				"class":"green",
 	  				"result":"Significant"
 	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
+	  			"6.2.1": {},
+	  			"6.3.1": {},
+	  			"6.3.2": {},
+	  			"6.4.1": {},
+	  			"6.4.2": {},
+	  			"6.5.1": {},
+	  			"6.5.2": {},
+	  			"6.6.1": {}
 	  		}, "Strength-ening mechanisms":{
-	  			"R6.1.1":{
+	  			"6.1.1":{
 	  				"class":"blue",
 	  				"result":"No evidence"
 	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
+	  			"6.2.1": {},
+	  			"6.3.1": {},
+	  			"6.3.2": {},
+	  			"6.4.1": {},
+	  			"6.4.2": {},
+	  			"6.5.1": {},
+	  			"6.5.2": {},
+	  			"6.6.1": {}
 	  		}, "Overall Progress":{
-	  			"R6.1.1":{
+	  			"6.1.1":{
 	  				"class":"blue",
 	  				"result":"No evidence"
 	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
+	  			"6.2.1": {},
+	  			"6.3.1": {},
+	  			"6.3.2": {},
+	  			"6.4.1": {},
+	  			"6.4.2": {},
+	  			"6.5.1": {},
+	  			"6.5.2": {},
+	  			"6.6.1": {}
 	  		}
 	  	}
 	  },
@@ -117,57 +119,57 @@ export class ViewSummaryComponent implements OnInit {
 	  	"span": 4,
 	  	"subComponents": {
 	  		"Adequacy of financial flows":{
-	  			"R6.1.1":{
+	  			"6.1.1":{
 	  				"class":"blue",
 	  				"result":"No evidence"
 	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
+	  			"6.2.1": {},
+	  			"6.3.1": {},
+	  			"6.3.2": {},
+	  			"6.4.1": {},
+	  			"6.4.2": {},
+	  			"6.5.1": {},
+	  			"6.5.2": {},
+	  			"6.6.1": {}
 	  		}, "Accounta-bility":{
-	  			"R6.1.1":{
+	  			"6.1.1":{
 	  				"class":"blue",
 	  				"result":"No evidence"
 	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
+	  			"6.2.1": {},
+	  			"6.3.1": {},
+	  			"6.3.2": {},
+	  			"6.4.1": {},
+	  			"6.4.2": {},
+	  			"6.5.1": {},
+	  			"6.5.2": {},
+	  			"6.6.1": {}
 	  		}, "Funding Sources":{
-	  			"R6.1.1":{
+	  			"6.1.1":{
 	  				"class":"blue",
 	  				"result":"No evidence"
 	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
+	  			"6.2.1": {},
+	  			"6.3.1": {},
+	  			"6.3.2": {},
+	  			"6.4.1": {},
+	  			"6.4.2": {},
+	  			"6.5.1": {},
+	  			"6.5.2": {},
+	  			"6.6.1": {}
 	  		}, "Financing for equity":{
-	  			"R6.1.1":{
+	  			"6.1.1":{
 	  				"class":"blue",
 	  				"result":"No evidence"
 	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
+	  			"6.2.1": {},
+	  			"6.3.1": {},
+	  			"6.3.2": {},
+	  			"6.4.1": {},
+	  			"6.4.2": {},
+	  			"6.5.1": {},
+	  			"6.5.2": {},
+	  			"6.6.1": {}
 	  		}
 	  	}
 	  },
@@ -176,44 +178,44 @@ export class ViewSummaryComponent implements OnInit {
 	  	"span": 3,
 	  	"subComponents": {
 	  		"Policy for equity":{
-	  			"R6.1.1":{
+	  			"6.1.1":{
 	  				"class":"blue",
 	  				"result":"No evidence"
 	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
+	  			"6.2.1": {},
+	  			"6.3.1": {},
+	  			"6.3.2": {},
+	  			"6.4.1": {},
+	  			"6.4.2": {},
+	  			"6.5.1": {},
+	  			"6.5.2": {},
+	  			"6.6.1": {}
 	  		}, "Coordination &amp; cooperationy":{
-	  			"R6.1.1":{
+	  			"6.1.1":{
 	  				"class":"red",
 	  				"result":"Inadequate"
 	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
+	  			"6.2.1": {},
+	  			"6.3.1": {},
+	  			"6.3.2": {},
+	  			"6.4.1": {},
+	  			"6.4.2": {},
+	  			"6.5.1": {},
+	  			"6.5.2": {},
+	  			"6.6.1": {}
 	  		}, "Awareness":{
-	  			"R6.1.1":{
+	  			"6.1.1":{
 	  				"class":"blue",
 	  				"result":"No evidence"
 	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
+	  			"6.2.1": {},
+	  			"6.3.1": {},
+	  			"6.3.2": {},
+	  			"6.4.1": {},
+	  			"6.4.2": {},
+	  			"6.5.1": {},
+	  			"6.5.2": {},
+	  			"6.6.1": {}
 	  		}
 	  	}
 	  },
@@ -222,44 +224,44 @@ export class ViewSummaryComponent implements OnInit {
 	  	"span": 3,
 	  	"subComponents": {
 	  		"National policy":{
-	  			"R6.1.1":{
+	  			"6.1.1":{
 	  				"class":"blue",
 	  				"result":"No evidence"
 	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
+	  			"6.2.1": {},
+	  			"6.3.1": {},
+	  			"6.3.2": {},
+	  			"6.4.1": {},
+	  			"6.4.2": {},
+	  			"6.5.1": {},
+	  			"6.5.2": {},
+	  			"6.6.1": {}
 	  		}, "Governance":{
-	  			"R6.1.1":{
+	  			"6.1.1":{
 	  				"class":"blue",
 	  				"result":"No evidence"
 	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
+	  			"6.2.1": {},
+	  			"6.3.1": {},
+	  			"6.3.2": {},
+	  			"6.4.1": {},
+	  			"6.4.2": {},
+	  			"6.5.1": {},
+	  			"6.5.2": {},
+	  			"6.6.1": {}
 	  		}, "Organisation main-streaming":{
-	  			"R6.1.1":{
+	  			"6.1.1":{
 	  				"class":"blue",
 	  				"result":"No evidence"
 	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
+	  			"6.2.1": {},
+	  			"6.3.1": {},
+	  			"6.3.2": {},
+	  			"6.4.1": {},
+	  			"6.4.2": {},
+	  			"6.5.1": {},
+	  			"6.5.2": {},
+	  			"6.6.1": {}
 	  		}
 	  	}
 	  },
@@ -268,92 +270,92 @@ export class ViewSummaryComponent implements OnInit {
 	  // 	"span": 3,
 	  // 	"subComponents": {
 	  // 		"Strategies":{
-	  // 			"R6.1.1":{
+	  // 			"6.1.1":{
 	  // 				"class":"blue",
 	  // 				"result":"No evidence"
 	  // 			},
-	  // 			"R6.2.1": {},
-	  // 			"R6.3.1": {},
-	  // 			"R6.3.2": {},
-	  // 			"R6.4.1": {},
-	  // 			"R6.4.2": {},
-	  // 			"R6.5.1": {},
-	  // 			"R6.5.2": {},
-	  // 			"R6.6.1": {}
+	  // 			"6.2.1": {},
+	  // 			"6.3.1": {},
+	  // 			"6.3.2": {},
+	  // 			"6.4.1": {},
+	  // 			"6.4.2": {},
+	  // 			"6.5.1": {},
+	  // 			"6.5.2": {},
+	  // 			"6.6.1": {}
 	  // 		}, "Information and Assessments":{
-	  // 			"R6.1.1":{
+	  // 			"6.1.1":{
 	  // 				"class":"blue",
 	  // 				"result":"No evidence"
 	  // 			},
-	  // 			"R6.2.1": {},
-	  // 			"R6.3.1": {},
-	  // 			"R6.3.2": {},
-	  // 			"R6.4.1": {},
-	  // 			"R6.4.2": {},
-	  // 			"R6.5.1": {},
-	  // 			"R6.5.2": {},
-	  // 			"R6.6.1": {}
+	  // 			"6.2.1": {},
+	  // 			"6.3.1": {},
+	  // 			"6.3.2": {},
+	  // 			"6.4.1": {},
+	  // 			"6.4.2": {},
+	  // 			"6.5.1": {},
+	  // 			"6.5.2": {},
+	  // 			"6.6.1": {}
 	  // 		}, "Infra-structure":{
-	  // 			"R6.1.1":{
+	  // 			"6.1.1":{
 	  // 				"class":"",
 	  // 				"result":"Adequate"
 	  // 			},
-	  // 			"R6.2.1": {},
-	  // 			"R6.3.1": {},
-	  // 			"R6.3.2": {},
-	  // 			"R6.4.1": {},
-	  // 			"R6.4.2": {},
-	  // 			"R6.5.1": {},
-	  // 			"R6.5.2": {},
-	  // 			"R6.6.1": {}
+	  // 			"6.2.1": {},
+	  // 			"6.3.1": {},
+	  // 			"6.3.2": {},
+	  // 			"6.4.1": {},
+	  // 			"6.4.2": {},
+	  // 			"6.5.1": {},
+	  // 			"6.5.2": {},
+	  // 			"6.6.1": {}
 	  // 		}
 	  // 	}
 	  },
-	  "Transparency": {
-	  	"name": "Transparency",
-	  	"span": 3,
-	  	"subComponents": {
-	  		"Policy and Integrity":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		},"Public Sector Integrity":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}, "Whistle-blower Protection":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}
-	  	}
+	  "Integrity": {
+	  	// "name": "Integrity",
+	  	// "span": 3,
+	  	// "subComponents": {
+	  	// 	"Policy and Integrity":{
+	  	// 		"6.1.1":{
+	  	// 			"class":"blue",
+	  	// 			"result":"No evidence"
+	  	// 		},
+	  	// 		"6.2.1": {},
+	  	// 		"6.3.1": {},
+	  	// 		"6.3.2": {},
+	  	// 		"6.4.1": {},
+	  	// 		"6.4.2": {},
+	  	// 		"6.5.1": {},
+	  	// 		"6.5.2": {},
+	  	// 		"6.6.1": {}
+	  	// 	},"Public Sector Integrity":{
+	  	// 		"6.1.1":{
+	  	// 			"class":"blue",
+	  	// 			"result":"No evidence"
+	  	// 		},
+	  	// 		"6.2.1": {},
+	  	// 		"6.3.1": {},
+	  	// 		"6.3.2": {},
+	  	// 		"6.4.1": {},
+	  	// 		"6.4.2": {},
+	  	// 		"6.5.1": {},
+	  	// 		"6.5.2": {},
+	  	// 		"6.6.1": {}
+	  	// 	}, "Whistle-blower Protection":{
+	  	// 		"6.1.1":{
+	  	// 			"class":"blue",
+	  	// 			"result":"No evidence"
+	  	// 		},
+	  	// 		"6.2.1": {},
+	  	// 		"6.3.1": {},
+	  	// 		"6.3.2": {},
+	  	// 		"6.4.1": {},
+	  	// 		"6.4.2": {},
+	  	// 		"6.5.1": {},
+	  	// 		"6.5.2": {},
+	  	// 		"6.6.1": {}
+	  	// 	}
+	  	// }
 	  }
   };
 
@@ -374,6 +376,8 @@ export class ViewSummaryComponent implements OnInit {
        		this.extractColumns(data);
        		this.extractRows(data);
        		this.calculateDRR();
+       		this.calculateIntegrity();
+       		console.log(this.qcgToSSC)
        }
     )
   }
@@ -381,8 +385,10 @@ export class ViewSummaryComponent implements OnInit {
   		let tsch = data[2].tsch;
 		for (let colm of tsch){
 			let type, componentName, componentId;
-			if (colm.question_category_type !== null)
+			if (colm.question_category_type !== null){
 				type = colm.question_category_type;
+				this.mapQcgToSSC(colm);
+			}
 			if (colm.question_type !== null)
 				type = colm.question_type;
 			componentName = type.component.name;
@@ -395,27 +401,27 @@ export class ViewSummaryComponent implements OnInit {
 			if (this.summaryData[componentName]["subComponents"] === undefined) {
 				this.summaryData[componentName]["subComponents"] = {}
 				this.summaryData[componentName]["subComponents"][colm.display_text] = {
-					"R6.1.1": {},
-					"R6.2.1": {},
-		  			"R6.3.1": {},
-		  			"R6.3.2": {},
-		  			"R6.4.1": {},
-		  			"R6.4.2": {},
-		  			"R6.5.1": {},
-		  			"R6.5.2": {},
-		  			"R6.6.1": {}
+					"6.1.1": {},
+					"6.2.1": {},
+		  			"6.3.1": {},
+		  			"6.3.2": {},
+		  			"6.4.1": {},
+		  			"6.4.2": {},
+		  			"6.5.1": {},
+		  			"6.5.2": {},
+		  			"6.6.1": {}
 		  		}
 			} else {
 				this.summaryData[componentName]["subComponents"][colm.display_text] = {
-					"R6.1.1": {},
-					"R6.2.1": {},
-		  			"R6.3.1": {},
-		  			"R6.3.2": {},
-		  			"R6.4.1": {},
-		  			"R6.4.2": {},
-		  			"R6.5.1": {},
-		  			"R6.5.2": {},
-		  			"R6.6.1": {}
+					"6.1.1": {},
+					"6.2.1": {},
+		  			"6.3.1": {},
+		  			"6.3.2": {},
+		  			"6.4.1": {},
+		  			"6.4.2": {},
+		  			"6.5.1": {},
+		  			"6.5.2": {},
+		  			"6.6.1": {}
 				}
 			}
 		}
@@ -425,6 +431,9 @@ export class ViewSummaryComponent implements OnInit {
         let tsrh = data[3].tsrh;
         this.rowHeadings = tsrh;
    }
+    mapQcgToSSC(colm){
+		this.qcgToSSC[colm.question_category_type.category_group] = colm.display_text;
+	}
    generateResult(avg_value){
    		let result_obj = { 
    			"class":"",
@@ -445,6 +454,8 @@ export class ViewSummaryComponent implements OnInit {
 		}
 		return result_obj
    }
+
+   // ==========================DRR==============================
    calculateDRR(){
 	    this.drrResults$ = this.resultService.getSummaryResults(5);
 	    this.drrResults$.subscribe(
@@ -494,7 +505,8 @@ export class ViewSummaryComponent implements OnInit {
             count_obj.count_yes = 0;
             count_obj.count_non_empty = 0;
             let result = this.generateResult(avg_value);
-            this.summaryData["DRR/Resilience"]["subComponents"]["Strategies"][row.sub_category] = result;
+            let sub_category = row.sub_category.substring(1);
+            this.summaryData["DRR/Resilience"]["subComponents"]["Strategies"][sub_category] = result;
 		}
    	}
    	calculateDRRAssessments(row, count_obj){
@@ -517,7 +529,8 @@ export class ViewSummaryComponent implements OnInit {
 			count_obj.count_yes = 0;
 			count_obj.count_non_empty = 0;
             let result = this.generateResult(avg_value);
-			this.summaryData["DRR/Resilience"]["subComponents"]["Information and Assessments"][row.sub_category] = result;
+            let sub_category = row.sub_category.substring(1);
+			this.summaryData["DRR/Resilience"]["subComponents"]["Information and Assessments"][sub_category] = result;
 		}
    	}
    	calculateDRRInfrastructure(row, value_obj){
@@ -530,7 +543,56 @@ export class ViewSummaryComponent implements OnInit {
 		if (row.question_category_type_name == 'r15'){
 			let avg_value = ((100-value_obj.r11_value)+value_obj.r12_value)/2;
 	        let result = this.generateResult(avg_value);
-			this.summaryData["DRR/Resilience"]["subComponents"]["Infra-structure"][row.sub_category] = result;
+            let sub_category = row.sub_category.substring(1);
+			this.summaryData["DRR/Resilience"]["subComponents"]["Infra-structure"][sub_category] = result;
 		}
+   	}
+
+   	// ==========================Integrity==============================
+	calculateIntegrity(){
+	    this.integrityResults$ = this.resultService.getSummaryResults(7);
+	    this.integrityResults$.subscribe(
+        	data => {
+          		let curr_qcat_name;
+          		let count_obj = {
+            		"count_non_empty": 0,
+            		"count_yes": 0,
+            		"count_3_5": 0
+            	}
+          		for(let row of data){
+                   curr_qcat_name = row.question_category_group;
+                   if(curr_qcat_name != ''){
+                    	count_obj.count_non_empty++;
+                    	if(row.value=='Yes'){
+                      		count_obj.count_yes++;
+                    	}
+                    	else if (row.value=='Unknown' || row.value=='Not applicable'){
+                      		count_obj.count_3_5++;
+                    	}
+                    	if (row.question_type_name == 't2a' || 
+                    		row.question_type_name == 't3d' ||
+                    		row.question_type_name == 't4e' ||
+                    		row.question_type_name == 't5h' ||
+                    		row.question_type_name == 't6e'){
+                      		let avg_value;
+	                      	if (count_obj.count_non_empty == count_obj.count_3_5){
+	                        	avg_value = 0;
+	                      	}
+	                      	else {
+	                      		avg_value = count_obj.count_yes/(count_obj.count_non_empty);
+	                      		avg_value *= 100;
+	                      	}
+							let sub_category = String(row.sub_category)
+	        				sub_category = sub_category.substring(1);
+	        				let result = this.generateResult(avg_value);
+	              			this.summaryData["Integrity"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+							count_obj.count_yes = 0;
+							count_obj.count_3_5 = 0;
+	                      	count_obj.count_non_empty = 0;
+                    	}
+                  	}
+                }
+        	}
+    	)
    	}
 }
