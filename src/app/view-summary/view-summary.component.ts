@@ -115,63 +115,63 @@ export class ViewSummaryComponent implements OnInit {
 	  	}
 	  },
 	  "Finance": {
-	  	"name": "Finance",
-	  	"span": 4,
-	  	"subComponents": {
-	  		"Adequacy of financial flows":{
-	  			"6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"6.2.1": {},
-	  			"6.3.1": {},
-	  			"6.3.2": {},
-	  			"6.4.1": {},
-	  			"6.4.2": {},
-	  			"6.5.1": {},
-	  			"6.5.2": {},
-	  			"6.6.1": {}
-	  		}, "Accounta-bility":{
-	  			"6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"6.2.1": {},
-	  			"6.3.1": {},
-	  			"6.3.2": {},
-	  			"6.4.1": {},
-	  			"6.4.2": {},
-	  			"6.5.1": {},
-	  			"6.5.2": {},
-	  			"6.6.1": {}
-	  		}, "Funding Sources":{
-	  			"6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"6.2.1": {},
-	  			"6.3.1": {},
-	  			"6.3.2": {},
-	  			"6.4.1": {},
-	  			"6.4.2": {},
-	  			"6.5.1": {},
-	  			"6.5.2": {},
-	  			"6.6.1": {}
-	  		}, "Financing for equity":{
-	  			"6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"6.2.1": {},
-	  			"6.3.1": {},
-	  			"6.3.2": {},
-	  			"6.4.1": {},
-	  			"6.4.2": {},
-	  			"6.5.1": {},
-	  			"6.5.2": {},
-	  			"6.6.1": {}
-	  		}
-	  	}
+	  	// "name": "Finance",
+	  	// "span": 4,
+	  	// "subComponents": {
+	  	// 	"Adequacy of financial flows":{
+	  	// 		"6.1.1":{
+	  	// 			"class":"blue",
+	  	// 			"result":"No evidence"
+	  	// 		},
+	  	// 		"6.2.1": {},
+	  	// 		"6.3.1": {},
+	  	// 		"6.3.2": {},
+	  	// 		"6.4.1": {},
+	  	// 		"6.4.2": {},
+	  	// 		"6.5.1": {},
+	  	// 		"6.5.2": {},
+	  	// 		"6.6.1": {}
+	  	// 	}, "Accounta-bility":{
+	  	// 		"6.1.1":{
+	  	// 			"class":"blue",
+	  	// 			"result":"No evidence"
+	  	// 		},
+	  	// 		"6.2.1": {},
+	  	// 		"6.3.1": {},
+	  	// 		"6.3.2": {},
+	  	// 		"6.4.1": {},
+	  	// 		"6.4.2": {},
+	  	// 		"6.5.1": {},
+	  	// 		"6.5.2": {},
+	  	// 		"6.6.1": {}
+	  	// 	}, "Funding Sources":{
+	  	// 		"6.1.1":{
+	  	// 			"class":"blue",
+	  	// 			"result":"No evidence"
+	  	// 		},
+	  	// 		"6.2.1": {},
+	  	// 		"6.3.1": {},
+	  	// 		"6.3.2": {},
+	  	// 		"6.4.1": {},
+	  	// 		"6.4.2": {},
+	  	// 		"6.5.1": {},
+	  	// 		"6.5.2": {},
+	  	// 		"6.6.1": {}
+	  	// 	}, "Financing for equity":{
+	  	// 		"6.1.1":{
+	  	// 			"class":"blue",
+	  	// 			"result":"No evidence"
+	  	// 		},
+	  	// 		"6.2.1": {},
+	  	// 		"6.3.1": {},
+	  	// 		"6.3.2": {},
+	  	// 		"6.4.1": {},
+	  	// 		"6.4.2": {},
+	  	// 		"6.5.1": {},
+	  	// 		"6.5.2": {},
+	  	// 		"6.6.1": {}
+	  	// 	}
+	  	// }
 	  },
 	  "Policy & Institutional": {
 	  	"name": "Policy & Institutional",
@@ -377,6 +377,7 @@ export class ViewSummaryComponent implements OnInit {
        		this.extractRows(data);
        		this.calculateDRR();
        		this.calculateIntegrity();
+       		this.calculateFinance();
        }
     )
   }
@@ -598,4 +599,54 @@ export class ViewSummaryComponent implements OnInit {
         	}
     	)
    	}
+   	// ==========================Finance==============================
+	calculateFinance(){
+	    this.integrityResults$ = this.resultService.getSummaryResults(4);
+	    this.integrityResults$.subscribe(
+        	data => {
+				var qcat_count = 0, weight_sum = 0, all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
+             	var curr_qcat_name = "", available_funds = 0, needed_funds = 0,
+                 	all_3_flows = true, count_1_flows = 0, all_3_accountability = true, count_1_accountability = 0,
+                 	all_3_sources = true, count_1_sources = 0, all_3_equity = true, count_1_equity = 0, 
+                 	taf = 0
+          		for(let row of data){
+                   	curr_qcat_name = row.question_category_type_name;
+
+                   	//======================Adequacy of financial flows======================
+                   	if(curr_qcat_name == "f2"){
+                      	available_funds = parseInt(row.value);
+                   	}
+                   	else if(curr_qcat_name == "f3"){
+                		needed_funds = parseInt(row.value);
+                		taf = available_funds / needed_funds
+              		}
+                   	if(curr_qcat_name == "f4" || curr_qcat_name == "f5" || curr_qcat_name == "f6" ||
+                            curr_qcat_name == "f7" || curr_qcat_name == "f8" || curr_qcat_name == "f9" ||
+                            curr_qcat_name == "f10" || curr_qcat_name == "f11"){
+                      	
+                    	all_3_flows = (row.value_weight == 3 && all_3_flows);
+                    	if (row.value_weight == 1){
+                      		count_1_flows++;
+                    	}
+                      	if (curr_qcat_name == "f11"){
+                        	var res_val = 0;
+                        	if (!all_3_flows){
+                          		res_val = count_1_flows/8
+                        	}
+            	            let sub_category = String(row.sub_category)
+	        				sub_category = sub_category.substring(1);
+
+	        				res_val = (res_val+taf)/2
+	        				res_val *= 100
+
+	        				let result = this.generateResult(res_val);
+	        				count_1_flows = 0;
+	        				if(this.qcgToSSC[row.question_category_group] !== undefined)
+	              				this.summaryData["Finance"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                      	}
+                   	}
+               	}
+           	}
+       	)
+	}
 }

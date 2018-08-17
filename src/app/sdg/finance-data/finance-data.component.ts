@@ -124,17 +124,6 @@ debugger;
               qtindexrevarr[qtindex] = arr[k].name;
               qtindex++;
             }
-            //move qtindex forward to add columns for avearage and response if needed
-            if(qctypeobj.average){
-              this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order});
-              qtindexrevarr[qtindex] = "Average";
-              qtindex++;
-            }
-            if(qctypeobj.positive_response_percent){
-              this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order});
-              qtindexrevarr[qtindex] = "Response";
-              qtindex++;
-            }
             if (qctypeobj.name == "f3"){
               this.qtypes.push({id:0,"name":"Gap in funding - 2016 ('000,000 USD)",order:this.qtypes[this.qtypes.length-1].order, display_text: "Gap in funding - 2016 (000,000 USD)"});
               qtindexrevarr[qtindex] = "Gap in funding - 2016 ('000,000 USD)";
