@@ -688,7 +688,30 @@ export class ViewSummaryComponent implements OnInit {
                             let sub_category = String(row.sub_category)
                             sub_category = sub_category.substring(1);                            
                             let result = this.generateResult(res_val);
-                            
+
+                            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                                this.summaryData["Finance"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                        }
+                    }
+                    //======================Financing for equity======================
+                    else if(curr_qcat_name == "f19" || curr_qcat_name == "f20"){
+                        all_3_equity = (row.value_weight == 3 && all_3_equity);
+                        if (row.value_weight == 1){
+                          count_1_equity++;
+                        }
+                        if (row.question_type_name == "f20k"){
+                            var res_val = 9999;
+                            if (!all_3_equity){
+                                res_val = count_1_equity/12
+                                res_val *= 100
+                            }
+
+                            all_3_equity = true
+                            count_1_equity = 0
+                            let sub_category = String(row.sub_category)
+                            sub_category = sub_category.substring(1);                            
+                            let result = this.generateResult(res_val);
+
                             if(this.qcgToSSC[row.question_category_group] !== undefined)
                                 this.summaryData["Finance"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
                         }
