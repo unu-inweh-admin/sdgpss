@@ -618,12 +618,10 @@ export class ViewSummaryComponent implements OnInit {
                     //======================Adequacy of financial flows======================
                     if(curr_qcat_name == "f2"){
                         available_funds = parseInt(row.value);
-                    }
-                    else if(curr_qcat_name == "f3"){
+                    } else if(curr_qcat_name == "f3"){
                         needed_funds = parseInt(row.value);
                         total_available_funds = available_funds / needed_funds
-                    }
-                    if(curr_qcat_name == "f4" || curr_qcat_name == "f5" || curr_qcat_name == "f6" ||
+                    } else if(curr_qcat_name == "f4" || curr_qcat_name == "f5" || curr_qcat_name == "f6" ||
                             curr_qcat_name == "f7" || curr_qcat_name == "f8" || curr_qcat_name == "f9" ||
                             curr_qcat_name == "f10" || curr_qcat_name == "f11"){
                         
@@ -635,15 +633,38 @@ export class ViewSummaryComponent implements OnInit {
                             let res_val = 9999;
                             if (!all_3_flows){
                                 res_val = count_1_flows/8
+                                res_val = (res_val + total_available_funds) / 2
+                                res_val *= 100
                             }
+                            all_3_flows = true
+                            count_1_flows = 0;
                             let sub_category = String(row.sub_category)
                             sub_category = sub_category.substring(1);
-
-                            res_val = (res_val + total_available_funds) / 2
-                            res_val *= 100
-
                             let result = this.generateResult(res_val);
-                            count_1_flows = 0;
+
+                            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                                this.summaryData["Finance"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                        }
+                    }
+                    //======================Accounta-bility====================== 
+                    else if(curr_qcat_name == "f13"){
+                        all_3_accountability = (row.value_weight == 3 && all_3_accountability);
+                        if (row.value_weight == 1){
+                            count_1_accountability++;
+                        }
+                        if (row.question_type_name == "f13d"){
+                            var res_val = 9999;
+                            if (!all_3_accountability){
+                                res_val = count_1_accountability/4
+                                res_val *= 100
+                            }
+
+                            all_3_accountability = true
+                            count_1_accountability = 0
+                            let sub_category = String(row.sub_category)
+                            sub_category = sub_category.substring(1);                            
+                            let result = this.generateResult(res_val);
+                            
                             if(this.qcgToSSC[row.question_category_group] !== undefined)
                                 this.summaryData["Finance"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
                         }
