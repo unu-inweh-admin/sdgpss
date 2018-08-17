@@ -579,7 +579,7 @@ export class ViewSummaryComponent implements OnInit {
                             row.question_type_name == 't6e'){
                             let avg_value;
                             if (count_obj.count_non_empty == count_obj.count_3_5){
-                                avg_value = 0;
+                                avg_value = 9999;
                             }
                             else {
                                 avg_value = count_obj.count_yes/(count_obj.count_non_empty);
@@ -604,11 +604,14 @@ export class ViewSummaryComponent implements OnInit {
         this.integrityResults$ = this.resultService.getSummaryResults(4);
         this.integrityResults$.subscribe(
             data => {
-                var qcat_count = 0, weight_sum = 0, all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
-                var curr_qcat_name = "", available_funds = 0, needed_funds = 0,
-                    all_3_flows = true, count_1_flows = 0, all_3_accountability = true, count_1_accountability = 0,
-                    all_3_sources = true, count_1_sources = 0, all_3_equity = true, count_1_equity = 0, 
-                    taf = 0
+                let qcat_count = 0, weight_sum = 0, all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
+                let curr_qcat_name = "", 
+                    available_funds = 0, needed_funds = 0, total_available_funds = 0,
+                    all_3_flows = true, count_1_flows = 0, 
+                    all_3_accountability = true, count_1_accountability = 0,
+                    all_3_sources = true, count_1_sources = 0, 
+                    all_3_equity = true, count_1_equity = 0
+
                 for(let row of data){
                     curr_qcat_name = row.question_category_type_name;
 
@@ -618,7 +621,7 @@ export class ViewSummaryComponent implements OnInit {
                     }
                     else if(curr_qcat_name == "f3"){
                         needed_funds = parseInt(row.value);
-                        taf = available_funds / needed_funds
+                        total_available_funds = available_funds / needed_funds
                     }
                     if(curr_qcat_name == "f4" || curr_qcat_name == "f5" || curr_qcat_name == "f6" ||
                             curr_qcat_name == "f7" || curr_qcat_name == "f8" || curr_qcat_name == "f9" ||
@@ -629,14 +632,14 @@ export class ViewSummaryComponent implements OnInit {
                             count_1_flows++;
                         }
                         if (curr_qcat_name == "f11"){
-                            var res_val = 0;
+                            let res_val = 9999;
                             if (!all_3_flows){
                                 res_val = count_1_flows/8
                             }
                             let sub_category = String(row.sub_category)
                             sub_category = sub_category.substring(1);
 
-                            res_val = (res_val+taf)/2
+                            res_val = (res_val + total_available_funds) / 2
                             res_val *= 100
 
                             let result = this.generateResult(res_val);
