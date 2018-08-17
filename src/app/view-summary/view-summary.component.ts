@@ -468,7 +468,6 @@ export class ViewSummaryComponent implements OnInit {
         this.integrityResults$ = this.resultService.getSummaryResults(4);
         this.integrityResults$.subscribe(
             data => {
-                let qcat_count = 0, weight_sum = 0, all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
                 let curr_qcat_name = "", 
                     available_funds = 0, needed_funds = 0, total_available_funds = 0,
                     all_3_flows = true, count_1_flows = 0, 
@@ -584,4 +583,6 @@ export class ViewSummaryComponent implements OnInit {
             }
         )
     }
+    // ==========================Policy & Institutional==============================
+    calculatePolicy(){}
 }
