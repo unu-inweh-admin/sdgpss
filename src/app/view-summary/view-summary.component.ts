@@ -653,7 +653,7 @@ export class ViewSummaryComponent implements OnInit {
                             count_1_accountability++;
                         }
                         if (row.question_type_name == "f13d"){
-                            var res_val = 9999;
+                            let res_val = 9999;
                             if (!all_3_accountability){
                                 res_val = count_1_accountability/4
                                 res_val *= 100
@@ -661,6 +661,30 @@ export class ViewSummaryComponent implements OnInit {
 
                             all_3_accountability = true
                             count_1_accountability = 0
+                            let sub_category = String(row.sub_category)
+                            sub_category = sub_category.substring(1);                            
+                            let result = this.generateResult(res_val);
+                            
+                            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                                this.summaryData["Finance"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                        }
+                    }
+                    //======================Funding Sources======================
+                    else if(curr_qcat_name == "f14" || curr_qcat_name == "f15" || curr_qcat_name == "f16" ||
+                            curr_qcat_name == "f17" || curr_qcat_name == "f18"){
+                        all_3_sources = (row.value_weight == 3 && all_3_sources);
+                        if (row.value_weight == 1){
+                              count_1_sources++;
+                        }
+                        if (curr_qcat_name == "f18"){
+                            let res_val = 9999;
+                            if (!all_3_sources){
+                                res_val = count_1_sources/5
+                                res_val *= 100
+                            }
+
+                            all_3_sources = true
+                            count_1_sources = 0
                             let sub_category = String(row.sub_category)
                             sub_category = sub_category.substring(1);                            
                             let result = this.generateResult(res_val);
