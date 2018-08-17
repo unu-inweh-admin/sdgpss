@@ -173,52 +173,7 @@ export class ViewSummaryComponent implements OnInit {
         //  }
         // }
       },
-      "Policy & Institutional": {
-        "name": "Policy & Institutional",
-        "span": 3,
-        "subComponents": {
-            "Policy for equity":{
-                "6.1.1":{
-                    "class":"blue",
-                    "result":"No evidence"
-                },
-                "6.2.1": {},
-                "6.3.1": {},
-                "6.3.2": {},
-                "6.4.1": {},
-                "6.4.2": {},
-                "6.5.1": {},
-                "6.5.2": {},
-                "6.6.1": {}
-            }, "Coordination &amp; cooperationy":{
-                "6.1.1":{
-                    "class":"red",
-                    "result":"Inadequate"
-                },
-                "6.2.1": {},
-                "6.3.1": {},
-                "6.3.2": {},
-                "6.4.1": {},
-                "6.4.2": {},
-                "6.5.1": {},
-                "6.5.2": {},
-                "6.6.1": {}
-            }, "Awareness":{
-                "6.1.1":{
-                    "class":"blue",
-                    "result":"No evidence"
-                },
-                "6.2.1": {},
-                "6.3.1": {},
-                "6.3.2": {},
-                "6.4.1": {},
-                "6.4.2": {},
-                "6.5.1": {},
-                "6.5.2": {},
-                "6.6.1": {}
-            }
-        }
-      },
+      "Policy & Institutional": {},
       "Gender Mainstreaming": {
         "name": "Gender Mainstreaming",
         "span": 3,
@@ -265,98 +220,8 @@ export class ViewSummaryComponent implements OnInit {
             }
         }
       },
-      "DRR/Resilience": {
-      //    "name": "DRR/Resilience",
-      //    "span": 3,
-      //    "subComponents": {
-      //        "Strategies":{
-      //            "6.1.1":{
-      //                "class":"blue",
-      //                "result":"No evidence"
-      //            },
-      //            "6.2.1": {},
-      //            "6.3.1": {},
-      //            "6.3.2": {},
-      //            "6.4.1": {},
-      //            "6.4.2": {},
-      //            "6.5.1": {},
-      //            "6.5.2": {},
-      //            "6.6.1": {}
-      //        }, "Information and Assessments":{
-      //            "6.1.1":{
-      //                "class":"blue",
-      //                "result":"No evidence"
-      //            },
-      //            "6.2.1": {},
-      //            "6.3.1": {},
-      //            "6.3.2": {},
-      //            "6.4.1": {},
-      //            "6.4.2": {},
-      //            "6.5.1": {},
-      //            "6.5.2": {},
-      //            "6.6.1": {}
-      //        }, "Infra-structure":{
-      //            "6.1.1":{
-      //                "class":"",
-      //                "result":"Adequate"
-      //            },
-      //            "6.2.1": {},
-      //            "6.3.1": {},
-      //            "6.3.2": {},
-      //            "6.4.1": {},
-      //            "6.4.2": {},
-      //            "6.5.1": {},
-      //            "6.5.2": {},
-      //            "6.6.1": {}
-      //        }
-      //    }
-      },
-      "Integrity": {
-        // "name": "Integrity",
-        // "span": 3,
-        // "subComponents": {
-        //  "Policy and Integrity":{
-        //      "6.1.1":{
-        //          "class":"blue",
-        //          "result":"No evidence"
-        //      },
-        //      "6.2.1": {},
-        //      "6.3.1": {},
-        //      "6.3.2": {},
-        //      "6.4.1": {},
-        //      "6.4.2": {},
-        //      "6.5.1": {},
-        //      "6.5.2": {},
-        //      "6.6.1": {}
-        //  },"Public Sector Integrity":{
-        //      "6.1.1":{
-        //          "class":"blue",
-        //          "result":"No evidence"
-        //      },
-        //      "6.2.1": {},
-        //      "6.3.1": {},
-        //      "6.3.2": {},
-        //      "6.4.1": {},
-        //      "6.4.2": {},
-        //      "6.5.1": {},
-        //      "6.5.2": {},
-        //      "6.6.1": {}
-        //  }, "Whistle-blower Protection":{
-        //      "6.1.1":{
-        //          "class":"blue",
-        //          "result":"No evidence"
-        //      },
-        //      "6.2.1": {},
-        //      "6.3.1": {},
-        //      "6.3.2": {},
-        //      "6.4.1": {},
-        //      "6.4.2": {},
-        //      "6.5.1": {},
-        //      "6.5.2": {},
-        //      "6.6.1": {}
-        //  }
-        // }
-      }
+      "DRR/Resilience": {},
+      "Integrity": {}
   };
 
   constructor(
@@ -387,10 +252,12 @@ export class ViewSummaryComponent implements OnInit {
             let type, componentName, componentId;
             if (colm.question_category_type !== null){
                 type = colm.question_category_type;
-                this.mapQcgToSSC(colm);
+                this.qcgToSSC[type.category_group] = colm.display_text;
+
+            }else if (colm.question_type !== null){
+                type = colm.question_type.question_category_type;
+                this.qcgToSSC[type.category_group] = colm.display_text;
             }
-            if (colm.question_type !== null)
-                type = colm.question_type;
             componentName = type.component.name;
             componentId = type.component.id;
             this.summaryData[componentName]["id"] = componentId
@@ -431,9 +298,6 @@ export class ViewSummaryComponent implements OnInit {
         let tsrh = data[3].tsrh;
         this.rowHeadings = tsrh;
    }
-    mapQcgToSSC(colm){
-        this.qcgToSSC[colm.question_category_type.category_group] = colm.display_text;
-    }
    generateResult(avg_value){
         let result_obj = { 
             "class":"",
