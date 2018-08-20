@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams} from '@angular/common/http';
 
 import { SDGComponent } from '../_models/index';
 
@@ -12,6 +12,12 @@ export class SummaryService {
     constructor(private http: HttpClient) { }
 
     getAll() {
-        return this.http.get<SDGComponent>(URL+'pss_app/team-summary-headings/');
+    	let user: any ;
+        if (localStorage.getItem('currentUserId')) {
+            user = JSON.parse(localStorage.getItem('currentUserId'));
+        }
+        let params = new HttpParams();
+        params = params.append('team', user.team);
+        return this.http.get<SDGComponent>(URL+'pss_app/team-summary-headings/', {params: params});
     }
 }

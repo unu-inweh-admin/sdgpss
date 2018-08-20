@@ -17,344 +17,213 @@ export class ViewSummaryComponent implements OnInit {
   columnHeading: Array<any>;
   rowHeadings: Array<any>;
   objectKeys : Object;
+  qcgToSSC : Object = {};
 
   drrResults$ : Observable<ResultData[]>;
+  integrityResults$ : Observable<ResultData[]>;
+  financeResults$ : Observable<ResultData[]>;
+  policyResults$ : Observable<ResultData[]>;
 
   summaryData : Object = {
-  	  "Water-related SDG Targets": {
-  	  	"name": "Water-related SDG Targets",
-  	  	"span": 2,
-  	  	"subComponents": {"id":{},"targets":{}}
-  	  },
-  	  "National Aspiration": {
-  	  	"name": "National Aspiration",
-  	  	"span": 1,
-  	  	"subComponents": {
-  	  		"Aspiration":{
-  	  			"R6.1.1": {
-  	  				"class": "blue",
-  	  				"result": "No aspiration"
-  	  			},
-  	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-  	  		}
-  	  	}
-  	  },
-	  "Status": {
-	  	"name": "Status",
-	  	"span": 1,
-	  	"subComponents": {
-	  		"% Goal":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-  			}
-  		}
-	  },
-	  "National Capacity": {
-	  	"name": "National Capacity",
-	  	"span": 3,
-	  	"subComponents": {
-	  		"Overall current capacity":{
-	  			"R6.1.1":{
-	  				"class":"green",
-	  				"result":"Significant"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}, "Strength-ening mechanisms":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}, "Overall Progress":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}
-	  	}
-	  },
-	  "Finance": {
-	  	"name": "Finance",
-	  	"span": 4,
-	  	"subComponents": {
-	  		"Adequacy of financial flows":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}, "Accounta-bility":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}, "Funding Sources":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}, "Financing for equity":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}
-	  	}
-	  },
-	  "Policy & Institutional": {
-	  	"name": "Policy & Institutional",
-	  	"span": 3,
-	  	"subComponents": {
-	  		"Policy for equity":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}, "Coordination &amp; cooperationy":{
-	  			"R6.1.1":{
-	  				"class":"red",
-	  				"result":"Inadequate"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}, "Awareness":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}
-	  	}
-	  },
-	  "Gender Mainstreaming": {
-	  	"name": "Gender Mainstreaming",
-	  	"span": 3,
-	  	"subComponents": {
-	  		"National policy":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}, "Governance":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}, "Organisation main-streaming":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}
-	  	}
-	  },
-	  "DRR/Resilience": {
-	  // 	"name": "DRR/Resilience",
-	  // 	"span": 3,
-	  // 	"subComponents": {
-	  // 		"Strategies":{
-	  // 			"R6.1.1":{
-	  // 				"class":"blue",
-	  // 				"result":"No evidence"
-	  // 			},
-	  // 			"R6.2.1": {},
-	  // 			"R6.3.1": {},
-	  // 			"R6.3.2": {},
-	  // 			"R6.4.1": {},
-	  // 			"R6.4.2": {},
-	  // 			"R6.5.1": {},
-	  // 			"R6.5.2": {},
-	  // 			"R6.6.1": {}
-	  // 		}, "Information and Assessments":{
-	  // 			"R6.1.1":{
-	  // 				"class":"blue",
-	  // 				"result":"No evidence"
-	  // 			},
-	  // 			"R6.2.1": {},
-	  // 			"R6.3.1": {},
-	  // 			"R6.3.2": {},
-	  // 			"R6.4.1": {},
-	  // 			"R6.4.2": {},
-	  // 			"R6.5.1": {},
-	  // 			"R6.5.2": {},
-	  // 			"R6.6.1": {}
-	  // 		}, "Infra-structure":{
-	  // 			"R6.1.1":{
-	  // 				"class":"",
-	  // 				"result":"Adequate"
-	  // 			},
-	  // 			"R6.2.1": {},
-	  // 			"R6.3.1": {},
-	  // 			"R6.3.2": {},
-	  // 			"R6.4.1": {},
-	  // 			"R6.4.2": {},
-	  // 			"R6.5.1": {},
-	  // 			"R6.5.2": {},
-	  // 			"R6.6.1": {}
-	  // 		}
-	  // 	}
-	  },
-	  "Transparency": {
-	  	"name": "Transparency",
-	  	"span": 3,
-	  	"subComponents": {
-	  		"Policy and Integrity":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		},"Public Sector Integrity":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}, "Whistle-blower Protection":{
-	  			"R6.1.1":{
-	  				"class":"blue",
-	  				"result":"No evidence"
-	  			},
-	  			"R6.2.1": {},
-	  			"R6.3.1": {},
-	  			"R6.3.2": {},
-	  			"R6.4.1": {},
-	  			"R6.4.2": {},
-	  			"R6.5.1": {},
-	  			"R6.5.2": {},
-	  			"R6.6.1": {}
-	  		}
-	  	}
-	  }
+      "Water-related SDG Targets": {
+        "name": "Water-related SDG Targets",
+        "span": 2,
+        "subComponents": {"id":{},"targets":{}}
+      },
+      "National Aspiration": {
+        "name": "National Aspiration",
+        "span": 1,
+        "subComponents": {
+            "Aspiration":{
+                "6.1.1": {
+                    "class": "blue",
+                    "result": "No aspiration"
+                },
+                "6.2.1": {},
+                "6.3.1": {},
+                "6.3.2": {},
+                "6.4.1": {},
+                "6.4.2": {},
+                "6.5.1": {},
+                "6.5.2": {},
+                "6.6.1": {}
+            }
+        }
+      },
+      "Status": {
+        "name": "Status",
+        "span": 1,
+        "subComponents": {
+            "% Goal":{
+                "6.1.1":{
+                    "class":"blue",
+                    "result":"No evidence"
+                },
+                "6.2.1": {},
+                "6.3.1": {},
+                "6.3.2": {},
+                "6.4.1": {},
+                "6.4.2": {},
+                "6.5.1": {},
+                "6.5.2": {},
+                "6.6.1": {}
+            }
+        }
+      },
+      "National Capacity": {
+        "name": "National Capacity",
+        "span": 3,
+        "subComponents": {
+            "Overall current capacity":{
+                "6.1.1":{
+                    "class":"green",
+                    "result":"Significant"
+                },
+                "6.2.1": {},
+                "6.3.1": {},
+                "6.3.2": {},
+                "6.4.1": {},
+                "6.4.2": {},
+                "6.5.1": {},
+                "6.5.2": {},
+                "6.6.1": {}
+            }, "Strength-ening mechanisms":{
+                "6.1.1":{
+                    "class":"blue",
+                    "result":"No evidence"
+                },
+                "6.2.1": {},
+                "6.3.1": {},
+                "6.3.2": {},
+                "6.4.1": {},
+                "6.4.2": {},
+                "6.5.1": {},
+                "6.5.2": {},
+                "6.6.1": {}
+            }, "Overall Progress":{
+                "6.1.1":{
+                    "class":"blue",
+                    "result":"No evidence"
+                },
+                "6.2.1": {},
+                "6.3.1": {},
+                "6.3.2": {},
+                "6.4.1": {},
+                "6.4.2": {},
+                "6.5.1": {},
+                "6.5.2": {},
+                "6.6.1": {}
+            }
+        }
+      },
+      "Finance": {
+        // "name": "Finance",
+        // "span": 4,
+        // "subComponents": {
+        //  "Adequacy of financial flows":{
+        //      "6.1.1":{
+        //          "class":"blue",
+        //          "result":"No evidence"
+        //      },
+        //      "6.2.1": {},
+        //      "6.3.1": {},
+        //      "6.3.2": {},
+        //      "6.4.1": {},
+        //      "6.4.2": {},
+        //      "6.5.1": {},
+        //      "6.5.2": {},
+        //      "6.6.1": {}
+        //  }, "Accounta-bility":{
+        //      "6.1.1":{
+        //          "class":"blue",
+        //          "result":"No evidence"
+        //      },
+        //      "6.2.1": {},
+        //      "6.3.1": {},
+        //      "6.3.2": {},
+        //      "6.4.1": {},
+        //      "6.4.2": {},
+        //      "6.5.1": {},
+        //      "6.5.2": {},
+        //      "6.6.1": {}
+        //  }, "Funding Sources":{
+        //      "6.1.1":{
+        //          "class":"blue",
+        //          "result":"No evidence"
+        //      },
+        //      "6.2.1": {},
+        //      "6.3.1": {},
+        //      "6.3.2": {},
+        //      "6.4.1": {},
+        //      "6.4.2": {},
+        //      "6.5.1": {},
+        //      "6.5.2": {},
+        //      "6.6.1": {}
+        //  }, "Financing for equity":{
+        //      "6.1.1":{
+        //          "class":"blue",
+        //          "result":"No evidence"
+        //      },
+        //      "6.2.1": {},
+        //      "6.3.1": {},
+        //      "6.3.2": {},
+        //      "6.4.1": {},
+        //      "6.4.2": {},
+        //      "6.5.1": {},
+        //      "6.5.2": {},
+        //      "6.6.1": {}
+        //  }
+        // }
+      },
+      "Policy & Institutional": {},
+      "Gender Mainstreaming": {
+        "name": "Gender Mainstreaming",
+        "span": 3,
+        "subComponents": {
+            "National policy":{
+                "6.1.1":{
+                    "class":"blue",
+                    "result":"No evidence"
+                },
+                "6.2.1": {},
+                "6.3.1": {},
+                "6.3.2": {},
+                "6.4.1": {},
+                "6.4.2": {},
+                "6.5.1": {},
+                "6.5.2": {},
+                "6.6.1": {}
+            }, "Governance":{
+                "6.1.1":{
+                    "class":"blue",
+                    "result":"No evidence"
+                },
+                "6.2.1": {},
+                "6.3.1": {},
+                "6.3.2": {},
+                "6.4.1": {},
+                "6.4.2": {},
+                "6.5.1": {},
+                "6.5.2": {},
+                "6.6.1": {}
+            }, "Organisation main-streaming":{
+                "6.1.1":{
+                    "class":"blue",
+                    "result":"No evidence"
+                },
+                "6.2.1": {},
+                "6.3.1": {},
+                "6.3.2": {},
+                "6.4.1": {},
+                "6.4.2": {},
+                "6.5.1": {},
+                "6.5.2": {},
+                "6.6.1": {}
+            }
+        }
+      },
+      "DRR/Resilience": {},
+      "Integrity": {}
   };
 
   constructor(
@@ -366,149 +235,415 @@ export class ViewSummaryComponent implements OnInit {
     private summaryService: SummaryService) { }
 
   ngOnInit() {
-  	this.objectKeys = Object.keys;
-	this.summaryColumns$ = this.summaryService.getAll();
+    this.objectKeys = Object.keys;
+    this.summaryColumns$ = this.summaryService.getAll();
     this.summaryColumns$
     .subscribe(
        data => {
-       		this.extractColumns(data);
-       		this.extractRows(data);
-       		this.calculateDRR();
+            this.extractColumns(data);
+            this.extractRows(data);
+            this.calculateDRR();
+            this.calculateIntegrity();
+            this.calculateFinance();
+            this.calculatePolicy();
        }
     )
   }
   extractColumns(data) {
-  		let tsch = data[2].tsch;
-		for (let colm of tsch){
-			let type, componentName, componentId;
-			if (colm.question_category_type !== null)
-				type = colm.question_category_type;
-			if (colm.question_type !== null)
-				type = colm.question_type;
-			componentName = type.component.name;
-			componentId = type.component.id;
-			this.summaryData[componentName]["id"] = componentId
-			if (this.summaryData[componentName]["span"] === undefined)
-				this.summaryData[componentName]["span"] = 1;
-			else
-				this.summaryData[componentName]["span"] += 1;
-			if (this.summaryData[componentName]["subComponents"] === undefined) {
-				this.summaryData[componentName]["subComponents"] = {}
-				this.summaryData[componentName]["subComponents"][colm.display_text] = {
-					"R6.1.1": {},
-					"R6.2.1": {},
-		  			"R6.3.1": {},
-		  			"R6.3.2": {},
-		  			"R6.4.1": {},
-		  			"R6.4.2": {},
-		  			"R6.5.1": {},
-		  			"R6.5.2": {},
-		  			"R6.6.1": {}
-		  		}
-			} else {
-				this.summaryData[componentName]["subComponents"][colm.display_text] = {
-					"R6.1.1": {},
-					"R6.2.1": {},
-		  			"R6.3.1": {},
-		  			"R6.3.2": {},
-		  			"R6.4.1": {},
-		  			"R6.4.2": {},
-		  			"R6.5.1": {},
-		  			"R6.5.2": {},
-		  			"R6.6.1": {}
-				}
-			}
-		}
-  	  	this.columnHeading = Object.keys(this.summaryData);
+        let tsch = data[2].tsch;
+        for (let colm of tsch){
+            let type, componentName, componentId;
+            if (colm.question_category_type !== null){
+                type = colm.question_category_type;
+                this.qcgToSSC[type.category_group] = colm.display_text;
+
+            }else if (colm.question_type !== null){
+                type = colm.question_type.question_category_type;
+                this.qcgToSSC[type.category_group] = colm.display_text;
+            }
+            componentName = type.component.name;
+            componentId = type.component.id;
+            this.summaryData[componentName]["id"] = componentId
+            if (this.summaryData[componentName]["span"] === undefined)
+                this.summaryData[componentName]["span"] = 1;
+            else
+                this.summaryData[componentName]["span"] += 1;
+            if (this.summaryData[componentName]["subComponents"] === undefined) {
+                this.summaryData[componentName]["subComponents"] = {}
+                this.summaryData[componentName]["subComponents"][colm.display_text] = {
+                    "6.1.1": {},
+                    "6.2.1": {},
+                    "6.3.1": {},
+                    "6.3.2": {},
+                    "6.4.1": {},
+                    "6.4.2": {},
+                    "6.5.1": {},
+                    "6.5.2": {},
+                    "6.6.1": {}
+                }
+            } else {
+                this.summaryData[componentName]["subComponents"][colm.display_text] = {
+                    "6.1.1": {},
+                    "6.2.1": {},
+                    "6.3.1": {},
+                    "6.3.2": {},
+                    "6.4.1": {},
+                    "6.4.2": {},
+                    "6.5.1": {},
+                    "6.5.2": {},
+                    "6.6.1": {}
+                }
+            }
+        }
+        this.columnHeading = Object.keys(this.summaryData);
    }
    extractRows(data){
         let tsrh = data[3].tsrh;
         this.rowHeadings = tsrh;
    }
+   generateResult(avg_value){
+        let result_obj = { 
+            "class":"",
+            "result":""
+        }
+        if (avg_value === 9999){
+            result_obj.class = "blue"
+            result_obj.result = "No evidence"
+        } else if(avg_value > 66){
+            result_obj.class = "green"
+            result_obj.result = "Significant"
+        } else if(avg_value > 33){
+            result_obj.class = ""
+            result_obj.result = "Adequate"
+        } else if(avg_value >= 0){
+            result_obj.class = "red"
+            result_obj.result = "Inadequate"
+        }
+        return result_obj
+   }
+
+   // ==========================DRR==============================
    calculateDRR(){
-	    this.drrResults$ = this.resultService.getSummaryResults(5);
-	    this.drrResults$.subscribe(
-        	data => {
-          		let curr_qcat_name;
-          		let count_obj = {
-            		"count_non_empty": 0,
-            		"count_unknown": 0,
-            		"count_yes": 0
-            	}
-            	let value_obj = {
-            		"r11_value": 0, 
-            		"r12_value": 0
-            	}
-          		for(let row of data){
-                  	curr_qcat_name = row.question_category_group;
+        let drr_comp = environment.component.resilience;
+        this.drrResults$ = this.resultService.getSummaryResults(drr_comp);
+        this.drrResults$.subscribe(
+            data => {
+                let curr_qcat_name;
+                let count_obj = {
+                    "count_non_empty": 0,
+                    "count_unknown": 0,
+                    "count_yes": 0
+                }
+                let value_obj = {
+                    "r11_value": 0, 
+                    "r12_value": 0
+                }
+                for(let row of data){
+                    curr_qcat_name = row.question_category_group;
                     if(curr_qcat_name == 'Disaster Risk Reduction Strategies'){
-                      	this.calculateDRRStrategies(row, count_obj);
-                	}
-                	else if(curr_qcat_name == 'Disaster Risk Information and Assessments'){
-                      	this.calculateDRRAssessments(row, count_obj);
-                	}
-                    else if(curr_qcat_name == 'Infrastructure'){
-                    	this.calculateDRRInfrastructure(row, value_obj);
+                        this.calculateDRRStrategies(row, count_obj);
                     }
-              	}
-        	}
-    	)
-   	}
-   	calculateDRRStrategies(row, count_obj){
-   		count_obj.count_non_empty++;
-      	if(row.value == 'Unknown'){
-        	count_obj.count_unknown++;
-      	}
-      	else if(row.value == 'Yes'){
-        	count_obj.count_yes++;
-      	}
-      	if (row.question_category_type_name == 'r7'){
-        	let avg_value;
-        	if(count_obj.count_unknown == 7)
-          		avg_value = 9999;
-        	else{
-        		avg_value = count_obj.count_yes/(count_obj.count_non_empty);
-          		avg_value *= 100;
-      		}
-			count_obj.count_unknown = 0; 
+                    else if(curr_qcat_name == 'Disaster Risk Information and Assessments'){
+                        this.calculateDRRAssessments(row, count_obj);
+                    }
+                    else if(curr_qcat_name == 'Infrastructure'){
+                        this.calculateDRRInfrastructure(row, value_obj);
+                    }
+                }
+            }
+        )
+    }
+    calculateDRRStrategies(row, count_obj){
+        count_obj.count_non_empty++;
+        if(row.value == 'Unknown'){
+            count_obj.count_unknown++;
+        }
+        else if(row.value == 'Yes'){
+            count_obj.count_yes++;
+        }
+        if (row.question_category_type_name == 'r7'){
+            let avg_value;
+            if(count_obj.count_unknown == 7)
+                avg_value = 9999;
+            else{
+                avg_value = count_obj.count_yes/(count_obj.count_non_empty);
+                avg_value *= 100;
+            }
+            count_obj.count_unknown = 0; 
             count_obj.count_yes = 0;
             count_obj.count_non_empty = 0;
+            let result = this.generateResult(avg_value);
+            let sub_category = row.sub_category.substring(1);
+            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                this.summaryData["DRR/Resilience"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+        }
+    }
+    calculateDRRAssessments(row, count_obj){
+        count_obj.count_non_empty++;
+        if(row.value=='Unknown'){
+            count_obj.count_unknown++;
+        }
+        else if(row.value=='Yes'){
+            count_obj.count_yes++;
+        }
+        if (row.question_category_type_name == 'r10'){
+            let avg_value;
+            if(count_obj.count_unknown == 3)
+                avg_value = 9999;
+            else {
+                avg_value = count_obj.count_yes/(count_obj.count_non_empty);
+                avg_value *= 100;
+            }
+            count_obj.count_unknown = 0;
+            count_obj.count_yes = 0;
+            count_obj.count_non_empty = 0;
+            let result = this.generateResult(avg_value);
+            let sub_category = row.sub_category.substring(1);
+            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                this.summaryData["DRR/Resilience"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+        }
+    }
+    calculateDRRInfrastructure(row, value_obj){
+        if(row.question_type_name == 'r11'){
+            value_obj.r11_value = Number(row.value);
+        }
+        else if(row.question_type_name == 'r12'){
+            value_obj.r12_value = Number(row.value);
+        }
+        if (row.question_category_type_name == 'r15'){
+            let avg_value = ((100-value_obj.r11_value)+value_obj.r12_value)/2;
+            let result = this.generateResult(avg_value);
+            let sub_category = row.sub_category.substring(1);
+            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                this.summaryData["DRR/Resilience"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+        }
+    }
 
-            this.summaryData["DRR/Resilience"]["subComponents"]["Strategies"][row.sub_category]["result"] = avg_value.toFixed(2) + "%";
-		}
-   	}
-   	calculateDRRAssessments(row, count_obj){
-		count_obj.count_non_empty++;
-		if(row.value=='Unknown'){
-			count_obj.count_unknown++;
-		}
-		else if(row.value=='Yes'){
-			count_obj.count_yes++;
-		}
-		if (row.question_category_type_name == 'r10'){
-			let avg_value;
-			if(count_obj.count_unknown == 3)
-				avg_value = 9999;
-			else {
-				avg_value = count_obj.count_yes/(count_obj.count_non_empty);
-				avg_value *= 100;
-			}
-			count_obj.count_unknown = 0;
-			count_obj.count_yes = 0;
-			count_obj.count_non_empty = 0;
-			this.summaryData["DRR/Resilience"]["subComponents"]["Information and Assessments"][row.sub_category]["result"] = avg_value.toFixed(2) + "%";
-		}
-   	}
-   	calculateDRRInfrastructure(row, value_obj){
-		if(row.question_type_name == 'r11'){
-			value_obj.r11_value = Number(row.value);
-		}
-		else if(row.question_type_name == 'r12'){
-			value_obj.r12_value = Number(row.value);
-		}
-		if (row.question_category_type_name == 'r15'){
-			let avg_value = ((100-value_obj.r11_value)+value_obj.r12_value)/2;
-			this.summaryData["DRR/Resilience"]["subComponents"]["Infra-structure"][row.sub_category]["result"] = avg_value.toFixed(2) + "%";
-		}
-   	}
+    // ==========================Integrity==============================
+    calculateIntegrity(){
+        let integrity_comp = environment.component.transparency;
+        this.integrityResults$ = this.resultService.getSummaryResults(integrity_comp);
+        this.integrityResults$.subscribe(
+            data => {
+                let curr_qcat_name;
+                let count_obj = {
+                    "count_non_empty": 0,
+                    "count_yes": 0,
+                    "count_3_5": 0
+                }
+                for(let row of data){
+                   curr_qcat_name = row.question_category_group;
+                   if(curr_qcat_name != ''){
+                        count_obj.count_non_empty++;
+                        if(row.value=='Yes'){
+                            count_obj.count_yes++;
+                        }
+                        else if (row.value=='Unknown' || row.value=='Not applicable'){
+                            count_obj.count_3_5++;
+                        }
+                        if (row.question_type_name == 't2a' || 
+                            row.question_type_name == 't3d' ||
+                            row.question_type_name == 't4e' ||
+                            row.question_type_name == 't5h' ||
+                            row.question_type_name == 't6e'){
+                            let avg_value;
+                            if (count_obj.count_non_empty == count_obj.count_3_5){
+                                avg_value = 9999;
+                            }
+                            else {
+                                avg_value = count_obj.count_yes/(count_obj.count_non_empty);
+                                avg_value *= 100;
+                            }
+                            let sub_category = String(row.sub_category)
+                            sub_category = sub_category.substring(1);
+                            let result = this.generateResult(avg_value);
+                            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                                this.summaryData["Integrity"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                            count_obj.count_yes = 0;
+                            count_obj.count_3_5 = 0;
+                            count_obj.count_non_empty = 0;
+                        }
+                    }
+                }
+            }
+        )
+    }
+    // ==========================Finance==============================
+    calculateFinance(){
+        let finance_comp = environment.component.finance;
+        this.financeResults$ = this.resultService.getSummaryResults(finance_comp);
+        this.financeResults$.subscribe(
+            data => {
+                let curr_qcat_name = "", 
+                    available_funds = 0, needed_funds = 0, total_available_funds = 0,
+                    all_3_flows = true, count_1_flows = 0, 
+                    all_3_accountability = true, count_1_accountability = 0,
+                    all_3_sources = true, count_1_sources = 0, 
+                    all_3_equity = true, count_1_equity = 0
+
+                for(let row of data){
+                    curr_qcat_name = row.question_category_type_name;
+
+                    //======================Adequacy of financial flows======================
+                    if(curr_qcat_name == "f2"){
+                        available_funds = parseInt(row.value);
+                    } else if(curr_qcat_name == "f3"){
+                        needed_funds = parseInt(row.value);
+                        total_available_funds = available_funds / needed_funds
+                    } else if(curr_qcat_name == "f4" || curr_qcat_name == "f5" || curr_qcat_name == "f6" ||
+                            curr_qcat_name == "f7" || curr_qcat_name == "f8" || curr_qcat_name == "f9" ||
+                            curr_qcat_name == "f10" || curr_qcat_name == "f11"){
+                        
+                        all_3_flows = (row.value_weight == 3 && all_3_flows);
+                        if (row.value_weight == 1){
+                            count_1_flows++;
+                        }
+                        if (curr_qcat_name == "f11"){
+                            let res_val = 9999;
+                            if (!all_3_flows){
+                                res_val = count_1_flows/8
+                                res_val = (res_val + total_available_funds) / 2
+                                res_val *= 100
+                            }
+                            all_3_flows = true
+                            count_1_flows = 0;
+                            let sub_category = String(row.sub_category)
+                            sub_category = sub_category.substring(1);
+                            let result = this.generateResult(res_val);
+
+                            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                                this.summaryData["Finance"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                        }
+                    }
+                    //======================Accounta-bility====================== 
+                    else if(curr_qcat_name == "f13"){
+                        all_3_accountability = (row.value_weight == 3 && all_3_accountability);
+                        if (row.value_weight == 1){
+                            count_1_accountability++;
+                        }
+                        if (row.question_type_name == "f13d"){
+                            let res_val = 9999;
+                            if (!all_3_accountability){
+                                res_val = count_1_accountability/4
+                                res_val *= 100
+                            }
+
+                            all_3_accountability = true
+                            count_1_accountability = 0
+                            let sub_category = String(row.sub_category)
+                            sub_category = sub_category.substring(1);                            
+                            let result = this.generateResult(res_val);
+                            
+                            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                                this.summaryData["Finance"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                        }
+                    }
+                    //======================Funding Sources======================
+                    else if(curr_qcat_name == "f14" || curr_qcat_name == "f15" || curr_qcat_name == "f16" ||
+                            curr_qcat_name == "f17" || curr_qcat_name == "f18"){
+                        all_3_sources = (row.value_weight == 3 && all_3_sources);
+                        if (row.value_weight == 1){
+                              count_1_sources++;
+                        }
+                        if (curr_qcat_name == "f18"){
+                            let res_val = 9999;
+                            if (!all_3_sources){
+                                res_val = count_1_sources/5
+                                res_val *= 100
+                            }
+
+                            all_3_sources = true
+                            count_1_sources = 0
+                            let sub_category = String(row.sub_category)
+                            sub_category = sub_category.substring(1);                            
+                            let result = this.generateResult(res_val);
+
+                            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                                this.summaryData["Finance"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                        }
+                    }
+                    //======================Financing for equity======================
+                    else if(curr_qcat_name == "f19" || curr_qcat_name == "f20"){
+                        all_3_equity = (row.value_weight == 3 && all_3_equity);
+                        if (row.value_weight == 1){
+                          count_1_equity++;
+                        }
+                        if (row.question_type_name == "f20k"){
+                            var res_val = 9999;
+                            if (!all_3_equity){
+                                res_val = count_1_equity/12
+                                res_val *= 100
+                            }
+
+                            all_3_equity = true
+                            count_1_equity = 0
+                            let sub_category = String(row.sub_category)
+                            sub_category = sub_category.substring(1);                            
+                            let result = this.generateResult(res_val);
+
+                            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                                this.summaryData["Finance"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                        }
+                    }
+                }
+            }
+        )
+    }
+    // ==========================Policy & Institutional==============================
+    calculatePolicy(){
+        let policy_comp = environment.component.policy;
+        this.policyResults$ = this.resultService.getSummaryResults(policy_comp);
+        this.policyResults$.subscribe(
+            data => {
+                let all_3 = true, count_1 = 0, count_non_empty = 0;
+                let curr_qcat_name = '', curr_qtype_name = '';
+                for(let row of data){
+                    curr_qcat_name = row.question_category_type_name;
+                    curr_qtype_name = row.question_type_name;
+                    if(curr_qcat_name == 'p6' || curr_qcat_name == 'p8' || curr_qcat_name == 'p9'){
+                        count_non_empty++;
+                        all_3 = (row.value_weight == 3 && all_3);
+                        if(row.value_weight == 1)
+                            count_1++;
+                        if(curr_qtype_name == '6j' || curr_qtype_name == '8p' || curr_qtype_name == '9m'){
+                            let response_value;
+                            if(all_3)
+                                response_value = 9999;
+                            else {
+                                response_value = count_1/count_non_empty;
+                                response_value *= 100
+                            }
+
+                            all_3 = true
+                            count_1 = 0
+                            count_non_empty = 0;
+                            let sub_category = String(row.sub_category)
+                            sub_category = sub_category.substring(1);                            
+                            let result = this.generateResult(response_value);
+                            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                                this.summaryData["Policy & Institutional"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                        }
+                    } else if(curr_qcat_name == 'p14'){
+                        let response_value;
+                        if (curr_qtype_name == '14a'){
+                            if(row.value_weight == 1)
+                                response_value = 1;
+                            if(row.value_weight == 2)
+                                response_value = 0.75;
+                            if(row.value_weight == 3)
+                                response_value = 0.5;
+                            if(row.value_weight == 4)
+                                response_value = 0;
+                            response_value *= 100
+                            let sub_category = String(row.sub_category)
+                            sub_category = sub_category.substring(1);                            
+                            let result = this.generateResult(response_value);
+                            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                                this.summaryData["Policy & Institutional"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                        }
+                    }
+                }
+            }
+        )
+    }
 }
