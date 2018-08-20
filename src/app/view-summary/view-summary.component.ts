@@ -176,52 +176,7 @@ export class ViewSummaryComponent implements OnInit {
         // }
       },
       "Policy & Institutional": {},
-      "Gender Mainstreaming": {
-        "name": "Gender Mainstreaming",
-        "span": 3,
-        "subComponents": {
-            "National policy":{
-                "6.1.1":{
-                    "class":"blue",
-                    "result":"No evidence"
-                },
-                "6.2.1": {},
-                "6.3.1": {},
-                "6.3.2": {},
-                "6.4.1": {},
-                "6.4.2": {},
-                "6.5.1": {},
-                "6.5.2": {},
-                "6.6.1": {}
-            }, "Governance":{
-                "6.1.1":{
-                    "class":"blue",
-                    "result":"No evidence"
-                },
-                "6.2.1": {},
-                "6.3.1": {},
-                "6.3.2": {},
-                "6.4.1": {},
-                "6.4.2": {},
-                "6.5.1": {},
-                "6.5.2": {},
-                "6.6.1": {}
-            }, "Organisation main-streaming":{
-                "6.1.1":{
-                    "class":"blue",
-                    "result":"No evidence"
-                },
-                "6.2.1": {},
-                "6.3.1": {},
-                "6.3.2": {},
-                "6.4.1": {},
-                "6.4.2": {},
-                "6.5.1": {},
-                "6.5.2": {},
-                "6.6.1": {}
-            }
-        }
-      },
+      "Gender Mainstreaming": {},
       "DRR/Resilience": {},
       "Integrity": {}
   };

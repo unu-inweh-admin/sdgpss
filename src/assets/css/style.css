@@ -399,6 +399,7 @@ a:hover, a:focus {
     display: grid;
     grid-template-columns: 16.6% 16.6% 16.6% 16.6% 16.6% 16.6%}
  .content-section .answers-section5 {
+    text-align: center;
     display: grid;
     grid-template-columns: 20% 20% 20% 20% 20% 20%}
  .content-section .answers-section .column {

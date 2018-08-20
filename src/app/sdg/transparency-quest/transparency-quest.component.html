@@ -87,7 +87,68 @@
 			</div>
 
 			<div *ngFor="let quecat of subcat.question_category; let k = index">
-				<div class="row">
+
+        <div class="row" *ngIf="quecat.itself_question">
+					<div class="col-md-6 pr">
+						<div class="questions-section single_que">
+							{{quecat.name}}
+					</div>
+					</div>
+					<div class="col-md-6 pl">
+					<div class="answers-section5">
+						<div class="column">{{quecat.option1}}</div>
+						<div class="column">{{quecat.option2}}</div>
+						<div class="column">{{quecat.option3}}</div>
+            <div class="column">{{quecat.option4}}</div>
+            <div class="column">{{quecat.option5}}</div>
+					</div>
+          </div>
+          <div *ngFor="let ques of quecat.question; let l = index">
+            <div class="row" *ngIf="quecat.itself_question">
+              <div *ngIf="ques.question_type_name!='Details' && ques.question_text=='Default'" class="col-md-6 pl">
+                  <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section5">
+                        <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                        <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                        <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                        <mat-radio-button [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                        <mat-radio-button [value]="option5[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                  </mat-radio-group>
+                  <!-- <mat-slider name="first" class="answers answers-section" *ngIf="quecat.question_type=='Slider'" min="1" max="4"
+                  step="1" [(ngModel)]="values[ques.id]">
+                  </mat-slider> -->
+              </div>
+              <div *ngIf="ques.question_type_name=='Details'" class="col-md-6 pl">
+                <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngFor="let ques of quecat.question; let l = index">
+          <div class="row" *ngIf="quecat.itself_question && ques.question_text!='Default'">
+            <div class="col-md-6 pr">
+            <div class="questions">
+              <p>{{ques.id}}{{ques.question_text}}</p>
+            </div>
+            </div>
+            <div *ngIf="ques.question_type_name!='Details'" class="col-md-6 pl">
+                <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section5">
+                      <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                      <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                      <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                      <mat-radio-button [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                      <mat-radio-button [value]="option5[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                </mat-radio-group>
+                <!-- <mat-slider name="first" class="answers answers-section" *ngIf="quecat.question_type=='Slider'" min="1" max="4"
+                step="1" [(ngModel)]="values[ques.id]">
+                </mat-slider> -->
+            </div>
+            <div *ngIf="ques.question_type_name=='Details'" class="col-md-6 pl">
+              <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
+            </div>
+          </div>
+        </div>
+
+				<div class="row" *ngIf="!quecat.itself_question">
 					<div class="col-md-6 pr">
 						<div class="questions-section">
 							{{quecat.name}}
@@ -102,9 +163,9 @@
             <div class="column">{{quecat.option5}}</div>
 					</div>
 					</div>
-				</div>
+        </div>
 			<div *ngFor="let ques of quecat.question; let l = index">
-				<div class="row">
+				<div class="row" *ngIf="!quecat.itself_question">
 					<div class="col-md-6 pr">
 					<div class="questions">
 						<p>{{ques.id}}{{ques.question_text}}</p>
@@ -126,7 +187,10 @@
             <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
           </div>
 				</div>
-			</div>
+      </div>
+     
+
+
 		</div>
 	  </div>
     </div>
