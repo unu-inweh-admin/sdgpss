@@ -601,12 +601,12 @@ export class ViewSummaryComponent implements OnInit {
                 for(let row of data){
                     curr_qcat_name = row.question_category_type_name;
                     curr_qtype_name = row.question_type_name;
-                    if(curr_qcat_name == 'p6'){
+                    if(curr_qcat_name == 'p6' || curr_qcat_name == 'p8' || curr_qcat_name == 'p9'){
                         count_non_empty++;
                         all_3 = (row.value_weight == 3 && all_3);
                         if(row.value_weight == 1)
                             count_1++;
-                        if(curr_qtype_name == '6j'){
+                        if(curr_qtype_name == '6j' || curr_qtype_name == '8p' || curr_qtype_name == '9m'){
                             let response_value;
                             if(all_3)
                                 response_value = 9999;
