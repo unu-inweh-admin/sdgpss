@@ -594,6 +594,39 @@ export class ViewSummaryComponent implements OnInit {
         let policy_comp = environment.component.policy;
         this.policyResults$ = this.resultService.getSummaryResults(policy_comp);
         this.policyResults$.subscribe(
-            data => {})
+            data => {
+                let all_3 = true, count_1 = 0, count_non_empty = 0;
+                let response5_value=0, response5 = false, response14 = 0;
+                let curr_qcat_name = '', curr_qtype_name = '';
+                for(let row of data){
+                    curr_qcat_name = row.question_category_type_name;
+                    curr_qtype_name = row.question_type_name;
+                    if(curr_qcat_name == 'p6'){
+                        count_non_empty++;
+                        all_3 = (row.value_weight == 3 && all_3);
+                        if(row.value_weight == 1)
+                            count_1++;
+                        if(curr_qtype_name == '6j'){
+                            let response_value;
+                            if(all_3)
+                                response_value = 9999;
+                            else {
+                                response_value = count_1/count_non_empty;
+                                response_value *= 100
+                            }
+
+                            all_3 = true
+                            count_1 = 0
+                            count_non_empty = 0;
+                            let sub_category = String(row.sub_category)
+                            sub_category = sub_category.substring(1);                            
+                            let result = this.generateResult(response_value);
+                            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                                this.summaryData["Policy & Institutional"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                        }
+                    }
+                }
+            }
+        )
     }
 }
