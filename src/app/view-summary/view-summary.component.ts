@@ -596,7 +596,6 @@ export class ViewSummaryComponent implements OnInit {
         this.policyResults$.subscribe(
             data => {
                 let all_3 = true, count_1 = 0, count_non_empty = 0;
-                let response5_value=0, response5 = false, response14 = 0;
                 let curr_qcat_name = '', curr_qtype_name = '';
                 for(let row of data){
                     curr_qcat_name = row.question_category_type_name;
@@ -618,6 +617,24 @@ export class ViewSummaryComponent implements OnInit {
                             all_3 = true
                             count_1 = 0
                             count_non_empty = 0;
+                            let sub_category = String(row.sub_category)
+                            sub_category = sub_category.substring(1);                            
+                            let result = this.generateResult(response_value);
+                            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                                this.summaryData["Policy & Institutional"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                        }
+                    } else if(curr_qcat_name == 'p14'){
+                        let response_value;
+                        if (curr_qtype_name == '14a'){
+                            if(row.value_weight == 1)
+                                response_value = 1;
+                            if(row.value_weight == 2)
+                                response_value = 0.75;
+                            if(row.value_weight == 3)
+                                response_value = 0.5;
+                            if(row.value_weight == 4)
+                                response_value = 0;
+                            response_value *= 100
                             let sub_category = String(row.sub_category)
                             sub_category = sub_category.substring(1);                            
                             let result = this.generateResult(response_value);
