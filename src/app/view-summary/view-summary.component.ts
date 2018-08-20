@@ -21,6 +21,8 @@ export class ViewSummaryComponent implements OnInit {
 
   drrResults$ : Observable<ResultData[]>;
   integrityResults$ : Observable<ResultData[]>;
+  financeResults$ : Observable<ResultData[]>;
+  policyResults$ : Observable<ResultData[]>;
 
   summaryData : Object = {
       "Water-related SDG Targets": {
@@ -243,6 +245,7 @@ export class ViewSummaryComponent implements OnInit {
             this.calculateDRR();
             this.calculateIntegrity();
             this.calculateFinance();
+            this.calculatePolicy();
        }
     )
   }
@@ -321,7 +324,8 @@ export class ViewSummaryComponent implements OnInit {
 
    // ==========================DRR==============================
    calculateDRR(){
-        this.drrResults$ = this.resultService.getSummaryResults(5);
+        let drr_comp = environment.component.resilience;
+        this.drrResults$ = this.resultService.getSummaryResults(drr_comp);
         this.drrResults$.subscribe(
             data => {
                 let curr_qcat_name;
@@ -417,7 +421,8 @@ export class ViewSummaryComponent implements OnInit {
 
     // ==========================Integrity==============================
     calculateIntegrity(){
-        this.integrityResults$ = this.resultService.getSummaryResults(7);
+        let integrity_comp = environment.component.transparency;
+        this.integrityResults$ = this.resultService.getSummaryResults(integrity_comp);
         this.integrityResults$.subscribe(
             data => {
                 let curr_qcat_name;
@@ -465,8 +470,9 @@ export class ViewSummaryComponent implements OnInit {
     }
     // ==========================Finance==============================
     calculateFinance(){
-        this.integrityResults$ = this.resultService.getSummaryResults(4);
-        this.integrityResults$.subscribe(
+        let finance_comp = environment.component.finance;
+        this.financeResults$ = this.resultService.getSummaryResults(finance_comp);
+        this.financeResults$.subscribe(
             data => {
                 let curr_qcat_name = "", 
                     available_funds = 0, needed_funds = 0, total_available_funds = 0,
@@ -584,5 +590,60 @@ export class ViewSummaryComponent implements OnInit {
         )
     }
     // ==========================Policy & Institutional==============================
-    calculatePolicy(){}
+    calculatePolicy(){
+        let policy_comp = environment.component.policy;
+        this.policyResults$ = this.resultService.getSummaryResults(policy_comp);
+        this.policyResults$.subscribe(
+            data => {
+                let all_3 = true, count_1 = 0, count_non_empty = 0;
+                let curr_qcat_name = '', curr_qtype_name = '';
+                for(let row of data){
+                    curr_qcat_name = row.question_category_type_name;
+                    curr_qtype_name = row.question_type_name;
+                    if(curr_qcat_name == 'p6' || curr_qcat_name == 'p8' || curr_qcat_name == 'p9'){
+                        count_non_empty++;
+                        all_3 = (row.value_weight == 3 && all_3);
+                        if(row.value_weight == 1)
+                            count_1++;
+                        if(curr_qtype_name == '6j' || curr_qtype_name == '8p' || curr_qtype_name == '9m'){
+                            let response_value;
+                            if(all_3)
+                                response_value = 9999;
+                            else {
+                                response_value = count_1/count_non_empty;
+                                response_value *= 100
+                            }
+
+                            all_3 = true
+                            count_1 = 0
+                            count_non_empty = 0;
+                            let sub_category = String(row.sub_category)
+                            sub_category = sub_category.substring(1);                            
+                            let result = this.generateResult(response_value);
+                            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                                this.summaryData["Policy & Institutional"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                        }
+                    } else if(curr_qcat_name == 'p14'){
+                        let response_value;
+                        if (curr_qtype_name == '14a'){
+                            if(row.value_weight == 1)
+                                response_value = 1;
+                            if(row.value_weight == 2)
+                                response_value = 0.75;
+                            if(row.value_weight == 3)
+                                response_value = 0.5;
+                            if(row.value_weight == 4)
+                                response_value = 0;
+                            response_value *= 100
+                            let sub_category = String(row.sub_category)
+                            sub_category = sub_category.substring(1);                            
+                            let result = this.generateResult(response_value);
+                            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                                this.summaryData["Policy & Institutional"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                        }
+                    }
+                }
+            }
+        )
+    }
 }

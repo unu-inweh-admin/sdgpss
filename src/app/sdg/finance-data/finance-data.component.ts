@@ -88,7 +88,6 @@ export class FinanceDataComponent implements OnInit {
             this.qctypes.splice(f13_qct_pos+3,0,f13_qct1);
           }
 
-debugger;
           //create an array of question category type groups
           var qcgroup=this.qctypes[0].category_group;
           var groupspan=0;

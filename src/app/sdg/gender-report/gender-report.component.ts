@@ -16,10 +16,10 @@ export class GenderReportComponent implements OnInit {
 
   chart = []; // This will hold our chart info
   chart1 = [];
-  chart2 = [];
   chart3 = [];
   chart4 = [];
   chart5 = [];
+  chart6 = [];
   constructor(private router: Router,private result: ResultService) { }
 
   ngOnInit() {
@@ -34,19 +34,19 @@ export class GenderReportComponent implements OnInit {
         var chart1_staff_array = [];
         var chart1_rep_array = [];
 
-        var chart2_count_array = [];
-        var chart2_label_array = [];
-
         var chart3_count_array = [];
         var chart3_label_array = [];
 
         var chart4_count_array = [];
         var chart4_label_array = [];
 
-        var chart5_count = 0;
         var chart5_count_array = [];
-        var chart5_label: string = '';
         var chart5_label_array = [];
+
+        var chart6_count = 0;
+        var chart6_count_array = [];
+        var chart6_label: string = '';
+        var chart6_label_array = [];
 
         for(var i = 0; i< res.length; i++){
           //For Chart1
@@ -93,27 +93,18 @@ export class GenderReportComponent implements OnInit {
           }
           //For Chart2
           if(res[i]['question_category_type'] == 'g2'){
-			  var index = chart2_label_array.indexOf(res[i]['value']);
+			  var index = chart3_label_array.indexOf(res[i]['value']);
 	          if(index > -1){
-	              chart2_count_array[index]+=1;
+	              chart3_count_array[index]+=1;
 	          }
 	          else {
-	              chart2_count_array.push(1);
-	              chart2_label_array.push(res[i]['value']);
+	              chart3_count_array.push(1);
+	              chart3_label_array.push(res[i]['value']);
 	          }
           }
-          // For chart3 & chart4
+          // For chart4 & chart5
           if(res[i]['question_category_type'] == 'g1'){
           	  if(res[i]['question_type'] == 'g1b'){
-			  	var index = chart3_label_array.indexOf(res[i]['value']);
-		        if(index > -1){
-		            chart3_count_array[index]+=1;
-		        }
-		        else {
-		            chart3_count_array.push(1);
-		            chart3_label_array.push(res[i]['value']);
-		        }
-	          } else if(res[i]['question_type'] == 'g1e'){
 			  	var index = chart4_label_array.indexOf(res[i]['value']);
 		        if(index > -1){
 		            chart4_count_array[index]+=1;
@@ -122,25 +113,34 @@ export class GenderReportComponent implements OnInit {
 		            chart4_count_array.push(1);
 		            chart4_label_array.push(res[i]['value']);
 		        }
+	          } else if(res[i]['question_type'] == 'g1e'){
+			  	var index = chart5_label_array.indexOf(res[i]['value']);
+		        if(index > -1){
+		            chart5_count_array[index]+=1;
+		        }
+		        else {
+		            chart5_count_array.push(1);
+		            chart5_label_array.push(res[i]['value']);
+		        }
 	          }
           }
-          // For chart5
+          // For chart6
           else if(res[i]['question_category_type'] == 'g8' && res[i]['question_type'] != chart_quest_type){
             if(res[i]['question_type'] == 'g8'){
-              chart5_label = res[i]['value'];
-              chart5_count = 1;
+              chart6_label = res[i]['value'];
+              chart6_count = 1;
             }
             chart_quest_type = res[i]['question_type']
           }
 
           else if(res[i]['question_category_type'] == 'g8' && res[i]['question_type'] == chart_quest_type){
-            if(res[i]['question_type'] == 'g8' && chart5_label == res[i]['value']){
-              chart5_count = chart5_count + 1;
-            } else if(res[i]['question_type'] == 'g8' && chart5_label != res[i]['value']){
-              chart5_label_array.push(chart5_label);
-              chart5_count_array.push(chart5_count);
-              chart5_label = res[i]['value'];
-              chart5_count = 1;
+            if(res[i]['question_type'] == 'g8' && chart6_label == res[i]['value']){
+              chart6_count = chart6_count + 1;
+            } else if(res[i]['question_type'] == 'g8' && chart6_label != res[i]['value']){
+              chart6_label_array.push(chart6_label);
+              chart6_count_array.push(chart6_count);
+              chart6_label = res[i]['value'];
+              chart6_count = 1;
             }
           }
         }
@@ -171,8 +171,8 @@ export class GenderReportComponent implements OnInit {
             chart1_rep_array.push((rep_per * 100).toFixed(2));
 		}
 
-        chart5_label_array.push(chart5_label);
-        chart5_count_array.push(chart5_count);
+        chart6_label_array.push(chart6_label);
+        chart6_count_array.push(chart6_count);
 
         console.log("chart1_label_array",chart1_label_array);
         console.log("chart1_staff_array",chart1_staff_array);
@@ -224,17 +224,17 @@ export class GenderReportComponent implements OnInit {
           }
         });
 
-        console.log("chart2_label_array",chart2_label_array);
-        console.log("chart2_count_array",chart2_count_array);
+        console.log("chart3_label_array",chart3_label_array);
+        console.log("chart3_count_array",chart3_count_array);
 
-        this.chart2 = new Chart('canvas2', {
+        this.chart3 = new Chart('canvas2', {
           type: 'pie',
           data:{
-            labels: chart2_label_array,
+            labels: chart3_label_array,
 
             datasets: [{
 
-                data: chart2_count_array,
+                data: chart3_count_array,
                 backgroundColor: [
                     'rgba(255, 99, 132, 1)',
                     'rgba(54, 162, 235, 1)',
@@ -269,17 +269,17 @@ export class GenderReportComponent implements OnInit {
           }
         });
 
-        console.log(chart3_label_array);
-        console.log(chart3_count_array);
+        console.log(chart4_label_array);
+        console.log(chart4_count_array);
 
-        this.chart3 = new Chart('canvas3', {
+        this.chart4 = new Chart('canvas3', {
           type: 'pie',
           data:{
-            labels: chart3_label_array,
+            labels: chart4_label_array,
 
             datasets: [{
 
-                data: chart3_count_array,
+                data: chart4_count_array,
                 backgroundColor: [
                     'rgba(255, 99, 132, 1)',
                     'rgba(54, 162, 235, 1)',
@@ -313,17 +313,17 @@ export class GenderReportComponent implements OnInit {
           }
         });
 
-        console.log(chart4_label_array);
-        console.log(chart4_count_array);
+        console.log(chart5_label_array);
+        console.log(chart5_count_array);
 
-        this.chart4 = new Chart('canvas4', {
+        this.chart5 = new Chart('canvas4', {
           type: 'pie',
           data:{
-            labels: chart4_label_array,
+            labels: chart5_label_array,
 
             datasets: [{
 
-                data: chart4_count_array,
+                data: chart5_count_array,
                 backgroundColor: [
                     'rgba(255, 99, 132, 1)',
                     'rgba(54, 162, 235, 1)',
@@ -357,17 +357,17 @@ export class GenderReportComponent implements OnInit {
           }
         });
 
-        console.log(chart5_label_array);
-        console.log(chart5_count_array);
+        console.log(chart6_label_array);
+        console.log(chart6_count_array);
 
-        this.chart5 = new Chart('canvas5', {
+        this.chart6 = new Chart('canvas5', {
           type: 'pie',
           data:{
-            labels: chart5_label_array,
+            labels: chart6_label_array,
 
             datasets: [{
 
-                data: chart5_count_array,
+                data: chart6_count_array,
                 backgroundColor: [
                     'rgba(255, 99, 132, 1)',
                     'rgba(54, 162, 235, 1)',
