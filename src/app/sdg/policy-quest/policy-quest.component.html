@@ -81,9 +81,6 @@
 
 			<div class="row">
 				<div class="col-md-12">
-					<!-- <div class="table-h2 text-center">
-            {{subcat.id}}	{{subcat.name}}
-          </div> -->
           <div class="table-h2 text-center">
           	{{subcat.name}}
 					</div>
@@ -94,11 +91,8 @@
 
 				<div class="row">
 					<div class="col-md-6 pr">
-						<!-- <div class="questions-section">
-              {{quecat.id}} {{quecat.name}}
-            </div> -->
             <div class="questions-section">
-              {{quecat.id}} {{quecat.name}}
+              {{quecat.name}}
 					  </div>
 					</div>
 
@@ -144,11 +138,8 @@
             <div class="row" *ngIf="ques.grp">
               <div class="col-md-6 pr">
                  <div class="questions">
-                  <p>{{ques.id}} {{ques.question_text}} {{ques.question_grp}}</p>
+                  <p>{{ques.question_text}}</p>
                 </div>
-                <!--<div class="questions">-->
-                  <!--<p>{{ques.question_text}}</p>-->
-                <!--</div>-->
               </div>
               <div class="col-md-6 pl">
                 <input [(ngModel)]="values[quesid_grp[ques.question_grp][0]].value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-3" maxlength="255"/>
@@ -162,11 +153,8 @@
             <div class="row">
 
             <div class="col-md-6 pr">
-              <!-- <div class="questions">
-                <p>{{ques.id}} {{ques.question_text}}</p>
-              </div> -->
               <div class="questions">
-                <p>{{ques.id}} {{ques.question_text}}</p>
+                <p>{{ques.question_text}}</p>
               </div>
             </div>
 

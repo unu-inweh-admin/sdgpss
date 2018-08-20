@@ -187,10 +187,10 @@ a:hover, a:focus {
     background-color: #fff;
 }
 .sdg-status .intro-body {
-    padding-top: 100px;
+    padding-top: 20px;
 }
 .sdg-status .intro-body .title {
-    padding: 18px 0;
+    padding: 10px 0 0;
 }
 .sdg-status .intro-body .title .page-heading {
     font-size: 20px;
@@ -341,8 +341,8 @@ a:hover, a:focus {
   background-color: rgb(216,216,216);
 }
 .content-section {
-    padding-top: 50px;
-    padding-bottom: 50px;
+    padding-top: 20px;
+    padding-bottom: 0px;
 }
 .content-section table {
     font-size: 12px;
@@ -520,4 +520,13 @@ body {
     background: rgba(0, 0, 0, 0.2);
     padding: 0px 15px 0px 15px;
 }
-
+.single_que {
+    min-height: 122px;
+    line-height: 122px;
+    margin-bottom: 3px;
+}
+.single_que span {
+    vertical-align: middle;
+    line-height: normal;
+    display: inline-block;
+}
