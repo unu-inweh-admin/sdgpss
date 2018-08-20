@@ -21,6 +21,8 @@ export class ViewSummaryComponent implements OnInit {
 
   drrResults$ : Observable<ResultData[]>;
   integrityResults$ : Observable<ResultData[]>;
+  financeResults$ : Observable<ResultData[]>;
+  policyResults$ : Observable<ResultData[]>;
 
   summaryData : Object = {
       "Water-related SDG Targets": {
@@ -243,6 +245,7 @@ export class ViewSummaryComponent implements OnInit {
             this.calculateDRR();
             this.calculateIntegrity();
             this.calculateFinance();
+            this.calculatePolicy();
        }
     )
   }
@@ -321,7 +324,8 @@ export class ViewSummaryComponent implements OnInit {
 
    // ==========================DRR==============================
    calculateDRR(){
-        this.drrResults$ = this.resultService.getSummaryResults(5);
+        let drr_comp = environment.component.resilience;
+        this.drrResults$ = this.resultService.getSummaryResults(drr_comp);
         this.drrResults$.subscribe(
             data => {
                 let curr_qcat_name;
@@ -417,7 +421,8 @@ export class ViewSummaryComponent implements OnInit {
 
     // ==========================Integrity==============================
     calculateIntegrity(){
-        this.integrityResults$ = this.resultService.getSummaryResults(7);
+        let integrity_comp = environment.component.transparency;
+        this.integrityResults$ = this.resultService.getSummaryResults(integrity_comp);
         this.integrityResults$.subscribe(
             data => {
                 let curr_qcat_name;
@@ -465,8 +470,9 @@ export class ViewSummaryComponent implements OnInit {
     }
     // ==========================Finance==============================
     calculateFinance(){
-        this.integrityResults$ = this.resultService.getSummaryResults(4);
-        this.integrityResults$.subscribe(
+        let finance_comp = environment.component.finance;
+        this.financeResults$ = this.resultService.getSummaryResults(finance_comp);
+        this.financeResults$.subscribe(
             data => {
                 let curr_qcat_name = "", 
                     available_funds = 0, needed_funds = 0, total_available_funds = 0,
@@ -584,5 +590,10 @@ export class ViewSummaryComponent implements OnInit {
         )
     }
     // ==========================Policy & Institutional==============================
-    calculatePolicy(){}
+    calculatePolicy(){
+        let policy_comp = environment.component.policy;
+        this.policyResults$ = this.resultService.getSummaryResults(policy_comp);
+        this.policyResults$.subscribe(
+            data => {})
+    }
 }
