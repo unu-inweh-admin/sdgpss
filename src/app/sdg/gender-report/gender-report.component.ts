@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
+import 'chartjs-plugin-datalabels';
 import { ResultService } from '../../_services/index';
 import { environment } from '../../../environments/environment';
 
@@ -16,10 +17,10 @@ export class GenderReportComponent implements OnInit {
 
   chart = []; // This will hold our chart info
   chart1 = [];
+  chart2 = [];
   chart3 = [];
   chart4 = [];
   chart5 = [];
-  chart6 = [];
   constructor(private router: Router,private result: ResultService) { }
 
   ngOnInit() {
@@ -34,19 +35,19 @@ export class GenderReportComponent implements OnInit {
         var chart1_staff_array = [];
         var chart1_rep_array = [];
 
+        var chart2_count_array = [];
+        var chart2_label_array = [];
+
         var chart3_count_array = [];
         var chart3_label_array = [];
 
         var chart4_count_array = [];
         var chart4_label_array = [];
 
+        var chart5_count = 0;
         var chart5_count_array = [];
+        var chart5_label: string = '';
         var chart5_label_array = [];
-
-        var chart6_count = 0;
-        var chart6_count_array = [];
-        var chart6_label: string = '';
-        var chart6_label_array = [];
 
         for(var i = 0; i< res.length; i++){
           //For Chart1
@@ -93,18 +94,27 @@ export class GenderReportComponent implements OnInit {
           }
           //For Chart2
           if(res[i]['question_category_type'] == 'g2'){
-			  var index = chart3_label_array.indexOf(res[i]['value']);
+			  var index = chart2_label_array.indexOf(res[i]['value']);
 	          if(index > -1){
-	              chart3_count_array[index]+=1;
+	              chart2_count_array[index]+=1;
 	          }
 	          else {
-	              chart3_count_array.push(1);
-	              chart3_label_array.push(res[i]['value']);
+	              chart2_count_array.push(1);
+	              chart2_label_array.push(res[i]['value']);
 	          }
           }
-          // For chart4 & chart5
+          // For chart3 & chart4
           if(res[i]['question_category_type'] == 'g1'){
           	  if(res[i]['question_type'] == 'g1b'){
+			  	var index = chart3_label_array.indexOf(res[i]['value']);
+		        if(index > -1){
+		            chart3_count_array[index]+=1;
+		        }
+		        else {
+		            chart3_count_array.push(1);
+		            chart3_label_array.push(res[i]['value']);
+		        }
+	          } else if(res[i]['question_type'] == 'g1e'){
 			  	var index = chart4_label_array.indexOf(res[i]['value']);
 		        if(index > -1){
 		            chart4_count_array[index]+=1;
@@ -113,34 +123,25 @@ export class GenderReportComponent implements OnInit {
 		            chart4_count_array.push(1);
 		            chart4_label_array.push(res[i]['value']);
 		        }
-	          } else if(res[i]['question_type'] == 'g1e'){
-			  	var index = chart5_label_array.indexOf(res[i]['value']);
-		        if(index > -1){
-		            chart5_count_array[index]+=1;
-		        }
-		        else {
-		            chart5_count_array.push(1);
-		            chart5_label_array.push(res[i]['value']);
-		        }
 	          }
           }
-          // For chart6
+          // For chart5
           else if(res[i]['question_category_type'] == 'g8' && res[i]['question_type'] != chart_quest_type){
             if(res[i]['question_type'] == 'g8'){
-              chart6_label = res[i]['value'];
-              chart6_count = 1;
+              chart5_label = res[i]['value'];
+              chart5_count = 1;
             }
             chart_quest_type = res[i]['question_type']
           }
 
           else if(res[i]['question_category_type'] == 'g8' && res[i]['question_type'] == chart_quest_type){
-            if(res[i]['question_type'] == 'g8' && chart6_label == res[i]['value']){
-              chart6_count = chart6_count + 1;
-            } else if(res[i]['question_type'] == 'g8' && chart6_label != res[i]['value']){
-              chart6_label_array.push(chart6_label);
-              chart6_count_array.push(chart6_count);
-              chart6_label = res[i]['value'];
-              chart6_count = 1;
+            if(res[i]['question_type'] == 'g8' && chart5_label == res[i]['value']){
+              chart5_count = chart5_count + 1;
+            } else if(res[i]['question_type'] == 'g8' && chart5_label != res[i]['value']){
+              chart5_label_array.push(chart5_label);
+              chart5_count_array.push(chart5_count);
+              chart5_label = res[i]['value'];
+              chart5_count = 1;
             }
           }
         }
@@ -163,16 +164,34 @@ export class GenderReportComponent implements OnInit {
 		  }
 		  return 0;
 		})
-		for (let i=0; i<chart1_obj_array.length; i++){
-			chart1_label_array.push(chart1_obj_array[i].cat);
-			var staff_per = (parseInt(chart1_obj_array[i].staff_female)) / (parseInt(chart1_obj_array[i].staff_female) + parseInt(chart1_obj_array[i].staff_male));
-			chart1_staff_array.push((staff_per * 100).toFixed(2));
-			var rep_per = (parseInt(chart1_obj_array[i].rep_female)) / (parseInt(chart1_obj_array[i].rep_female) + parseInt(chart1_obj_array[i].rep_male));
-            chart1_rep_array.push((rep_per * 100).toFixed(2));
-		}
 
-        chart6_label_array.push(chart6_label);
-        chart6_count_array.push(chart6_count);
+        for (let i=0; i<chart1_obj_array.length; i++){
+          chart1_label_array.push(this.formatLabel(chart1_obj_array[i].cat,75));
+          var staff_per = (parseInt(chart1_obj_array[i].staff_female)) / (parseInt(chart1_obj_array[i].staff_female) + parseInt(chart1_obj_array[i].staff_male));
+          chart1_staff_array.push((staff_per * 100).toFixed(2));
+          var rep_per = (parseInt(chart1_obj_array[i].rep_female)) / (parseInt(chart1_obj_array[i].rep_female) + parseInt(chart1_obj_array[i].rep_male));
+                chart1_rep_array.push((rep_per * 100).toFixed(2));
+        }
+
+
+        var chart2_total = 0;
+        for (let v of chart2_count_array) chart2_total += v;
+        for (let i in chart2_count_array) chart2_count_array[i] = (chart2_count_array[i]/chart2_total*100).toFixed(2);
+
+        var chart3_total = 0;
+        for (let v of chart3_count_array) chart3_total += v;
+        for (let i in chart3_count_array) chart3_count_array[i] = (chart3_count_array[i]/chart3_total*100).toFixed(2);
+
+        var chart4_total = 0;
+        for (let v of chart4_count_array) chart4_total += v;
+        for (let i in chart4_count_array) chart4_count_array[i] = (chart4_count_array[i]/chart4_total*100).toFixed(2);
+
+        var chart5_total = 0;
+        for (let v of chart5_count_array) chart5_total += v;
+        for (let i in chart5_count_array) chart5_count_array[i] = (chart5_count_array[i]/chart5_total*100).toFixed(2);
+
+        chart5_label_array.push(chart5_label);
+        chart5_count_array.push(chart5_count);
 
         console.log("chart1_label_array",chart1_label_array);
         console.log("chart1_staff_array",chart1_staff_array);
@@ -186,13 +205,45 @@ export class GenderReportComponent implements OnInit {
 	                label: 'The proportion of staff who are female, who are responsible for gender issues in the lead Ministry /agency for this target',
 	                data: chart1_staff_array,
 	                borderWidth: 1,
-	                backgroundColor: 'orange'
+	                backgroundColor: 'orange',
+                  datalabels : {
+                    formatter: function(value, context) {
+                        return value + '%';
+                    },
+                    align	: 'end',
+                    anchor : 'end',
+                    display: true,
+                    backgroundColor: function(context) {
+                      return context.dataset.backgroundColor;
+                    },
+                    borderRadius: 4,
+                    color: '#001f3f',
+                    font: {
+                      weight: 'bold'
+                    }
+                  },
             	},
             	{
 	                label: 'What is the proportion of female representation on all national and international scientific or advisory boards that exist for this indicator?',
 	                data: chart1_rep_array,
 	                borderWidth: 1,
-	                backgroundColor: 'blue'
+	                backgroundColor: 'blue',
+                  datalabels : {
+                    formatter: function(value, context) {
+                        return value + '%';
+                    },
+                    align	: 'end',
+                    anchor : 'end',
+                    display: true,
+                    backgroundColor: function(context) {
+                      return context.dataset.backgroundColor;
+                    },
+                    borderRadius: 4,
+                    color: '#001f3f',
+                    font: {
+                      weight: 'bold'
+                    }
+                  },
             	}
             ]
           },
@@ -201,7 +252,7 @@ export class GenderReportComponent implements OnInit {
             title : {
               display: true,
               fontSize: 25,
-              text: 'Oranisational Gender Mainstreaming in lead Minsitries/Agencies - Comparative Progress for SDG 6 Targets'
+              text: ['Organizational Gender Mainstreaming in lead Minsitries/Agencies - ','Comparative Progress for SDG 6 Targets']
             },
             legend: {
               display: true,
@@ -224,16 +275,91 @@ export class GenderReportComponent implements OnInit {
           }
         });
 
-        console.log("chart3_label_array",chart3_label_array);
-        console.log("chart3_count_array",chart3_count_array);
+        console.log("chart2_label_array",chart2_label_array);
+        console.log("chart2_count_array",chart2_count_array);
 
-        this.chart3 = new Chart('canvas2', {
+        this.chart2 = new Chart('canvas2', {
+          type: 'pie',
+          data:{
+            labels: chart2_label_array,
+
+            datasets: [{
+                datalabels : {
+                  formatter: function(value, context) {
+                      return value + '%';
+                  },
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                },
+                data: chart2_count_array,
+                backgroundColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 159, 64, 1)'
+                ],
+
+            }],
+          },
+          options: {
+            layout: {
+                padding: {
+                    left: 150,
+                    right: 150,
+                    top: 50,
+                    bottom: 50
+                }
+            },
+            responsive: true,
+            title : {
+              display: true,
+              fontSize: 25,
+              text: ['Perception: Do national level stakeholders regularly incorporate','gender considerations in reviews or research commissioned for SDG 6 overall?']
+            },
+
+            legend: {
+              display: true,
+              position: 'right',
+            },
+          }
+        });
+
+        console.log(chart3_label_array);
+        console.log(chart3_count_array);
+
+        this.chart3 = new Chart('canvas3', {
           type: 'pie',
           data:{
             labels: chart3_label_array,
 
             datasets: [{
-
+                datalabels : {
+                  formatter: function(value, context) {
+                      return value + '%';
+                  },
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                },
                 data: chart3_count_array,
                 backgroundColor: [
                     'rgba(255, 99, 132, 1)',
@@ -259,9 +385,8 @@ export class GenderReportComponent implements OnInit {
             title : {
               display: true,
               fontSize: 25,
-              text: 'Perception: Do national level stakeholders regularly incorporate gender considerations in reviews or research commissioned for SDG 6 overall?'
+              text: ['Has gender analysis been undertaken to inform national policy','responses to gender issues for SDG 6 overall?']
             },
-
             legend: {
               display: true,
               position: 'right',
@@ -272,13 +397,28 @@ export class GenderReportComponent implements OnInit {
         console.log(chart4_label_array);
         console.log(chart4_count_array);
 
-        this.chart4 = new Chart('canvas3', {
+        this.chart4 = new Chart('canvas4', {
           type: 'pie',
           data:{
             labels: chart4_label_array,
 
             datasets: [{
-
+                datalabels : {
+                  formatter: function(value, context) {
+                      return value + '%';
+                  },
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                },
                 data: chart4_count_array,
                 backgroundColor: [
                     'rgba(255, 99, 132, 1)',
@@ -304,11 +444,11 @@ export class GenderReportComponent implements OnInit {
             title : {
               display: true,
               fontSize: 25,
-              text: 'Has gender analysis been undertaken to inform national policy responses to gender issues for SDG 6 overall?'
+              text: ['Do lead Ministry/Institutions allocate resources to implement','their gender strategies for SDG 6 overall?']
             },
             legend: {
               display: true,
-              position: 'right',
+              position: 'right'
             },
           }
         });
@@ -316,13 +456,28 @@ export class GenderReportComponent implements OnInit {
         console.log(chart5_label_array);
         console.log(chart5_count_array);
 
-        this.chart5 = new Chart('canvas4', {
+        this.chart5 = new Chart('canvas5', {
           type: 'pie',
           data:{
             labels: chart5_label_array,
 
             datasets: [{
-
+                datalabels : {
+                  formatter: function(value, context) {
+                      return value + '%';
+                  },
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                },
                 data: chart5_count_array,
                 backgroundColor: [
                     'rgba(255, 99, 132, 1)',
@@ -348,51 +503,7 @@ export class GenderReportComponent implements OnInit {
             title : {
               display: true,
               fontSize: 25,
-              text: 'Do lead Ministry/Institutions allocate resources to implement their gender strategies for SDG 6 overall?'
-            },
-            legend: {
-              display: true,
-              position: 'right'
-            },
-          }
-        });
-
-        console.log(chart6_label_array);
-        console.log(chart6_count_array);
-
-        this.chart6 = new Chart('canvas5', {
-          type: 'pie',
-          data:{
-            labels: chart6_label_array,
-
-            datasets: [{
-
-                data: chart6_count_array,
-                backgroundColor: [
-                    'rgba(255, 99, 132, 1)',
-                    'rgba(54, 162, 235, 1)',
-                    'rgba(255, 206, 86, 1)',
-                    'rgba(75, 192, 192, 1)',
-                    'rgba(153, 102, 255, 1)',
-                    'rgba(255, 159, 64, 1)'
-                ],
-
-            }],
-          },
-          options: {
-            layout: {
-                padding: {
-                    left: 150,
-                    right: 150,
-                    top: 50,
-                    bottom: 50
-                }
-            },
-            responsive: true,
-            title : {
-              display: true,
-              fontSize: 25,
-              text: 'Are there concrete mechanisms in place to compel staff to pursue gender mainstreaming and incentives to reward them for doing so?'
+              text: ['Are there concrete mechanisms in place to compel staff to pursue','gender mainstreaming and incentives to reward them for doing so?']
             },
             legend: {
               display: true,
@@ -408,4 +519,39 @@ export class GenderReportComponent implements OnInit {
     genderBtnClick(){
         this.router.navigateByUrl('/sdg/gender')
     }
+
+    formatLabel(str, maxwidth){
+    var sections = [];
+    var words = str.split(" ");
+    var temp = "";
+
+    words.forEach(function(item, index){
+        if(temp.length > 0){
+            var concat = temp + ' ' + item;
+            if(concat.length > maxwidth){
+                sections.push(temp);
+                temp = "";
+            }
+            else{
+                if(index == (words.length-1)){
+                    sections.push(concat);
+                    return;
+                }
+                else{
+                    temp = concat;
+                    return;
+                }
+            }
+        }
+        if(index == (words.length-1)){
+            sections.push(item);
+            return;
+        }
+        if(item.length < maxwidth)
+            temp = item;
+        else
+            sections.push(item);
+    });
+    return sections;
+  }
 }

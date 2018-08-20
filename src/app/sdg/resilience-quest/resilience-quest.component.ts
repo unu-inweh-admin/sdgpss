@@ -4,6 +4,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result } from '../../_models/index';
 import { Observable } from 'rxjs/Rx';
+import { environment } from '../../../environments/environment';
 
 interface ValWt {
   value?: string;
@@ -18,7 +19,8 @@ interface ValWt {
   styleUrls: ['./resilience-quest.component.css']
 })
 export class ResilienceQuestComponent implements OnInit {
-
+  testmode = environment.testmode;
+  admin_url = environment.url_django;
   loading = false;
   sdgcomponent$ : Observable<SDGComponent>;
   resilient_comp : any;
@@ -58,7 +60,7 @@ export class ResilienceQuestComponent implements OnInit {
         for(var i = 0; i< cl; i++){
           ordered_categories[categories[i].order-1] = categories[i];
         }
-        
+
         for(var i = 0; i< cl; i++){
           var oc_sc = ordered_categories[i].sub_category;
           var oc_osc = [];
@@ -224,7 +226,7 @@ export class ResilienceQuestComponent implements OnInit {
         this.router.navigateByUrl('/sdg/resilience');
       },
       error => {
-          this.alertService.error(error); 
+          this.alertService.error(error);
           this.loading = false;
       });
 

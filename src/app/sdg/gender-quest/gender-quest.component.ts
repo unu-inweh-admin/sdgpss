@@ -20,7 +20,8 @@ interface ValWt {
   styleUrls: ['./gender-quest.component.css']
 })
 export class GenderQuestComponent implements OnInit {
-
+  testmode = environment.testmode;
+  admin_url = environment.url_django;
   loading = false;
   sdgcomponent$ : Observable<SDGComponent>;
   gender_comp : any;
@@ -152,6 +153,18 @@ export class GenderQuestComponent implements OnInit {
                   this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
                   this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
                   this.option=[this.option1,this.option2,this.option3,this.option4];
+                  if(question_text == 'Other')
+                    this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
+                  else
+                    this.values[question_id] = this.option[rand][question_id];
+                }
+                else if (qcat_qtype=='RadioButtons3'){
+                  var rand=0;
+                  rand = Math.floor(Math.random() * (3));
+                  this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
+                  this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
+                  this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
+                  this.option=[this.option1,this.option2,this.option3];
                   if(question_text == 'Other')
                     this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
                   else

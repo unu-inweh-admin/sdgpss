@@ -47,11 +47,11 @@
                   <span>Back to<br/>Resources</span>
                 </a>
               </div>
-              <div *ngIf="chart">
-				        <canvas id="canvas">{{ chart }}</canvas>
-			       </div>
               <div *ngIf="chart1">
                 <canvas id="canvas1">{{ chart1 }}</canvas>
+              </div>
+              <div *ngIf="chart2">
+                <canvas id="canvas2">{{ chart2 }}</canvas>
               </div>
               <div *ngIf="chart3">
                 <canvas id="canvas3">{{ chart3 }}</canvas>
@@ -61,9 +61,6 @@
               </div>
               <div *ngIf="chart5">
                 <canvas id="canvas5">{{ chart5 }}</canvas>
-              </div>
-              <div *ngIf="chart6">
-                <canvas id="canvas6">{{ chart6 }}</canvas>
               </div>
             </div>
           </div>

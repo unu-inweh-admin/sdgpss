@@ -389,6 +389,9 @@ a:hover, a:focus {
 .content-section .answers-section {
     display: grid;
     grid-template-columns: 25% 25% 25% 25%}
+.content-section .answers-section3eq {
+    display: grid;
+    grid-template-columns: 33% 33% 33%}
 .content-section .answers-section3 {
     display: grid;
     grid-template-columns: 25% 25% 50%}
@@ -399,6 +402,10 @@ a:hover, a:focus {
     display: grid;
     grid-template-columns: 20% 20% 20% 20% 20% 20%}
  .content-section .answers-section .column {
+    text-align: center;
+    padding: 20px 20px;
+}
+ .content-section .answers-section3eq .column {
     text-align: center;
     padding: 20px 20px;
 }
