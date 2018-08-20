@@ -114,6 +114,19 @@ export class PolicyReportComponent implements OnInit {
             }
         }
 
+        var chart2_total = 0;
+        for (let v of chart2_pie_values) chart2_total += v;
+        for (let i in chart2_pie_values) chart2_pie_values[i] = (chart2_pie_values[i]/chart2_total*100).toFixed(2);
+
+        var chart3_total = 0;
+        for (let v of chart3_pie_values) chart3_total += v;
+        for (let i in chart3_pie_values) chart3_pie_values[i] = (chart3_pie_values[i]/chart3_total*100).toFixed(2);
+
+        var chart4_total = 0;
+        for (let v of chart4_pie_values) chart4_total += v;
+        for (let i in chart4_pie_values) chart4_pie_values[i] = (chart4_pie_values[i]/chart4_total*100).toFixed(2);
+
+
         for(let cr in chart1_results){
           for(let scr in chart1_results[cr]){
               chart1_bar_ylabels.push(chart1_results[cr][scr]['sub_category_name']);
@@ -123,7 +136,7 @@ export class PolicyReportComponent implements OnInit {
 
         for(let cr in chart5_results){
           for(let scr in chart5_results[cr]){
-              chart5_bar_ylabels.push(chart5_results[cr][scr]['sub_category_name']);
+              chart5_bar_ylabels.push(this.formatLabel(chart5_results[cr][scr]['sub_category_name'],16));
               chart5_bar_values.push(chart5_results[cr][scr]['value']);
           }
         }
@@ -184,7 +197,8 @@ export class PolicyReportComponent implements OnInit {
             title : {
               display: true,
               fontSize: 20,
-              text: 'Proportion of lead Government Ministries/Institutions that are considering structural or other changes in order to better achieve SDG 6 indicators'
+              text: ['Proportion of lead Government Ministries/Institutions that are considering',
+                    'structural or other changes in order to better achieve SDG 6 indicators']
             },
             legend: {
               display: false
@@ -197,7 +211,9 @@ export class PolicyReportComponent implements OnInit {
                     callback: function(value, index, values) {
                         return value + '%';
                     },
-                    stepSize: 20
+                    stepSize: 20,
+                    min:0,
+                    max:100
                 },
                 scaleLabel: {
                     display: false,
@@ -215,7 +231,7 @@ export class PolicyReportComponent implements OnInit {
         });
 
         this.chart5 = new Chart('canvas5', {
-          type: 'horizontalBar',
+          type: 'bar',
           data:{
             labels: chart5_bar_ylabels,
             datasets: [{
@@ -257,7 +273,8 @@ export class PolicyReportComponent implements OnInit {
             title : {
               display: true,
               fontSize: 20,
-              text: 'Number of Partners, including NGOs, International Organisations and Donors Paticipating in National Coordination'
+              text: ['Number of Partners, including NGOs, International Organisations',
+                      'and Donors Paticipating in National Coordination']
             },
             legend: {
               display: false
@@ -265,13 +282,6 @@ export class PolicyReportComponent implements OnInit {
             scales: {
               xAxes: [{
                 display: true,
-                ticks: {
-                    beginAtZero:true,
-                    callback: function(value, index, values) {
-                        return value + '%';
-                    },
-                    stepSize: 20
-                },
                 scaleLabel: {
                     display: false,
                     labelString: 'this label shows, set display true'
@@ -279,6 +289,13 @@ export class PolicyReportComponent implements OnInit {
               }],
               yAxes: [{
                 display: true,
+                ticks: {
+                    autoSkip: false,
+                    beginAtZero:true,
+                    stepSize: 0.1,
+                    min:0,
+                    max:1
+                },
               }],
             },
           gridLines: {
@@ -293,7 +310,22 @@ export class PolicyReportComponent implements OnInit {
             labels: chart2_pie_legend_values,
 
             datasets: [{
-
+                datalabels : {
+                  formatter: function(value, context) {
+                      return value + '%';
+                  }
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                },
                 data: chart2_pie_values,
                 backgroundColor: [
                     'rgba(255, 99, 132, 1)',
@@ -324,7 +356,8 @@ export class PolicyReportComponent implements OnInit {
             title : {
               display: true,
               fontSize: 25,
-              text: 'Perception: Is a lack of human capacity an important challenge to effective coordination between different bodies for SDG 6 overall?'
+              text: ['Perception: Is a lack of human capacity an important challenge',
+              'to effective coordination between different bodies for SDG 6 overall?']
             },
 
             legend: {
@@ -340,7 +373,22 @@ export class PolicyReportComponent implements OnInit {
             labels: chart3_pie_legend_values,
 
             datasets: [{
-
+                datalabels : {
+                  formatter: function(value, context) {
+                      return value + '%';
+                  }
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                },
                 data: chart3_pie_values,
                 backgroundColor: [
                     'rgba(255, 99, 132, 1)',
@@ -371,7 +419,8 @@ export class PolicyReportComponent implements OnInit {
             title : {
               display: true,
               fontSize: 25,
-              text: 'Perception: Has the lead Government Ministry/Institution developed mechanisms for cooperation with private institutions for SDG 6 overall?'
+              text: ['Perception: Has the lead Government Ministry/Institution developed',
+              'mechanisms for cooperation with private institutions for SDG 6 overall?']
             },
 
             legend: {
@@ -387,7 +436,22 @@ export class PolicyReportComponent implements OnInit {
             labels: chart4_pie_legend_values,
 
             datasets: [{
-
+                datalabels : {
+                  formatter: function(value, context) {
+                      return value + '%';
+                  }
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                },
                 data: chart4_pie_values,
                 backgroundColor: [
                     'rgba(255, 99, 132, 1)',
@@ -418,7 +482,8 @@ export class PolicyReportComponent implements OnInit {
             title : {
               display: true,
               fontSize: 25,
-              text: 'Perception: Has the lead Government Ministry/Institution developed mechanisms for cooperation with private institutions for SDG 6 overall?'
+              text: ['Perception: What level of international cooperation exists',
+              'that aims to exchange information and learning for SDG 6 overall?']
             },
 
             legend: {
@@ -671,11 +736,44 @@ export class PolicyReportComponent implements OnInit {
           }
         });
       });
-
-
   }
 
-    capacityBtnClick(){
-        this.router.navigateByUrl('/sdg/policy')
-    }
+  resourcesBtnClick(){
+      this.router.navigateByUrl('/sdg/policy')
+  }
+
+  formatLabel(str, maxwidth){
+    var sections = [];
+    var words = str.split(" ");
+    var temp = "";
+
+    words.forEach(function(item, index){
+        if(temp.length > 0){
+            var concat = temp + ' ' + item;
+            if(concat.length > maxwidth){
+                sections.push(temp);
+                temp = "";
+            }
+            else{
+                if(index == (words.length-1)){
+                    sections.push(concat);
+                    return;
+                }
+                else{
+                    temp = concat;
+                    return;
+                }
+            }
+        }
+        if(index == (words.length-1)){
+            sections.push(item);
+            return;
+        }
+        if(item.length < maxwidth)
+            temp = item;
+        else
+            sections.push(item);
+    });
+    return sections;
+  }
 }

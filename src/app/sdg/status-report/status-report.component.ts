@@ -1082,7 +1082,9 @@ export class StatusReportComponent implements OnInit {
                                     callback: function(value, index, values) {
                                         return value + '%';
                                     },
-                                    stepSize: 20
+                                    stepSize: 20,
+                                    min:0,
+                                    max:100
                                 },
                                 scaleLabel: {
                                     display: false,
@@ -1143,42 +1145,41 @@ export class StatusReportComponent implements OnInit {
        if(i<5)
         doc.addPage();
     }
-    doc.save('Test.pdf');
+    doc.save('Status Report.pdf');
     }
 
     formatLabel(str, maxwidth){
-    var sections = [];
-    var words = str.split(" ");
-    var temp = "";
+      var sections = [];
+      var words = str.split(" ");
+      var temp = "";
 
-    words.forEach(function(item, index){
-        if(temp.length > 0){
-            var concat = temp + ' ' + item;
-            if(concat.length > maxwidth){
-                sections.push(temp);
-                temp = "";
-            }
-            else{
-                if(index == (words.length-1)){
-                    sections.push(concat);
-                    return;
-                }
-                else{
-                    temp = concat;
-                    return;
-                }
-            }
-        }
-
-        if(index == (words.length-1)){
-            sections.push(item);
-            return;
-        }
-        if(item.length < maxwidth)
-            temp = item;
-        else
-            sections.push(item);
-    });
-    return sections;
-}
+      words.forEach(function(item, index){
+          if(temp.length > 0){
+              var concat = temp + ' ' + item;
+              if(concat.length > maxwidth){
+                  sections.push(temp);
+                  temp = "";
+              }
+              else{
+                  if(index == (words.length-1)){
+                      sections.push(concat);
+                      return;
+                  }
+                  else{
+                      temp = concat;
+                      return;
+                  }
+              }
+          }
+          if(index == (words.length-1)){
+              sections.push(item);
+              return;
+          }
+          if(item.length < maxwidth)
+              temp = item;
+          else
+              sections.push(item);
+      });
+      return sections;
+    }
 }
