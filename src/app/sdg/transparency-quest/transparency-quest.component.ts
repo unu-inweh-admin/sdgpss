@@ -32,6 +32,7 @@ export class TransparencyQuestComponent implements OnInit {
   option5 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
   answers: Object = {};
+ letsee: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
