@@ -39,7 +39,7 @@ export class ResilienceReportComponent implements OnInit {
         for(var j=0; j<data.category[i].sub_category.length; j++)
           {
           let xlabel= data.category[i].sub_category[j].name;
-          this.subcategories.push(xlabel);          
+          this.subcategories.push(xlabel);
           let xlabel_format = this.formatLabel(xlabel, 15);
           this.subcategories_format.push(xlabel_format);
           this.subcat_index[data.category[i].sub_category[j].id] = count;
@@ -59,7 +59,7 @@ export class ResilienceReportComponent implements OnInit {
           let r13_count=0;
           let qt_r11_labels_perc : Number[]=[];
           let qt_r12_labels_perc : Number[]=[];
-          
+
           //go through each results elements
           for (i=0; i<res.length; i++){
             if(res[i].question_type_name=='r14')
@@ -92,16 +92,10 @@ export class ResilienceReportComponent implements OnInit {
             //convert this count array into percentage array to show in pie chart
             qt_r13_labels_count[i]= +((qt_r13_labels_count[i]/r13_count)*100).toFixed(2);
 
-          console.log(qt_r11_labels_perc);
-          console.log(qt_r12_labels_perc);
-
-
-
-          this.chart = new Chart('canvas', {
+          this.chart1 = new Chart('canvas1', {
             type: 'bar',
             data:{
               labels: this.subcategories_format,
-              //labels: ["a \n f",'b','c','d','e','f'],
               datasets: [{
                   label: 'Percentage',
                   data: qt_r14,
@@ -126,8 +120,8 @@ export class ResilienceReportComponent implements OnInit {
               responsive: true,
               title : {
                 display: true,
-                fontSize: 15,
-                text: 'Predicted Disaster Loss Compared to Allocated Funding: Infrastructure per SDG 6 Indicator (USD 000,000)'
+                fontSize: 25,
+                text: ['Predicted Disaster Loss Compared to Allocated Funding:','Infrastructure per SDG 6 Indicator (USD 000,000)']
               },
               legend: {
                 display: false
@@ -144,26 +138,39 @@ export class ResilienceReportComponent implements OnInit {
                 yAxes: [{
                   display: true,
                   ticks: {
-                      beginAtZero:true
+                      beginAtZero:true,
+                      callback: function(value, index, values) {
+                        return '$' + value;
+                      },
                   }
                 }],
               },
             }
           });
-          // console.log(chart1_quest_type_array);
-          // console.log(chart1_sum_type_array);
 
 
-
-
-
-          this.chart3 = new Chart('canvas3', {
+          this.chart2 = new Chart('canvas2', {
             type: 'pie',
             data:{
               labels: qt_r13_labels,
 
               datasets: [{
-
+                  datalabels : {
+                    formatter: function(value, context) {
+                        return value + '%';
+                    },
+                    align	: 'end',
+                    anchor : 'end',
+                    display: true,
+                    backgroundColor: function(context) {
+                      return context.dataset.backgroundColor;
+                    },
+                    borderRadius: 4,
+                    color: '#001f3f',
+                    font: {
+                      weight: 'bold'
+                    }
+                  },
                   data: qt_r13_labels_count,
                   backgroundColor: [
                       'rgba(255, 99, 132, 1)',
@@ -181,8 +188,8 @@ export class ResilienceReportComponent implements OnInit {
                 enabled: true,
                 mode: 'single',
                 callbacks: {
-                    label: function(tooltipItems, data) { 
-                        return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + ' %';
+                    label: function(tooltipItems, data) {
+                        return data.labels[tooltipItems.index] +': '+ data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + ' %';
                     }
                 }
               },
@@ -198,7 +205,8 @@ export class ResilienceReportComponent implements OnInit {
               title : {
                 display: true,
                 fontSize: 25,
-                text: 'How critical an issue is the capacity to manage knowledge for the implementation of SDG 6?'
+                text: ['Have lead agencies adopted and implemented relevant',
+                'critical infrastructure protection plans for SDG 6 overall?']
               },
               legend: {
                 display: true,
@@ -207,11 +215,16 @@ export class ResilienceReportComponent implements OnInit {
             }
           });
 
+debugger;
+          var subcatlabels = [];
+          for(let cr of this.subcategories){
+              subcatlabels.push(this.formatLabel(cr,50));
+          }
 
-          this.chart1 = new Chart('canvas1', {
+          this.chart3 = new Chart('canvas3', {
             type: 'horizontalBar',
             data:{
-              labels: this.subcategories,
+              labels: subcatlabels,
               datasets: [{
                   label: 'Percentage',
                   data: qt_r11_labels_perc,
@@ -232,7 +245,8 @@ export class ResilienceReportComponent implements OnInit {
               title : {
                 display: true,
                 fontSize: 25,
-                text: 'What proportion of state and private critical infrastructure are located in high hazard/disaster risk areas for each SDG 6 indicator?'
+                text: ['What proportion of state and private critical infrastructure are located',
+                      'in high hazard/disaster risk areas for each SDG 6 indicator?']
               },
               legend: {
                 display: false
@@ -240,22 +254,28 @@ export class ResilienceReportComponent implements OnInit {
               scales: {
                 xAxes: [{
                   display: true
+                  ticks: {
+                      beginAtZero:true,
+                      callback: function(value, index, values) {
+                          return value + '%';
+                      },
+                      stepSize: 20,
+                      min:0,
+                      max:100
+                  },
                 }],
                 yAxes: [{
                   display: true,
-                  ticks: {
-                      beginAtZero:true
-                  }
                 }],
               }
             }
           });
 
 
-          this.chart1 = new Chart('canvas2', {
+          this.chart4 = new Chart('canvas4', {
             type: 'horizontalBar',
             data:{
-              labels: this.subcategories,
+              labels: subcatlabels,
               datasets: [{
                   label: 'Percentage',
                   data: qt_r12_labels_perc,
@@ -276,28 +296,36 @@ export class ResilienceReportComponent implements OnInit {
               title : {
                 display: true,
                 fontSize: 25,
-                text: 'Proportion of State and Private Critical Infrastructure that Have Hazard, Risk and Vulnerability Analysis Completed'
+                text: ['Proportion of State and Private Critical Infrastructure',
+                'that Have Hazard, Risk and Vulnerability Analysis Completed']
               },
               legend: {
                 display: false
               },
               scales: {
                 xAxes: [{
-                  display: true
-                }],
-                yAxes: [{
                   display: true,
                   ticks: {
-                      beginAtZero:true
-                  }
+                      beginAtZero:true,
+                      callback: function(value, index, values) {
+                          return value + '%';
+                      },
+                      stepSize: 20,
+                      min:0,
+                      max:100
+                  },
+                  }],
+                yAxes: [{
+                  display: true,
+
                 }],
               }
             }
           });
 
-     
+
         },error =>{
-          this.alertService.error(error);      
+          this.alertService.error(error);
         });
 
     },error => {
@@ -351,8 +379,8 @@ export class ResilienceReportComponent implements OnInit {
     return sections;
 }
 
-    capacityBtnClick(){
-        this.router.navigateByUrl('/sdg/resilience')
-    }
+  capacityBtnClick(){
+      this.router.navigateByUrl('/sdg/resilience')
+  }
 
 }
