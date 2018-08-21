@@ -98,7 +98,7 @@ You may have to refer to information provided in previous components of the SDG 
 
   				<div class="row">
   					<div class="col-md-6 pr">
-              <div class="questions-section">
+              <div class="questions-section single_que">
                 <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode">{{quecat.id}}</a>
   							{{quecat.name}}
   					  </div>
@@ -118,12 +118,44 @@ You may have to refer to information provided in previous components of the SDG 
                 <div class="column">{{quecat.option3}}</div>
                 <div class="column">{{quecat.option4}}</div>
               </div>
-  					</div>
+            </div>
+            <div *ngFor="let ques of quecat.question; let l = index">
+                
+                            <div *ngIf="quecat.question_type!='Tabular' && ques.question_text=='Default'">
+                              <div class="row">                
+                              <div *ngIf="quecat.question_type=='Radetail1'" class="col-md-6 pl">
+                                  <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section3">
+                                  <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                                  <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                                  <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                                </mat-radio-group>
+                              </div>
+                
+                              <div *ngIf="quecat.question_type=='RadioButtons'" class="col-md-6 pl">
+                                <div *ngIf="ques.question_text!='15b What amount of funding is allocated towards post-disaster infrastructure reconstruction for this indicator? (000,000 USD)'">
+                                <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
+                                      <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                                      <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                                      <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                                      <mat-radio-button [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                                </mat-radio-group>
+                                </div>
+                                <div *ngIf="ques.question_text=='15b What amount of funding is allocated towards post-disaster infrastructure reconstruction for this indicator? (000,000 USD)'">
+                                  <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
+                                </div>
+                              </div>
+                              <div *ngIf="quecat.question_type=='TextField' || quecat.question_type=='NumberField'" class="col-md-6 pl">
+                                <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
+                              </div>
+                
+                    </div>
+                    </div>
+                    </div>
   				</div>
 
   			<div *ngFor="let ques of quecat.question; let l = index">
 
-            <div *ngIf="quecat.question_type!='Tabular'">
+            <div *ngIf="quecat.question_type!='Tabular' && ques.question_text!='Default'">
               <div class="row">
 
 
