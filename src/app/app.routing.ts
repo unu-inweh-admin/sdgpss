@@ -49,6 +49,8 @@ import { StatusReportComponent } from './sdg/status-report/status-report.compone
 import { StatusDataComponent } from './sdg/status-data/status-data.component';
 import { StatusQuestComponent } from './sdg/status-quest/status-quest.component';
 import { ViewSummaryComponent } from './view-summary/view-summary.component';
+import { AddQuestionComponent } from './sdg/add-question/add-question.component';
+
 
 const appRoutes: Routes = [
     { path: 'admin', component: AdminComponent },
@@ -185,6 +187,10 @@ const appRoutes: Routes = [
             authenticatedRole: [1,2,3]
         } },
         { path: 'status-report', component: StatusReportComponent, canActivate: [RoleGuard],
+        data: { 
+            authenticatedRole: [1,2,3]
+        } },
+        { path: 'add-question/:cid', component: AddQuestionComponent, canActivate: [RoleGuard],
         data: { 
             authenticatedRole: [1,2,3]
         } },
