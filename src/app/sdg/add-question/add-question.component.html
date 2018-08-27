@@ -4,5 +4,5 @@
         <option *ngFor="let component of components" [value]="component">{{component}}</option>
       </select>
     <button type="submit" [disabled]="questionForm.pristine">Save</button>
-    <button type="reset" (click)="revert()" [disabled]="questionForm.pristine">Revert</button>
+    <!-- <button type="reset" (click)="revert()" [disabled]="questionForm.pristine">Revert</button> -->
   </form>
