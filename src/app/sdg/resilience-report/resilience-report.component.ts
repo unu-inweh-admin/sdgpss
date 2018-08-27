@@ -253,7 +253,7 @@ debugger;
               },
               scales: {
                 xAxes: [{
-                  display: true
+                  display: true,
                   ticks: {
                       beginAtZero:true,
                       callback: function(value, index, values) {

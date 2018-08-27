@@ -2,6 +2,8 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule }    from '@angular/forms';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { ReactiveFormsModule } from '@angular/forms';
+
 import { MaterialAppModule } from './ngmaterial.module';
 
 // used to create fake backend
@@ -63,6 +65,7 @@ import { StatusReportComponent } from './sdg/status-report/status-report.compone
 import { StatusDataComponent } from './sdg/status-data/status-data.component';
 import { StatusQuestComponent } from './sdg/status-quest/status-quest.component';
 import { ViewSummaryComponent } from './view-summary/view-summary.component';
+import { AddQuestionComponent } from './sdg/add-question/add-question.component';
 
 @NgModule({
     imports: [
@@ -72,6 +75,7 @@ import { ViewSummaryComponent } from './view-summary/view-summary.component';
         routing,
         BrowserAnimationsModule,
         MaterialAppModule,
+        ReactiveFormsModule,
 
     ],
     declarations: [
@@ -124,7 +128,8 @@ import { ViewSummaryComponent } from './view-summary/view-summary.component';
         StatusReportComponent,
         StatusDataComponent,
         StatusQuestComponent,
-        ViewSummaryComponent
+        ViewSummaryComponent,
+        AddQuestionComponent
     ],
     providers: [
         AuthGuard,

@@ -1,0 +1,68 @@
+import { Component, OnInit } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
+import { AlertService, AuthenticationService } from '../../_services/index';
+import { FormControl, FormGroup, FormBuilder } from '@angular/forms';
+
+
+
+export class Question {
+  question: string = '' ;
+  component: number;
+}
+
+
+@Component({
+  selector: 'app-add-question',
+  templateUrl: './add-question.component.html',
+  styleUrls: ['./add-question.component.css']
+})
+export class AddQuestionComponent implements OnInit {
+
+ questionForm: FormGroup;
+ cid: number;
+ components = [1,2,3,4,5,6,7];
+ question_var = new Question();
+
+
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private authenticationService: AuthenticationService,
+    private alertService: AlertService,
+    private formBuilder: FormBuilder) {
+      this.route.params.subscribe( params => { this.cid=params.cid} );
+      console.log(this.cid);
+      this.question_var.component=this.cid;
+      this.questionForm = this.createFormGroupWithBuilderAndModel(formBuilder);
+      //this.contactForm = this.createFormGroup();
+     }
+
+  ngOnInit() {
+  }
+
+  // createFormGroup() {
+  //   return new FormGroup({
+  //     personalData: new FormGroup({
+  //       email: new FormControl(),
+  //       mobile: new FormControl(),
+  //       country: new FormControl()
+  //      }),
+  //     requestType: new FormControl(),
+  //     text: new FormControl()
+  //   });
+  // }
+
+  createFormGroupWithBuilderAndModel(formBuilder: FormBuilder) {
+    return formBuilder.group(this.question_var);
+  }
+
+  onSubmit() {
+    // Make sure to create a deep copy of the form-model
+    const result: Question = Object.assign({}, this.questionForm.value);
+    //result.personalData = Object.assign({}, result.personalData);
+
+    // Do useful stuff with the gathered data
+    console.log(result);
+  }
+
+}
