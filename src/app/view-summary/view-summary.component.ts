@@ -71,52 +71,7 @@ export class ViewSummaryComponent implements OnInit {
             }
         }
       },
-      "National Capacity": {
-        "name": "National Capacity",
-        "span": 3,
-        "subComponents": {
-            "Overall current capacity":{
-                "6.1.1":{
-                    "class":"green",
-                    "result":"Significant"
-                },
-                "6.2.1": {},
-                "6.3.1": {},
-                "6.3.2": {},
-                "6.4.1": {},
-                "6.4.2": {},
-                "6.5.1": {},
-                "6.5.2": {},
-                "6.6.1": {}
-            }, "Strength-ening mechanisms":{
-                "6.1.1":{
-                    "class":"blue",
-                    "result":"No evidence"
-                },
-                "6.2.1": {},
-                "6.3.1": {},
-                "6.3.2": {},
-                "6.4.1": {},
-                "6.4.2": {},
-                "6.5.1": {},
-                "6.5.2": {},
-                "6.6.1": {}
-            }, "Overall Progress":{
-                "6.1.1":{
-                    "class":"blue",
-                    "result":"No evidence"
-                },
-                "6.2.1": {},
-                "6.3.1": {},
-                "6.3.2": {},
-                "6.4.1": {},
-                "6.4.2": {},
-                "6.5.1": {},
-                "6.5.2": {},
-                "6.6.1": {}
-            }
-        }
-      },
+      "National Capacity": {},
       "Finance": {
         // "name": "Finance",
         // "span": 4,
