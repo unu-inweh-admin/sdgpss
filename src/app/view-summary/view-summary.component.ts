@@ -263,7 +263,7 @@ export class ViewSummaryComponent implements OnInit {
             "class":"",
             "result":""
         }
-        if (avg_value === 9999){
+        if (avg_value === 9999 || avg_value === 999900){
             result_obj.class = "blue"
             result_obj.result = "No evidence"
         } else if(avg_value > 66){
@@ -611,9 +611,43 @@ export class ViewSummaryComponent implements OnInit {
             data => {
                 let staff_count = 0, staff_male = 0, staff_female = 0, staff_per = 0,
                     rep_count = 0, rep_male = 0, rep_female = 0, rep_per = 0;
+                let all_3_national = true, count_1_national = 0, count_non_empty_national = 0;
                 for(let row of data){
                     let resobj = row;
                     let curr_qcat_name = row.question_category_type_name;
+                    let curr_qtype_name = row.question_type_name;
+                    //======================National policy======================
+                    if (resobj && curr_qcat_name == "g1"){
+                        if(resobj.value_weight == 1){
+                            count_1_national++;
+                        }
+                        count_non_empty_national++;
+                    } else if (resobj && curr_qcat_name == "g2"){
+                        if(resobj.value_weight == 1){
+                            count_1_national++;
+                        }
+                        all_3_national = (resobj.value_weight == 3 && all_3_national);
+                        count_non_empty_national++;
+                    } else if (resobj && curr_qcat_name == "g3"){
+                        if(resobj.value_weight == 1){
+                            count_1_national++;
+                        }
+                        count_non_empty_national++;
+
+                        if(curr_qtype_name == "g3b"){
+                            let national_value = 9999;
+                            if(!all_3_national)
+                                national_value = count_1_national/count_non_empty_national;
+                            
+                            count_1_national = 0, count_non_empty_national =0;
+                            national_value *= 100
+                            let sub_category = String(row.sub_category)
+                            sub_category = sub_category.substring(1);                            
+                            let result = this.generateResult(national_value);
+                            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                                this.summaryData["Gender Mainstreaming"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                        }
+                    }
                     //======================Organization main-streaming======================
                     if(curr_qcat_name == "g9"){
                         if (staff_count == 0){
@@ -636,7 +670,7 @@ export class ViewSummaryComponent implements OnInit {
                         rep_count++;
                     }
                     if(curr_qcat_name == "g11"){
-                        let res_val = 0;
+                        let res_val = 9999;
                         res_val = (staff_per + rep_per) / 2;
                         res_val *= 100
                         let sub_category = String(row.sub_category)
