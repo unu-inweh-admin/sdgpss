@@ -92,14 +92,21 @@ export class ResilienceDataComponent implements OnInit {
               qtindex++;
             }
 
+            var dt='';
             //move qtindex forward to add columns for avearage and response if needed
             if(qctypeobj.average){
-              this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order, display_text: "Average"});
+            if(qctypeobj.category_group=="Infrastructure")
+              dt = "Average score: Infrastructure hazard level assessed AND infrastructure risk zone level";
+              this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order, display_text: dt});
               qtindexrevarr[qtindex] = "Average";
               qtindex++;
             }
             if(qctypeobj.positive_response_percent){
-              this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order, display_text: "+ve Response"});
+            if(qctypeobj.category_group=="Disaster Risk Reduction Strategies")
+              dt = "Proportion of positive responses for 'DRR Strategies'";
+            if(qctypeobj.category_group=="Disaster Risk Information and Assessments")
+              dt = "Proportion of positive responses for 'Risk Information and Assessments'";
+              this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order, display_text: dt});
               qtindexrevarr[qtindex] = "Response";
               qtindex++;
             }

@@ -215,10 +215,9 @@ export class ResilienceReportComponent implements OnInit {
             }
           });
 
-debugger;
           var subcatlabels = [];
           for(let cr of this.subcategories){
-              subcatlabels.push(this.formatLabel(cr,50));
+              subcatlabels.push(this.formatLabel(cr,75));
           }
 
           this.chart3 = new Chart('canvas3', {
