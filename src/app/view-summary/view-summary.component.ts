@@ -24,6 +24,7 @@ export class ViewSummaryComponent implements OnInit {
   financeResults$ : Observable<ResultData[]>;
   policyResults$ : Observable<ResultData[]>;
   genderResults$ : Observable<ResultData[]>;
+  capacityResults$ : Observable<ResultData[]>;
 
   summaryData : Object = {
       "Water-related SDG Targets": {
@@ -158,6 +159,7 @@ export class ViewSummaryComponent implements OnInit {
             this.calculateFinance();
             this.calculatePolicy();
             this.calculateGender();
+            this.calculateCapacity();
        }
     )
   }
@@ -658,6 +660,14 @@ export class ViewSummaryComponent implements OnInit {
                     }
                 }
             }
+        )
+    }
+    // ==========================National Capacity==============================
+    calculateCapacity(){
+        let capacity_comp = environment.component.capacity;
+        this.genderResults$ = this.resultService.getSummaryResults(capacity_comp);
+        this.genderResults$.subscribe(
+            data => {}
         )
     }
 }
