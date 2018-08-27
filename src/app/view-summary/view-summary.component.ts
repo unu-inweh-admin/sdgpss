@@ -24,6 +24,7 @@ export class ViewSummaryComponent implements OnInit {
   financeResults$ : Observable<ResultData[]>;
   policyResults$ : Observable<ResultData[]>;
   genderResults$ : Observable<ResultData[]>;
+  capacityResults$ : Observable<ResultData[]>;
 
   summaryData : Object = {
       "Water-related SDG Targets": {
@@ -71,52 +72,7 @@ export class ViewSummaryComponent implements OnInit {
             }
         }
       },
-      "National Capacity": {
-        "name": "National Capacity",
-        "span": 3,
-        "subComponents": {
-            "Overall current capacity":{
-                "6.1.1":{
-                    "class":"green",
-                    "result":"Significant"
-                },
-                "6.2.1": {},
-                "6.3.1": {},
-                "6.3.2": {},
-                "6.4.1": {},
-                "6.4.2": {},
-                "6.5.1": {},
-                "6.5.2": {},
-                "6.6.1": {}
-            }, "Strength-ening mechanisms":{
-                "6.1.1":{
-                    "class":"blue",
-                    "result":"No evidence"
-                },
-                "6.2.1": {},
-                "6.3.1": {},
-                "6.3.2": {},
-                "6.4.1": {},
-                "6.4.2": {},
-                "6.5.1": {},
-                "6.5.2": {},
-                "6.6.1": {}
-            }, "Overall Progress":{
-                "6.1.1":{
-                    "class":"blue",
-                    "result":"No evidence"
-                },
-                "6.2.1": {},
-                "6.3.1": {},
-                "6.3.2": {},
-                "6.4.1": {},
-                "6.4.2": {},
-                "6.5.1": {},
-                "6.5.2": {},
-                "6.6.1": {}
-            }
-        }
-      },
+      "National Capacity": {},
       "Finance": {
         // "name": "Finance",
         // "span": 4,
@@ -203,6 +159,7 @@ export class ViewSummaryComponent implements OnInit {
             this.calculateFinance();
             this.calculatePolicy();
             this.calculateGender();
+            this.calculateCapacity();
        }
     )
   }
@@ -700,6 +657,36 @@ export class ViewSummaryComponent implements OnInit {
                         let result = this.generateResult(res_val);
                         if(this.qcgToSSC[row.question_category_group] !== undefined)
                             this.summaryData["Gender Mainstreaming"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                    }
+                }
+            }
+        )
+    }
+    // ==========================National Capacity==============================
+    calculateCapacity(){
+        let capacity_comp = environment.component.capacity;
+        this.genderResults$ = this.resultService.getSummaryResults(capacity_comp);
+        this.genderResults$.subscribe(
+            data => {
+                for(let row of data){
+                    let resobj = row;
+                    let curr_qcat_name = row.question_category_type_name;
+                    let curr_qtype_name = row.question_type_name;   
+                    //======================Overall current capacity======================
+                    if(curr_qcat_name == "c2"){
+                        let response_value = 0;
+                        if(row.value_weight == 1)
+                            response_value = 0.2;
+                        if(row.value_weight == 2 || row.value_weight == 3)
+                            response_value = 0.4;
+                        if(row.value_weight == 4)
+                            response_value = 0.8;
+                        response_value *= 100
+                        let sub_category = String(row.sub_category)
+                        sub_category = sub_category.substring(1);                            
+                        let result = this.generateResult(response_value);
+                        if(this.qcgToSSC[row.question_category_group] !== undefined)
+                            this.summaryData["National Capacity"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
                     }
                 }
             }

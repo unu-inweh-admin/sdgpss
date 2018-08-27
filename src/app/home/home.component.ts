@@ -38,4 +38,8 @@ export class HomeComponent implements OnInit {
     viewSummaryBtnClick(){
         this.router.navigateByUrl('/view-summary')
     }
+
+    logoutClick(){
+        this.router.navigateByUrl('/login')
+    }
 }
