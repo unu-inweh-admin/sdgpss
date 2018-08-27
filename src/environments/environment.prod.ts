@@ -12,5 +12,6 @@ export const environment = {
     gender: 6,
     transparency: 7,
     status:8
-  }
+  },
+  testmode: false,
 };
