@@ -667,7 +667,29 @@ export class ViewSummaryComponent implements OnInit {
         let capacity_comp = environment.component.capacity;
         this.genderResults$ = this.resultService.getSummaryResults(capacity_comp);
         this.genderResults$.subscribe(
-            data => {}
+            data => {
+                for(let row of data){
+                    let resobj = row;
+                    let curr_qcat_name = row.question_category_type_name;
+                    let curr_qtype_name = row.question_type_name;   
+                    //======================Overall current capacity======================
+                    if(curr_qcat_name == "c2"){
+                        let response_value = 0;
+                        if(row.value_weight == 1)
+                            response_value = 0.2;
+                        if(row.value_weight == 2 || row.value_weight == 3)
+                            response_value = 0.4;
+                        if(row.value_weight == 4)
+                            response_value = 0.8;
+                        response_value *= 100
+                        let sub_category = String(row.sub_category)
+                        sub_category = sub_category.substring(1);                            
+                        let result = this.generateResult(response_value);
+                        if(this.qcgToSSC[row.question_category_group] !== undefined)
+                            this.summaryData["National Capacity"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                    }
+                }
+            }
         )
     }
 }
