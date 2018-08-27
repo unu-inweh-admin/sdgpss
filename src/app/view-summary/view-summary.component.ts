@@ -612,6 +612,8 @@ export class ViewSummaryComponent implements OnInit {
                 let staff_count = 0, staff_male = 0, staff_female = 0, staff_per = 0,
                     rep_count = 0, rep_male = 0, rep_female = 0, rep_per = 0;
                 let all_3_national = true, count_1_national = 0, count_non_empty_national = 0;
+                let count_male_senior = 0, count_male_director = 0,
+                    count_female_senior = 0, count_female_director = 0;
                 for(let row of data){
                     let resobj = row;
                     let curr_qcat_name = row.question_category_type_name;
@@ -644,6 +646,26 @@ export class ViewSummaryComponent implements OnInit {
                             let sub_category = String(row.sub_category)
                             sub_category = sub_category.substring(1);                            
                             let result = this.generateResult(national_value);
+                            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                                this.summaryData["Gender Mainstreaming"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                        }
+                    }
+                    //======================Governance======================
+                    if(curr_qcat_name == "g6"){
+                        if(curr_qtype_name == "g6m2"){
+                            count_male_senior = parseInt(resobj.value);
+                        } else if (curr_qtype_name == "g6m3"){
+                            count_male_director = parseInt(resobj.value);
+                        } else if (curr_qtype_name == "g6f2"){
+                            count_female_senior = parseInt(resobj.value);
+                        } else if (curr_qtype_name == "g6f3"){
+                            count_female_director = parseInt(resobj.value);
+                            var res_val = 9999;
+                            res_val = (count_female_senior + count_female_director) / (count_female_senior + count_female_director + count_male_senior + count_male_director);
+                            res_val *= 100
+                            let sub_category = String(row.sub_category)
+                            sub_category = sub_category.substring(1);                            
+                            let result = this.generateResult(res_val);
                             if(this.qcgToSSC[row.question_category_group] !== undefined)
                                 this.summaryData["Gender Mainstreaming"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
                         }
