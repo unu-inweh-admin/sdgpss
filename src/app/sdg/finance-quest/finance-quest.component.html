@@ -92,7 +92,12 @@
         <div *ngIf="quecat.itself_question">
 
   				<div class="row">
-  					<div class="col-md-6 pr">
+  					<div class="col-md-6 pr" *ngIf="quecat.question_type=='TextField' || quecat.question_type=='NumberField'">
+              <div class="questions-section">
+               {{quecat.name}}
+  					  </div>
+  					</div>
+            <div class="col-md-6 pr" *ngIf="quecat.question_type!='TextField' && quecat.question_type!='NumberField'">
               <div class="questions-section single_que">
                {{quecat.name}}
   					  </div>
@@ -113,12 +118,12 @@
                 <div class="column">{{quecat.option4}}</div>
               </div>
             </div>
-            
+
             <div *ngFor="let ques of quecat.question; let l = index">
-              
+
                           <div *ngIf="quecat.question_type!='Tabular'">
                             <div class="row" *ngIf="quecat.itself_question && ques.question_text=='Default'">
-              
+
                             <div *ngIf="quecat.question_type=='Radetail1'" class="col-md-6 pl">
                                 <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section3">
                                 <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
@@ -126,7 +131,7 @@
                                 <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                               </mat-radio-group>
                             </div>
-              
+
                             <div *ngIf="quecat.question_type=='RadioButtons'" class="col-md-6 pl">
                               <div *ngIf="ques.question_text!='Other'">
                               <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
@@ -143,7 +148,7 @@
                             <div *ngIf="quecat.question_type=='TextField' || quecat.question_type=='NumberField'" class="col-md-6 pl">
                               <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
                             </div>
-              
+
                   </div>
                   </div>
                   </div>

@@ -45,7 +45,7 @@ export class StatusQuestComponent implements OnInit {
           var categories = data.category;
           var ordered_categories = [];
           var cl = categories.length;
-
+debugger;
           //reordering categories based on order field in each categrory
           for(var i = 0; i< cl; i++){
             ordered_categories[categories[i].order-1] = categories[i];

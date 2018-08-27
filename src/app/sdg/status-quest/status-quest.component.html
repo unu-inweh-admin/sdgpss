@@ -93,10 +93,10 @@
 
 		<div *ngFor="let subcat of cat.sub_category; let j = index">
 
-			<div class="row">
+			<div class="row" *ngIf="subcat.name!='Supporting Information'">
 				<div class="col-md-12">
 					 <div class="table-h2 text-center">
-            {{subcat.id}}	{{subcat.name}}
+            {{subcat.name}}
           </div>
 				</div>
 			</div>
@@ -110,16 +110,23 @@
 			</div>
 
 			<div *ngFor="let quecat of subcat.question_category; let k = index">
+        <div class="row" *ngIf="quecat.name=='6.1.1.0' || quecat.name=='6.2.1.0'">
+					<div class="col-md-12 pr">
+            <div class="table-h1 text-center">
+              Supporting Information
+            </div>
+					</div>
+        </div>
 
-				<div class="row">
+				<div class="row" *ngIf="!(quecat.name=='6.1.1.0' || quecat.name=='6.2.1.0')">
 					<div class="col-md-9 pr">
 						 <div class="table-h1">
-              {{quecat.id}} {{quecat.name}}
+               &nbsp;
             </div>
 					</div>
 
           <div class="col-md-3 pl">
-            <div class="answers-section" *ngIf="quecat.question_type=='Tabular'">
+            <div class="answers-section3eq table-h1" *ngIf="quecat.question_type=='Tabular'">
               <div class="column">{{quecat.option1}}</div>
               <div class="column">{{quecat.option2}}</div>
               <div class="column">{{quecat.option3}}</div>
@@ -133,16 +140,14 @@
             <div class="row" *ngIf="ques.grp">
               <div class="col-md-9 pr">
                  <div class="questions">
-                  <p>{{ques.id}} {{ques.question_text}} {{ques.question_grp}}</p>
+                  <!--<p>{{ques.id}} {{ques.question_text}} {{ques.question_grp}}</p>-->
+                  <p>{{ques.question_text}}</p>
                 </div>
-                <!--<div class="questions">-->
-                  <!--<p>{{ques.question_text}}</p>-->
-                <!--</div>-->
               </div>
               <div class="col-md-3 pl">
-                <input [(ngModel)]="values[quesid_grp[ques.question_grp][0]].value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-3" maxlength="255"/>
-                <input *ngIf="quesid_grp[ques.question_grp][1]" [(ngModel)]="values[quesid_grp[ques.question_grp][1]].value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-3" maxlength="255"/>
-                <input *ngIf="quesid_grp[ques.question_grp][2]" [(ngModel)]="values[quesid_grp[ques.question_grp][2]].value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-3" maxlength="255"/>
+                  <input [(ngModel)]="values[quesid_grp[ques.question_grp][0]].value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-3" maxlength="255"/>
+                  <input *ngIf="quesid_grp[ques.question_grp][1]" [(ngModel)]="values[quesid_grp[ques.question_grp][1]].value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-3" maxlength="255"/>
+                  <input *ngIf="quesid_grp[ques.question_grp][2]" [(ngModel)]="values[quesid_grp[ques.question_grp][2]].value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-3" maxlength="255"/>
               </div>
             </div>
           </div>
