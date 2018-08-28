@@ -719,6 +719,30 @@ export class ViewSummaryComponent implements OnInit {
                                 this.summaryData["National Capacity"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
                         }
                     }
+                    //======================Overall Progress======================
+                    else if(curr_qcat_name == 'c4'){
+                        if(curr_qtype_name != "Details"){
+                            count_non_empty++;
+                            if(resobj.value_weight == 1)
+                               count_1++;
+                        }
+                        if( ['Other','Details'].indexOf(curr_qtype_name) < 0)
+                            all_3 = (resobj.value_weight == 3 && all_3);
+                        if (curr_qtype_name == 'Other'){
+                            var response_value;
+                            if(all_3)
+                                response_value = 9999;
+                            else
+                                response_value = count_1/count_non_empty;
+                            all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
+                            response_value *= 100
+                            let sub_category = String(row.sub_category)
+                            sub_category = sub_category.substring(1);                            
+                            let result = this.generateResult(response_value);
+                            if(this.qcgToSSC[row.question_category_group] !== undefined)
+                                this.summaryData["National Capacity"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+                        }
+                    }
                 }
             }
         )
