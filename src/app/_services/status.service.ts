@@ -84,7 +84,6 @@ export class StatusService {
         var scat_class = ['blue3','blue4'];
         for(var i = 0; i < data.category.length; i++){
             var cc = data.category[i];
-            console.log(cc);
             cspans[cc.id] = 0;
 
             for(var j = 0; j < cc.sub_category.length; j++){
@@ -614,8 +613,6 @@ calculateStatusResult(rows): Observable<any>{
         rows2[6].scspan = 0;
 
         rows2.splice(0,1);
-
-        console.log(rows2);
 
         observer.next(rows2);
         observer.complete();
