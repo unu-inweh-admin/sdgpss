@@ -672,6 +672,9 @@ export class StatusReportComponent implements OnInit {
                                 borderWidth: 1,
                                 backgroundColor: 'rgb(36,148,104)',
                                 datalabels : {
+                                  formatter: function(value, context) {
+                                      return value + '%';
+                                  },
                                   align	: 'end',
                                   anchor : 'end',
                                   display: true,
@@ -706,8 +709,8 @@ export class StatusReportComponent implements OnInit {
                             },
                             title : {
                               display: true,
-                              fontSize: 20,
-                              text: '6.1.1 Proportion of population using improved drinking water sources, 2016 and 2017 (percentage)'
+                              fontSize: 25,
+                              text: ['6.1.1 Proportion of population using improved','drinking water sources, 2016 and 2017 (percentage)']
                             },
                             legend: {
                               display: false
@@ -757,6 +760,9 @@ export class StatusReportComponent implements OnInit {
                                 borderWidth: 1,
                                 backgroundColor: 'rgb(36,148,104)',
                                 datalabels : {
+                                  formatter: function(value, context) {
+                                      return value + '%';
+                                  },
                                   align	: 'end',
                                   anchor : 'end',
                                   display: true,
@@ -789,8 +795,8 @@ export class StatusReportComponent implements OnInit {
                             responsive: true,
                             title : {
                               display: true,
-                              fontSize: 20,
-                              text: '6.2.1 Proportion of population using improved sanitation services, 2016 and 2017 (percentage)'
+                              fontSize: 25,
+                              text: ['6.2.1 Proportion of population using improved','sanitation services, 2016 and 2017 (percentage)']
                             },
                             legend: {
                               display: false
@@ -835,9 +841,23 @@ export class StatusReportComponent implements OnInit {
                           type: 'pie',
                           data:{
                             labels: chart3_pie_legend_values,
-
                             datasets: [{
-
+                                datalabels : {
+                                  formatter: function(value, context) {
+                                      return value + '%';
+                                  },
+                                  align	: 'end',
+                                  anchor : 'end',
+                                  display: true,
+                                  backgroundColor: function(context) {
+                                    return context.dataset.backgroundColor;
+                                  },
+                                  borderRadius: 4,
+                                  color: '#001f3f',
+                                  font: {
+                                    weight: 'bold'
+                                  }
+                                },
                                 data: chart3_pie_values,
                                 backgroundColor: [
                                     'rgba(255, 99, 132, 1)',
@@ -870,7 +890,15 @@ export class StatusReportComponent implements OnInit {
                               fontSize: 25,
                               text: 'Change in Water Use Efficiency, 2016 to 2017'
                             },
-
+                            tooltips: {
+                              enabled: true,
+                              mode: 'single',
+                              callbacks: {
+                                  label: function(tooltipItems, data) {
+                                      return data.labels[tooltipItems.index] +': '+ data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                                  }
+                              }
+                            },
                             legend: {
                               display: true,
                               position: 'right',
@@ -878,7 +906,6 @@ export class StatusReportComponent implements OnInit {
                           }
                         });
 
-                var chart4_bar_ylabels = ['Score (1-100)','Score (1-100)','Score (1-100)','Score (1-100)'];
                 var chart4_bar_ytitle = 'Aspects of IWRM';
                 var chart4_bar_xtitle = 'Degree of implementation (%)';
                 var i28=rows2[24].baseline;
@@ -889,9 +916,13 @@ export class StatusReportComponent implements OnInit {
                 var j29=rows2[25].current;
                 var j30=rows2[26].current;
                 var j31=rows2[27].current;
+                var q28='Enabling environment score';
+                var q29='Institutions and participation score';
+                var q30='Management instruments score';
+                var q31='Financing score';
                 var chart4_bar_values1 = [i28,i29,i30,i31];
                 var chart4_bar_values2 = [j28,j29,j30,j31];
-
+                var chart4_bar_ylabels = [q28,q29,q30,q31];
 
                 this.chart4 = new Chart('canvas4', {
                           type: 'horizontalBar',
@@ -954,8 +985,9 @@ export class StatusReportComponent implements OnInit {
                             responsive: true,
                             title : {
                               display: true,
-                              fontSize: 20,
-                              text: 'Degree of National Integrated Water Resources Management (IWRM) implementation, 2017 (percentage)'
+                              fontSize: 25,
+                              text: ['Degree of National Integrated Water Resources',
+                              'Management (IWRM) implementation, 2017 (percentage)']
                             },
                             legend: {
                               display: true,
@@ -969,7 +1001,9 @@ export class StatusReportComponent implements OnInit {
                                     callback: function(value, index, values) {
                                         return value + '%';
                                     },
-                                    stepSize: 20
+                                    stepSize: 20,
+                                    min:0,
+                                    max:100
                                 },
                                 scaleLabel: {
                                     display: true,
@@ -1067,8 +1101,8 @@ export class StatusReportComponent implements OnInit {
                             responsive: true,
                             title : {
                               display: true,
-                              fontSize: 20,
-                              text: '6.2.1 Proportion of population using improved sanitation services, 2016 and 2017 (percentage)'
+                              fontSize: 25,
+                              text: ['Safely managed drinking water, sanitation and hygiene SDG 6.1 and 6,2']
                             },
                             legend: {
                               display: true,

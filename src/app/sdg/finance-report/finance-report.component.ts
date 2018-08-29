@@ -15,13 +15,14 @@ var COMP = environment.component.finance;
   styleUrls: ['./finance-report.component.css']
 })
 export class FinanceReportComponent implements OnInit {
-  chart = []; // This will hold our chart info
   chart1 = [];
   chart2 = [];
   chart3 = [];
   chart4 = [];
+  chart5 = [];
   subcategories: String[] = [];
   subcategories_format: String[][] = [];
+  subcategories_format2: String[][] = [];
   subcat_index : Array<number>=[];
   constructor(private router: Router,
     private sdgComponentService: SDGComponentService,
@@ -33,13 +34,10 @@ export class FinanceReportComponent implements OnInit {
 
     this.sdgComponentService.getAll(COMP)
     .subscribe(data => {
-      console.log(data);
-
 
       let accountability : Number[]=[];
       let funding_sources : Number[]=[];
       let funding_equity : Number[]=[];
-
 
         //maintain state of value for each subcategory(9) of Formulation of Policy
       let count_yes_ac = [0,0,0,0,0,0,0,0,0],count_non_empty_fp=[0,0,0,0,0,0,0,0,0], count_3_5_fp=[0,0,0,0,0,0,0,0,0];
@@ -47,18 +45,19 @@ export class FinanceReportComponent implements OnInit {
       let count_yes_fs = [0,0,0,0,0,0,0,0,0],count_non_empty_fs=[0,0,0,0,0,0,0,0,0], count_3_5_fs=[0,0,0,0,0,0,0,0,0];
       //maintain state of value for each subcategory(9) of Formulation of Policy
       let count_yes_fe = [0,0,0,0,0,0,0,0,0],count_non_empty_fe=[0,0,0,0,0,0,0,0,0], count_3_5_fe=[0,0,0,0,0,0,0,0,0];
-        
+
       let count=0;
       for (var i=0; i<data.category.length; i++)
-        for(var j=0; j<data.category[i].sub_category.length; j++)
-          {
+        for(var j=0; j<data.category[i].sub_category.length; j++){
           let xlabel= data.category[i].sub_category[j].name;
-          this.subcategories.push(xlabel);          
-          let xlabel_format = this.formatLabel(xlabel, 15);
+          this.subcategories.push(xlabel);
+          let xlabel_format = this.formatLabel(xlabel, 16);
+          let xlabel_format2 = this.formatLabel(xlabel, 75);
           this.subcategories_format.push(xlabel_format);
+          this.subcategories_format2.push(xlabel_format2);
           this.subcat_index[data.category[i].sub_category[j].id] = count;
-          count++;}
-      console.log(this.subcategories);
+          count++;
+          }
 
       this.resultService.getResultData(COMP)
         .subscribe(res => {
@@ -81,17 +80,17 @@ export class FinanceReportComponent implements OnInit {
           let qt_r12_labels_perc : Number[]=[];
 
           let available_funds = 0, all_3_flows = true, count_1_flows = 0;
-          
+
           //go through each results elements
           for (i=0; i<res.length; i++){
             if(res[i].question_type_name == 'f1'){
           		qt_f1[this.subcat_index[res[i].sub_category]]= Number(res[i].value);
           	}
           	else if(res[i].question_type_name == 'f2'){
-          		qt_f2[this.subcat_index[res[i].sub_category]]= Number(res[i].value);              
+          		qt_f2[this.subcat_index[res[i].sub_category]]= Number(res[i].value);
           		available_funds = Number(res[i].value);
           	}else if(res[i].question_type_name == 'f3'){
-          		qt_f3[this.subcat_index[res[i].sub_category]]= Number(res[i].value);                            
+          		qt_f3[this.subcat_index[res[i].sub_category]]= Number(res[i].value);
           		funds_needed[this.subcat_index[res[i].sub_category]] = Number(((available_funds/Number(res[i].value)) * 100).toFixed(2));
           	}
           	else if(res[i].question_type_name == "f4" || res[i].question_type_name == "f5" || res[i].question_type_name == "f6" ||
@@ -100,7 +99,7 @@ export class FinanceReportComponent implements OnInit {
           		if (res[i].question_type_name == "f4"){
           			count_1_flows = 0;
           			all_3_flows = true;
-          		} 
+          		}
             	all_3_flows = (res[i].value_weight == 3 && all_3_flows);
             	if (res[i].value_weight == 1){
             		count_1_flows++;
@@ -149,7 +148,7 @@ export class FinanceReportComponent implements OnInit {
               }
             }
             else if(res[i].question_type_name == "f19" || res[i].question_type_name == "f20a" || res[i].question_type_name == "f20b" ||
-            res[i].question_type_name == "f20c" || res[i].question_type_name == "f20d" ||res[i].question_type_name == "f20e" || 
+            res[i].question_type_name == "f20c" || res[i].question_type_name == "f20d" ||res[i].question_type_name == "f20e" ||
             res[i].question_type_name == "f20f" || res[i].question_type_name == "f20g" ||
             res[i].question_type_name == "f20h" || res[i].question_type_name == "f20i" ||
             res[i].question_type_name == "f20j" || res[i].question_type_name == "f20k"){
@@ -163,14 +162,10 @@ export class FinanceReportComponent implements OnInit {
                 count_3_5_fe[this.subcat_index[res[i].sub_category]]++;
               }
             }
-
-
           }
 
-
-
           for (var i=0; i< this.subcat_index.length; i++){
-            
+
             let avg_value_fp, avg_value_rp, avg_value_fe;
             //calculate proportion of response of formulation policy
             if (count_non_empty_fp[i]==count_3_5_fp[i]){
@@ -212,32 +207,72 @@ export class FinanceReportComponent implements OnInit {
             //convert this count array into percentage array to show in pie chart
             qt_f12_labels_count[i]= +((qt_f12_labels_count[i]/f12_count)*100).toFixed(2);
 
-          console.log(qt_r11_labels_perc);
-          console.log(qt_r12_labels_perc);
-
-
-
-          this.chart = new Chart('canvas', {
+          this.chart1 = new Chart('canvas1', {
             type: 'bar',
             data:{
               labels: this.subcategories_format,
               datasets: [{
-                  label: 'Percentage',
+                  label: 'Total available funds as % of funds needed in 2016',
                   data: funds_needed,
                   borderWidth: 1,
-                  backgroundColor: 'orange'
+                  backgroundColor: 'orange',
+                  datalabels : {
+                    formatter: function(value, context) {
+                        return value + '%';
+                    },
+                    align	: 'end',
+                    anchor : 'end',
+                    display: true,
+                    backgroundColor: function(context) {
+                      return context.dataset.backgroundColor;
+                    },
+                    borderRadius: 4,
+                    color: '#001f3f',
+                    font: {
+                      weight: 'bold'
+                    }
+                  }
               },{
-                label: 'Percentage',
+                label: 'Proportion of positive responses for financial flows',
                 data: financial_flows,
                 borderWidth: 1,
-                backgroundColor: 'yellow'
+                backgroundColor: 'yellow',
+                datalabels : {
+                  formatter: function(value, context) {
+                      return value + '%';
+                  },
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                }
             }]
             },
             options: {
+              legend: {
+                display: true,
+                position: 'bottom'
+              },
+              tooltips: {
+                enabled: true,
+                mode: 'single',
+                callbacks: {
+                    label: function(tooltipItems, data) {
+                        return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                    }
+                }
+              },
               layout: {
                   padding: {
-                      left: 150,
-                      right: 150,
+                      left: 50,
+                      right: 50,
                       top: 50,
                       bottom: 50
                   }
@@ -245,11 +280,8 @@ export class FinanceReportComponent implements OnInit {
               responsive: true,
               title : {
                 display: true,
-                fontSize: 15,
+                fontSize: 25,
                 text: 'Availability of Financial Flows for SDG 6 Indicators in 2017'
-              },
-              legend: {
-                display: false
               },
               scales: {
                 xAxes: [{
@@ -263,82 +295,53 @@ export class FinanceReportComponent implements OnInit {
                 yAxes: [{
                   display: true,
                   ticks: {
-                      beginAtZero:true
+                      beginAtZero:true,
+                      callback: function(value, index, values) {
+                          return value + '%';
+                      },
+                      stepSize: 20,
+                      min:0,
+                      max:100
                   }
                 }],
               },
             }
           });
-          // console.log(chart1_quest_type_array);
-          // console.log(chart1_sum_type_array);
 
-
-
-
-
-          this.chart3 = new Chart('canvas3', {
-            type: 'pie',
-            data:{
-              labels: qt_f12_labels,
-
-              datasets: [{
-
-                  data: qt_f12_labels_count,
-                  backgroundColor: [
-                      'rgba(255, 99, 132, 1)',
-                      'rgba(54, 162, 235, 1)',
-                      'rgba(255, 206, 86, 1)',
-                      'rgba(75, 192, 192, 1)',
-                      'rgba(153, 102, 255, 1)',
-                      'rgba(255, 159, 64, 1)'
-                  ],
-
-              }],
-            },
-            options: {
-              tooltips: {
-                enabled: true,
-                mode: 'single',
-                callbacks: {
-                    label: function(tooltipItems, data) { 
-                        return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + ' %';
-                    }
-                }
-              },
-              layout: {
-                  padding: {
-                      left: 150,
-                      right: 150,
-                      top: 50,
-                      bottom: 50
-                  }
-              },
-              responsive: true,
-              title : {
-                display: true,
-                fontSize: 25,
-                text: 'Are there are formalised mechanisms for including civil society in the financial planning process  as related to this indicator?'
-              },
-              legend: {
-                display: true,
-                position: 'right',
-              },
-            }
-          });
-
-
-          this.chart1 = new Chart('canvas1', {
+          this.chart2 = new Chart('canvas2', {
             type: 'horizontalBar',
             data:{
-              labels: this.subcategories,
+              labels: this.subcategories_format2,
               datasets: [{
-                  label: 'Percentage',
+                  label: '\'000,000 USD',
                   data: qt_f1,
                   borderWidth: 1,
-                  backgroundColor: 'orange'
+                  backgroundColor: 'orange',
+                  datalabels : {
+                    align	: 'end',
+                    anchor : 'end',
+                    display: true,
+                    backgroundColor: function(context) {
+                      return context.dataset.backgroundColor;
+                    },
+                    borderRadius: 4,
+                    color: '#001f3f',
+                    font: {
+                      weight: 'bold'
+                    }
+                  }
               }]
             },
             options: {
+            tooltips: {
+              enabled: true,
+              mode: 'single',
+              callbacks: {
+                  label: function(tooltipItems, data) {
+                      return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + ' (000,000 USD)';
+                  }
+              }
+            },
               layout: {
                   padding: {
                       left: 50,
@@ -358,75 +361,21 @@ export class FinanceReportComponent implements OnInit {
               },
               scales: {
                 xAxes: [{
-                  display: true
+                  display: true,
+                  ticks: {
+                      beginAtZero:true,
+                      stepSize: 10,
+                      min:0
+                  }
                 }],
                 yAxes: [{
                   display: true,
-                  ticks: {
-                      beginAtZero:true
-                  }
                 }],
               }
             }
           });
 
-
-          this.chart2 = new Chart('canvas2', {
-            type: 'bar',
-            data:{
-              labels: this.subcategories_format,
-              datasets: [{
-                  label: ['Proportion of Positive',' Response of Accountability'],
-                  data: accountability,
-                  borderWidth: 1,
-                  backgroundColor: 'orange'
-              },{
-                label: ['Proportion of Positive',' Response of Funding sources'],
-                data: funding_sources,
-                borderWidth: 1,
-                backgroundColor: 'yellow'
-              },{
-              label: ['Proportion of Positive',' Response of Funding equity'],
-              data: funding_equity,
-              borderWidth: 1,
-              backgroundColor: 'blue'
-              }]
-            },
-            options: {
-              layout: {
-                  padding: {
-                      left: 50,
-                      right: 50,
-                      top: 50,
-                      bottom: 50
-                  }
-              },
-              responsive: true,
-              title : {
-                display: true,
-                fontSize: 25,
-                text: 'Progress on Accountability, Attracting Funding Sources and Funding for Equity'
-              },
-              legend: {
-                display: true
-              },
-              scales: {
-                xAxes: [{
-                  display: true
-                }],
-                yAxes: [{
-                  display: true,
-                  ticks: {
-                      beginAtZero:true
-                  }
-                }],
-              }
-            }
-          });
-
-        
-
-          this.chart4 = new Chart('canvas4', {
+          this.chart3 = new Chart('canvas3', {
             type: 'bar',
             data:{
               labels: this.subcategories_format,
@@ -434,12 +383,38 @@ export class FinanceReportComponent implements OnInit {
                   label: ['Total Available Funds 2016','(000,000 USD)'],
                   data: qt_f2,
                   borderWidth: 1,
-                  backgroundColor: 'orange'
+                  backgroundColor: 'orange',
+                  datalabels : {
+                    align	: 'end',
+                    anchor : 'end',
+                    display: true,
+                    backgroundColor: function(context) {
+                      return context.dataset.backgroundColor;
+                    },
+                    borderRadius: 4,
+                    color: '#001f3f',
+                    font: {
+                      weight: 'bold'
+                    }
+                  }
               },{
                 label: ['Funding needed 2016','(000,000 USD)'],
                 data: qt_f3,
                 borderWidth: 1,
-                backgroundColor: 'yellow'
+                backgroundColor: 'yellow',
+                  datalabels : {
+                    align	: 'end',
+                    anchor : 'end',
+                    display: true,
+                    backgroundColor: function(context) {
+                      return context.dataset.backgroundColor;
+                    },
+                    borderRadius: 4,
+                    color: '#001f3f',
+                    font: {
+                      weight: 'bold'
+                    }
+                  }
             }]
             },
             options: {
@@ -458,7 +433,8 @@ export class FinanceReportComponent implements OnInit {
                 text: 'Annual Funding Needed vs Funding Available for SDG 6 Indicators in 2017'
               },
               legend: {
-                display: true
+                display: true,
+                position: 'bottom',
               },
               scales: {
                 xAxes: [{
@@ -474,9 +450,184 @@ export class FinanceReportComponent implements OnInit {
             }
           });
 
-     
+          this.chart4 = new Chart('canvas4', {
+            type: 'bar',
+            data:{
+              labels: this.subcategories_format,
+              datasets: [{
+                  label: 'Proportion of +ve Response (Accountability)',
+                  data: accountability,
+                  borderWidth: 1,
+                  backgroundColor: 'orange',
+                  datalabels : {
+                    align	: 'end',
+                    anchor : 'end',
+                    display: true,
+                    backgroundColor: function(context) {
+                      return context.dataset.backgroundColor;
+                    },
+                    borderRadius: 4,
+                    color: '#001f3f',
+                    font: {
+                    size: 10,
+                      weight: 'bold'
+                    }
+                  }
+              },{
+                label: 'Proportion of +ve Response (Funding Sources)',
+                data: funding_sources,
+                borderWidth: 1,
+                backgroundColor: 'yellow',
+                  datalabels : {
+                    align	: 'end',
+                    anchor : 'end',
+                    display: true,
+                    backgroundColor: function(context) {
+                      return context.dataset.backgroundColor;
+                    },
+                    borderRadius: 4,
+                    color: '#001f3f',
+                    font: {
+                    size: 10,
+                      weight: 'bold'
+                    }
+                  }
+              },{
+              label: 'Proportion of +ve Response (Funding Equity)',
+              data: funding_equity,
+              borderWidth: 1,
+              backgroundColor: 'lightgreen',
+                  datalabels : {
+                    align	: 'end',
+                    anchor : 'end',
+                    display: true,
+                    backgroundColor: function(context) {
+                      return context.dataset.backgroundColor;
+                    },
+                    borderRadius: 4,
+                    color: '#001f3f',
+                    font: {
+                      size: 10,
+                      weight: 'bold'
+                    }
+                  }
+              }]
+            },
+            options: {
+              tooltips: {
+                enabled: true,
+                mode: 'single',
+                callbacks: {
+                    label: function(tooltipItems, data) {
+                        return data.datasets[tooltipItems.datasetIndex].label + ':' + data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                    }
+                }
+              },
+              layout: {
+                  padding: {
+                      left: 50,
+                      right: 50,
+                      top: 50,
+                      bottom: 50
+                  }
+              },
+              responsive: true,
+              title : {
+                display: true,
+                fontSize: 25,
+                text: 'Progress on Accountability, Attracting Funding Sources and Funding for Equity'
+              },
+              legend: {
+                display: true,
+                position: 'bottom',
+              },
+              scales: {
+                xAxes: [{
+                  display: true
+                }],
+                yAxes: [{
+                  display: true,
+                  ticks: {
+                      beginAtZero:true,
+                      callback: function(value, index, values) {
+                          return value + '%';
+                      },
+                      stepSize: 20,
+                      min:0,
+                      max:100
+                  }
+                }],
+              }
+            }
+          });
+
+          this.chart5 = new Chart('canvas5', {
+            type: 'pie',
+            data:{
+              labels: qt_f12_labels,
+              datasets: [{
+                  datalabels : {
+                    formatter: function(value, context) {
+                        return value + '%';
+                    },
+                    align	: 'end',
+                    anchor : 'end',
+                    display: true,
+                    backgroundColor: function(context) {
+                      return context.dataset.backgroundColor;
+                    },
+                    borderRadius: 4,
+                    color: '#001f3f',
+                    font: {
+                      weight: 'bold'
+                    }
+                  },
+                  data: qt_f12_labels_count,
+                  backgroundColor: [
+                      'rgba(255, 99, 132, 1)',
+                      'rgba(54, 162, 235, 1)',
+                      'rgba(255, 206, 86, 1)',
+                      'rgba(75, 192, 192, 1)',
+                      'rgba(153, 102, 255, 1)',
+                      'rgba(255, 159, 64, 1)'
+                  ],
+
+              }],
+            },
+            options: {
+              tooltips: {
+                enabled: true,
+                mode: 'single',
+                callbacks: {
+                    label: function(tooltipItems, data) {
+                        return data.labels[tooltipItems.index] + ': ' + data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                    }
+                }
+              },
+              layout: {
+                  padding: {
+                      left: 150,
+                      right: 150,
+                      top: 50,
+                      bottom: 50
+                  }
+              },
+              responsive: true,
+              title : {
+                display: true,
+                fontSize: 25,
+                text: ['Are there are formalised mechanisms for including civil society',
+                'in the financial planning process  as related to this indicator?']
+              },
+              legend: {
+                display: true,
+                position: 'right',
+              },
+            }
+          });
+
         },error =>{
-          this.alertService.error(error);      
+          this.alertService.error(error);
         });
 
     },error => {

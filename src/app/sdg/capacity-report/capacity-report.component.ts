@@ -14,7 +14,7 @@ var COMP = environment.component.capacity;
 })
 export class CapacityReportComponent implements OnInit {
 
-  chart1 = []; // This will hold our chart info
+  chart1 = [];
   chart2 = [];
   chart3 = [];
   chart4 = [];
@@ -55,27 +55,24 @@ export class CapacityReportComponent implements OnInit {
         var chart5_label_array = [];
 
         for(var i = 0; i< res.length; i++){
-          /*console.log(res[i]);*/
+
           if(res[i]['question_category_type'] == 'c1' && res[i]['question_type'] != chart1_quest_type){
 
             if(res[i]['question_type'] == 'Human/ skills'){
               chart3_label = res[i]['value'];
               chart3_count = 1;
-
             }
             else if(res[i]['question_type'] == 'Knowledge and data'){
               chart4_label = res[i]['value'];
               chart4_count = 1;
-
             }
             else if(res[i]['question_type'] == 'Policy'){
               chart5_label = res[i]['value'];
               chart5_count = 1;
-
             }
             chart1_quest_type = res[i]['question_type']
             chart1_quest_type_array.push(chart1_quest_type)
-            chart1_sum_type = ((chart1_sum_type/chart1_count)/4) * 100;
+            chart1_sum_type = parseFloat((((chart1_sum_type/chart1_count)/4) * 100).toFixed(2));
             chart1_sum_type_array.push(chart1_sum_type)
             chart1_sum_type = 0
             chart1_sum_type = res[i]['value_weight']
@@ -127,7 +124,7 @@ export class CapacityReportComponent implements OnInit {
           else if(res[i]['question_category_type'] == 'c3' && res[i]['question_type'] != chart2_quest_type){
             chart2_quest_type = res[i]['question_type']
             chart2_quest_type_array.push(chart2_quest_type)
-            chart2_sum_type = ((chart2_sum_type/chart2_count)/4) * 100;
+            chart2_sum_type = parseFloat((((chart2_sum_type/chart2_count)/4) * 100).toFixed(2));
             chart2_sum_type_array.push(chart2_sum_type)
             chart2_sum_type = 0
             chart2_sum_type = res[i]['value_weight']
@@ -141,10 +138,10 @@ export class CapacityReportComponent implements OnInit {
           }
         }
 
-        chart1_sum_type = ((chart1_sum_type/chart1_count)/4) * 100;
+        chart1_sum_type = parseFloat((((chart1_sum_type/chart1_count)/4) * 100).toFixed(2));
         chart1_sum_type_array.push(chart1_sum_type)
 
-        chart2_sum_type = ((chart2_sum_type/chart2_count)/4) * 100;
+        chart2_sum_type = parseFloat((((chart2_sum_type/chart2_count)/4) * 100).toFixed(2));
         chart2_sum_type_array.push(chart2_sum_type)
 
         chart3_label_array.push(chart3_label);
@@ -159,18 +156,55 @@ export class CapacityReportComponent implements OnInit {
         console.log(chart1_quest_type_array);
         console.log(chart1_sum_type_array);
 
+        var chart3_total = 0;
+        for (let v of chart3_count_array) chart3_total += v;
+        for (let i in chart3_count_array) chart3_count_array[i] = parseFloat((chart3_count_array[i]/chart3_total*100).toFixed(2));
+
+        var chart4_total = 0;
+        for (let v of chart4_count_array) chart4_total += v;
+        for (let i in chart4_count_array) chart4_count_array[i] = parseFloat((chart4_count_array[i]/chart4_total*100).toFixed(2));
+
+        var chart5_total = 0;
+        for (let v of chart5_count_array) chart5_total += v;
+        for (let i in chart5_count_array) chart5_count_array[i] = parseFloat((chart5_count_array[i]/chart5_total*100).toFixed(2));
+
         this.chart1 = new Chart('canvas1', {
           type: 'bar',
           data:{
             labels: chart1_quest_type_array,
             datasets: [{
-                label: 'Percentage',
                 data: chart1_sum_type_array.splice(1),
                 borderWidth: 1,
-                backgroundColor: 'orange'
+                backgroundColor: 'orange',
+                datalabels : {
+                  formatter: function(value, context) {
+                      return value + '%';
+                  },
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                }
             }]
           },
           options: {
+            tooltips: {
+              enabled: true,
+              mode: 'single',
+              callbacks: {
+                  label: function(tooltipItems, data) {
+//                      return data.labels[tooltipItems.index] +': '+ data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                      return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                  }
+              }
+            },
             plugins: {
               datalabels: {
                 display: false
@@ -188,7 +222,8 @@ export class CapacityReportComponent implements OnInit {
             title : {
               display: true,
               fontSize: 25,
-              text: ['In which categories is it most critical to build capaciy','in lead Ministries/Agencies for SDG 6?']
+              text: ['In which categories is it most critical to build capaciy',
+              'in lead Ministries/Agencies for SDG 6?']
             },
             legend: {
               display: false
@@ -200,14 +235,18 @@ export class CapacityReportComponent implements OnInit {
               yAxes: [{
                 display: true,
                 ticks: {
-                    beginAtZero:true
+                    beginAtZero:true,
+                    callback: function(value, index, values) {
+                        return value + '%';
+                    },
+                    stepSize: 20,
+                    min:0,
+                    max:100
                 }
               }],
             },
           }
         });
-        console.log(chart2_quest_type_array);
-        console.log(chart2_sum_type_array);
 
         this.chart2 = new Chart('canvas2', {
           type: 'bar',
@@ -217,10 +256,36 @@ export class CapacityReportComponent implements OnInit {
                 label: 'Percentage',
                 data: chart2_sum_type_array.splice(1),
                 borderWidth: 1,
-                backgroundColor: 'orange'
+                backgroundColor: 'orange',
+                datalabels : {
+                  formatter: function(value, context) {
+                      return value + '%';
+                  },
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                }
             }]
           },
           options: {
+            tooltips: {
+              enabled: true,
+              mode: 'single',
+              callbacks: {
+                  label: function(tooltipItems, data) {
+//                      return data.labels[tooltipItems.index] +': '+ data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                      return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                  }
+              }
+            },
             plugins: {
               datalabels: {
                 display: false
@@ -254,15 +319,18 @@ export class CapacityReportComponent implements OnInit {
               yAxes: [{
                 display: true,
                 ticks: {
-                    beginAtZero:true
+                    beginAtZero:true,
+                    callback: function(value, index, values) {
+                        return value + '%';
+                    },
+                    stepSize: 20,
+                    min:0,
+                    max:100
                 }
               }],
             }
           }
         });
-
-        console.log(chart3_label_array);
-        console.log(chart3_count_array);
 
         this.chart3 = new Chart('canvas3', {
           type: 'pie',
@@ -270,7 +338,22 @@ export class CapacityReportComponent implements OnInit {
             labels: chart3_label_array,
 
             datasets: [{
-
+                datalabels : {
+                  formatter: function(value, context) {
+                      return value + '%';
+                  },
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                },
                 data: chart3_count_array,
                 backgroundColor: [
                     'rgba(255, 99, 132, 1)',
@@ -306,16 +389,28 @@ export class CapacityReportComponent implements OnInit {
           }
         });
 
-        console.log(chart4_label_array);
-        console.log(chart4_count_array);
-
         this.chart4 = new Chart('canvas4', {
           type: 'pie',
           data:{
             labels: chart4_label_array,
 
             datasets: [{
-
+                datalabels : {
+                  formatter: function(value, context) {
+                      return value + '%';
+                  },
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                },
                 data: chart4_count_array,
                 backgroundColor: [
                     'rgba(255, 99, 132, 1)',
@@ -350,16 +445,28 @@ export class CapacityReportComponent implements OnInit {
           }
         });
 
-        console.log(chart5_label_array);
-        console.log(chart5_count_array);
-
         this.chart5 = new Chart('canvas5', {
           type: 'pie',
           data:{
             labels: chart5_label_array,
 
             datasets: [{
-
+                datalabels : {
+                  formatter: function(value, context) {
+                      return value + '%';
+                  },
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                },
                 data: chart5_count_array,
                 backgroundColor: [
                     'rgba(255, 99, 132, 1)',
