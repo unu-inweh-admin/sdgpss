@@ -45,7 +45,6 @@ export class StatusDataComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<Result[]>;
   rows_final: Array<Row>=[];
-  qtindexobj: Object;
 
   constructor(
     private route: ActivatedRoute,
@@ -55,18 +54,24 @@ export class StatusDataComponent implements OnInit {
     private resultService: ResultService) { }
 
   ngOnInit() {
-    this.prepareForStatusResult();
+    this.prepareForStatusResult()
+    .subscribe((data)=>{
+      this.calculateStatusResult(data)
+      .subscribe((data)=>{
+        this.rows_final = data;
+      });
+    });
   }
 
-  prepareForStatusResult() {
-    this.results$ = this.resultService.getAll(COMP);
-    this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
-    this.sdgcomponent$
-    .subscribe(
-      data => {
-        var categories = data.category;
-        var ordered_categories = [];
-        var cl = categories.length;
+  prepareForStatusResult(): Observable<any> {
+    return Observable.create(observer => {
+      this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
+      this.sdgcomponent$
+      .subscribe(
+        data => {
+          var categories = data.category;
+          var ordered_categories = [];
+          var cl = categories.length;
 
         //reordering categories based on order field in each categrory
         for(var i = 0; i< cl; i++){
@@ -322,30 +327,30 @@ export class StatusDataComponent implements OnInit {
         rows1[34].unit2 = '%';
         rows1[35].unit2 = '%';
 
-
-        this.calculateStatusResult(rows1);
-
+        observer.next(rows1);
+        observer.complete();
       },
       error => {
         this.alertService.error(error);
       });
-  }
-  calculateStatusResult(rows){
-  this.results$
-  .subscribe(
-    data => {
-      debugger;
-
-      for(var i=0;i<data.length;i++){
-        var res = data[i];
-        if(res.question_type_order==1)
-          rows[res.question_grp]['baseline'] = parseInt(res.value);
-        if(res.question_type_order==2)
-          rows[res.question_grp]['current'] = parseInt(res.value);
-        if(res.question_type_order==3)
-          rows[res.question_grp]['aspiration'] = parseInt(res.value);
-      }
-      var rows1 = rows;
+});
+}
+calculateStatusResult(rows): Observable<any>{
+  return Observable.create(observer => {
+    this.results$ = this.resultService.getAll(COMP);
+    this.results$
+    .subscribe(
+      data => {
+        for(var i=0;i<data.length;i++){
+          var res = data[i];
+          if(res.question_type_order==1)
+            rows[res.question_grp]['baseline'] = parseInt(res.value);
+          if(res.question_type_order==2)
+            rows[res.question_grp]['current'] = parseInt(res.value);
+          if(res.question_type_order==3)
+            rows[res.question_grp]['aspiration'] = parseInt(res.value);
+        }
+        var rows1 = rows;
         //column4:National Aspiration-SDG indicator value (nasiv)
 
         rows1[1].nasivspan = 1;
@@ -655,14 +660,15 @@ export class StatusDataComponent implements OnInit {
         rows2[6].scspan = 0;
 
         rows2.splice(0,1);
-        this.rows_final = rows2;
-        console.log(rows2);
+        observer.next(rows2);
+        observer.complete();
       },
       error => {
         this.alertService.error(error);
       });
-  }
-  policyBtnClick(){
-    this.router.navigateByUrl('/sdg/status')
-  }
+});
+}
+policyBtnClick(){
+  this.router.navigateByUrl('/sdg/status')
+}
 }
