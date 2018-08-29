@@ -1,8 +1,15 @@
 <form [formGroup]="questionForm" (ngSubmit)="onSubmit()" novalidate>
-      <input formControlName="question">
+      <input formControlName="question_text">
       <select formControlName="component">
         <option *ngFor="let component of components" [value]="component">{{component}}</option>
       </select>
+      <select formControlName="description">
+        <option *ngFor="let description of descriptions" [value]="description">{{description}}</option>
+      </select>
+      <input formControlName="option1" *ngIf="questionForm.value.description > 1">
+      <input formControlName="option2" *ngIf="questionForm.value.description >= 2">
+      <input formControlName="option3" *ngIf="questionForm.value.description >= 3">
+      <input formControlName="option4" *ngIf="questionForm.value.description >= 4">
     <button type="submit" [disabled]="questionForm.pristine">Save</button>
     <!-- <button type="reset" (click)="revert()" [disabled]="questionForm.pristine">Revert</button> -->
   </form>
