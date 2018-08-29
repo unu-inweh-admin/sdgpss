@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../_models/index';
-import { AlertService, SDGComponentService, ResultService, SummaryService } from '../_services/index';
+import { AlertService, SDGComponentService, ResultService, SummaryService, StatusService } from '../_services/index';
 import { Observable } from 'rxjs/Rx';
 import { environment } from '../../environments/environment';
 
@@ -144,7 +144,8 @@ export class ViewSummaryComponent implements OnInit {
     private sdgComponentService: SDGComponentService,
     private alertService: AlertService,
     private resultService: ResultService,
-    private summaryService: SummaryService) { }
+    private summaryService: SummaryService,
+    private statusService: StatusService) { }
 
   ngOnInit() {
     this.objectKeys = Object.keys;
