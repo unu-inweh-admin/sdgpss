@@ -129,7 +129,7 @@ export class PolicyReportComponent implements OnInit {
 
         for(let cr in chart1_results){
           for(let scr in chart1_results[cr]){
-              chart1_bar_ylabels.push(chart1_results[cr][scr]['sub_category_name']);
+              chart1_bar_ylabels.push(this.formatLabel(chart1_results[cr][scr]['sub_category_name'],80));
               chart1_bar_values.push(chart1_results[cr][scr]['value']);
           }
         }
@@ -179,7 +179,15 @@ export class PolicyReportComponent implements OnInit {
             }]
           },
           options: {
-          tooltips: true,
+              tooltips: {
+              enabled: true,
+              mode: 'single',
+              callbacks: {
+                  label: function(tooltipItems, data) {
+                      return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                  }
+              }
+            },
             plugins: {
               datalabels: {
                 display: false
@@ -196,7 +204,7 @@ export class PolicyReportComponent implements OnInit {
             responsive: true,
             title : {
               display: true,
-              fontSize: 20,
+              fontSize: 25,
               text: ['Proportion of lead Government Ministries/Institutions that are considering',
                     'structural or other changes in order to better achieve SDG 6 indicators']
             },
@@ -229,6 +237,15 @@ export class PolicyReportComponent implements OnInit {
           },
           }
         });
+
+        var step = 1, max=10;
+        for(var i=0; i<chart5_bar_values.length; i++)
+        if(chart5_bar_values[i] > max)
+          max = chart5_bar_values[i];
+        if(max>10){
+          step = Math.floor((max+10)/10);
+          max = (max+10)-max%10;
+        }
 
         this.chart5 = new Chart('canvas5', {
           type: 'bar',
@@ -272,7 +289,7 @@ export class PolicyReportComponent implements OnInit {
             responsive: true,
             title : {
               display: true,
-              fontSize: 20,
+              fontSize: 25,
               text: ['Number of Partners, including NGOs, International Organisations',
                       'and Donors Paticipating in National Coordination']
             },
@@ -292,9 +309,9 @@ export class PolicyReportComponent implements OnInit {
                 ticks: {
                     autoSkip: false,
                     beginAtZero:true,
-                    stepSize: 0.1,
+                    stepSize: step,
                     min:0,
-                    max:1
+                    max:max
                 },
               }],
             },
@@ -359,10 +376,18 @@ export class PolicyReportComponent implements OnInit {
               text: ['Perception: Is a lack of human capacity an important challenge',
               'to effective coordination between different bodies for SDG 6 overall?']
             },
-
             legend: {
               display: true,
               position: 'right',
+            },
+            tooltips: {
+            enabled: true,
+            mode: 'single',
+              callbacks: {
+                  label: function(tooltipItems, data) {
+                      return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                  }
+              }
             },
           }
         });
@@ -422,10 +447,18 @@ export class PolicyReportComponent implements OnInit {
               text: ['Perception: Has the lead Government Ministry/Institution developed',
               'mechanisms for cooperation with private institutions for SDG 6 overall?']
             },
-
             legend: {
               display: true,
               position: 'right',
+            },
+            tooltips: {
+            enabled: true,
+            mode: 'single',
+              callbacks: {
+                  label: function(tooltipItems, data) {
+                      return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                  }
+              }
             },
           }
         });
@@ -485,10 +518,18 @@ export class PolicyReportComponent implements OnInit {
               text: ['Perception: What level of international cooperation exists',
               'that aims to exchange information and learning for SDG 6 overall?']
             },
-
             legend: {
               display: true,
               position: 'right',
+            },
+            tooltips: {
+            enabled: true,
+            mode: 'single',
+              callbacks: {
+                  label: function(tooltipItems, data) {
+                      return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                  }
+              }
             },
           }
         });
@@ -580,7 +621,7 @@ export class PolicyReportComponent implements OnInit {
             responsive: true,
             title : {
               display: true,
-              fontSize: 20,
+              fontSize: 25,
               text: 'Most Frequent Obstacles to Effective Coordination between Different Bodies'
             },
             legend: {
@@ -702,7 +743,7 @@ export class PolicyReportComponent implements OnInit {
             responsive: true,
             title : {
               display: true,
-              fontSize: 20,
+              fontSize: 25,
               text: 'Main Governance Challenges in Water Policy-making'
             },
             legend: {
