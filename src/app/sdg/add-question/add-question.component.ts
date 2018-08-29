@@ -6,8 +6,13 @@ import { FormControl, FormGroup, FormBuilder } from '@angular/forms';
 
 
 export class Question {
-  question: string = '' ;
+  question_text: string = '' ;
   component: number;
+  description: number = 1;
+  option1: string = '';
+  option2: string = '';
+  option3: string = '';
+  option4: string = '';
 }
 
 
@@ -20,7 +25,8 @@ export class AddQuestionComponent implements OnInit {
 
  questionForm: FormGroup;
  cid: number;
- components = [1,2,3,4,5,6,7];
+ components: number[] = [1,2,3,4,5,6,7];
+ descriptions: number[] = [1,2,3,4];
  question_var = new Question();
 
 
