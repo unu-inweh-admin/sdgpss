@@ -93,7 +93,7 @@ export class ResilienceReportComponent implements OnInit {
             qt_r13_labels_count[i]= +((qt_r13_labels_count[i]/r13_count)*100).toFixed(2);
 
 
-        var step = 1, max=10;
+        var step = 1, max:any=10;
         for(var i=0; i<qt_r14.length; i++)
         if(qt_r14[i] > max)
           max = qt_r14[i];
