@@ -13,6 +13,7 @@ import { environment } from '../../environments/environment';
 
 
 export class ViewSummaryComponent implements OnInit {
+  admin_url = environment.url_django;
   summaryColumns$ : Observable<any>;
   columnHeading: Array<any>;
   rowHeadings: Array<any>;
