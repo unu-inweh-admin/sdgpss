@@ -381,7 +381,6 @@ export class CapacityReportComponent implements OnInit {
               fontSize: 25,
               text: 'How critical an issue is human capacity for the implementation of SDG 6?'
             },
-
             legend: {
               display: true,
               position: 'right',

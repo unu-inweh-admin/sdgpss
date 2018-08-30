@@ -219,6 +219,7 @@ export class GenderReportComponent implements OnInit {
                     borderRadius: 4,
                     color: '#001f3f',
                     font: {
+                      size: 10,
                       weight: 'bold'
                     }
                   },
@@ -227,7 +228,7 @@ export class GenderReportComponent implements OnInit {
 	                label: 'What is the proportion of female representation on all national and international scientific or advisory boards that exist for this indicator?',
 	                data: chart1_rep_array,
 	                borderWidth: 1,
-	                backgroundColor: 'blue',
+	                backgroundColor: 'yellow',
                   datalabels : {
                     formatter: function(value, context) {
                         return value + '%';
@@ -248,6 +249,7 @@ export class GenderReportComponent implements OnInit {
             ]
           },
           options: {
+            tooltips:false,
             responsive: true,
             title : {
               display: true,
@@ -274,9 +276,6 @@ export class GenderReportComponent implements OnInit {
             }
           }
         });
-
-        console.log("chart2_label_array",chart2_label_array);
-        console.log("chart2_count_array",chart2_count_array);
 
         this.chart2 = new Chart('canvas2', {
           type: 'pie',
@@ -325,12 +324,21 @@ export class GenderReportComponent implements OnInit {
             title : {
               display: true,
               fontSize: 25,
-              text: ['Perception: Do national level stakeholders regularly incorporate','gender considerations in reviews or research commissioned for SDG 6 overall?']
+              text: ['Perception: Do national level stakeholders regularly incorporate gender considerations',
+                      'in reviews or research commissioned for SDG 6 overall?']
             },
-
             legend: {
               display: true,
               position: 'right',
+            },
+            tooltips: {
+              enabled: true,
+              mode: 'single',
+              callbacks: {
+                  label: function(tooltipItems, data) {
+                      return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                  }
+              }
             },
           }
         });
@@ -391,11 +399,17 @@ export class GenderReportComponent implements OnInit {
               display: true,
               position: 'right',
             },
-          }
+            tooltips: {
+              enabled: true,
+              mode: 'single',
+              callbacks: {
+                  label: function(tooltipItems, data) {
+                      return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                  }
+              }
+            }
+            }
         });
-
-        console.log(chart4_label_array);
-        console.log(chart4_count_array);
 
         this.chart4 = new Chart('canvas4', {
           type: 'pie',
@@ -428,7 +442,6 @@ export class GenderReportComponent implements OnInit {
                     'rgba(153, 102, 255, 1)',
                     'rgba(255, 159, 64, 1)'
                 ],
-
             }],
           },
           options: {
@@ -450,11 +463,17 @@ export class GenderReportComponent implements OnInit {
               display: true,
               position: 'right'
             },
-          }
+            tooltips: {
+              enabled: true,
+              mode: 'single',
+              callbacks: {
+                  label: function(tooltipItems, data) {
+                      return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                  }
+              }
+            }
+            }
         });
-
-        console.log(chart5_label_array);
-        console.log(chart5_count_array);
 
         this.chart5 = new Chart('canvas5', {
           type: 'pie',
@@ -487,7 +506,6 @@ export class GenderReportComponent implements OnInit {
                     'rgba(153, 102, 255, 1)',
                     'rgba(255, 159, 64, 1)'
                 ],
-
             }],
           },
           options: {
@@ -509,11 +527,19 @@ export class GenderReportComponent implements OnInit {
               display: true,
               position: 'right'
             },
+            tooltips: {
+              enabled: true,
+              mode: 'single',
+              callbacks: {
+                  label: function(tooltipItems, data) {
+                      return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                  }
+              }
+            }
           }
         });
+
       });
-
-
   }
 
     genderBtnClick(){

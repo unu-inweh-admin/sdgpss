@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../_models/index';
-import { AlertService, SDGComponentService, ResultService, SummaryService } from '../_services/index';
+import { AlertService, SDGComponentService, ResultService, SummaryService, StatusService } from '../_services/index';
 import { Observable } from 'rxjs/Rx';
 import { environment } from '../../environments/environment';
 
@@ -144,7 +144,8 @@ export class ViewSummaryComponent implements OnInit {
     private sdgComponentService: SDGComponentService,
     private alertService: AlertService,
     private resultService: ResultService,
-    private summaryService: SummaryService) { }
+    private summaryService: SummaryService,
+    private statusService: StatusService) { }
 
   ngOnInit() {
     this.objectKeys = Object.keys;
@@ -160,6 +161,7 @@ export class ViewSummaryComponent implements OnInit {
             this.calculatePolicy();
             this.calculateGender();
             this.calculateCapacity();
+            this.calculateStatus();
        }
     )
   }
@@ -234,7 +236,26 @@ export class ViewSummaryComponent implements OnInit {
             result_obj.result = "Inadequate"
         }
         return result_obj
-   }
+    }
+    generateStatusResult(avg_value){
+        let result_obj = { 
+            "class":"",
+            "result":""
+        }
+        avg_value *= 100;
+        result_obj.result = avg_value + "%"
+        if (avg_value === 9999 || avg_value === 999900 || isNaN(avg_value)){
+            result_obj.class = "blue"
+            result_obj.result = "No evidence"
+        } else if(avg_value == 100){
+            result_obj.class = "green"
+        } else if(avg_value > 66){
+            result_obj.class = ""
+        } else if(avg_value >= 0){
+            result_obj.class = "red"
+        }
+        return result_obj
+    }
 
    // ==========================DRR==============================
    calculateDRR(){
@@ -746,5 +767,23 @@ export class ViewSummaryComponent implements OnInit {
                 }
             }
         )
+    }
+    // ==========================Status==============================
+    calculateStatus(){
+        this.statusService.prepareForStatusResult()
+        .subscribe((data)=>{
+            this.statusService.calculateStatusResult(data)
+            .subscribe((data)=>{
+                let count  = 0; 
+                for (let row of data){
+                    if (row.percent_of_2030 != undefined && count < 9){
+                        count ++;
+                        let sub_category = row.qcat.slice(0,5);
+                        let result = this.generateStatusResult(row.percent_of_2030);
+                        this.summaryData["Status"]["subComponents"]["% Goal"][sub_category] = result;
+                    }
+                }
+            });
+        });
     }
 }

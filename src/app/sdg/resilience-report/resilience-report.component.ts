@@ -40,7 +40,7 @@ export class ResilienceReportComponent implements OnInit {
           {
           let xlabel= data.category[i].sub_category[j].name;
           this.subcategories.push(xlabel);
-          let xlabel_format = this.formatLabel(xlabel, 15);
+          let xlabel_format = this.formatLabel(xlabel, 20);
           this.subcategories_format.push(xlabel_format);
           this.subcat_index[data.category[i].sub_category[j].id] = count;
           count++;}
@@ -92,27 +92,82 @@ export class ResilienceReportComponent implements OnInit {
             //convert this count array into percentage array to show in pie chart
             qt_r13_labels_count[i]= +((qt_r13_labels_count[i]/r13_count)*100).toFixed(2);
 
+
+        var step = 1, max=10;
+        for(var i=0; i<qt_r14.length; i++)
+        if(qt_r14[i] > max)
+          max = qt_r14[i];
+        for(var i=0; i<qt_r15b.length; i++)
+        if(qt_r15b[i] > max)
+          max = qt_r15b[i];
+        if(max>10){
+          step = Math.floor((max+10)/10);
+          max = (max+10)-max%10;
+        }
+
           this.chart1 = new Chart('canvas1', {
             type: 'bar',
             data:{
               labels: this.subcategories_format,
               datasets: [{
-                  label: 'Percentage',
+                  label: 'What is the predicted economic loss, based on risk assessments completed, due to damage or destruction of critical infrastructure from disaster impact?',
                   data: qt_r14,
                   borderWidth: 1,
-                  backgroundColor: 'orange'
-              },{
-                label: 'Percentage',
+                  backgroundColor: 'orange',
+                  datalabels : {
+                    align	: 'end',
+                    anchor : 'end',
+                    display: true,
+                    backgroundColor: function(context) {
+                      return context.dataset.backgroundColor;
+                    },
+                    borderRadius: 4,
+                    color: '#001f3f',
+                    font: {
+                      weight: 'bold'
+                    }
+                  }
+              },
+              {
+                label: 'What amount of funding is allocated towards post-disaster infrastructure reconstruction for this indicator?',
                 data: qt_r15b,
                 borderWidth: 1,
-                backgroundColor: 'yellow'
+                backgroundColor: 'yellow',
+                datalabels : {
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                }
             }]
             },
             options: {
+            tooltips: {
+              enabled: true,
+              mode: 'single',
+              callbacks: {
+                  label: function(tooltipItems, data) {
+                    var l = '';
+                    if(tooltipItems.datasetIndex == 0)
+                      l = 'predicted economic loss';
+                    else
+                      l = 'funding allocated';
+                    l = l + ': ' + data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + ' (000,000 USD)';
+                    return l;
+                  }
+              }
+            },
               layout: {
                   padding: {
-                      left: 150,
-                      right: 150,
+                      left: 50,
+                      right: 50,
                       top: 50,
                       bottom: 50
                   }
@@ -121,10 +176,12 @@ export class ResilienceReportComponent implements OnInit {
               title : {
                 display: true,
                 fontSize: 25,
-                text: ['Predicted Disaster Loss Compared to Allocated Funding:','Infrastructure per SDG 6 Indicator (USD 000,000)']
+                text: ['Predicted Disaster Loss Compared to Allocated Funding:',
+                'Infrastructure per SDG 6 Indicator (USD 000,000)']
               },
               legend: {
-                display: false
+                display: true,
+                position: 'bottom',
               },
               scales: {
                 xAxes: [{
@@ -142,18 +199,19 @@ export class ResilienceReportComponent implements OnInit {
                       callback: function(value, index, values) {
                         return '$' + value;
                       },
+                      min:0,
+                      step: step,
+                      max:max
                   }
                 }],
               },
             }
           });
 
-
           this.chart2 = new Chart('canvas2', {
             type: 'pie',
             data:{
               labels: qt_r13_labels,
-
               datasets: [{
                   datalabels : {
                     formatter: function(value, context) {
@@ -217,7 +275,7 @@ export class ResilienceReportComponent implements OnInit {
 
           var subcatlabels = [];
           for(let cr of this.subcategories){
-              subcatlabels.push(this.formatLabel(cr,75));
+              subcatlabels.push(this.formatLabel(cr,80));
           }
 
           this.chart3 = new Chart('canvas3', {
@@ -228,10 +286,35 @@ export class ResilienceReportComponent implements OnInit {
                   label: 'Percentage',
                   data: qt_r11_labels_perc,
                   borderWidth: 1,
-                  backgroundColor: 'orange'
+                  backgroundColor: 'orange',
+                  datalabels : {
+                    formatter: function(value, context) {
+                        return value + '%';
+                    },
+                    align	: 'end',
+                    anchor : 'end',
+                    display: true,
+                    backgroundColor: function(context) {
+                      return context.dataset.backgroundColor;
+                    },
+                    borderRadius: 4,
+                    color: '#001f3f',
+                    font: {
+                      weight: 'bold'
+                    }
+                  }
               }]
             },
             options: {
+              tooltips: {
+                enabled: true,
+                mode: 'single',
+                callbacks: {
+                    label: function(tooltipItems, data) {
+                        return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                    }
+                }
+              },
               layout: {
                   padding: {
                       left: 50,
@@ -279,10 +362,35 @@ export class ResilienceReportComponent implements OnInit {
                   label: 'Percentage',
                   data: qt_r12_labels_perc,
                   borderWidth: 1,
-                  backgroundColor: 'orange'
+                  backgroundColor: 'orange',
+                  datalabels : {
+                    formatter: function(value, context) {
+                        return value + '%';
+                    },
+                    align	: 'end',
+                    anchor : 'end',
+                    display: true,
+                    backgroundColor: function(context) {
+                      return context.dataset.backgroundColor;
+                    },
+                    borderRadius: 4,
+                    color: '#001f3f',
+                    font: {
+                      weight: 'bold'
+                    }
+                  }
               }]
             },
             options: {
+              tooltips: {
+                enabled: true,
+                mode: 'single',
+                callbacks: {
+                    label: function(tooltipItems, data) {
+                        return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                    }
+                }
+              },
               layout: {
                   padding: {
                       left: 50,

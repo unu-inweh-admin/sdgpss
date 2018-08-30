@@ -39,7 +39,7 @@ export class TransparencyReportComponent implements OnInit {
           {
           let xlabel= data.category[i].sub_category[j].name;
           this.subcategories.push(xlabel);
-          let xlabel_format = this.formatLabel(xlabel, 15);
+          let xlabel_format = this.formatLabel(xlabel, 18);
           this.subcategories_format.push(xlabel_format);
           this.subcat_index[data.category[i].sub_category[j].id] = count;
           count++;}
@@ -192,6 +192,7 @@ export class TransparencyReportComponent implements OnInit {
                     borderRadius: 4,
                     color: '#001f3f',
                     font: {
+                      size:10,
                       weight: 'bold'
                     }
                   }
@@ -220,6 +221,15 @@ export class TransparencyReportComponent implements OnInit {
             }]
             },
             options: {
+              tooltips: {
+                enabled: true,
+                mode: 'single',
+                callbacks: {
+                    label: function(tooltipItems, data) {
+                        return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                    }
+                }
+              },
               layout: {
                   padding: {
                       left: 100,
