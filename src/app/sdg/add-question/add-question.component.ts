@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { AlertService, AuthenticationService } from '../../_services/index';
+import { AlertService, AuthenticationService, AddQuestionService } from '../../_services/index';
 import { FormControl, FormGroup, FormBuilder } from '@angular/forms';
 
 
@@ -23,6 +23,7 @@ export class Question {
 })
 export class AddQuestionComponent implements OnInit {
 
+ loading = false;
  questionForm: FormGroup;
  cid: number;
  components: number[] = [1,2,3,4,5,6,7];
@@ -35,7 +36,8 @@ export class AddQuestionComponent implements OnInit {
     private router: Router,
     private authenticationService: AuthenticationService,
     private alertService: AlertService,
-    private formBuilder: FormBuilder) {
+    private formBuilder: FormBuilder,
+    private questionService: AddQuestionService) {
       this.route.params.subscribe( params => { this.cid=params.cid} );
       console.log(this.cid);
       this.question_var.component=this.cid;
@@ -69,6 +71,18 @@ export class AddQuestionComponent implements OnInit {
 
     // Do useful stuff with the gathered data
     console.log(result);
+    //save it into backend
+    this.questionService.create(result)
+    .subscribe(
+        data => {
+          this.loading = false;
+          this.router.navigate(['/login']);
+        },
+        error => {
+            this.alertService.error(error);
+            this.loading = false;
+        });
+
   }
 
 }

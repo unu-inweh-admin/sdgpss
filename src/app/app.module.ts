@@ -15,7 +15,7 @@ import { routing }  from './app.routing';
 import { AlertComponent } from './_directives/index';
 import { AuthGuard, RoleGuard } from './_guards/index';
 import { JwtInterceptor } from './_helpers/index';
-import { AlertService, AuthenticationService, UserService, SDGComponentService, ResultService, SummaryService } from './_services/index';
+import { AlertService, AuthenticationService, UserService, SDGComponentService, ResultService, SummaryService, AddQuestionService } from './_services/index';
 import { HomeComponent } from './home/index';
 import { LoginComponent } from './login/index';
 import { RegisterComponent } from './register/index';
@@ -140,6 +140,7 @@ import { AddQuestionComponent } from './sdg/add-question/add-question.component'
         SDGComponentService,
         ResultService,
         SummaryService,
+        AddQuestionService,
 /*        {
             provide: HTTP_INTERCEPTORS,
             //useClass: JwtInterceptor,
