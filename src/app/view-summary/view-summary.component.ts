@@ -4,6 +4,8 @@ import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCatego
 import { AlertService, SDGComponentService, ResultService, SummaryService, StatusService } from '../_services/index';
 import { Observable } from 'rxjs/Rx';
 import { environment } from '../../environments/environment';
+import * as html2canvas from 'html2canvas';
+import * as jsPDF from 'jspdf';
 
 @Component({
   selector: 'app-view-summary',
@@ -752,6 +754,25 @@ export class ViewSummaryComponent implements OnInit {
                     }
                 }
             });
+        });
+    }
+    // ==========================Generate PDF==============================
+    generatePDF(){
+        let doc = new jsPDF('landscape');
+        html2canvas(document.querySelector("#summaryTable")).then(canvas => {
+            // Heading background
+            doc.setDrawColor(0)
+            doc.setFillColor(31,73,125)
+            doc.rect(10, 10, 110, 8, 'F')
+            //Heading
+            doc.setTextColor(255,255,255)
+            doc.setFontSize(8)
+            doc.text(15, 15, 'SUMMARY VIEW: SUSTAINABLE DEVELOPMENT GOAL 6, EVIDENCE BASE')
+            // Summary Table
+            let height = (297 * canvas.height)/canvas.width
+            let y = (210/2) - (height/2)
+            doc.addImage(canvas.toDataURL("image/jpeg"), "JPEG",0,y,297,height);
+            doc.save('SummaryReport.pdf');
         });
     }
 }
