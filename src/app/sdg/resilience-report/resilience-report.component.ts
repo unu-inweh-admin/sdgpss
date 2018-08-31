@@ -4,7 +4,8 @@ import { Chart } from 'chart.js';
 import { error } from 'util';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
-import { Observable } from 'rxjs/Rx';
+import { Observable } from 'rxjs/Observable';
+
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.resilience;

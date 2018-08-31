@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { SDGComponentService, ResultService, AlertService } from './index';
-import { Observable } from 'rxjs/Rx';
+import { Observable } from 'rxjs/Observable';
+
 import { environment } from '../../environments/environment';
 import { SDGComponent, Result } from '../_models/index';
 
