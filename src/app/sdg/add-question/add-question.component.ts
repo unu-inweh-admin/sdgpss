@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AlertService, AuthenticationService, AddQuestionService } from '../../_services/index';
 import { FormControl, FormGroup, FormBuilder } from '@angular/forms';
+import {Location} from '@angular/common';
 
 
 
@@ -37,7 +38,8 @@ export class AddQuestionComponent implements OnInit {
     private authenticationService: AuthenticationService,
     private alertService: AlertService,
     private formBuilder: FormBuilder,
-    private questionService: AddQuestionService) {
+    private questionService: AddQuestionService,
+    private _location: Location) {
       this.route.params.subscribe( params => { this.cid=params.cid} );
       console.log(this.cid);
       this.question_var.component=this.cid;
@@ -76,7 +78,7 @@ export class AddQuestionComponent implements OnInit {
     .subscribe(
         data => {
           this.loading = false;
-          this.router.navigate(['/login']);
+          this._location.back();
         },
         error => {
             this.alertService.error(error);
