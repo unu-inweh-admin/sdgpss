@@ -194,8 +194,36 @@
           <context context-type="linenumber">40</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-resource/capacity-resource.component.ts</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance/finance.component.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
           <context context-type="linenumber">20</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender/gender.component.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy/policy.component.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience/resilience.component.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency/transparency.component.ts</context>
+          <context context-type="linenumber">50</context>
         </context-group>
       </trans-unit>
       <trans-unit id="81b97b8ea996ad1e4f9fca8415021850214884b1" datatype="html">
@@ -317,7 +345,71 @@
           <context context-type="sourcefile">app/sdg/transparency/transparency.component.ts</context>
           <context context-type="linenumber">41</context>
         </context-group>
-      </trans-unit>      
+      </trans-unit>
+      <trans-unit id="7a25fec08c6533e62b2bc9ee87b6378f7e4ccff4" datatype="html">
+        <source>See<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>Data</source>
+        <target>Afficher les<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>Données</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-resource/capacity-resource.component.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance/finance.component.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender/gender.component.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy/policy.component.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience/resilience.component.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency/transparency.component.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="e0474abb08acb2730b6ccbdc0fd79150cf2aa680" datatype="html">
+        <source>See<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>Reporting</source>
+        <target>Afficher<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>le Rapport</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-resource/capacity-resource.component.ts</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance/finance.component.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender/gender.component.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy/policy.component.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience/resilience.component.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency/transparency.component.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+      </trans-unit>        
       <trans-unit id="Policy Header" datatype="html">
         <source>Policy &amp; Institutional</source>
         <target>Politique et évaluation institutionnelle</target>
