@@ -2,8 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../_models/index';
 import { AlertService, SDGComponentService, ResultService, SummaryService, StatusService } from '../_services/index';
-import { Observable } from 'rxjs/Rx';
+import { Observable } from 'rxjs/Observable';
+
 import { environment } from '../../environments/environment';
+import * as html2canvas from 'html2canvas';
+import * as jsPDF from 'jspdf';
 
 @Component({
   selector: 'app-view-summary',
@@ -13,6 +16,7 @@ import { environment } from '../../environments/environment';
 
 
 export class ViewSummaryComponent implements OnInit {
+  admin_url = environment.url_django;
   summaryColumns$ : Observable<any>;
   columnHeading: Array<any>;
   rowHeadings: Array<any>;
@@ -36,11 +40,8 @@ export class ViewSummaryComponent implements OnInit {
         "name": "National Aspiration",
         "span": 1,
         "subComponents": {
-            "Aspiration":{
-                "6.1.1": {
-                    "class": "blue",
-                    "result": "No aspiration"
-                },
+            "Aspiration": {
+                "6.1.1": {},
                 "6.2.1": {},
                 "6.3.1": {},
                 "6.3.2": {},
@@ -57,10 +58,7 @@ export class ViewSummaryComponent implements OnInit {
         "span": 1,
         "subComponents": {
             "% Goal":{
-                "6.1.1":{
-                    "class":"blue",
-                    "result":"No evidence"
-                },
+                "6.1.1": {},
                 "6.2.1": {},
                 "6.3.1": {},
                 "6.3.2": {},
@@ -73,65 +71,7 @@ export class ViewSummaryComponent implements OnInit {
         }
       },
       "National Capacity": {},
-      "Finance": {
-        // "name": "Finance",
-        // "span": 4,
-        // "subComponents": {
-        //  "Adequacy of financial flows":{
-        //      "6.1.1":{
-        //          "class":"blue",
-        //          "result":"No evidence"
-        //      },
-        //      "6.2.1": {},
-        //      "6.3.1": {},
-        //      "6.3.2": {},
-        //      "6.4.1": {},
-        //      "6.4.2": {},
-        //      "6.5.1": {},
-        //      "6.5.2": {},
-        //      "6.6.1": {}
-        //  }, "Accounta-bility":{
-        //      "6.1.1":{
-        //          "class":"blue",
-        //          "result":"No evidence"
-        //      },
-        //      "6.2.1": {},
-        //      "6.3.1": {},
-        //      "6.3.2": {},
-        //      "6.4.1": {},
-        //      "6.4.2": {},
-        //      "6.5.1": {},
-        //      "6.5.2": {},
-        //      "6.6.1": {}
-        //  }, "Funding Sources":{
-        //      "6.1.1":{
-        //          "class":"blue",
-        //          "result":"No evidence"
-        //      },
-        //      "6.2.1": {},
-        //      "6.3.1": {},
-        //      "6.3.2": {},
-        //      "6.4.1": {},
-        //      "6.4.2": {},
-        //      "6.5.1": {},
-        //      "6.5.2": {},
-        //      "6.6.1": {}
-        //  }, "Financing for equity":{
-        //      "6.1.1":{
-        //          "class":"blue",
-        //          "result":"No evidence"
-        //      },
-        //      "6.2.1": {},
-        //      "6.3.1": {},
-        //      "6.3.2": {},
-        //      "6.4.1": {},
-        //      "6.4.2": {},
-        //      "6.5.1": {},
-        //      "6.5.2": {},
-        //      "6.6.1": {}
-        //  }
-        // }
-      },
+      "Finance": {},
       "Policy & Institutional": {},
       "Gender Mainstreaming": {},
       "DRR/Resilience": {},
@@ -253,6 +193,35 @@ export class ViewSummaryComponent implements OnInit {
             result_obj.class = ""
         } else if(avg_value >= 0){
             result_obj.class = "red"
+        }
+        return result_obj
+    }
+    generateNationalAspirationResult(avg_value, sub_category){
+        let result_obj = { 
+            "class":"",
+            "result":""
+        }
+        avg_value *= 100;
+        if (avg_value === 9999 || avg_value === 999900 || isNaN(avg_value)){
+            result_obj.result = "No aspiration"
+        } else if(sub_category === "6.1.1"){
+            result_obj.result = avg_value + "% of population using safely managed drinking water services"
+        } else if(sub_category === "6.2.1"){
+            result_obj.result = avg_value + "% of population using safely managed sanitation and hand-washing services"
+        } else if(sub_category === "6.3.1"){
+            result_obj.result = avg_value + "% of wastewater safely treated"
+        } else if(sub_category === "6.3.2"){
+            result_obj.result = avg_value + "% of water bodies with good ambient water quality"
+        } else if(sub_category === "6.4.1"){
+            result_obj.result = avg_value + "% change in water use efficiency"
+        } else if(sub_category === "6.4.2"){
+            result_obj.result = avg_value + "% reduction in freshwater withdrawal compared to available freshwater resources"
+        } else if(sub_category === "6.5.1"){
+            result_obj.result = avg_value + "% achievement of IWRM implementation"
+        } else if(sub_category === "6.5.2"){
+            result_obj.result = avg_value + "% of transboundary basin area with an operational arrangement for water cooperation"
+        } else if(sub_category === "6.6.1"){
+            result_obj.result = avg_value + "% change in the extent of water-related ecosystems"
         }
         return result_obj
     }
@@ -776,14 +745,35 @@ export class ViewSummaryComponent implements OnInit {
             .subscribe((data)=>{
                 let count  = 0; 
                 for (let row of data){
-                    if (row.percent_of_2030 != undefined && count < 9){
+                    if (row.percent_of_2030 != undefined && row.nasiv != undefined && count < 9){
                         count ++;
                         let sub_category = row.qcat.slice(0,5);
-                        let result = this.generateStatusResult(row.percent_of_2030);
-                        this.summaryData["Status"]["subComponents"]["% Goal"][sub_category] = result;
+                        let result_2030 = this.generateStatusResult(row.percent_of_2030);
+                        let result_nasiv = this.generateNationalAspirationResult(row.nasiv, sub_category)
+                        this.summaryData["Status"]["subComponents"]["% Goal"][sub_category] = result_2030;
+                        this.summaryData["National Aspiration"]["subComponents"]["Aspiration"][sub_category] = result_nasiv;
                     }
                 }
             });
+        });
+    }
+    // ==========================Generate PDF==============================
+    generatePDF(){
+        let doc = new jsPDF('landscape');
+        html2canvas(document.querySelector("#summaryTable")).then(canvas => {
+            // Heading background
+            doc.setDrawColor(0)
+            doc.setFillColor(31,73,125)
+            doc.rect(10, 10, 110, 8, 'F')
+            //Heading
+            doc.setTextColor(255,255,255)
+            doc.setFontSize(8)
+            doc.text(15, 15, 'SUMMARY VIEW: SUSTAINABLE DEVELOPMENT GOAL 6, EVIDENCE BASE')
+            // Summary Table
+            let height = (297 * canvas.height)/canvas.width
+            let y = (210/2) - (height/2)
+            doc.addImage(canvas.toDataURL("image/jpeg"), "JPEG",0,y,297,height);
+            doc.save('SummaryReport.pdf');
         });
     }
 }
