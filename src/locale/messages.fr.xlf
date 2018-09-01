@@ -28,7 +28,7 @@
       </trans-unit>
       <trans-unit id="feb5d3c00a7df4045e9a59a0314d5a90431ee772" datatype="html">
         <source>Summary View</source>
-        <source>Voir le Résumé</source>
+        <target>Voir le Résumé</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">43</context>
