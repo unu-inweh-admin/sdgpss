@@ -4,7 +4,7 @@
     <body>
       <trans-unit id="25508c929e905ee63d835a33652b4b10683179e4" datatype="html">
         <source>logout</source>
-        <target>logout</target>
+        <target>Connectez - Out</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">40</context>
@@ -20,7 +20,7 @@
       </trans-unit>
       <trans-unit id="584a60567b34f00c7743f3074cf461b1650ae7ee" datatype="html">
         <source>Home (Components)</source>
-        <target>Home (Components)</target>
+        <target>Accueil (Aller aux composants)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">42</context>
@@ -28,7 +28,7 @@
       </trans-unit>
       <trans-unit id="11b072f5f8f63e46a12172294090f208c142c3c1" datatype="html">
         <source>Administrative Menu</source>
-        <target>Administrative Menu</target>
+        <target>Menu Administratif</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">55</context>
