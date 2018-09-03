@@ -524,11 +524,32 @@
           <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="e41a79128e490640e5eed5446d0fd68aaa512bc7" datatype="html">
+        <source>Data - Capacity</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-data/capacity-data.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="6561bf76c1a8ce3a1ae25ad367e6c68dd46ed90d" datatype="html">
         <source>Questionnaire - Finance</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/finance-quest/finance-quest.component.ts</context>
           <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ee87d605f65d0c66f1fc147ab93dbe516cae69b0" datatype="html">
+        <source>Data - Finance</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-data/finance-data.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4a44c0fdec0943528600e1d3a30f9d3ac89f460b" datatype="html">
+        <source>Data - Policy &amp; Institutional</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-data/policy-data.component.ts</context>
+          <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9e1dd06cf260b45dec65fe52596ecc7d1ee92d20" datatype="html">
@@ -538,11 +559,25 @@
           <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="b579aeee07888a7800233df3d064adbabbe5103f" datatype="html">
+        <source>Data - Gender</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-data/gender-data.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="00e69899b19589dfdfbd57728a7c4084a5746409" datatype="html">
         <source>Questionnaire - Gender</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/gender-quest/gender-quest.component.ts</context>
           <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="f691f3f26994714ad8c9267a94d61af57d334f17" datatype="html">
+        <source>Data - DDR/Resilient</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-data/resilience-data.component.ts</context>
+          <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2938f518d7250079270e3910253910bc18e78048" datatype="html">
@@ -564,6 +599,20 @@
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/transparency-quest/transparency-quest.component.ts</context>
           <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="f83791237f6cb24fa40f2059ecc9b57ae1a445ed" datatype="html">
+        <source>Data - Integrity</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-data/transparency-data.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="01563428da127a79cb586361eda21a6c409c3802" datatype="html">
+        <source>Data - Status</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
+          <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8ae95b64bfdd3319fdf3ad5dd52f75626c31145e" datatype="html">
