@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
+import 'chartjs-plugin-datalabels';
 import { ResultService } from '../../_services/index';
 import { environment } from '../../../environments/environment';
 import * as jsPDF from 'jspdf';

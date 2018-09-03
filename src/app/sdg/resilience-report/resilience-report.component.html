@@ -35,8 +35,11 @@
                 <h2 class="intro-text">6: DDR Resilient Assessment 2017 - Reporting</h2>
               </div>
               <div class="col-sm-4">
-                <a (click) = "capacityBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
+                <a (click) = "resourcesBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
                   <span i18n>Back to<br/>Resources</span>
+                </a>
+                <a (click) = "exportBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
+                  <span>Export<br/>to pdf</span>
                 </a>
               </div>
               <div *ngIf="chart1">
