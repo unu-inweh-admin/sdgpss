@@ -38,6 +38,7 @@ export class GenderDataComponent implements OnInit {
     this.sdgcomponent$
       .subscribe(
         data => {
+        debugger;
           var qtindex = 0;
           var qtindexobj = {};
           var qtindexrevarr = [];
@@ -100,69 +101,73 @@ export class GenderDataComponent implements OnInit {
             var qctypeobj = this.qctypes[i];
             var qtarr = this.qctypes[i].question_type;
 
+
             //create an array of qtypes in one qctype
             var arr = Array.apply(null, Array(qtarr.length)).map(function () {});
             for (var j=0; j < qtarr.length; j++)
-              arr[qtarr[j].order-1] = {id:qtarr[j].id,"name":qtarr[j].name,order:qtarr[j].order};
+              arr[qtarr[j].order-1] = {id:qtarr[j].id,"name":qtarr[j].name,order:qtarr[j].order, display_text:qtarr[j].display_text};
 
             //add above qtypes into the lookup table for qtypeid => qtypeindex (column order)
             //and reverse lookup columnorder => qtype
             for (var k=0; k < arr.length; k++){
-              this.qtypes.push(arr[k]);
+//              if(qctypeobj.name != "g6" && qctypeobj.name != "g7" && qctypeobj.name != "g9" && qctypeobj.name != "g10")
+                this.qtypes.push(arr[k]);
               qtindexobj[arr[k].id] = qtindex;
               qtindexrevarr[qtindex] = arr[k].name;
               qtindex++;
             }
+
+
             if (qctypeobj.name == "g6"){
-              this.qtypes.push({id:0,"name":"% Junior female paid positions",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0, "name":"","display_text":"% Junior female paid positions",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "% Junior female paid positions";
               qtindex++;
-              this.qtypes.push({id:0,"name":"% Senior female paid positions",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0, "name":"","display_text":"% Senior female paid positions",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "% Senior female paid positions";
               qtindex++;
-              this.qtypes.push({id:0,"name":"% Dir/Exec female paid positions",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0, "name":"","display_text":"% Dir/Exec female paid positions",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "% Dir/Exec female paid positions";
               qtindex++;
-              this.qtypes.push({id:0,"name":"Proportion of senior women to all senior staff",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0, "name":"","display_text":"Proportion of senior women to all senior staff",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "Proportion of senior women to all senior staff";
               qtindex++;
             } else if (qctypeobj.name == "g7"){
-              this.qtypes.push({id:0,"name":"% female contributions",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0, "name":"","display_text":"7. % female contributions",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "% female contributions";
               qtindex++;
             } else if (qctypeobj.name == "g9"){
-              this.qtypes.push({id:0,"name":"",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0, "name":"","display_text":"9. The proportion of staff who are female, who are responsible for gender issues in the lead  water ministry /agency for this indicator",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "";
               qtindex++;
             } else if (qctypeobj.name == "g10"){
-              this.qtypes.push({id:0,"name":"",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0, "name":"","display_text":"10. What is the proportion of female representation on all national and international scientific or advisory boards that exist for this indicator?",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "";
               qtindex++;
             } else if (qctypeobj.name == "g11"){
-              this.qtypes.push({id:0,"name":"Staff Balance Average %",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0, "name":"","display_text":"Staff Balance Average %",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "Staff Balance Average %";
               qtindex++;
             }
             //move qtindex forward to add columns for proportions if needed
             if(qctypeobj.name == "g3"){
-              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'Gender-specific commitments in National policies'",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0, "name":"", "display_text":"Proportion of positive responses for 'Gender-specific commitments in National policies'",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "Proportion of positive responses for 'Gender-specific commitments in National policies'";
               qtindex++;
-              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'Gender policies within lead Ministry/ Insitution(s)'",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0, "name":"","display_text":"Proportion of positive responses for 'Gender policies within lead Ministry/ Insitution(s)'",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "Proportion of positive responses for 'Gender policies within lead Ministry/ Insitution(s)'";
               qtindex++;
-              this.qtypes.push({id:0,"name":"Proportion of positive responses for 'National policy'",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0, "name":"","display_text":"Proportion of positive responses for 'National policy'",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "Proportion of positive responses for 'National policy'";
               qtindex++;
             }
             //move qtindex forward to add columns for avearage and response if needed
             if(qctypeobj.average){
-              this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0, "name":"","display_text":"Average",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "Average";
               qtindex++;
             }
             if(qctypeobj.positive_response_percent){
-              this.qtypes.push({id:0,"name":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order});
+              this.qtypes.push({id:0, "name":"","display_text":"+ve Response %",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "Response";
               qtindex++;
             }
@@ -198,6 +203,7 @@ export class GenderDataComponent implements OnInit {
           this.results$
             .subscribe(
               data => {
+debugger;
                 for(var i=0;i<data.length;i++){
                   var res = data[i];
                   var colidx = this.qtindexobj[res.question_type];
@@ -224,6 +230,7 @@ export class GenderDataComponent implements OnInit {
 
                   //go through each result in the row
                   for(var rri = 0; rri < rowresults.length; rri++){
+
                     var resobj = rowresults[rri];
                     if(resobj)
                       curr_qcat_name = resobj.question_category_type_name;
@@ -327,7 +334,7 @@ export class GenderDataComponent implements OnInit {
                           staff_first_pos = rri;
                         } else if (staff_count == 1){
                           staff_female = parseInt(resobj.value);
-                        } 
+                        }
                         staff_count++;
                       } else {
                         var res_val = 0;
@@ -342,7 +349,7 @@ export class GenderDataComponent implements OnInit {
                           rep_first_pos = rri;
                         } else if (rep_count == 1){
                           rep_female = parseInt(resobj.value);
-                        } 
+                        }
                         rep_count++;
                       } else {
                         rep_per = (rep_female) / (rep_female + rep_male);
@@ -362,6 +369,7 @@ export class GenderDataComponent implements OnInit {
                   rowresults.splice(contrib_first_pos-6,6);
                   rowresults.splice(staff_first_pos-6-6,2);
                   rowresults.splice(rep_first_pos-6-6-2,2);
+                  debugger;
                   //removing question type starting with male or female
                   this.qtypes = this.qtypes.filter(function( obj ) {
                       return !obj.name.toLowerCase().startsWith("g6")
@@ -370,10 +378,10 @@ export class GenderDataComponent implements OnInit {
                           && !obj.name.toLowerCase().startsWith("g10");
                   });
                   for(var rri = 0; rri < rowresults.length; rri++){
-                    if(!rowresults[rri])
-                      {rowresults[rri]="not entered";
+                    if(!rowresults[rri]){
+                      rowresults[rri]="not entered";
                         //data_valid = false;
-                      debugger;}
+                    }
                   }
                   if(data_valid)
                     this.rows.push(this.rowsobj[ri]);
