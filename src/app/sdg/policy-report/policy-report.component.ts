@@ -4,6 +4,7 @@ import { Chart } from 'chart.js';
 import 'chartjs-plugin-datalabels';
 import { ResultService } from '../../_services/index';
 import { environment } from '../../../environments/environment';
+import * as jsPDF from 'jspdf';
 
 var COMP = environment.component.policy;
 
@@ -816,5 +817,30 @@ export class PolicyReportComponent implements OnInit {
             sections.push(item);
     });
     return sections;
+  }
+
+  getBase64Image(img){
+
+    var canvas = document.createElement("canvas");
+    console.log("image");
+    canvas.width = img.width;
+    canvas.height = img.height;
+    var ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0);
+    var dataURL = canvas.toDataURL("image/png");
+    return dataURL;
+  }
+
+  exportBtnClick(){
+
+    let doc = new jsPDF('landscape');
+    for(var i=1;i<8;i++){
+     let imageData= this.getBase64Image(document.getElementById('canvas'+i));
+     console.log(imageData);
+       doc.addImage(imageData, "JPG",0,0);
+       if(i<7)
+        doc.addPage();
+    }
+    doc.save('Policy Report.pdf');
   }
 }
