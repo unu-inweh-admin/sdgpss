@@ -3,13 +3,10 @@ import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Observable';
-
 import { environment } from '../../../environments/environment';
 import { Chart } from 'chart.js';
 import 'chartjs-plugin-datalabels';
-import * as $ from 'jquery';
 import * as jsPDF from 'jspdf';
-import * as html2canvas from 'html2canvas';
 
 var COMP = environment.component.status;
 

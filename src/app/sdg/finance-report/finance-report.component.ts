@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
+import 'chartjs-plugin-datalabels';
 import { error } from 'util';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Observable';
-
 import { environment } from '../../../environments/environment';
+import * as jsPDF from 'jspdf';
 
 var COMP = environment.component.finance;
 
@@ -686,4 +687,28 @@ export class FinanceReportComponent implements OnInit {
         this.router.navigateByUrl('/sdg/finance')
     }
 
+  getBase64Image(img){
+
+    var canvas = document.createElement("canvas");
+    console.log("image");
+    canvas.width = img.width;
+    canvas.height = img.height;
+    var ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0);
+    var dataURL = canvas.toDataURL("image/png");
+    return dataURL;
+  }
+
+  exportBtnClick(){
+
+    let doc = new jsPDF('landscape');
+    for(var i=1;i<6;i++){
+     let imageData= this.getBase64Image(document.getElementById('canvas'+i));
+     console.log(imageData);
+       doc.addImage(imageData, "JPG",0,0);
+       if(i<5)
+        doc.addPage();
+    }
+    doc.save('Finance Report.pdf');
+    }
 }

@@ -5,8 +5,8 @@ import 'chartjs-plugin-datalabels';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Observable';
-
 import { environment } from '../../../environments/environment';
+import * as jsPDF from 'jspdf';
 
 var COMP = environment.component.transparency;
 
@@ -473,4 +473,28 @@ export class TransparencyReportComponent implements OnInit {
     transparencyBtnClick(){
         this.router.navigateByUrl('/sdg/transparency')
     }
+  getBase64Image(img){
+
+    var canvas = document.createElement("canvas");
+    console.log("image");
+    canvas.width = img.width;
+    canvas.height = img.height;
+    var ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0);
+    var dataURL = canvas.toDataURL("image/png");
+    return dataURL;
+  }
+
+  exportBtnClick(){
+
+    let doc = new jsPDF('landscape');
+    for(var i=1;i<4;i++){
+     let imageData= this.getBase64Image(document.getElementById('canvas'+i));
+     console.log(imageData);
+       doc.addImage(imageData, "JPG",0,0);
+       if(i<3)
+        doc.addPage();
+    }
+    doc.save('Transparency Report.pdf');
+  }
 }

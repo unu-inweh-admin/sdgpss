@@ -38,6 +38,9 @@
                 <a (click) = "transparencyBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
                   <span i18n>Back to<br/>Resources</span>
                 </a>
+                <a (click) = "exportBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
+                  <span>Export<br/>to pdf</span>
+                </a>
               </div>
               <div *ngIf="chart1">
                 <canvas id="canvas1">{{ chart1 }}</canvas>
