@@ -314,6 +314,46 @@
           <context context-type="linenumber">69</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="cfc2f436ec2beffb042e7511a73c89c372e86a6c" datatype="html">
+        <source>Register</source>
+        <target>Registrarse</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/admin/admin.component.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4a7f8de91feeab609c1eb589c514f0467c76d715" datatype="html">
+        <source>Functional user</source>
+        <target>Usuario funcional</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/admin/admin.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ba18419475f3064e3d8541cfca96aea9c147ba3f" datatype="html">
+        <source>Viewer user</source>
+        <target>Observador</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/admin/admin.component.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="d5de36d2d62166c6d57ca294d837ed34636a43b8" datatype="html">
+        <source>Technical user</source>
+        <target>Usuarios Técnicos</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/admin/admin.component.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ca2283fc765b9f44b69f0175d685dc2443da6011" datatype="html">
+        <source>Administrator</source>
+        <target>Administradores</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/admin/admin.component.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="3bd6670011f77b7af04a1e9a451637d92ea4ca16" datatype="html">
         <source>Resources - Capacity</source>
         <target>Recursos - Capacidades</target>
