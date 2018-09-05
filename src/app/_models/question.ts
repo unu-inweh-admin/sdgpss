@@ -8,5 +8,6 @@ export class Question {
     option2: string;
     option3: string;
     option4: string;
+    team: number;
 }
 
