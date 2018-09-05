@@ -80,6 +80,9 @@ export class GenderDataComponent implements OnInit {
           if (empty_qct_pos && empty_qct){
             this.qctypes.splice(empty_qct_pos,0,empty_qct);
           }
+          //slice the last element is for Pool
+          this.qctypes.splice(-1,1); 
+
           //create an array of question category type groups
           var qcgroup=this.qctypes[0].category_group;
           var groupspan=0;
