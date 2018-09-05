@@ -27,8 +27,12 @@ export class AddQuestionComponent implements OnInit {
  loading = false;
  questionForm: FormGroup;
  cid: number;
- components: number[] = [1,2,3,4,5,6,7];
- descriptions: number[] = [1,2,3,4];
+ components: Object[] = [{name:'Capacity',id:1},
+    {name:'Policy',id:2},
+    {name:'Finance',id:4},
+    {name:'Resilience',id:5},
+    {name:'Gender',id:6},
+    {name:'Integrity',id:7}]; descriptions: number[] = [1,2,3,4];
  question_var = new Question();
 
 
