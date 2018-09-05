@@ -37,7 +37,7 @@ export class LoginComponent implements OnInit {
                 }else{
                     this.router.navigate([this.returnUrl]);
                 }
-                
+
                 },
                 error => {
                     this.alertService.error(JSON.stringify(error.error));
@@ -46,11 +46,15 @@ export class LoginComponent implements OnInit {
         this.authenticationService.loginGetId(this.model.username, this.model.password)
             .subscribe(
                 data => {
-                
+
                 },
                 error => {
                     this.alertService.error(error);
                     this.loading = false;
-                });    
+                });
+    }
+
+    register() {
+      this.router.navigateByUrl('/register');
     }
 }

@@ -1,35 +1,47 @@
-﻿<div class="col-md-6 col-md-offset-3">
+﻿<lang-change></lang-change>
+<div class="col-md-6 col-md-offset-3">
     <h2>Register</h2>
     <form name="form" (ngSubmit)="f.form.valid && register()" #f="ngForm" novalidate>
         <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !username.valid }">
+            <label for="email">Email</label>
+            <input type="text" class="form-control" name="email" [(ngModel)]="model.email" #email="ngModel" required id="email"/>
+            <div *ngIf="f.submitted && !email.valid" class="help-block">Email is required</div>
+        </div>
+        <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !password.valid }">
+            <label for="password">Password</label>
+            <input type="password" class="form-control" name="password" [(ngModel)]="model.password" #password="ngModel" required id="password" />
+            <div *ngIf="f.submitted && !password.valid" class="help-block">Password is required</div>
+        </div>
+        <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !userrole.valid }">
+            <label for="userrole">Role</label>
+            <select [(ngModel)]="model.role" id="userrole" name="first" #userrole="ngModel">
+                <option [ngValue]="undefined" selected>select a role</option>
+                <option *ngFor="let role of rolelist" [value]="role.id">{{role.name}}</option>
+            </select>
+            <div *ngIf="f.submitted && !userrole.valid" class="help-block">Please select a role</div>
+        </div>
+        <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !userteam.valid }" *ngIf="teams$ | async as teams">
+            <label for="userteam">Team</label>
+            <select [(ngModel)]="model.team" id="userteam" name="first" #userteam="ngModel">
+                <option [ngValue]="undefined" selected="true">select a team</option>
+                <option *ngFor="let team of teamlist" [value]="team.id">{{team.name}}</option>
+            </select>
+            <div *ngIf="f.submitted && !userteam.valid" class="help-block">Please select a team</div>
+        </div>
+        <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !username.valid }">
             <label for="first_name">First Name</label>
-            <input type="text" class="form-control" name="first_name" [(ngModel)]="model.first_name" #first_name="ngModel" required />
+            <input type="text" class="form-control" name="first_name" [(ngModel)]="model.first_name" #first_name="ngModel" id="first_name" />
             <div *ngIf="f.submitted && !first_name.valid" class="help-block">First Name is required</div>
         </div>
         <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !username.valid }">
             <label for="last_name">Last Name</label>
-            <input type="text" class="form-control" name="last_name" [(ngModel)]="model.last_name" #last_name="ngModel" required />
+            <input type="text" class="form-control" name="last_name" [(ngModel)]="model.last_name" #last_name="ngModel" id="last_name"/>
             <div *ngIf="f.submitted && !last_name.valid" class="help-block">Last Name is required</div>
         </div>
         <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !username.valid }">
             <label for="username">Username</label>
-            <input type="text" class="form-control" name="username" [(ngModel)]="model.username" #username="ngModel" required />
+            <input type="text" class="form-control" name="username" [(ngModel)]="model.username" #username="ngModel" id="username"/>
             <div *ngIf="f.submitted && !username.valid" class="help-block">Username is required</div>
-        </div>
-        <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !username.valid }">
-            <label for="email">Email</label>
-            <input type="text" class="form-control" name="email" [(ngModel)]="model.email" #email="ngModel" required />
-            <div *ngIf="f.submitted && !email.valid" class="help-block">Email is required</div>
-        </div>  
-        <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !username.valid }">
-            <label for="email">Role</label>
-            <input type="text" class="form-control" name="email" [(ngModel)]="model.role" #role="ngModel" required />
-            <div *ngIf="f.submitted && !role.valid" class="help-block">Role is required</div>
-        </div>       
-        <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !password.valid }">
-            <label for="password">Password</label>
-            <input type="password" class="form-control" name="password" [(ngModel)]="model.password" #password="ngModel" required />
-            <div *ngIf="f.submitted && !password.valid" class="help-block">Password is required</div>
         </div>
         <div class="form-group">
             <button [disabled]="loading" class="btn btn-primary">Register</button>

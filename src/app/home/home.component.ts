@@ -42,4 +42,7 @@ export class HomeComponent implements OnInit {
     logoutClick(){
         this.router.navigateByUrl('/login')
     }
+    adminClick(){
+        this.router.navigateByUrl('/admin')
+    }
 }

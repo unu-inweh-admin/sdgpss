@@ -15,6 +15,10 @@ export class UserService {
         return this.http.get<User[]>(URL+'pss_app/users/');
     }
 
+    getTeams() {
+        return this.http.get<Object[]>(URL+'pss_app/teams/');
+    }
+
     getById(id: number) {
         return this.http.get('/api/users/' + id);
     }

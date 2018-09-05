@@ -44,6 +44,7 @@
     <!-- Navigation -->
 
     <nav class="navbar navbar-custom " role="navigation">
+        <lang-change></lang-change>
         <div class="container">
             <div class="navbar-header">
                 <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-main-collapse">
@@ -54,7 +55,7 @@
             <div class="collapse navbar-collapse navbar-main-collapse">
                 <ul class="nav navbar-nav">
                      <li>
-                        <a class="page-scroll"  routerLink="/sdg/sdg-home" routerLinkActive="active">Home</a>
+                        <a class="page-scroll"  routerLink="/sdg/sdg-home" routerLinkActive="active" i18n>Home</a>
                     </li>
                      <li>
                         <a class="page-scroll" routerLinkActive="active">Summary View: Sustainable Development Goal 6, Evidence Base</a>
@@ -66,10 +67,8 @@
         <!-- /.container -->
     </nav>
     <div class="col-sg-12" style="float: right; padding-right: 5px">
-      <a href="{{admin_url}}admin/pss_app/teamsummaryview/" target="_blank" class="btn-sg btn btn-info btn-radius" style="margin: 15px 0; min-width: 150px;"> Modify Summary View
-      </a>
-      <a (click) = "generatePDF()" class="btn-sg btn btn-primary btn-radius" style="margin: 15px 0; min-width: 150px"> Generate PDF
-      </a>
+      <a href="{{admin_url}}admin/pss_app/teamsummaryview/" target="_blank" class="btn-sg btn btn-info btn-radius" style="margin: 15px 0; min-width: 150px;" i18n>Modify Summary View</a>
+      <a (click) = "generatePDF()" class="btn-sg btn btn-primary btn-radius" style="margin: 15px 0; min-width: 150px" i18n>Generate PDF</a>
     </div>
     <div  *ngIf="summaryColumns$ | async as summaryColumns" style="width: 100% ;overflow-y: auto;">
       <section class="content-section" style="padding-top: 0px">
