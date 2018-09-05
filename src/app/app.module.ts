@@ -66,6 +66,7 @@ import { StatusDataComponent } from './sdg/status-data/status-data.component';
 import { StatusQuestComponent } from './sdg/status-quest/status-quest.component';
 import { ViewSummaryComponent } from './view-summary/view-summary.component';
 import { AddQuestionComponent } from './sdg/add-question/add-question.component';
+import { LangChangeComponent } from './lang-change/lang-change.component';
 
 @NgModule({
     imports: [
@@ -129,7 +130,8 @@ import { AddQuestionComponent } from './sdg/add-question/add-question.component'
         StatusDataComponent,
         StatusQuestComponent,
         ViewSummaryComponent,
-        AddQuestionComponent
+        AddQuestionComponent,
+        LangChangeComponent
     ],
     providers: [
         AuthGuard,
