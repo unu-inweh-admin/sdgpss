@@ -37,6 +37,7 @@ export class FinanceQuestComponent implements OnInit {
   grp : number = 0;
   // global group number is used for all questions
   quesid_grp : Array<Array<Number>>=[[]];
+  team : number;
 
   constructor(
     private route: ActivatedRoute,
@@ -50,7 +51,12 @@ export class FinanceQuestComponent implements OnInit {
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
       .subscribe(data => {
-
+        //get my user's team
+        let user: any ;
+        if (localStorage.getItem('currentUserId')) {
+            user = JSON.parse(localStorage.getItem('currentUserId'));
+            this.team = user.team;
+        }
         console.log(data);
         //Assign policy question
         this.finance_comp = data;
@@ -58,6 +64,7 @@ export class FinanceQuestComponent implements OnInit {
           for(var j = 0; j< this.finance_comp.category[i].sub_category.length; j++){
             for(var k = 0; k< this.finance_comp.category[i].sub_category[j].question_category.length; k++){
               for(var l = 0; l< this.finance_comp.category[i].sub_category[j].question_category[k].question.length; l++){
+                if(data['category'][i].sub_category[j].question_category[k].question_type != "Empty"){
 
                 var question_cat = this.finance_comp.category[i].sub_category[j].question_category[k];
                 var question = question_cat.question[l];
@@ -134,6 +141,22 @@ export class FinanceQuestComponent implements OnInit {
                 }
                 else if (qcat_qtype=='TextField' || qcat_qtype=='NumberField'){
                   this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
+                }
+              } else {
+                  //if question type in question category is "Empty"
+                  if (data['category'][i].sub_category[j].question_category[k].question[l].team==this.team){
+                    if (data['category'][i].sub_category[j].question_category[k].question[l].question_options=='1'){ //1 means Input field
+                      this.values[data['category'][i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
+                    } else {
+                      var rand = Math.floor(Math.random() * (4));
+                      this.option1[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option1, 'wt':1};
+                      this.option2[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option2, 'wt':2};
+                      this.option3[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option3, 'wt':3};
+                      this.option4[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option4, 'wt':4};
+                      this.option=[this.option1,this.option2,this.option3,this.option4];
+                      this.values[data['category'][i].sub_category[j].question_category[k].question[l].id] = this.option[rand][data['category'][i].sub_category[j].question_category[k].question[l].id];
+                    }
+                  }
                 }
               }
             }
