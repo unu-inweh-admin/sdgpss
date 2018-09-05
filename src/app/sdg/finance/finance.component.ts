@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { environment } from '../../../environments/environment';
+
+var COMP = environment.component.finance;
 
 @Component({
   selector: 'app-finance',
@@ -14,6 +17,9 @@ export class FinanceComponent implements OnInit {
   ngOnInit() {
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
   }
+    addQuestion(){
+        this.router.navigateByUrl('/sdg/add-question/'+COMP)
+    }
     homeBtnClick(){
         this.router.navigateByUrl('/sdg/sdg-home')
     }

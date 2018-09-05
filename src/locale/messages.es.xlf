@@ -168,7 +168,7 @@
       </trans-unit>
       <trans-unit id="764a8a101f8ee5a4b98844e93406182fb078507b" datatype="html">
         <source>Team</source>
-        <source>Grupo</source>
+        <target>Grupo</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">24</context>
@@ -232,7 +232,7 @@
       </trans-unit>
       <trans-unit id="d7b35c384aecd25a516200d6921836374613dfe7" datatype="html">
         <source>Cancel</source>
-        <source>Cancelar</source>
+        <target>Cancelar</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">49</context>

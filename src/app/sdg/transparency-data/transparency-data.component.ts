@@ -59,7 +59,9 @@ export class TransparencyDataComponent implements OnInit {
             "category_group":qct[i].category_group, "order":qct[i].order,
             "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
         }
-        
+        //slice the last element is for Pool
+        this.qctypes.splice(-1,1);  
+
         //create an array of question category type groups
         var qcgroup=this.qctypes[0].category_group;
         var groupspan=0;
