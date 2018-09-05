@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { environment } from '../../../environments/environment';
 
-var COMP = environment.component.gender;
+var COMP = environment.component.policy;
 
 @Component({
   selector: 'app-policy',
