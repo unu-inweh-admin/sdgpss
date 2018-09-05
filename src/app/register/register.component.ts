@@ -1,7 +1,7 @@
 ﻿import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-
 import { AlertService, UserService } from '../_services/index';
+import { Observable } from 'rxjs/Observable';
 
 @Component({
     moduleId: module.id.toString(),
@@ -11,11 +11,24 @@ import { AlertService, UserService } from '../_services/index';
 export class RegisterComponent {
     model: any = {};
     loading = false;
+    teams$: Observable<Object[]>;
+    teamlist: Array<Object>=[];
+    rolelist: Array<Object>=[];
 
     constructor(
         private router: Router,
         private userService: UserService,
         private alertService: AlertService) { }
+
+    ngOnInit() {
+      this.rolelist = [{id:1,name:'Functional'},{id:2,name:'Viewer'},{id:3,name:'Technical'}];
+      this.teams$ = this.userService.getTeams();
+      this.teams$
+      .subscribe(
+          data => {
+          this.teamlist = data;
+          });
+    }
 
     register() {
         this.loading = true;
