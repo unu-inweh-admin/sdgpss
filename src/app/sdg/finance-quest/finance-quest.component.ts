@@ -148,13 +148,13 @@ export class FinanceQuestComponent implements OnInit {
                     if (data['category'][i].sub_category[j].question_category[k].question[l].question_options=='1'){ //1 means Input field
                       this.values[data['category'][i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
                     } else {
-                      var rand = Math.floor(Math.random() * (4));
+                      //var rand = Math.floor(Math.random() * (4));
                       this.option1[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option1, 'wt':1};
                       this.option2[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option2, 'wt':2};
                       this.option3[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option3, 'wt':3};
                       this.option4[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option4, 'wt':4};
                       this.option=[this.option1,this.option2,this.option3,this.option4];
-                      this.values[data['category'][i].sub_category[j].question_category[k].question[l].id] = this.option[rand][data['category'][i].sub_category[j].question_category[k].question[l].id];
+                      this.values[data['category'][i].sub_category[j].question_category[k].question[l].id] = this.option[0][data['category'][i].sub_category[j].question_category[k].question[l].id];
                     }
                   }
                 }
