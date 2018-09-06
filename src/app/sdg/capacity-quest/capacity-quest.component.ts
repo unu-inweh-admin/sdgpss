@@ -2,7 +2,7 @@ import { Component, OnInit, ChangeDetectorRef, ChangeDetectionStrategy } from '@
 import { Router, ActivatedRoute } from '@angular/router';
 
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
-import { SDGComponent, Result } from '../../_models/index';
+import { SDGComponent, Result, ResultData } from '../../_models/index';
 import { Observable } from 'rxjs/Observable';
 
 
@@ -17,7 +17,7 @@ interface ValWt {
 
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  // changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-capacity-quest',
   templateUrl: './capacity-quest.component.html',
   styleUrls: ['./capacity-quest.component.css']
@@ -32,6 +32,8 @@ export class CapacityQuestComponent implements OnInit {
   option4 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
   answers: Object = {};
+  is_partial : any = "false";
+  results$ : Observable<any>;
   team : number;
 
   constructor(
@@ -42,6 +44,7 @@ export class CapacityQuestComponent implements OnInit {
     private resultService: ResultService) { }
 
   ngOnInit() {
+    this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
       .subscribe(data => {
@@ -98,24 +101,6 @@ export class CapacityQuestComponent implements OnInit {
         }
         data.category = ordered_categories;
 
-        // // console.log(cl);
-        //   for(var i = 0; i< cl; i++){
-        //     // console.log("sub_categories:");
-        //     var scl = data.category[i].sub_category.length;
-        //     // console.log(scl);
-        //     for(var j = 0; j< scl; j++){
-        //       // console.log("question_categories:");
-        //       var qcl = data.category[i].sub_category[j].question_category.length;
-        //       // console.log(qcl);
-        //       for(var k = 0; k< qcl; k++){
-        //         // console.log("questions:");
-        //         var ql = data.category[i].sub_category[j].question_category[k].question.length;
-        //         // if (ql!=9 && ql!=10 && ql!=12 && ql!=1)
-        //           // console.log(data.category[i].sub_category[j].question_category[k].name);
-        //         for(var l = 0; l< ql; l++){
-        //           var qucat = data.category[i].sub_category[j].question_category[k];
-        //           var default_vals = [qucat.option1+'.wt1',qucat.option2+'.wt2',qucat.option3+'.wt3',qucat.option4+'.wt4'];
-
         for(var i = 0; i< data['category'].length; i++){
           for(var j = 0; j< data['category'][i].sub_category.length; j++){
             for(var k = 0; k< data['category'][i].sub_category[j].question_category.length; k++){
@@ -155,17 +140,31 @@ export class CapacityQuestComponent implements OnInit {
                 }
               }
           }
-
           this.ordered_component = data;
           console.log(ordered_categories);
-            }
+          }
+          this.results$
+           .subscribe(
+             data1 => {
+               if (data1[0].is_partial){
+                for(var idx=0;idx<data1.length;idx++){
+                  var res = data1[idx];
+                  if (this.option[0][res.question]){
+                    this.values[res.question] = this.option[res.value_weight-1][res.question];
+                  }else {
+                    this.values[res.question] = <ValWt>{'value':res.value, 'wt':1};
+                  }
+                }
+               }
+             },
+             error => {
+               this.alertService.error(error);
+             });
         },
         error => {
           this.alertService.error(error);
         });
   }
-
-
 
   submitForm(){
     let user;
@@ -187,10 +186,14 @@ export class CapacityQuestComponent implements OnInit {
     }
 
     console.log(this.answers);
-    this.resultService.create(this.answers, COMP)
+    this.resultService.create(this.answers, COMP, this.is_partial)
     .subscribe(
       data => {
-        this.router.navigateByUrl('/sdg/capacity-resource');
+        if (this.is_partial == "false"){
+          this.router.navigateByUrl('/sdg/capacity-resource');
+        } else {
+          this.alertService.success("Form Saved Successfully");
+        }
       },
       error => {
           this.alertService.error(error);
