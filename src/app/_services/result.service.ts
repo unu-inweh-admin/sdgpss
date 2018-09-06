@@ -48,12 +48,12 @@ export class ResultService {
     //     return this.http.get('/api/users/' + id);
     // }
 
-    create(objResult: any, component: number) {
+    create(objResult: any, component: number, is_partial: boolean=false) {
         let user: any ;
         if (localStorage.getItem('currentUserId')) {
             user = JSON.parse(localStorage.getItem('currentUserId'));
         }
-        var data = {team: user.team, component: component, data: objResult};
+        var data = {team: user.team, component: component, data: objResult, is_partial:is_partial};
         return this.http.post(URL+'pss_app/result/', data);
     }
 
