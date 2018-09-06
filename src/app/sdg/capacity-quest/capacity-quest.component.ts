@@ -166,7 +166,7 @@ export class CapacityQuestComponent implements OnInit {
         });
   }
 
-  submitForm(is_partial){
+  submitForm(){
     let user;
     if (localStorage.getItem('currentUserId')) {
         // logged in so return true
