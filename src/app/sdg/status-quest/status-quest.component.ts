@@ -46,7 +46,7 @@ export class StatusQuestComponent implements OnInit {
           var categories = data.category;
           var ordered_categories = [];
           var cl = categories.length;
-debugger;
+
           //reordering categories based on order field in each categrory
           for(var i = 0; i< cl; i++){
             ordered_categories[categories[i].order-1] = categories[i];
@@ -121,29 +121,20 @@ debugger;
                 var q_op1 = question.option1;
                 var q_op2 = question.option2;
                 var q_op3 = question.option3;
-
-                //debugger;
-                //if(question_id==2367)
-                console.log(question_cat.name);
-                //console.log(question_id);
-                //console.log(',');
-
+                var grp = false;
+                var default_value = question_cat.default_value;
                 //initialize questions into groups
                 if(!this.quesid_grp[q_qgroup]){
                   this.quesid_grp[q_qgroup]=[];
-                  this.status_comp.category[i].sub_category[j].question_category[k].question[l].grp=true;
+                  grp=true;
                 }
-                else
-                  this.status_comp.category[i].sub_category[j].question_category[k].question[l].grp=false;
-
+                this.status_comp.category[i].sub_category[j].question_category[k].question[l].grp=grp;
                 this.quesid_grp[q_qgroup].push(question_id);
-                this.values[question_id]= {'value':'1', 'wt':1, 'detail_value':'', 'display_value':''};
-
+                this.values[question_id]= {'value':default_value, 'wt':1, 'detail_value':'', 'display_value':''};
               }
             }
           }
         }
-        console.log(this.status_comp);
         },
         error => {
           this.alertService.error(error);

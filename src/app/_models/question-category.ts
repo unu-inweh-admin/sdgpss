@@ -11,4 +11,6 @@ export class QuestionCategory {
     option4: string;
     option5: string;
     question: Question[];
+    default_option?: number;
+    default_value?: string;
 }

@@ -135,24 +135,22 @@ export class PolicyQuestComponent implements OnInit {
                 var qcat_qtype = question_cat.question_type;
                 var default_option = question_cat.default_option;
                 default_option = parseInt(default_option)-1;
-
-                //initialize questions into groups
-                if(this.quesid_grp[q_qgroup]){
-                  this.quesid_grp[q_qgroup].push(question_id);
-                  this.policy_comp.category[i].sub_category[j].question_category[k].question[l].grp=false;
-                }
-                else{
-                  this.quesid_grp[q_qgroup]=[];
-                  this.quesid_grp[q_qgroup].push(question_id);
-                  this.policy_comp.category[i].sub_category[j].question_category[k].question[l].grp=true;
-                }
+                var grp=false;
 
                 if(question_cat.question_type != "Empty"){
+                  //initialize questions into groups
+                  if(!this.quesid_grp[q_qgroup]){
+                    this.quesid_grp[q_qgroup]=[];
+                    grp=true;
+                  }
+                  this.quesid_grp[q_qgroup].push(question_id);
+                  this.policy_comp.category[i].sub_category[j].question_category[k].question[l].grp=grp;
+
                   if (qcat_qtype=='Tabular' || qcat_qtype=='TextField' || qcat_qtype=='NumberField' || question_text == 'Other'){
                     var default_value = '';
-                    if(question_cat.default_value)
+                    if(question_cat.default_value || question_cat.default_value == 0)
                       default_value = question_cat.default_value;
-                    else if(question.default_value)
+                    else if(question.default_value || question.default_value == 0)
                       default_value = question.default_value;
                     this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':'', 'display_value':''};
                   }

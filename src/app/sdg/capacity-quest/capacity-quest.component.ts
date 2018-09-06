@@ -105,43 +105,41 @@ export class CapacityQuestComponent implements OnInit {
           for(var j = 0; j< data['category'][i].sub_category.length; j++){
             for(var k = 0; k< data['category'][i].sub_category[j].question_category.length; k++){
               for(var l = 0; l< data['category'][i].sub_category[j].question_category[k].question.length; l++){
-                if(data['category'][i].sub_category[j].question_category[k].question_type != "Empty"){
+                var question_cat = data['category'][i].sub_category[j].question_category[k];
+                var question = data['category'][i].sub_category[j].question_category[k].question[l];
+                debugger;
+                var default_option = question_cat.default_option;
+                default_option = default_option-1;
+                var default_value = '';
+                if(question.default_value==' ')
+                  default_value = '';
+
+                this.option1[question.id] = <ValWt>{'value':question_cat.option1, 'wt':1};
+                this.option2[question.id] = <ValWt>{'value':question_cat.option2, 'wt':2};
+                this.option3[question.id] = <ValWt>{'value':question_cat.option3, 'wt':3};
+                this.option4[question.id] = <ValWt>{'value':question_cat.option4, 'wt':4};
+                this.option=[this.option1,this.option2,this.option3,this.option4];
+
+                if(question_cat.question_type != "Empty"){
                   //if question type in question category is not "Empty"
-                  if (data['category'][i].sub_category[j].question_category[k].question[l].question_type_name=='Details'){
-                  this.values[data['category'][i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
-                  }
-                  else {
-                    var rand = Math.floor(Math.random() * (4));
-                    this.option1[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option1, 'wt':1};
-                    this.option2[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option2, 'wt':2};
-                    this.option3[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option3, 'wt':3};
-                    this.option4[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option4, 'wt':4};
-                    this.option=[this.option1,this.option2,this.option3,this.option4];
-                    this.values[data['category'][i].sub_category[j].question_category[k].question[l].id] = this.option[rand][data['category'][i].sub_category[j].question_category[k].question[l].id];
-                  }
+                  if (question.question_type_name=='Details')
+                    this.values[question.id]= <ValWt>{'value':default_value, 'wt':1};
+                  else
+                    this.values[question.id] = this.option[default_option][question.id];
                 }
                 else{
                   //if question type in question category is "Empty"
-                  if (data['category'][i].sub_category[j].question_category[k].question[l].team==this.team){
-                    if (data['category'][i].sub_category[j].question_category[k].question[l].question_options=='1'){ //1 means Input field
-                      this.values[data['category'][i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
-                      }
-                      else {
-                        //var rand = Math.floor(Math.random() * (4));
-                        this.option1[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option1, 'wt':1};
-                        this.option2[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option2, 'wt':2};
-                        this.option3[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option3, 'wt':3};
-                        this.option4[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option4, 'wt':4};
-                        this.option=[this.option1,this.option2,this.option3,this.option4];
-                        this.values[data['category'][i].sub_category[j].question_category[k].question[l].id] = this.option[0][data['category'][i].sub_category[j].question_category[k].question[l].id];
-                      }
-                    }
-                }
+                  if (question.team==this.team){
+                    if (question.question_options=='1') //1 means Input field
+                      this.values[question.id]= <ValWt>{'value':'', 'wt':1};
+                    else
+                      this.values[question.id] = this.option[0][question.id];
+                  }
                 }
               }
+            }
           }
           this.ordered_component = data;
-          console.log(ordered_categories);
           }
           this.results$
            .subscribe(
@@ -174,7 +172,6 @@ export class CapacityQuestComponent implements OnInit {
         user = JSON.parse(user);
     }
 
-
     for(var i = 0; i< this.values.length; i++){
       if (typeof(this.values[i]) != "undefined"){
         this.answers[i]={
@@ -185,7 +182,6 @@ export class CapacityQuestComponent implements OnInit {
       }
     }
 
-    console.log(this.answers);
     this.resultService.create(this.answers, COMP, this.is_partial)
     .subscribe(
       data => {
