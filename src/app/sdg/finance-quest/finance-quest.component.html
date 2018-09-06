@@ -116,45 +116,38 @@
 
             <div *ngFor="let ques of quecat.question; let l = index">
 
-                          <div *ngIf="quecat.question_type!='Tabular'">
-                            <div class="row" *ngIf="quecat.itself_question && ques.question_text=='Default'">
+              <div *ngIf="quecat.question_type!='Tabular'">
+                <div class="row" *ngIf="quecat.itself_question && ques.question_text=='Default'">
 
-                            <div *ngIf="quecat.question_type=='Radetail1'" class="col-md-6 pl">
-                                <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section3">
-                                <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                                <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                                <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                              </mat-radio-group>
-                            </div>
+                <div *ngIf="quecat.question_type=='Radetail1'" class="col-md-6 pl">
+                    <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section3">
+                    <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                  </mat-radio-group>
+                </div>
 
-                            <div *ngIf="quecat.question_type=='RadioButtons'" class="col-md-6 pl">
-                              <div *ngIf="ques.question_text!='Other'">
-                              <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
-                                    <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                                    <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                                    <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                                    <mat-radio-button *ngIf="quecat.option4" [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                              </mat-radio-group>
-                              </div>
-                              <div *ngIf="ques.question_type_name=='Other'">
-                                <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
-                              </div>
-                            </div>
-                            <div *ngIf="quecat.question_type=='TextField' || quecat.question_type=='NumberField'" class="col-md-6 pl">
-                              <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
-                            </div>
+                <div *ngIf="quecat.question_type=='RadioButtons'" class="col-md-6 pl">
+                  <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
+                        <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                        <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                        <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                        <mat-radio-button *ngIf="quecat.option4" [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                  </mat-radio-group>
+                </div>
+                <div *ngIf="quecat.question_type=='TextField' || quecat.question_type=='NumberField'" class="col-md-6 pl">
+                  <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
+                </div>
 
-                  </div>
-                  </div>
-                  </div>
-
-  				</div>
+              </div>
+            </div>
+          </div>
+        </div>
 
   			<div *ngFor="let ques of quecat.question; let l = index">
 
             <div *ngIf="quecat.question_type!='Tabular'">
               <div class="row" *ngIf="quecat.itself_question && ques.question_text!='Default'">
-
 
               <div class="col-md-6 pr" *ngIf="ques.question_text!='Default'">
                 <div class="questions">
@@ -171,24 +164,19 @@
               </div>
 
               <div *ngIf="quecat.question_type=='RadioButtons'" class="col-md-6 pl">
-                <div *ngIf="ques.question_text!='Other'">
                 <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
                       <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button *ngIf="quecat.option4" [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                 </mat-radio-group>
-                </div>
-                <div *ngIf="ques.question_type_name=='Other'">
-                  <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
-                </div>
               </div>
               <div *ngIf="quecat.question_type=='TextField' || quecat.question_type=='NumberField'" class="col-md-6 pl">
                 <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
               </div>
 
-    </div>
-    </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -197,7 +185,7 @@
           <div class="row">
             <div class="col-md-6 pr">
               <div class="questions-section">
-                {{quecat.id}} {{quecat.name}}
+                {{quecat.name}}
               </div>
             </div>
 
@@ -225,9 +213,6 @@
 
 
               <div class="col-md-6 pr">
-                <!-- <div class="questions">
-                  <p>{{ques.id}}{{ques.question_text}}</p>
-                </div> -->
                 <div class="questions">
                   <p>{{ques.question_text}}</p>
                 </div>
@@ -242,24 +227,19 @@
               </div>
 
               <div *ngIf="quecat.question_type=='RadioButtons'" class="col-md-6 pl">
-                <div *ngIf="ques.question_text!='Other'">
                 <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
                       <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button *ngIf="quecat.option4" [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                 </mat-radio-group>
-                </div>
-                <div *ngIf="ques.question_type_name=='Other'">
-                  <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
-                </div>
               </div>
               <div *ngIf="quecat.question_type=='TextField' || quecat.question_type=='NumberField'" class="col-md-6 pl">
                 <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
               </div>
 
-    </div>
-    </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -288,7 +268,7 @@
                 <div class="row" *ngIf="ques.team==team">
                   <div class="col-md-6 pr">
                     <div class="questions">
-                      <p>{{ques.id}}{{ques.question_text}}</p>
+                      <p>{{ques.question_text}}</p>
                     </div>
                   </div>
                   <div class="col-md-6 pl">
@@ -319,7 +299,8 @@
 </section>
 
   <div class="form-group">
-      <button [disabled]="loading" class="btn btn-primary" style="margin-left: 10%;">Submit Form</button>
+      <button (click)="this.is_partial='false'" [disabled]="loading" class="btn btn-primary" style="margin-left: 10%;">Submit Form</button>
+      <button (click)="this.is_partial='true'" [disabled]="loading" class="btn btn-primary" style="margin-left: 10%;">Partially Save</button>
       <img *ngIf="loading" src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA==" />
   </div>
 

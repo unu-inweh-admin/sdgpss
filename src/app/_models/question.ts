@@ -9,5 +9,7 @@ export class Question {
     option3: string;
     option4: string;
     team: number;
+    default_option?: number;
+    default_value?: string;
 }
 

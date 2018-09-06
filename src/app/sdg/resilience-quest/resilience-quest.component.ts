@@ -2,10 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
-import { SDGComponent, Result } from '../../_models/index';
+import { SDGComponent, Result, ResultData } from '../../_models/index';
 import { Observable } from 'rxjs/Observable';
 
 import { environment } from '../../../environments/environment';
+
+var COMP = environment.component.resilience;
 
 interface ValWt {
   value?: string;
@@ -39,6 +41,8 @@ export class ResilienceQuestComponent implements OnInit {
   // global group number is used for all questions
   quesid_grp : Array<Array<Number>>=[[]];
   team : number;
+  is_partial : any = "false";
+  results$ : Observable<any>;
   
 
   constructor(
@@ -49,8 +53,8 @@ export class ResilienceQuestComponent implements OnInit {
     private resultService: ResultService) { }
 
   ngOnInit() {
-    //2 for policy
-    this.sdgcomponent$ = this.sdgComponentService.getAll(5);
+    this.results$ = this.resultService.getResultData(COMP);
+    this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
       .subscribe(data => {
         console.log(data);
@@ -128,6 +132,14 @@ export class ResilienceQuestComponent implements OnInit {
                 var op6 = question_cat.option6;
                 var qcat_qtype = question_cat.question_type;
 
+                let default_option = question_cat.default_option;
+                default_option = parseInt(default_option)-1;
+                let default_value = '';
+                if(question_cat.default_value)
+                  default_value = question_cat.default_value;
+                else if(question.default_value)
+                  default_value = question.default_value;
+
                 //initialize questions into groups
                 if(this.quesid_grp[q_qgroup]){
                   this.quesid_grp[q_qgroup].push(question_id);
@@ -142,55 +154,49 @@ export class ResilienceQuestComponent implements OnInit {
                 if(data['category'][i].sub_category[j].question_category[k].question_type != "Empty"){
                   //if question type in question category is not "Empty"
                   if (qcat_qtype=='Tabular'){
-                    this.values[question_id]= {'value':'', 'wt':1, 'detail_value':''};
+                    this.values[question_id]= {'value':default_value, 'wt':1, 'detail_value':''};
                   }
                   else if (qcat_qtype=='Radetail1'){
-                    var rand = Math.floor(Math.random() * (2));
                     this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
                     this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
                     this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
                     this.option=[this.option1,this.option2,this.option3];
-                    this.values[question_id] = this.option[rand][question_id];
+                    this.values[question_id] = this.option[default_option][question_id];
                   }
                   else if (qcat_qtype=='Radetail2'){
-                    var rand = Math.floor(Math.random() * (3));
                     this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
                     this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
                     this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
                     this.option=[this.option1,this.option2,this.option3];
-                    this.values[question_id] = this.option[rand][question_id];
+                    this.values[question_id] = this.option[default_option][question_id];
                   }
                   else if (qcat_qtype=='RadioButtons'){
-                    var rand=0;
-                    rand = Math.floor(Math.random() * (4));
                     this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
                     this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
                     this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
                     this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
                     this.option=[this.option1,this.option2,this.option3,this.option4];
                     if(question_text == '15b What amount of funding is allocated towards post-disaster infrastructure reconstruction for this indicator? (000,000 USD)')
-                      this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
+                      this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};
                     else
-                      this.values[question_id] = this.option[rand][question_id];
+                      this.values[question_id] = this.option[default_option][question_id];
                   }
                   else if (qcat_qtype=='Radother'){
-                    var rand = 0;
-                    rand = Math.floor(Math.random() * (5));
                     this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
                     this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
                     this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
                     this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
                     this.option5[question_id] = {'value':op5, 'wt':5, 'detail_value':''};
-                    this.option6[question_id] = {'value':'', 'wt':6, 'detail_value':''};
+                    this.option6[question_id] = {'value':default_value, 'wt':6, 'detail_value':''};
                     this.option=[this.option1,this.option2,this.option3,this.option4,this.option5,this.option6];
-                    this.values[question_id] = this.option[rand][question_id];
+                    this.values[question_id] = this.option[default_option][question_id];
                     if(question_text == 'Other')
-                      this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
+                      this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};
                     else
-                      this.values[question_id] = this.option[rand][question_id];
+                      this.values[question_id] = this.option[default_option][question_id];
                   }
                   else if (qcat_qtype=='TextField' || qcat_qtype=='NumberField'){
-                    this.values[question_id] = {'value':'', 'wt':0, 'detail_value':''};
+                    this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};
                   }
               }
               else{
@@ -200,7 +206,6 @@ export class ResilienceQuestComponent implements OnInit {
                     this.values[data['category'][i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
                     }
                     else {
-                      //var rand = Math.floor(Math.random() * (4));
                       this.option1[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option1, 'wt':1};
                       this.option2[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option2, 'wt':2};
                       this.option3[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option3, 'wt':3};
@@ -215,6 +220,23 @@ export class ResilienceQuestComponent implements OnInit {
           }
         }
         console.log(this.values);
+        this.results$
+           .subscribe(
+             data1 => {
+               if (data1[0].is_partial){
+                for(var idx=0;idx<data1.length;idx++){
+                  var res = data1[idx];
+                  if (this.option[0][res.question]){
+                    this.values[res.question] = this.option[res.value_weight-1][res.question];
+                  }else {
+                    this.values[res.question] = <ValWt>{'value':res.value, 'wt':1};
+                  }
+                }
+               }
+             },
+             error => {
+               this.alertService.error(error);
+             });
         },
         error => {
           this.alertService.error(error);
@@ -247,11 +269,15 @@ export class ResilienceQuestComponent implements OnInit {
     }
 
       console.log(this.sel);
-    this.resultService.create(this.sel, 5)
+    this.resultService.create(this.sel, COMP, this.is_partial)
     .subscribe(
       data => {
         this.loading=false;
-        this.router.navigateByUrl('/sdg/resilience');
+        if (this.is_partial == "false"){
+          this.router.navigateByUrl('/sdg/resilience');
+        } else {
+          this.alertService.success("Form Saved Successfully");
+        }
       },
       error => {
           this.alertService.error(error);
