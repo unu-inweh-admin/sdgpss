@@ -86,7 +86,7 @@
 				<div class="row" *ngIf="!quecat.itself_question">
 					<div class="col-md-6 pr">
             <div class="questions-section">
-              {{quecat.id}}{{quecat.name}}
+              {{quecat.name}}
 					  </div>
 					</div>
 
@@ -255,10 +255,10 @@
                 </div>
               </div>
             </div>
-  
+
             <div *ngIf="quecat.question_type!='Tabular'">
               <div class="row">
-  
+
               <div *ngIf="quecat.question_type=='Radetail1'" class="col-md-6 pl">
                   <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section3">
                   <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
