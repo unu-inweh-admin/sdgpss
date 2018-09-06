@@ -2,7 +2,7 @@ import { Component, OnInit, ChangeDetectorRef, ChangeDetectionStrategy } from '@
 import { Router, ActivatedRoute } from '@angular/router';
 
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
-import { SDGComponent, Result } from '../../_models/index';
+import { SDGComponent, Result, ResultData } from '../../_models/index';
 import { Observable } from 'rxjs/Observable';
 
 
@@ -17,7 +17,6 @@ interface ValWt {
 
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-transparency-quest',
   templateUrl: './transparency-quest.component.html',
   styleUrls: ['./transparency-quest.component.css']
@@ -34,6 +33,8 @@ export class TransparencyQuestComponent implements OnInit {
   option : Array<Array<ValWt>> = [[]];
   answers: Object = {};
   team : number;
+  is_partial : any = "false";
+  results$ : Observable<any>;
 
   constructor(
     private route: ActivatedRoute,
@@ -43,6 +44,7 @@ export class TransparencyQuestComponent implements OnInit {
     private resultService: ResultService) { }
 
   ngOnInit() {
+    this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
       .subscribe(data => {
@@ -139,6 +141,23 @@ export class TransparencyQuestComponent implements OnInit {
           this.ordered_component = data;
           console.log(ordered_categories);
         }
+        this.results$
+           .subscribe(
+             data1 => {
+               if (data1[0].is_partial){
+                for(var idx=0;idx<data1.length;idx++){
+                  var res = data1[idx];
+                  if (this.option[0][res.question]){
+                    this.values[res.question] = this.option[res.value_weight-1][res.question];
+                  }else {
+                    this.values[res.question] = <ValWt>{'value':res.value, 'wt':1};
+                  }
+                }
+               }
+             },
+             error => {
+               this.alertService.error(error);
+             });
       },
       error => {
         this.alertService.error(error);
@@ -168,10 +187,14 @@ export class TransparencyQuestComponent implements OnInit {
     }
 
     console.log(this.answers);
-    this.resultService.create( this.answers,COMP)
+    this.resultService.create( this.answers,COMP, this.is_partial)
     .subscribe(
       data => {
-        this.router.navigateByUrl('/sdg/transparency');
+        if (this.is_partial == "false"){
+          this.router.navigateByUrl('/sdg/transparency');
+        } else {
+          this.alertService.success("Form Saved Successfully");
+        }
       },
       error => {
           this.alertService.error(error);
