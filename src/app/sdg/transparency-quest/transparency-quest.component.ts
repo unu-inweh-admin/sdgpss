@@ -105,19 +105,23 @@ export class TransparencyQuestComponent implements OnInit {
           for(var j = 0; j< data['category'][i].sub_category.length; j++){
             for(var k = 0; k< data['category'][i].sub_category[j].question_category.length; k++){
               for(var l = 0; l< data['category'][i].sub_category[j].question_category[k].question.length; l++){
+
+                var question_cat = data.category[i].sub_category[j].question_category[k];
+                let default_option = question_cat['default_option'];
+                default_option = parseInt(default_option)-1;
+
                 if(data['category'][i].sub_category[j].question_category[k].question_type != "Empty"){
                   if (data['category'][i].sub_category[j].question_category[k].question[l].question_type_name=='Details'){
                     this.values[data['category'][i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
                   }
                   else {
-                    var rand = Math.floor(Math.random() * (4));
                     this.option1[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option1, 'wt':1};
                     this.option2[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option2, 'wt':2};
                     this.option3[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option3, 'wt':3};
                     this.option4[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option4, 'wt':4};
                     this.option5[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option5, 'wt':5};
                     this.option=[this.option1,this.option2,this.option3,this.option4,this.option5];
-                    this.values[data['category'][i].sub_category[j].question_category[k].question[l].id] = this.option[rand][data['category'][i].sub_category[j].question_category[k].question[l].id];
+                    this.values[data['category'][i].sub_category[j].question_category[k].question[l].id] = this.option[default_option][data['category'][i].sub_category[j].question_category[k].question[l].id];
                   }
                 } else {
                   //if question type in question category is "Empty"
@@ -125,7 +129,6 @@ export class TransparencyQuestComponent implements OnInit {
                     if (data['category'][i].sub_category[j].question_category[k].question[l].question_options=='1'){ //1 means Input field
                       this.values[data['category'][i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
                     } else {
-                      //var rand = Math.floor(Math.random() * (4));
                       this.option1[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option1, 'wt':1};
                       this.option2[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option2, 'wt':2};
                       this.option3[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option3, 'wt':3};
