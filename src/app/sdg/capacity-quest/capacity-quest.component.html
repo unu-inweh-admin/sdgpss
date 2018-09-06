@@ -127,7 +127,7 @@
           <div class="row" *ngIf="quecat.itself_question==false">
             <div class="col-md-6 pr">
               <div class="questions">
-                <p>{{ques.id}}{{ques.question_text}}</p>
+                <p>{{ques.question_text}}</p>
               </div>
             </div>
             <div *ngIf="ques.question_type_name!='Details' && quecat.itself_question==false" class="col-md-6 pl">
@@ -148,7 +148,7 @@
       <!-- If a pool question -->
       <div *ngIf="quecat.question_type=='Empty'">
 
-				  <div class="row" *ngIf="quecat.itself_question==false">
+				  <div class="row">
               <div class="col-md-6 pr">
                 <div class="questions-section">
                   {{quecat.name}}
@@ -165,10 +165,10 @@
           </div>
 
           <div *ngFor="let ques of quecat.question; let l = index">
-              <div class="row" *ngIf="quecat.itself_question==false">
+              <div class="row" *ngIf="ques.team==team">
                 <div class="col-md-6 pr">
                   <div class="questions">
-                    <p>{{ques.id}}{{ques.question_text}}</p>
+                    <p>{{ques.question_text}}</p>
                   </div>
                 </div>
                 <div class="col-md-6 pl">
@@ -181,10 +181,10 @@
                 </div>
                 <div *ngIf="ques.question_options!='1'" class="col-md-6 pl">
                     <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
-                          <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                          <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                          <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                          <mat-radio-button [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                          <mat-radio-button *ngIf="ques.option1" #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                          <mat-radio-button *ngIf="ques.option2" [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                          <mat-radio-button *ngIf="ques.option3" [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                          <mat-radio-button *ngIf="ques.option4" [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                     </mat-radio-group>
                 </div>
                 <div *ngIf="ques.question_options=='1'" class="col-md-6 pl">

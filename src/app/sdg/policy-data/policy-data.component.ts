@@ -62,7 +62,9 @@ export class PolicyDataComponent implements OnInit {
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent,
               "aggregate_title": qct[i].aggregate_title }
           }
-
+          //slice the last element is for Pool
+          this.qctypes.splice(-1,1); 
+          
           //create an array of question category type groups
           var qcgroup=this.qctypes[0].category_group;
           var groupspan=0;

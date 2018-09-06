@@ -55,6 +55,7 @@ export class CapacityDataComponent implements OnInit {
               "category_group":'', "order":qct[i].order, "display_text": qct[i].display_text,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
           }
+          this.qctypes.splice(-1,1);            //slice the last element of question category(i.e c5 Pool Category)
 
          //create an array of question types using order as array index going through all qctypes and all qtypes within each qctype
           for (var i=0; i < this.qctypes.length; i++){

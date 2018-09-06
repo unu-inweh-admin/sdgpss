@@ -37,7 +37,7 @@
                     <h2 class="intro-text" i18n>Resources - Integrity</h2>
                   </div>
                   <div class="col-sm-6">
-                    <a class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center " style="margin-bottom: 15px;"> 
+                    <a (click) = "addQuestion()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center " style="margin-bottom: 15px;"> 
                       <span i18n>Add<br/>Question</span>
                     </a>
                     <a *ngIf="userRole" (click) = "quesBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center " style="margin-bottom: 15px;"> 

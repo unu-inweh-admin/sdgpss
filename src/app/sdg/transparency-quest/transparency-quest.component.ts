@@ -33,6 +33,7 @@ export class TransparencyQuestComponent implements OnInit {
   option5 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
   answers: Object = {};
+  team : number;
 
   constructor(
     private route: ActivatedRoute,
@@ -45,6 +46,13 @@ export class TransparencyQuestComponent implements OnInit {
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
       .subscribe(data => {
+        //get my user's team
+        let user: any ;
+        if (localStorage.getItem('currentUserId')) {
+            user = JSON.parse(localStorage.getItem('currentUserId'));
+            this.team = user.team;
+        }
+
         // console.log("categories:");
         var categories = data.category;
         var ordered_categories = [];
@@ -95,30 +103,46 @@ export class TransparencyQuestComponent implements OnInit {
           for(var j = 0; j< data['category'][i].sub_category.length; j++){
             for(var k = 0; k< data['category'][i].sub_category[j].question_category.length; k++){
               for(var l = 0; l< data['category'][i].sub_category[j].question_category[k].question.length; l++){
-                if (data['category'][i].sub_category[j].question_category[k].question[l].question_type_name=='Details'){
-                this.values[data['category'][i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
-                }
-                else {
-                  var rand = Math.floor(Math.random() * (4));
-                  this.option1[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option1, 'wt':1};
-                  this.option2[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option2, 'wt':2};
-                  this.option3[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option3, 'wt':3};
-                  this.option4[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option4, 'wt':4};
-                  this.option5[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option5, 'wt':5};
-                  this.option=[this.option1,this.option2,this.option3,this.option4,this.option5];
-                  this.values[data['category'][i].sub_category[j].question_category[k].question[l].id] = this.option[rand][data['category'][i].sub_category[j].question_category[k].question[l].id];
-                }
+                if(data['category'][i].sub_category[j].question_category[k].question_type != "Empty"){
+                  if (data['category'][i].sub_category[j].question_category[k].question[l].question_type_name=='Details'){
+                    this.values[data['category'][i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
+                  }
+                  else {
+                    var rand = Math.floor(Math.random() * (4));
+                    this.option1[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option1, 'wt':1};
+                    this.option2[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option2, 'wt':2};
+                    this.option3[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option3, 'wt':3};
+                    this.option4[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option4, 'wt':4};
+                    this.option5[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].option5, 'wt':5};
+                    this.option=[this.option1,this.option2,this.option3,this.option4,this.option5];
+                    this.values[data['category'][i].sub_category[j].question_category[k].question[l].id] = this.option[rand][data['category'][i].sub_category[j].question_category[k].question[l].id];
+                  }
+                } else {
+                  //if question type in question category is "Empty"
+                  if (data['category'][i].sub_category[j].question_category[k].question[l].team==this.team){
+                    if (data['category'][i].sub_category[j].question_category[k].question[l].question_options=='1'){ //1 means Input field
+                      this.values[data['category'][i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
+                    } else {
+                      //var rand = Math.floor(Math.random() * (4));
+                      this.option1[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option1, 'wt':1};
+                      this.option2[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option2, 'wt':2};
+                      this.option3[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option3, 'wt':3};
+                      this.option4[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option4, 'wt':4};
+                      this.option=[this.option1,this.option2,this.option3,this.option4];
+                      this.values[data['category'][i].sub_category[j].question_category[k].question[l].id] = this.option[0][data['category'][i].sub_category[j].question_category[k].question[l].id];
+                    }
+                  }
                 }
               }
+            }
           }
-
           this.ordered_component = data;
           console.log(ordered_categories);
-            }
-        },
-        error => {
-          this.alertService.error(error);
-        });
+        }
+      },
+      error => {
+        this.alertService.error(error);
+      });
   }
 
 
