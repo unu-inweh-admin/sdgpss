@@ -33,6 +33,10 @@
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">43</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="11b072f5f8f63e46a12172294090f208c142c3c1" datatype="html">
         <source>Administrative Menu</source>
@@ -420,6 +424,70 @@
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
           <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="c88dc01b248a040e1e2b2a7c9d7eae85a8e07465" datatype="html">
+        <source>The Summary View is the high-level overview of all components and elements of the SDG Policy Support System. It is the sheet where data truly useable evidence.</source>
+        <target>The Summary View is the high-level overview of all components and elements of the SDG Policy Support System. It is the sheet where data truly useable evidence.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="11dafbecac829426953482de10818615f6bbf522" datatype="html">
+        <source>Each component holds sets of data and information. In the summary view, the data have been synthesized and analyzed to present key evidence that best supports a picture of the progress against each national SDG 6 indicator.</source>
+        <target>Each component holds sets of data and information. In the summary view, the data have been synthesized and analyzed to present key evidence that best supports a picture of the progress against each national SDG 6 indicator.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="17b18334ec64ef4b6d3da6055d83033e2349ba1d" datatype="html">
+        <source>The data were synthesized in two different ways, depending on the component.</source>
+        <target>The data were synthesized in two different ways, depending on the component.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ab4326ede92f01a227119b711809212035fe15b6" datatype="html">
+        <source>Sometimes, it was possible to add different data together, and show an average or proportion of positive responses as a summary. This was possible when data were of the same type and when it was logically feasible to combine results from different, but similar, questions together.</source>
+        <target>Sometimes, it was possible to add different data together, and show an average or proportion of positive responses as a summary. This was possible when data were of the same type and when it was logically feasible to combine results from different, but similar, questions together.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="c364229ad29d15cca23dbd5bb93842d25e8b7110" datatype="html">
+        <source>When a component contained a lot of different kinds of data, one critical indicator was chosen to best represent a picture of progress, or otherwise.</source>
+        <target>When a component contained a lot of different kinds of data, one critical indicator was chosen to best represent a picture of progress, or otherwise.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="825c09b83e7c5ba7428fbc2f5588b6a5f5e5e1e2" datatype="html">
+        <source>In the summary view, the Status component is the first evidence column. It displayed red or green colours and a number that shows what percentage of the SDG target has been achieved in 2017, according to the data that were entered into the questionnaire. 100% achievement shows green; less than 33% achieved shows red, and values in between are not coloured. </source>
+        <target>In the summary view, the Status component is the first evidence column. It displayed red or green colours and a number that shows what percentage of the SDG target has been achieved in 2017, according to the data that were entered into the questionnaire. 100% achievement shows green; less than 33% achieved shows red, and values in between are not coloured. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="129c191546f0b99d3966e9cef84431c0254b452b" datatype="html">
+        <source>Reading across the Summary view, each component from Capacity Achievement to DRR/Resilience Mainstreaming are summarized in three or four columns. In these components summaries, red again represent inadequate progress, and an area where progress towards achieving the target needs attention. Green represents significant progress, and shows an area of good progress towards achievement. Blank spaces show area of adequate progress. A blue colour shows an area where no data have been entered into the PSS, and therefore no analysis can be done. Again, these classifications are done simply and systematically; for example, where the results are shown in percent, less than 33% is displayed as inadequate, and more that 66% is shown as significant progress. Between those values the calls are not coloured, and are marked “adequate”. </source>
+        <target>Reading across the Summary view, each component from Capacity Achievement to DRR/Resilience Mainstreaming are summarized in three or four columns. In these components summaries, red again represent inadequate progress, and an area where progress towards achieving the target needs attention. Green represents significant progress, and shows an area of good progress towards achievement. Blank spaces show area of adequate progress. A blue colour shows an area where no data have been entered into the PSS, and therefore no analysis can be done. Again, these classifications are done simply and systematically; for example, where the results are shown in percent, less than 33% is displayed as inadequate, and more that 66% is shown as significant progress. Between those values the calls are not coloured, and are marked “adequate”. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="c744b726deb619265860f78f595388fb62233dcd" datatype="html">
+        <source>In 2018, there will be a comparable Summary View made such that progress from 2017 to 2018 can be easily viewed. However, as 2017 is the first year the SDG PSS will be used, there is only one set information to summarize and progress cannot be shown. If a country would like to collect and display data for 2016 or 2017, <x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>UNU-INWEH<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> can help – please contact them.</source>
+        <target>In 2018, there will be a comparable Summary View made such that progress from 2017 to 2018 can be easily viewed. However, as 2017 is the first year the SDG PSS will be used, there is only one set information to summarize and progress cannot be shown. If a country would like to collect and display data for 2016 or 2017, <x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>UNU-INWEH<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> can help – please contact them.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
+          <context context-type="linenumber">46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="intro header Introduction" datatype="html">
