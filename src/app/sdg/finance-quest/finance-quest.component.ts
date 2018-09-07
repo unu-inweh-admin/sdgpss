@@ -38,6 +38,7 @@ export class FinanceQuestComponent implements OnInit {
   // global group number is used for all questions
   quesid_grp : Array<Array<Number>>=[[]];
   team : number;
+  team_pool_questions: number;
   is_partial : any = "false";
   results$ : Observable<any>;
 
@@ -59,6 +60,7 @@ export class FinanceQuestComponent implements OnInit {
             user = JSON.parse(localStorage.getItem('currentUserId'));
             this.team = user.team;
         }
+        this.team_pool_questions = 0;
         //Assign policy question
         this.finance_comp = data;
         for(var i = 0; i< this.finance_comp.category.length; i++){
@@ -126,22 +128,23 @@ export class FinanceQuestComponent implements OnInit {
                   this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
                   this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
                   this.option5[question_id] = {'value':op5, 'wt':5, 'detail_value':''};
-                  this.option6[question_id] = {'value':'', 'wt':6, 'detail_value':''};
+                  this.option6[question_id] = {'value':op6, 'wt':6, 'detail_value':''};
                   this.option=[this.option1,this.option2,this.option3,this.option4,this.option5,this.option6];
                   this.values[question_id] = this.option[default_option][question_id];
                 }
               } else {
                   //if question type in question category is "Empty"
-                  if (data['category'][i].sub_category[j].question_category[k].question[l].team==this.team){
-                    if (data['category'][i].sub_category[j].question_category[k].question[l].question_options=='1'){ //1 means Input field
-                      this.values[data['category'][i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
+                  if (question.team==this.team){
+                    this.team_pool_questions = this.team_pool_questions + 1;
+                    if (question.question_options=='1'){ //1 means Input field
+                      this.values[question_id]= <ValWt>{'value':'', 'wt':1};
                     } else {
-                      this.option1[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option1, 'wt':1};
-                      this.option2[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option2, 'wt':2};
-                      this.option3[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option3, 'wt':3};
-                      this.option4[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option4, 'wt':4};
+                      this.option1[question_id] = <ValWt>{'value':question.option1, 'wt':1};
+                      this.option2[question_id] = <ValWt>{'value':question.option2, 'wt':2};
+                      this.option3[question_id] = <ValWt>{'value':question.option3, 'wt':3};
+                      this.option4[question_id] = <ValWt>{'value':question.option4, 'wt':4};
                       this.option=[this.option1,this.option2,this.option3,this.option4];
-                      this.values[data['category'][i].sub_category[j].question_category[k].question[l].id] = this.option[0][data['category'][i].sub_category[j].question_category[k].question[l].id];
+                      this.values[question_id] = this.option[0][question_id];
                     }
                   }
                 }

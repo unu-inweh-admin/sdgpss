@@ -33,12 +33,12 @@ export class PolicyQuestComponent implements OnInit {
   option5 : Array<ValWt> = [];
   option6 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
-  // values_weight : Array<number> = [];
   answers: Object = {};
   grp : number = 0;
   // global group number is used for all questions
   quesid_grp : Array<Array<Number>>=[[]];
   team : number;
+  team_pool_questions: number;
   is_partial : any = "false";
   results$ : Observable<any>;
 
@@ -60,7 +60,7 @@ export class PolicyQuestComponent implements OnInit {
             user = JSON.parse(localStorage.getItem('currentUserId'));
             this.team = user.team;
         }
-
+        this.team_pool_questions = 0;
         var categories = data.category;
         var ordered_categories = [];
         var cl = categories.length;
@@ -134,7 +134,7 @@ export class PolicyQuestComponent implements OnInit {
                 var q_op6 = question.option6;
                 var qcat_qtype = question_cat.question_type;
                 var default_option = question_cat.default_option;
-                default_option = parseInt(default_option)-1;
+                default_option = default_option-1;
                 var grp=false;
 
                 if(question_cat.question_type != "Empty"){
@@ -189,15 +189,15 @@ export class PolicyQuestComponent implements OnInit {
                 else {
                   //if question type in question category is "Empty"
                   if (question.team==this.team){
+                    this.team_pool_questions = this.team_pool_questions + 1;
                     if (question.question_options=='1'){ //1 means Input field
                       this.values[question_id]= {'value':'', 'wt':0, 'detail_value':'', 'display_value':''};
                     }
                     else {
-                      var rand = Math.floor(Math.random() * (4));
-                      this.option1[question_id] = {'value':qc_op1, 'wt':1, 'detail_value':'', 'display_value':q_op1};
-                      this.option2[question_id] = {'value':qc_op2, 'wt':2, 'detail_value':'', 'display_value':q_op2};
-                      this.option3[question_id] = {'value':qc_op3, 'wt':3, 'detail_value':'', 'display_value':q_op3};
-                      this.option4[question_id] = {'value':qc_op4, 'wt':4, 'detail_value':'', 'display_value':q_op4};
+                      this.option1[question_id] = {'value':q_op1, 'wt':1, 'detail_value':'', 'display_value':q_op1};
+                      this.option2[question_id] = {'value':q_op2, 'wt':2, 'detail_value':'', 'display_value':q_op2};
+                      this.option3[question_id] = {'value':q_op3, 'wt':3, 'detail_value':'', 'display_value':q_op3};
+                      this.option4[question_id] = {'value':q_op4, 'wt':4, 'detail_value':'', 'display_value':q_op4};
                       this.option=[this.option1,this.option2,this.option3,this.option4];
                       this.values[question_id] = this.option[0][question_id];
                     }

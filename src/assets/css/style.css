@@ -325,6 +325,9 @@ a:hover, a:focus {
 }
 }
 /*following five classes are for coloring cells in status-see-data*/
+.content-section .question-section {
+     background: #a2c8f7; color: #000; 
+}
 .content-section table tbody tr td.blue1{
   background-color: rgb(22,54,92);
   color: white;
@@ -368,6 +371,10 @@ a:hover, a:focus {
 .content-section table tbody td {
     vertical-align: middle;
     text-align: center;
+}
+table#summaryTable tbody td 
+{ 
+    height: 130px !important; 
 }
 .content-section .table-h1 {
     background: #143762;
@@ -414,11 +421,22 @@ a:hover, a:focus {
 }
 .content-section .input-section {
     display: grid;
-    grid-template-columns: 25% 25% 25% 25%}
+    grid-template-columns: 33% 33% 33%}
 .content-section .input-section .column {
     text-align: center;
     padding: 5px 5px;
     font-size: 12px;
+}
+.content-section .input-section-status {
+    display: grid;
+    grid-template-columns: 33% 33% 33%}
+.content-section .input-section-status .column {
+    text-align: center;
+    padding: 5px 5px;
+    font-size: 12px;
+}
+.input-section-status .column input {
+     padding: 6px 2px; font-size: 14px; border: 1px solid #d7e9ff; width: 100%; 
 }
 .content-section .questions {
     background: #d7e9ff;
@@ -497,8 +515,17 @@ a:hover, a:focus {
 .btn-primary {
     background-color: #1f497d;
 }
-.pl, .pr, .pt, .pb {
+.pr {
     padding-right: 0;
+}
+.pl {
+    padding-left: 0;
+}
+.pt {
+    padding-top: 0;
+}
+.pb {
+    padding-bottom: 0;
 }
 footer {
     padding: 50px 0;
