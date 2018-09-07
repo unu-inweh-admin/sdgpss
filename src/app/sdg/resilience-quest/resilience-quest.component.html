@@ -126,7 +126,7 @@ You may have to refer to information provided in previous components of the SDG 
                                 </div>
                   
                                 <div *ngIf="quecat.question_type=='RadioButtons'" class="col-md-6 pl">
-                                  <div *ngIf="ques.question_text!='15b What amount of funding is allocated towards post-disaster infrastructure reconstruction for this indicator? (000,000 USD)'">
+                                  <div *ngIf="ques.question_type_name!='r15b'">
                                   <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
                                         <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                                         <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
@@ -134,7 +134,7 @@ You may have to refer to information provided in previous components of the SDG 
                                         <mat-radio-button [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                                   </mat-radio-group>
                                   </div>
-                                  <div *ngIf="ques.question_text=='15b What amount of funding is allocated towards post-disaster infrastructure reconstruction for this indicator? (000,000 USD)'">
+                                  <div *ngIf="ques.question_type_name=='r15b'">
                                     <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
                                   </div>
                                 </div>
@@ -168,7 +168,7 @@ You may have to refer to information provided in previous components of the SDG 
                 </div>
 
                 <div *ngIf="quecat.question_type=='RadioButtons'" class="col-md-6 pl">
-                  <div *ngIf="ques.question_text!='15b What amount of funding is allocated towards post-disaster infrastructure reconstruction for this indicator? (000,000 USD)'">
+                  <div *ngIf="ques.question_type_name!='r15b'">
                   <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
                         <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                         <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
@@ -176,7 +176,7 @@ You may have to refer to information provided in previous components of the SDG 
                         <mat-radio-button [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                   </mat-radio-group>
                   </div>
-                  <div *ngIf="ques.question_text=='15b What amount of funding is allocated towards post-disaster infrastructure reconstruction for this indicator? (000,000 USD)'">
+                  <div *ngIf="ques.question_type_name=='r15b'">
                     <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
                   </div>
                 </div>
