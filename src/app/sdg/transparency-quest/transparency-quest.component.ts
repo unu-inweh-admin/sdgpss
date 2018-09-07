@@ -108,7 +108,7 @@ export class TransparencyQuestComponent implements OnInit {
 
                 var question_cat = data.category[i].sub_category[j].question_category[k];
                 let default_option = question_cat['default_option'];
-                default_option = parseInt(default_option)-1;
+                default_option = default_option-1;
 
                 if(data['category'][i].sub_category[j].question_category[k].question_type != "Empty"){
                   if (data['category'][i].sub_category[j].question_category[k].question[l].question_type_name=='Details'){

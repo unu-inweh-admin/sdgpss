@@ -35,6 +35,7 @@ export class CapacityQuestComponent implements OnInit {
   is_partial : any = "false";
   results$ : Observable<any>;
   team : number;
+  team_pool_questions: number;
 
   constructor(
     private route: ActivatedRoute,
@@ -54,7 +55,7 @@ export class CapacityQuestComponent implements OnInit {
             user = JSON.parse(localStorage.getItem('currentUserId'));
             this.team = user.team;
         }
-
+        this.team_pool_questions = 0;
         // console.log("categories:");
         console.log("team:",this.team);
         var categories = data.category;
@@ -100,27 +101,26 @@ export class CapacityQuestComponent implements OnInit {
           }
         }
         data.category = ordered_categories;
-
+debugger;
         for(var i = 0; i< data['category'].length; i++){
           for(var j = 0; j< data['category'][i].sub_category.length; j++){
             for(var k = 0; k< data['category'][i].sub_category[j].question_category.length; k++){
               for(var l = 0; l< data['category'][i].sub_category[j].question_category[k].question.length; l++){
                 var question_cat = data['category'][i].sub_category[j].question_category[k];
                 var question = data['category'][i].sub_category[j].question_category[k].question[l];
-                debugger;
+
                 var default_option = question_cat.default_option;
                 default_option = default_option-1;
                 var default_value = '';
                 if(question.default_value==' ')
                   default_value = '';
 
-                this.option1[question.id] = <ValWt>{'value':question_cat.option1, 'wt':1};
-                this.option2[question.id] = <ValWt>{'value':question_cat.option2, 'wt':2};
-                this.option3[question.id] = <ValWt>{'value':question_cat.option3, 'wt':3};
-                this.option4[question.id] = <ValWt>{'value':question_cat.option4, 'wt':4};
-                this.option=[this.option1,this.option2,this.option3,this.option4];
-
                 if(question_cat.question_type != "Empty"){
+                  this.option1[question.id] = <ValWt>{'value':question_cat.option1, 'wt':1};
+                  this.option2[question.id] = <ValWt>{'value':question_cat.option2, 'wt':2};
+                  this.option3[question.id] = <ValWt>{'value':question_cat.option3, 'wt':3};
+                  this.option4[question.id] = <ValWt>{'value':question_cat.option4, 'wt':4};
+                  this.option=[this.option1,this.option2,this.option3,this.option4];
                   //if question type in question category is not "Empty"
                   if (question.question_type_name=='Details')
                     this.values[question.id]= <ValWt>{'value':default_value, 'wt':1};
@@ -128,8 +128,14 @@ export class CapacityQuestComponent implements OnInit {
                     this.values[question.id] = this.option[default_option][question.id];
                 }
                 else{
+                  this.option1[question.id] = <ValWt>{'value':question.option1, 'wt':1};
+                  this.option2[question.id] = <ValWt>{'value':question.option2, 'wt':2};
+                  this.option3[question.id] = <ValWt>{'value':question.option3, 'wt':3};
+                  this.option4[question.id] = <ValWt>{'value':question.option4, 'wt':4};
+                  this.option=[this.option1,this.option2,this.option3,this.option4];
                   //if question type in question category is "Empty"
                   if (question.team==this.team){
+                    this.team_pool_questions = this.team_pool_questions + 1;
                     if (question.question_options=='1') //1 means Input field
                       this.values[question.id]= <ValWt>{'value':'', 'wt':1};
                     else
