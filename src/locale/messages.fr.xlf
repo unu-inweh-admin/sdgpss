@@ -238,6 +238,134 @@
           <context context-type="linenumber">49</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="0855f17d3b6033aaf228337160dbd715da3e09f3" datatype="html">
+        <source>Overview: General information</source>
+        <target>Overview: General information</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="08f51bad3379743cd61d8466fd966ca5f3bdecdd" datatype="html">
+        <source>The SDG PSS is designed to enable Government actors to better collaborate to create an agreed, authoritative national-level evidence base. The evidence base will comprise all evidence that is critically needed to define policy on the water-related issues as defined by the 2030 Agenda on Sustainable Development and, more specifically, by Sustainable Development Goal 6 - to ensure access to water and sanitation for all.</source>
+        <target>The SDG PSS is designed to enable Government actors to better collaborate to create an agreed, authoritative national-level evidence base. The evidence base will comprise all evidence that is critically needed to define policy on the water-related issues as defined by the 2030 Agenda on Sustainable Development and, more specifically, by Sustainable Development Goal 6 - to ensure access to water and sanitation for all.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="959ba902242f43622183c92a655c36a2ef38638f" datatype="html">
+        <source>This excel-based version of the SDG PSS is &quot;generic&quot;. That is, it draws on tools, processes and practices that are commonly used for the water-related management at national and international levels. It is anticipated that over the two years of the project, participating countries will take the resources offered and adapt and contextualize, as and if required, the SDG PSS for their own country.</source>
+        <target>This excel-based version of the SDG PSS is &quot;generic&quot;. That is, it draws on tools, processes and practices that are commonly used for the water-related management at national and international levels. It is anticipated that over the two years of the project, participating countries will take the resources offered and adapt and contextualize, as and if required, the SDG PSS for their own country.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5f807aa6c1de98a91758cced4e92aa80745b06c2" datatype="html">
+        <source>This version of the PSS is for 2017. At the beginning of every year, the project team will add more space to enable a new year&apos;s worth of data to be collated into the framework.</source>
+        <target>This version of the PSS is for 2017. At the beginning of every year, the project team will add more space to enable a new year&apos;s worth of data to be collated into the framework.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="e3b639a2e200bdad2c802d106ed908dbf06d7719" datatype="html">
+        <source>This generic version of the Evidence Framework consists of seven (7) components. These are:</source>
+        <target>This generic version of the Evidence Framework consists of seven (7) components. These are:</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="81b97b8ea996ad1e4f9fca8415021850214884b1" datatype="html">
+        <source>Status</source>
+        <target>État</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="e510b9d1e68aed097965fec8345f69c2d002fac3" datatype="html">
+        <source>Capacity Assessment</source>
+        <target>Capacity Assessment</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5681458deed6abb82231868ade8d1aabd30e2547" datatype="html">
+        <source>Finance</source>
+        <target>Finance</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="92897e8ab14e2732368c5a799b87c74a9a9857b0" datatype="html">
+        <source>Policy &amp; Institutional Assessment</source>
+        <target>Policy &amp; Institutional Assessment</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="e267a4d9574eb633c46e04a369d25bd386831f48" datatype="html">
+        <source>Gender Mainstreaming</source>
+        <target>Gender Mainstreaming</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="247822cf572f05611977d8697434cc1168b099a5" datatype="html">
+        <source>DRR/Resilience Mainstreaming</source>
+        <target>DRR/Resilience Mainstreaming</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="69930c11eeeeaa4959775e9db65a532a5afa0768" datatype="html">
+        <source>Transparency</source>
+        <target>Transparency</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="06d011a10ead8afab0b27ff0c0a0fba4a71e5711" datatype="html">
+        <source>Each component has four elements, as shown in Figure 1: Resources, Questionnaire, Data and Reporting. These elements are described below.</source>
+        <target>Each component has four elements, as shown in Figure 1: Resources, Questionnaire, Data and Reporting. These elements are described below.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6ffee7b15d93273d6a5549bacda0a8d00c0edf45" datatype="html">
+        <source>For a description of the components, please go to the User Guide.</source>
+        <target>For a description of the components, please go to the User Guide.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">55</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="cda31dbd724cf5f4fa7a4274d9120651490c8a8c" datatype="html">
         <source>Back</source>
         <target>Retour</target>
@@ -386,16 +514,40 @@
           <context context-type="linenumber">57</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="81b97b8ea996ad1e4f9fca8415021850214884b1" datatype="html">
-        <source>Status</source>
-        <target>État</target>
+      <trans-unit id="f134bb03f4e7c8b9c3acdfb5b6ed1cdf416ad970" datatype="html">
+        <source>SDG Policy Support System 2017</source>
+        <target>SDG Policy Support System 2017</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
-          <context context-type="linenumber">39</context>
+          <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
+          <context context-type="linenumber">34</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
-          <context context-type="linenumber">23</context>
+          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dc5868854b4908e5d86181e9f77860fd2b06dc59" datatype="html">
+        <source>The SDG PSS developed as a part of the Water in the World We Want project, which is managed in partnership by the United Nations University Institute for Water, Environment and Health (UNU-INWEH), the Korean Environment Corporation (KECO) and the Ministry of Environment, The Republic of Korea.</source>
+        <target>The SDG PSS developed as a part of the Water in the World We Want project, which is managed in partnership by the United Nations University Institute for Water, Environment and Health (UNU-INWEH), the Korean Environment Corporation (KECO) and the Ministry of Environment, The Republic of Korea.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="026e14630b0f1944eb8c38bfe0a1d3c95a8e7721" datatype="html">
+        <source> The SDG PSS is here in excel as a package or a series of worksheets. In 2018 it will be placed online and be freely and securely available for Government actors and their partners in any country to use. This welcome sheet outlines some details on how to use the SDG PSS; however for more details please go to the SDG PSS: User Guidelines here.</source>
+        <target> The SDG PSS is here in excel as a package or a series of worksheets. In 2018 it will be placed online and be freely and securely available for Government actors and their partners in any country to use. This welcome sheet outlines some details on how to use the SDG PSS; however for more details please go to the SDG PSS: User Guidelines here.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9dce8d85f899396356134662f7d2bdb1d1c3a763" datatype="html">
+        <source>Click &apos;Next&apos; to continue to the overview, or &apos;Home&apos; to navigate directly to the component worksheets.</source>
+        <target>Click &apos;Next&apos; to continue to the overview, or &apos;Home&apos; to navigate directly to the component worksheets.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
+          <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ce9dfdc6dccb28dc75a78c704e09dc18fb02dcfa" datatype="html">
@@ -410,21 +562,9 @@
           <context context-type="linenumber">26</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="5681458deed6abb82231868ade8d1aabd30e2547" datatype="html">
-        <source>Finance</source>
-        <target>Finance</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
-          <context context-type="linenumber">47</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
-          <context context-type="linenumber">29</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="Policy round" datatype="html">
         <source>Policy</source>
-        <target>Politique &amp; Év.</target>
+        <target>Politique et Évaluation Institutionnelle</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
           <context context-type="linenumber">51</context>
