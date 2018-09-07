@@ -24,6 +24,7 @@ interface ValWt {
 export class TransparencyQuestComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent>;
   ordered_component: Object={};
+  loading = false;
   values : Array<ValWt> = [];
   option1 : Array<ValWt> = [];
   option2 : Array<ValWt> = [];
@@ -171,6 +172,7 @@ export class TransparencyQuestComponent implements OnInit {
 
 
   submitForm(){
+    this.loading = true;
     let user;
     if (localStorage.getItem('currentUserId')) {
         // logged in so return true
@@ -198,11 +200,13 @@ export class TransparencyQuestComponent implements OnInit {
           this.router.navigateByUrl('/sdg/transparency');
         } else {
           this.alertService.success("Form Saved Successfully");
+          window.scroll(0,0);
         }
+        this.loading = false;
       },
       error => {
           this.alertService.error(error);
-          //this.loading = false;
+          this.loading = false;
       });
 
   }

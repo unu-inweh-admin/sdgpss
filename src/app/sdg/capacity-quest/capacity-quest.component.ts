@@ -25,6 +25,7 @@ interface ValWt {
 export class CapacityQuestComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent>;
   ordered_component: Object={};
+  loading = false;
   values : Array<ValWt> = [];
   option1 : Array<ValWt> = [];
   option2 : Array<ValWt> = [];
@@ -171,6 +172,7 @@ debugger;
   }
 
   submitForm(){
+    this.loading = true;
     let user;
     if (localStorage.getItem('currentUserId')) {
         // logged in so return true
@@ -195,11 +197,13 @@ debugger;
           this.router.navigateByUrl('/sdg/capacity-resource');
         } else {
           this.alertService.success("Form Saved Successfully");
+          window.scroll(0,0);
         }
+        this.loading = false;
       },
       error => {
           this.alertService.error(error);
-          //this.loading = false;
+          this.loading = false;
       });
 
   }

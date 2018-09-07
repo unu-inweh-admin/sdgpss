@@ -277,6 +277,7 @@ export class GenderQuestComponent implements OnInit {
           this.router.navigateByUrl('/sdg/gender');
         } else {
           this.alertService.success("Form Saved Successfully");
+          window.scroll(0,0);
         }
       },
       error => {

@@ -25,6 +25,7 @@ export class PolicyQuestComponent implements OnInit {
 
   sdgcomponent$ : Observable<SDGComponent>;
   policy_comp : any;
+  loading = false;  
   values : Array<ValWt> = [];
   option1 : Array<ValWt> = [];
   option2 : Array<ValWt> = [];
@@ -233,6 +234,7 @@ export class PolicyQuestComponent implements OnInit {
 
 
   submitForm(){
+    this.loading = true;    
     let user;
     if (localStorage.getItem('currentUserId')) {
         // logged in so return true
@@ -264,11 +266,13 @@ export class PolicyQuestComponent implements OnInit {
           this.router.navigateByUrl('/sdg/policy');
         } else {
           this.alertService.success("Form Saved Successfully");
+          window.scroll(0,0);
         }
+        this.loading = false;        
       },
       error => {
           this.alertService.error(error);
-          //this.loading = false;
+          this.loading = false;
       });
 
   }

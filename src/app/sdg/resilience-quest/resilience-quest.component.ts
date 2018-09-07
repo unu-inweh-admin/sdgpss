@@ -279,6 +279,7 @@ export class ResilienceQuestComponent implements OnInit {
           this.router.navigateByUrl('/sdg/resilience');
         } else {
           this.alertService.success("Form Saved Successfully");
+          window.scroll(0,0);
         }
       },
       error => {
