@@ -109,40 +109,58 @@
             </div>
 					</div>
         </div>
-
+        <div class="table-h1">
 				<div class="row" *ngIf="!(quecat.name=='6.1.1.0' || quecat.name=='6.2.1.0')">
-					<div class="col-md-9 pr">
-						 <div class="table-h1">
-               &nbsp;
-            </div>
-					</div>
-
-          <div class="col-md-3 pl">
-            <div class="answers-section3eq table-h1" *ngIf="quecat.question_type=='Tabular'">
+          <div class="col-md-4 col-md-offset-8">
+            <div class="answers-section3eq input-section" *ngIf="quecat.question_type=='Tabular'">
               <div class="column">{{quecat.option1}}</div>
               <div class="column">{{quecat.option2}}</div>
               <div class="column">{{quecat.option3}}</div>
             </div>
 					</div>
-				</div>
-
-			<div *ngFor="let ques of quecat.question; let l = index">
-
-          <div *ngIf="quecat.question_type=='Tabular'">
+        </div>
+      </div>
+        
+  		<div *ngFor="let ques of quecat.question; let l = index">
+          <div *ngIf="quecat.question_type=='Tabular'" class="question-section">
             <div class="row" *ngIf="ques.grp">
-              <div class="col-md-9 pr">
+              <div class="col-md-8">
                  <div class="questions">
                   <p>{{ques.question_text}}</p>
                 </div>
               </div>
-              <div class="col-md-3 pl">
-                  <input [(ngModel)]="values[quesid_grp[ques.question_grp][0]].value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-3" maxlength="255"/>
-                  <input *ngIf="quesid_grp[ques.question_grp][1]" [(ngModel)]="values[quesid_grp[ques.question_grp][1]].value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-3" maxlength="255"/>
-                  <input *ngIf="quesid_grp[ques.question_grp][2]" [(ngModel)]="values[quesid_grp[ques.question_grp][2]].value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-3" maxlength="255"/>
+              <div class="col-md-4">
+                <div class="input-section-status"> 
+                    <div class="column"><input [(ngModel)]="values[quesid_grp[ques.question_grp][0]].value" [ngModelOptions]="{standalone: true}" type="text" maxlength="255"/></div>
+                    <div class="column"><input *ngIf="quesid_grp[ques.question_grp][1]" [(ngModel)]="values[quesid_grp[ques.question_grp][1]].value" [ngModelOptions]="{standalone: true}" type="text" maxlength="255"/></div>
+                    <div class="column"><input *ngIf="quesid_grp[ques.question_grp][2]" [(ngModel)]="values[quesid_grp[ques.question_grp][2]].value" [ngModelOptions]="{standalone: true}" type="text" maxlength="255"/></div>
+                </div>
               </div>
             </div>
           </div>
 </div>
+
+
+
+      <!-- <div class="questions-section"> 
+          <div class="row"> 
+            <div class="col-md-8"> Proportion of population covered by improved water in 2015 as 
+              reported under MDGs (% population) 
+            </div> 
+            <div class="col-md-4"> 
+              <div class="input-section"> 
+                <div class="column"></div> 
+                <div class="column"><input type="text" name="baseline" style="width: 65px;" ></div> 
+                <div class="column"></div> 
+                <div class="column"></div> 
+              </div> 
+            </div> 
+          </div> 
+        </div> -->
+
+
+
+
 </div>
 </div>
 </div>

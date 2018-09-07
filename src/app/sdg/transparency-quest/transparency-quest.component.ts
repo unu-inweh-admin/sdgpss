@@ -107,6 +107,7 @@ export class TransparencyQuestComponent implements OnInit {
               for(var l = 0; l< data['category'][i].sub_category[j].question_category[k].question.length; l++){
 
                 var question_cat = data.category[i].sub_category[j].question_category[k];
+
                 let default_option = question_cat['default_option'];
                 default_option = default_option-1;
 

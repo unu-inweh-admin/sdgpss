@@ -108,7 +108,7 @@
                     <ng-container *ngIf="i >= 1">
                       <td class="border-none" *ngIf="i !== 1" ></td>
                       <ng-container *ngFor="let subComponent of objectKeys(summaryData[component].subComponents)">
-                      <td class="{{summaryData[component].subComponents[subComponent][sub_category.label_id].class}}" style="min-width: 106px;">
+                      <td class="{{summaryData[component].subComponents[subComponent][sub_category.label_id].class}}" style="min-width: 130px;">
                         {{summaryData[component].subComponents[subComponent][sub_category.label_id].result}}
                       </td>
                       </ng-container>
