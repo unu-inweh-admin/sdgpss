@@ -590,6 +590,160 @@
           <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="4dc65b4cb3f4441fc4c0aa2c820bca9374d3a917" datatype="html">
+        <source>2. Questionnaire Element </source>
+        <target>2. Questionnaire Element </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4611601d9d58c3bea4bcb68c2e29489d1fb49902" datatype="html">
+        <source>A key aim of the SDG Policy Support System is to bring together data that are collected from many different tools, national processes and local and national mechanisms. However, data entry can be prone to error, time consuming and difficult for people not used to the task. Therefore, the SDG PSS uses questionnaires to make data entry easier and more accurate.</source>
+        <target>A key aim of the SDG Policy Support System is to bring together data that are collected from many different tools, national processes and local and national mechanisms. However, data entry can be prone to error, time consuming and difficult for people not used to the task. Therefore, the SDG PSS uses questionnaires to make data entry easier and more accurate.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dfb4170f90a08af22c9a5d4765b6c0877dd6b91c" datatype="html">
+        <source>It is anticipated that some questions might be easily answered, and some may take years to monitor and report on accurately. It is possible to use the PSS without having all the data available - answers can be left blank.</source>
+        <target>It is anticipated that some questions might be easily answered, and some may take years to monitor and report on accurately. It is possible to use the PSS without having all the data available - answers can be left blank.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="d639c9d91ec232b04b0e1f8e7b50708897b73cf4" datatype="html">
+        <source>The questionnaires are quite repetitive as the same questions are asked for each SDG 6 indicator. However, because the SDG 6 targets and indicators cover many different water management fields, it is anticipated that many different people from different agencies and institutions will answer different questions; or that one person, tasked with filling in the questionnaire for a particular component, will need to collaborate with many different people in order to find and enter the answers needed. These work processes need to be discussed and decided on between all partners who are interested in using the SDG PSS at a national level.</source>
+        <target>The questionnaires are quite repetitive as the same questions are asked for each SDG 6 indicator. However, because the SDG 6 targets and indicators cover many different water management fields, it is anticipated that many different people from different agencies and institutions will answer different questions; or that one person, tasked with filling in the questionnaire for a particular component, will need to collaborate with many different people in order to find and enter the answers needed. These work processes need to be discussed and decided on between all partners who are interested in using the SDG PSS at a national level.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="545c44cffc5a68dbf38aeed507e59ad2fa4ba10a" datatype="html">
+        <source>All answers entered into the questionnaire will automatically update the Data element.</source>
+        <target>All answers entered into the questionnaire will automatically update the Data element.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1b51521f67fb21c4642dc42104b75c3e0df09956" datatype="html">
+        <source>The Questionnaire Element for the Status component- a note  </source>
+        <target>The Questionnaire Element for the Status component- a note  </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5a95aeeea7e9dfa4e56ebb26d43fca6d97883519" datatype="html">
+        <source>For each question for the Status component, three answers are required: baseline value, current value, and aspirational value.</source>
+        <target>For each question for the Status component, three answers are required: baseline value, current value, and aspirational value.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="b7d57af209ecbecbfe1c7c2023d2c5cd905a9d15" datatype="html">
+        <source>The baseline value has been set at 2016, the start of the SDGs. However, international discussion may mean that a different year is chosen for the baseline of some indicators. On request, the project team can change the baseline year from 2016 to a different year.</source>
+        <target>The baseline value has been set at 2016, the start of the SDGs. However, international discussion may mean that a different year is chosen for the baseline of some indicators. On request, the project team can change the baseline year from 2016 to a different year.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="188c3e02fcf6fad65c18b9efcca58196c5437b48" datatype="html">
+        <source>Baseline figures for many indicators may not be known yet. They should be left blank in that case, and when a value is known, the year that it is determined will become the baseline year for that indicator.</source>
+        <target>Baseline figures for many indicators may not be known yet. They should be left blank in that case, and when a value is known, the year that it is determined will become the baseline year for that indicator.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="deaac079086723f3177954f07920126344830215" datatype="html">
+        <source>The aspirational value is the measure of an indicator that is nationally agreed to be achievable and desirable by 2030.</source>
+        <target>The aspirational value is the measure of an indicator that is nationally agreed to be achievable and desirable by 2030.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="34f60b425625c7a4965df602250e9436e4897a9c" datatype="html">
+        <source>3. Data Element </source>
+        <target>3. Data Element </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/data-element/data-element.component.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="e57b3d6f63077958f505c7e16f53c51163d8a8ed" datatype="html">
+        <source>This element is the worksheet (sheet) that holds all of the data — the measures, values, and responses that are put into the questionnaire.</source>
+        <target>This element is the worksheet (sheet) that holds all of the data — the measures, values, and responses that are put into the questionnaire.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/data-element/data-element.component.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dfd5f4a9727cd925c04ca5cc48e6266c75f5579e" datatype="html">
+        <source>This element often contains calculations and formulas designed by the project team. Therefore this element is locked; users will not normally be able to change anything on this sheet. To change a value in the data sheet, the user must go back to the questionnaire.</source>
+        <target>This element often contains calculations and formulas designed by the project team. Therefore this element is locked; users will not normally be able to change anything on this sheet. To change a value in the data sheet, the user must go back to the questionnaire.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/data-element/data-element.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="34943a90a5451ae7f233ca5de4f5130f7a9ede6f" datatype="html">
+        <source>At this stage, the data element can be viewed by country champions. However, who is able to view the data sheet in all its detail is a decision to be made at national level.</source>
+        <target>At this stage, the data element can be viewed by country champions. However, who is able to view the data sheet in all its detail is a decision to be made at national level.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/data-element/data-element.component.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="f9c7fc531f177dc04e4359fb7db456b10c4e482c" datatype="html">
+        <source>The key users of the SDG PSS may decide that all users will be able to see the data elements. However, it is also possible to restrict access to the data elements. This may be preferable, and in this case normal users will only be able to view the reporting elements and the summary view which represents the data in the data in the PSS. However, in general, is assumed that all users will be able to see, but not change, the data elements.</source>
+        <target>The key users of the SDG PSS may decide that all users will be able to see the data elements. However, it is also possible to restrict access to the data elements. This may be preferable, and in this case normal users will only be able to view the reporting elements and the summary view which represents the data in the data in the PSS. However, in general, is assumed that all users will be able to see, but not change, the data elements.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/data-element/data-element.component.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="50b33675b1464ee8b31c21e07a7b82b85798a43f" datatype="html">
+        <source>4. Reporting </source>
+        <target>4. Reporting </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/reporting/reporting.component.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="514321e9408c05e4b620eac74f70dc61c15ca0fa" datatype="html">
+        <source>In discussion with participating countries, the SDG PSS will have automatic reporting added. This has only been partially completed for this release as each country needs to determine what they want reported, and how reports should look for national and international reporting cycles.</source>
+        <target>In discussion with participating countries, the SDG PSS will have automatic reporting added. This has only been partially completed for this release as each country needs to determine what they want reported, and how reports should look for national and international reporting cycles.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/reporting/reporting.component.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="862782e7f8b227ab372ab07f342777ff04efa256" datatype="html">
+        <source>With this caveat, this version has a very simple reporting element attached to each component. The reporting in this version is a simple series, graphs, charts or diagrams that represent selected data. There are typically four to five charts for each component. Each chart can be used to compliment the Summary View; it either shows evidence in more detail, or it shows additional evidence that has not been represented in the Summary View.</source>
+        <target>With this caveat, this version has a very simple reporting element attached to each component. The reporting in this version is a simple series, graphs, charts or diagrams that represent selected data. There are typically four to five charts for each component. Each chart can be used to compliment the Summary View; it either shows evidence in more detail, or it shows additional evidence that has not been represented in the Summary View.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/reporting/reporting.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="cec7665ab042a972ceda6bc1b8910a9d6dfbfdba" datatype="html">
+        <source>These charts can be cut and pasted into other software, for example documents in Word, for easy use.
+            If a user wished to add a chart or graph to the reporting element, they can either request a password and add the chart themselves; or they can request <x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/> UNU-INWEH <x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> to add the graph for them.</source>
+        <target>These charts can be cut and pasted into other software, for example documents in Word, for easy use.
+            If a user wished to add a chart or graph to the reporting element, they can either request a password and add the chart themselves; or they can request <x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/> UNU-INWEH <x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> to add the graph for them.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/reporting/reporting.component.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="92eee6be6de0b11c924e3ab27db30257159c0a7c" datatype="html">
         <source>Home</source>
         <target>Inicio</target>
