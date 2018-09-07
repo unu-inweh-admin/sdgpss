@@ -534,6 +534,62 @@
           <context context-type="linenumber">31</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="746fb4f6d631754853c638538c14d0bd2bfcfe7d" datatype="html">
+        <source>1 . Resource Element</source>
+        <target>1 . Resource Element</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/resource-element/resource-element.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1d1f0cf8635bfb4b6948fd4382e6282ea2561918" datatype="html">
+        <source>The project teams have listed all relevant, international level, existing tools that can be used to build evidence for each of the six components included in the PSS.</source>
+        <target>The project teams have listed all relevant, international level, existing tools that can be used to build evidence for each of the six components included in the PSS.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/resource-element/resource-element.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="13d3d599b47bab831d0423d4ba6a4c689ecbb27d" datatype="html">
+        <source>There were specific criteria used to choose whether a tool would be included or not - see the User Guidelines for more details.</source>
+        <target>There were specific criteria used to choose whether a tool would be included or not - see the User Guidelines for more details.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/resource-element/resource-element.component.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="13b3b3572522ed6ebb619f609c58cc6158a5de58" datatype="html">
+        <source>The Resource element or page lists the name of the tool, each indicator or measure used in the tool, and a link to it online (if available).</source>
+        <target>The Resource element or page lists the name of the tool, each indicator or measure used in the tool, and a link to it online (if available).</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/resource-element/resource-element.component.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6bccce1c781693e358999cc7f026118310879e6d" datatype="html">
+        <source>The Resources element also marks which indicators have been used in this generic version of the SDG PSS, and which have not. There were specific criteria used to choose whether an indicator or measure would be included in the generic or global version of the SDG PSS for 2017- see the User Guidelines for more details.</source>
+        <target>The Resources element also marks which indicators have been used in this generic version of the SDG PSS, and which have not. There were specific criteria used to choose whether an indicator or measure would be included in the generic or global version of the SDG PSS for 2017- see the User Guidelines for more details.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/resource-element/resource-element.component.ts</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="a0706ca687a7e4ac9b245f2691b1e85e2c04d954" datatype="html">
+        <source>Users are welcome to browse the resources to see if the tools and the indicators chosen for the generic SDG PSS suit their context. Throughout 2017, participating countries have the opportunity to contextualize the SDG PSS for their own country&apos;s conditions. Contextualization is discussed more in the User Guidelines.</source>
+        <target>Users are welcome to browse the resources to see if the tools and the indicators chosen for the generic SDG PSS suit their context. Throughout 2017, participating countries have the opportunity to contextualize the SDG PSS for their own country&apos;s conditions. Contextualization is discussed more in the User Guidelines.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/resource-element/resource-element.component.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="db9ca68f83dfae379d98af7cb9d61f4891a2b7c4" datatype="html">
+        <source>After the Resources element and the inventory have been understood, the Questionnaire element should be viewed.</source>
+        <target>After the Resources element and the inventory have been understood, the Questionnaire element should be viewed.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/resource-element/resource-element.component.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="92eee6be6de0b11c924e3ab27db30257159c0a7c" datatype="html">
         <source>Home</source>
         <target>Accueil</target>
