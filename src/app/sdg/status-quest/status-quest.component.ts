@@ -26,11 +26,12 @@ export class StatusQuestComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent>;
   status_comp : any;
   values : Array<ValWt> = [];
-
+  is_partial : any = "false";
   answers: Object = {};
   grp : number = 0;
   // global group number is used for all questions
   quesid_grp : Array<Array<Number>>=[[]];
+  results$ : Observable<any>;
 
   constructor(
     private route: ActivatedRoute,
@@ -40,6 +41,7 @@ export class StatusQuestComponent implements OnInit {
     private resultService: ResultService) { }
 
   ngOnInit() {
+    this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
       .subscribe(data => {
@@ -135,6 +137,19 @@ export class StatusQuestComponent implements OnInit {
             }
           }
         }
+        this.results$
+        .subscribe(
+         data1 => {
+           if (data1[0].is_partial){
+            for(var idx=0;idx<data1.length;idx++){
+              var res = data1[idx];
+                this.values[res.question] = <ValWt>{'value':res.value, 'wt':1, 'detail_value':'', 'display_value':''};
+            }
+           }
+         },
+         error => {
+           this.alertService.error(error);
+        });
         },
         error => {
           this.alertService.error(error);
@@ -164,10 +179,13 @@ export class StatusQuestComponent implements OnInit {
       }
     }
 
-    this.resultService.create(this.answers, COMP)
+    this.resultService.create(this.answers, COMP, this.is_partial)
     .subscribe(
       data => {
-        this.router.navigateByUrl('/sdg/status');
+        if (this.is_partial == "false")
+          this.router.navigateByUrl('/sdg/status');
+        else
+          this.alertService.success("Form Saved Successfully");
       },
       error => {
           this.alertService.error(error);
@@ -175,7 +193,7 @@ export class StatusQuestComponent implements OnInit {
 
   }
 
-    capacityBtnClick(){
+    resourcesBtnClick(){
         this.router.navigateByUrl('/sdg/status')
     }
 

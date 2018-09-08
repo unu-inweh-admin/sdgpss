@@ -35,7 +35,7 @@
                 <h2 class="intro-text" i18n>Questionnaire - Status</h2>
               </div>
               <div class="col-sm-4">
-                <a (click) = "capacityBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
+                <a (click) = "resourcesBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
                   <span i18n>Back to<br/>Resources</span>
                 </a>
               </div>
@@ -120,7 +120,7 @@
 					</div>
         </div>
       </div>
-        
+
   		<div *ngFor="let ques of quecat.question; let l = index">
           <div *ngIf="quecat.question_type=='Tabular'" class="question-section">
             <div class="row" *ngIf="ques.grp">
@@ -130,7 +130,7 @@
                 </div>
               </div>
               <div class="col-md-4">
-                <div class="input-section-status"> 
+                <div class="input-section-status">
                     <div class="column"><input [(ngModel)]="values[quesid_grp[ques.question_grp][0]].value" [ngModelOptions]="{standalone: true}" type="text" maxlength="255"/></div>
                     <div class="column"><input *ngIf="quesid_grp[ques.question_grp][1]" [(ngModel)]="values[quesid_grp[ques.question_grp][1]].value" [ngModelOptions]="{standalone: true}" type="text" maxlength="255"/></div>
                     <div class="column"><input *ngIf="quesid_grp[ques.question_grp][2]" [(ngModel)]="values[quesid_grp[ques.question_grp][2]].value" [ngModelOptions]="{standalone: true}" type="text" maxlength="255"/></div>
@@ -142,20 +142,20 @@
 
 
 
-      <!-- <div class="questions-section"> 
-          <div class="row"> 
-            <div class="col-md-8"> Proportion of population covered by improved water in 2015 as 
-              reported under MDGs (% population) 
-            </div> 
-            <div class="col-md-4"> 
-              <div class="input-section"> 
-                <div class="column"></div> 
-                <div class="column"><input type="text" name="baseline" style="width: 65px;" ></div> 
-                <div class="column"></div> 
-                <div class="column"></div> 
-              </div> 
-            </div> 
-          </div> 
+      <!-- <div class="questions-section">
+          <div class="row">
+            <div class="col-md-8"> Proportion of population covered by improved water in 2015 as
+              reported under MDGs (% population)
+            </div>
+            <div class="col-md-4">
+              <div class="input-section">
+                <div class="column"></div>
+                <div class="column"><input type="text" name="baseline" style="width: 65px;" ></div>
+                <div class="column"></div>
+                <div class="column"></div>
+              </div>
+            </div>
+          </div>
         </div> -->
 
 
@@ -167,7 +167,8 @@
 </section>
 
   <div class="form-group">
-      <button [disabled]="loading" class="btn btn-primary" style="margin-left: 10%;">Submit Form</button>
+      <button (click)="this.is_partial='false'" [disabled]="loading" class="btn btn-primary" style="margin-left: 10%;">Submit Form</button>
+      <button (click)="this.is_partial='true'" [disabled]="loading" class="btn btn-primary" style="margin-left: 10%;">Partially Save</button>
       <img *ngIf="loading" src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA==" />
   </div>
 

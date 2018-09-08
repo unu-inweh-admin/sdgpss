@@ -19,10 +19,7 @@
   <!-- Theme CSS -->
   <link href="/assets/css/style.css" rel="stylesheet">
 
-
-
     </head>
-
     <body>
     <!-- Intro Header -->
     <header class="sdg-status">
@@ -42,27 +39,42 @@
                   <span i18n>Generate<br/>PDF</span>
                 </a>
               </div>
-                <div *ngIf="chart1" id="chart1" class="chartdiv" style="page-break-after:always;">
-				          <canvas id="canvas1">{{ chart1 }}</canvas>
-                </div>
-                <div *ngIf="chart2" id="chart2" class="chartdiv" style="page-break-after:always;">
-                  <canvas id="canvas2">{{ chart2 }}</canvas>
-                </div>
-                <div *ngIf="chart3" id="chart3" class="chartdiv" style="page-break-after:always;">
-                  <canvas id="canvas3">{{ chart3 }}</canvas>
-                </div>
-                <div *ngIf="chart4" id="chart4" class="chartdiv" style="page-break-after:always;">
-                  <canvas id="canvas4">{{ chart4 }}</canvas>
-                </div>
-                <div *ngIf="chart5" id="chart5" class="chartdiv" style="page-break-after:always;">
-                  <canvas id="canvas5">{{ chart5 }}</canvas>
-                </div>
-
             </div>
           </div>
         </div>
       </div>
 	  </header>
+
+<div class="chartWrapper">
+  <div class="chartAreaWrapper">
+      <canvas id="canvas1" style="width: 1200px; height: 600px;" width="1200" height="600">{{ chart1 }}</canvas>
+   </div>
+</div>
+
+<div class="chartWrapper">
+  <div class="chartAreaWrapper">
+      <canvas id="canvas2" style="width: 1200px; height: 600px;" width="1200" height="600">{{ chart2 }}</canvas>
+   </div>
+</div>
+
+<div class="chartWrapper">
+  <div class="chartAreaWrapper">
+      <canvas id="canvas3"  style="width: 1200px; height: 600px;" width="1200" height="600">{{ chart3 }}</canvas>
+   </div>
+</div>
+
+<div class="chartWrapper">
+  <div class="chartAreaWrapper">
+      <canvas id="canvas4" style="width: 1200px; height: 600px;" width="1200" height="600">{{ chart4 }}</canvas>
+   </div>
+</div>
+
+<div class="chartWrapper">
+  <div class="chartAreaWrapper">
+      <canvas id="canvas5" style="width: 1200px; height: 600px;" width="1200" height="600">{{ chart5 }}</canvas>
+   </div>
+</div>
+
 
 <!-- jQuery -->
 <script src="/assets/vendor/jquery/jquery.js"></script>

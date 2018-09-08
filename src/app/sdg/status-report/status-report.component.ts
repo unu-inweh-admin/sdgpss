@@ -661,84 +661,83 @@ export class StatusReportComponent implements OnInit {
                 var chart1_bar_xtitle = 'Proportion of population (%)';
 
                 this.chart1 = new Chart('canvas1', {
-                          type: 'horizontalBar',
-                          data:{
-                            labels: chart1_bar_ylabels,
-                            datasets: [{
-                                label: 'Percentage',
-                                data: chart1_bar_values,
-                                borderWidth: 1,
-                                backgroundColor: 'rgb(36,148,104)',
-                                datalabels : {
-                                  formatter: function(value, context) {
-                                      return value + '%';
-                                  },
-                                  align	: 'end',
-                                  anchor : 'end',
-                                  display: true,
-                                  backgroundColor: function(context) {
-                                    return context.dataset.backgroundColor;
-                                  },
-                                  borderRadius: 4,
-                                  color: '#001f3f',
-                                  font: {
-                                    weight: 'bold'
-                                  }
-                                }
-                            }]
+                  type: 'horizontalBar',
+                  data:{
+                    labels: chart1_bar_ylabels,
+                    datasets: [{
+                        label: 'Percentage',
+                        data: chart1_bar_values,
+                        borderWidth: 1,
+                        backgroundColor: 'rgb(36,148,104)',
+                        datalabels : {
+                          formatter: function(value, context) {
+                              return value + '%';
                           },
-                          options: {
-                //          animation: true,
-                          responsive: true,
-                //          maintainAspectRatio: false,
-                          tooltips: true,
-                            plugins: {
-                              datalabels: {
-                                display: false
-                              }
-                            },
-                            layout: {
-                                padding: {
-                                    left: 150,
-                                    right: 150,
-                                    top: 50,
-                                    bottom: 50
-                                }
-                            },
-                            title : {
-                              display: true,
-                              fontSize: 25,
-                              text: ['6.1.1 Proportion of population using improved','drinking water sources, 2016 and 2017 (percentage)']
-                            },
-                            legend: {
-                              display: false
-                            },
-                            scales: {
-                              xAxes: [{
-                                display: true,
-                                ticks: {
-                                    beginAtZero:true,
-                                    callback: function(value, index, values) {
-                                        return value + '%';
-                                    },
-                                    stepSize: 20
-                                },
-                                scaleLabel: {
-                                    display: true,
-                                    labelString: chart1_bar_xtitle
-                                }
-                              }],
-                              yAxes: [{
-                //                barThickness:50, both work
-                                barPercentage: 0.5,
-                                display: true,
-                              }],
-                            },
-                          gridLines: {
-                            display: false
+                          align	: 'end',
+                          anchor : 'end',
+                          display: true,
+                          backgroundColor: function(context) {
+                            return context.dataset.backgroundColor;
                           },
+                          borderRadius: 4,
+                          color: '#001f3f',
+                          font: {
+                            weight: 'bold'
                           }
-                        });
+                        }
+                    }]
+                  },
+                  options: {
+                  responsive: false,
+                  tooltips: true,
+                    plugins: {
+                      datalabels: {
+                        display: false
+                      }
+                    },
+                    layout: {
+                        padding: {
+                            left: 50,
+                            right: 50,
+                            top: 50,
+                            bottom: 50
+                        }
+                    },
+                    title : {
+                      padding:30,
+                      display: true,
+                      fontSize: 25,
+                      text: ['6.1.1 Proportion of population using improved','drinking water sources, 2016 and 2017 (percentage)']
+                    },
+                    legend: {
+                      display: false
+                    },
+                    scales: {
+                      xAxes: [{
+                        display: true,
+                        ticks: {
+                            beginAtZero:true,
+                            callback: function(value, index, values) {
+                                return value + '%';
+                            },
+                            stepSize: 20
+                        },
+                        scaleLabel: {
+                            display: true,
+                            labelString: chart1_bar_xtitle
+                        }
+                      }],
+                      yAxes: [{
+        //                barThickness:50, both work
+                        barPercentage: 0.5,
+                        display: true,
+                      }],
+                    },
+                    gridLines: {
+                      display: false
+                    },
+                  }
+                });
 
 
                 var chart2_bar_ylabels = ['Baseline (2016)', 'Current (2017)'];
@@ -784,14 +783,15 @@ export class StatusReportComponent implements OnInit {
                             },
                             layout: {
                                 padding: {
-                                    left: 150,
-                                    right: 150,
+                                    left: 50,
+                                    right: 50,
                                     top: 50,
                                     bottom: 50
                                 }
                             },
-                            responsive: true,
+                            responsive: false,
                             title : {
+                              padding:30,
                               display: true,
                               fontSize: 25,
                               text: ['6.2.1 Proportion of population using improved','sanitation services, 2016 and 2017 (percentage)']
@@ -882,8 +882,9 @@ export class StatusReportComponent implements OnInit {
                                     bottom: 50
                                 }
                             },
-                            responsive: true,
+                            responsive: false,
                             title : {
+                              padding:30,
                               display: true,
                               fontSize: 25,
                               text: 'Change in Water Use Efficiency, 2016 to 2017'
@@ -980,8 +981,9 @@ export class StatusReportComponent implements OnInit {
                                     bottom: 50
                                 }
                             },
-                            responsive: true,
+                            responsive: false,
                             title : {
+                              padding:30,
                               display: true,
                               fontSize: 25,
                               text: ['Degree of National Integrated Water Resources',
@@ -989,7 +991,7 @@ export class StatusReportComponent implements OnInit {
                             },
                             legend: {
                               display: true,
-                              position: 'right',
+                              position: 'bottom',
                             },
                             scales: {
                               xAxes: [{
@@ -1096,8 +1098,9 @@ export class StatusReportComponent implements OnInit {
                                     bottom: 50
                                 }
                             },
-                            responsive: true,
+                            responsive: false,
                             title : {
+                              padding:30,
                               display: true,
                               fontSize: 25,
                               text: ['Safely managed drinking water, sanitation and hygiene SDG 6.1 and 6,2']
@@ -1155,63 +1158,60 @@ export class StatusReportComponent implements OnInit {
   getBase64Image(img){
 
     var canvas = document.createElement("canvas");
-    console.log("image");
     canvas.width = img.width;
     canvas.height = img.height;
     var ctx = canvas.getContext("2d");
   //  ctx.rotate(90*Math.PI/180);
   //  ctx.scale(2,2);
-    ctx.drawImage(img, 0, 0);
+    ctx.drawImage(img, 0, 0, 1000, 600);
     var dataURL = canvas.toDataURL("image/png");
     return dataURL;
   }
 
   exportBtnClick(){
 
-    debugger;
     let doc = new jsPDF('landscape');
     for(var i=1;i<6;i++){
      let imageData= this.getBase64Image(document.getElementById('canvas'+i));
-     console.log(imageData);
-       doc.addImage(imageData, "JPG",0,0);
-       if(i<5)
-        doc.addPage();
+     doc.addImage(imageData, "JPG",0,0);
+     if(i<5)
+      doc.addPage();
     }
     doc.save('Status Report.pdf');
-    }
+  }
 
-    formatLabel(str, maxwidth){
-      var sections = [];
-      var words = str.split(" ");
-      var temp = "";
+  formatLabel(str, maxwidth){
+    var sections = [];
+    var words = str.split(" ");
+    var temp = "";
 
-      words.forEach(function(item, index){
-          if(temp.length > 0){
-              var concat = temp + ' ' + item;
-              if(concat.length > maxwidth){
-                  sections.push(temp);
-                  temp = "";
-              }
-              else{
-                  if(index == (words.length-1)){
-                      sections.push(concat);
-                      return;
-                  }
-                  else{
-                      temp = concat;
-                      return;
-                  }
-              }
-          }
-          if(index == (words.length-1)){
-              sections.push(item);
-              return;
-          }
-          if(item.length < maxwidth)
-              temp = item;
-          else
-              sections.push(item);
-      });
-      return sections;
-    }
+    words.forEach(function(item, index){
+        if(temp.length > 0){
+            var concat = temp + ' ' + item;
+            if(concat.length > maxwidth){
+                sections.push(temp);
+                temp = "";
+            }
+            else{
+                if(index == (words.length-1)){
+                    sections.push(concat);
+                    return;
+                }
+                else{
+                    temp = concat;
+                    return;
+                }
+            }
+        }
+        if(index == (words.length-1)){
+            sections.push(item);
+            return;
+        }
+        if(item.length < maxwidth)
+            temp = item;
+        else
+            sections.push(item);
+    });
+    return sections;
+  }
 }

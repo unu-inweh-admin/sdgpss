@@ -233,14 +233,15 @@ export class TransparencyReportComponent implements OnInit {
               },
               layout: {
                   padding: {
-                      left: 100,
-                      right: 100,
+                      left: 50,
+                      right: 50,
                       top: 50,
                       bottom: 50
                   }
               },
-              responsive: true,
+              responsive: false,
               title : {
+                padding:30,
                 display: true,
                 fontSize: 25,
                 text: 'Summary: Transparency of \'Formulation of Polices\' and \'Regulatory Policy\''
@@ -330,8 +331,9 @@ export class TransparencyReportComponent implements OnInit {
                       bottom: 50
                   }
               },
-              responsive: true,
+              responsive: false,
               title : {
+                padding:30,
                 display: true,
                 fontSize: 25,
                 text: ['Do all stakeholders have fair and equitable access to',
@@ -395,8 +397,9 @@ export class TransparencyReportComponent implements OnInit {
                       bottom: 50
                   }
               },
-              responsive: true,
+              responsive: false,
               title : {
+                padding:30,
                 display: true,
                 fontSize: 25,
                 text: ['Do the lead agencies for SDG 6 run integrity training',
@@ -408,13 +411,6 @@ export class TransparencyReportComponent implements OnInit {
               },
             }
           });
-
-
-
-
-
-
-
         },error =>{
           this.alertService.error(error);
         });
@@ -476,11 +472,10 @@ export class TransparencyReportComponent implements OnInit {
   getBase64Image(img){
 
     var canvas = document.createElement("canvas");
-    console.log("image");
     canvas.width = img.width;
     canvas.height = img.height;
     var ctx = canvas.getContext("2d");
-    ctx.drawImage(img, 0, 0);
+    ctx.drawImage(img, 0, 0, 1000, 600);
     var dataURL = canvas.toDataURL("image/png");
     return dataURL;
   }
@@ -490,7 +485,6 @@ export class TransparencyReportComponent implements OnInit {
     let doc = new jsPDF('landscape');
     for(var i=1;i<4;i++){
      let imageData= this.getBase64Image(document.getElementById('canvas'+i));
-     console.log(imageData);
        doc.addImage(imageData, "JPG",0,0);
        if(i<3)
         doc.addPage();

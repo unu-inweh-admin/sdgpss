@@ -213,14 +213,15 @@ export class CapacityReportComponent implements OnInit {
             },
             layout: {
                 padding: {
-                    left: 150,
-                    right: 150,
+                    left: 50,
+                    right: 50,
                     top: 50,
                     bottom: 50
                 }
             },
-            responsive: true,
+            responsive: false,
             title : {
+              padding:30,
               display: true,
               fontSize: 25,
               text: ['In which categories is it most critical to build capaciy',
@@ -294,14 +295,15 @@ export class CapacityReportComponent implements OnInit {
             },
             layout: {
                 padding: {
-                    left: 150,
-                    right: 150,
+                    left: 50,
+                    right: 50,
                     top: 50,
                     bottom: 50
                 }
             },
-            responsive: true,
+            responsive: false,
             title : {
+              padding:30,
               display: true,
               fontSize: 25,
               text: ['Which mechanisms have been adopted to build capacity at national level',
@@ -376,8 +378,9 @@ export class CapacityReportComponent implements OnInit {
                     bottom: 50
                 }
             },
-            responsive: true,
+            responsive: false,
             title : {
+              padding:30,
               display: true,
               fontSize: 25,
               text: 'How critical an issue is human capacity for the implementation of SDG 6?'
@@ -432,8 +435,9 @@ export class CapacityReportComponent implements OnInit {
                     bottom: 50
                 }
             },
-            responsive: true,
+            responsive: false,
             title : {
+              padding:30,
               display: true,
               fontSize: 25,
               text: ['How critical an issue is the capacity to manage','knowledge for the implementation of SDG 6?']
@@ -488,8 +492,9 @@ export class CapacityReportComponent implements OnInit {
                     bottom: 50
                 }
             },
-            responsive: true,
+            responsive: false,
             title : {
+              padding:30,
               display: true,
               fontSize: 25,
               text: ['How critical an issue is the capacity to make','policy for the implementation of SDG 6?']
@@ -518,7 +523,7 @@ export class CapacityReportComponent implements OnInit {
     var ctx = canvas.getContext("2d");
   //  ctx.rotate(90*Math.PI/180);
   //  ctx.scale(2,2);
-    ctx.drawImage(img, 0, 0);
+    ctx.drawImage(img, 0, 0, 1000, 600);
     var dataURL = canvas.toDataURL("image/png");
     return dataURL;
   }

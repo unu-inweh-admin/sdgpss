@@ -217,7 +217,7 @@ export class GenderReportComponent implements OnInit {
                     backgroundColor: function(context) {
                       return context.dataset.backgroundColor;
                     },
-                    borderRadius: 4,
+                    borderRadius: 2,
                     color: '#001f3f',
                     font: {
                       size: 10,
@@ -240,9 +240,10 @@ export class GenderReportComponent implements OnInit {
                     backgroundColor: function(context) {
                       return context.dataset.backgroundColor;
                     },
-                    borderRadius: 4,
+                    borderRadius: 2,
                     color: '#001f3f',
                     font: {
+                      size:10,
                       weight: 'bold'
                     }
                   },
@@ -251,8 +252,9 @@ export class GenderReportComponent implements OnInit {
           },
           options: {
             tooltips:false,
-            responsive: true,
+            responsive: false,
             title : {
+              padding:30,
               display: true,
               fontSize: 25,
               text: ['Organizational Gender Mainstreaming in lead Minsitries/Agencies - ','Comparative Progress for SDG 6 Targets']
@@ -261,11 +263,25 @@ export class GenderReportComponent implements OnInit {
               display: true,
               position: 'bottom',
             },
+            layout: {
+                padding: {
+                    left: 50,
+                    right: 50,
+                    top: 50,
+                    bottom: 50
+                }
+            },
             scales: {
               xAxes: [{
                 display: true,
                 ticks: {
-                    beginAtZero:true
+                    callback: function(value, index, values) {
+                          return value + '%';
+                    },
+                    beginAtZero:true,
+                    stepSize: 20,
+                    min:0,
+                    max:100
                 }
               }],
               yAxes: [{
@@ -321,8 +337,9 @@ export class GenderReportComponent implements OnInit {
                     bottom: 50
                 }
             },
-            responsive: true,
+            responsive: false,
             title : {
+              padding:30,
               display: true,
               fontSize: 25,
               text: ['Perception: Do national level stakeholders regularly incorporate gender considerations',
@@ -390,8 +407,9 @@ export class GenderReportComponent implements OnInit {
                     bottom: 50
                 }
             },
-            responsive: true,
+            responsive: false,
             title : {
+              padding:30,
               display: true,
               fontSize: 25,
               text: ['Has gender analysis been undertaken to inform national policy','responses to gender issues for SDG 6 overall?']
@@ -454,8 +472,9 @@ export class GenderReportComponent implements OnInit {
                     bottom: 50
                 }
             },
-            responsive: true,
+            responsive: false,
             title : {
+              padding:30,
               display: true,
               fontSize: 25,
               text: ['Do lead Ministry/Institutions allocate resources to implement','their gender strategies for SDG 6 overall?']
@@ -518,8 +537,9 @@ export class GenderReportComponent implements OnInit {
                     bottom: 50
                 }
             },
-            responsive: true,
+            responsive: false,
             title : {
+              padding:30,
               display: true,
               fontSize: 25,
               text: ['Are there concrete mechanisms in place to compel staff to pursue','gender mainstreaming and incentives to reward them for doing so?']
@@ -585,11 +605,10 @@ export class GenderReportComponent implements OnInit {
   getBase64Image(img){
 
     var canvas = document.createElement("canvas");
-    console.log("image");
     canvas.width = img.width;
     canvas.height = img.height;
     var ctx = canvas.getContext("2d");
-    ctx.drawImage(img, 0, 0);
+    ctx.drawImage(img, 0, 0, 1000, 600);
     var dataURL = canvas.toDataURL("image/png");
     return dataURL;
   }
@@ -599,7 +618,6 @@ export class GenderReportComponent implements OnInit {
     let doc = new jsPDF('landscape');
     for(var i=1;i<6;i++){
      let imageData= this.getBase64Image(document.getElementById('canvas'+i));
-     console.log(imageData);
        doc.addImage(imageData, "JPG",0,0);
        if(i<5)
         doc.addPage();

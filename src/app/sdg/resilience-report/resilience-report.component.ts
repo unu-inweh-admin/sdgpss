@@ -173,8 +173,9 @@ export class ResilienceReportComponent implements OnInit {
                       bottom: 50
                   }
               },
-              responsive: true,
+              responsive: false,
               title : {
+                padding:30,
                 display: true,
                 fontSize: 25,
                 text: ['Predicted Disaster Loss Compared to Allocated Funding:',
@@ -260,7 +261,7 @@ export class ResilienceReportComponent implements OnInit {
                       bottom: 50
                   }
               },
-              responsive: true,
+              responsive: false,
               title : {
                 display: true,
                 fontSize: 25,
@@ -324,8 +325,9 @@ export class ResilienceReportComponent implements OnInit {
                       bottom: 50
                   }
               },
-              responsive: true,
+              responsive: false,
               title : {
+                padding:30,
                 display: true,
                 fontSize: 25,
                 text: ['What proportion of state and private critical infrastructure are located',
@@ -400,8 +402,9 @@ export class ResilienceReportComponent implements OnInit {
                       bottom: 50
                   }
               },
-              responsive: true,
+              responsive: false,
               title : {
+                padding:30,
                 display: true,
                 fontSize: 25,
                 text: ['Proportion of State and Private Critical Infrastructure',
@@ -494,11 +497,10 @@ export class ResilienceReportComponent implements OnInit {
   getBase64Image(img){
 
     var canvas = document.createElement("canvas");
-    console.log("image");
     canvas.width = img.width;
     canvas.height = img.height;
     var ctx = canvas.getContext("2d");
-    ctx.drawImage(img, 0, 0);
+    ctx.drawImage(img, 0, 0, 1000, 600);
     var dataURL = canvas.toDataURL("image/png");
     return dataURL;
   }
@@ -508,7 +510,6 @@ export class ResilienceReportComponent implements OnInit {
     let doc = new jsPDF('landscape');
     for(var i=1;i<5;i++){
      let imageData= this.getBase64Image(document.getElementById('canvas'+i));
-     console.log(imageData);
        doc.addImage(imageData, "JPG",0,0);
        if(i<4)
         doc.addPage();

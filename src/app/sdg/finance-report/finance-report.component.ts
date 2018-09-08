@@ -165,8 +165,11 @@ export class FinanceReportComponent implements OnInit {
               }
             }
           }
-
-          for (var i=0; i< this.subcat_index.length; i++){
+debugger;
+          for (var ind=0; i< this.subcat_index.length; ind++){
+          let i;
+          if(this.subcat_index[ind]){
+            i = this.subcat_index[ind];
 
             let avg_value_fp, avg_value_rp, avg_value_fe;
             //calculate proportion of response of formulation policy
@@ -199,6 +202,7 @@ export class FinanceReportComponent implements OnInit {
             avg_value_fe*=100;
             }
             funding_equity[i]=avg_value_fe.toFixed(2);
+            }
           }
 
           console.log(count_yes_fe);
@@ -279,8 +283,9 @@ export class FinanceReportComponent implements OnInit {
                       bottom: 50
                   }
               },
-              responsive: true,
+              responsive: false,
               title : {
+                padding:30,
                 display: true,
                 fontSize: 25,
                 text: 'Availability of Financial Flows for SDG 6 Indicators in 2017'
@@ -352,8 +357,9 @@ export class FinanceReportComponent implements OnInit {
                       bottom: 50
                   }
               },
-              responsive: true,
+              responsive: false,
               title : {
+                padding:30,
                 display: true,
                 fontSize: 25,
                 text: 'Total Expense Estimate to Reach SDG 6 Indicators in 2030 (\'000,000 USD)'
@@ -428,8 +434,9 @@ export class FinanceReportComponent implements OnInit {
                       bottom: 50
                   }
               },
-              responsive: true,
+              responsive: false,
               title : {
+                padding:30,
                 display: true,
                 fontSize: 25,
                 text: 'Annual Funding Needed vs Funding Available for SDG 6 Indicators in 2017'
@@ -451,7 +458,7 @@ export class FinanceReportComponent implements OnInit {
               }
             }
           });
-
+debugger;
           this.chart4 = new Chart('canvas4', {
             type: 'bar',
             data:{
@@ -533,8 +540,9 @@ export class FinanceReportComponent implements OnInit {
                       bottom: 50
                   }
               },
-              responsive: true,
+              responsive: false,
               title : {
+                padding:30,
                 display: true,
                 fontSize: 25,
                 text: 'Progress on Accountability, Attracting Funding Sources and Funding for Equity'
@@ -614,8 +622,9 @@ export class FinanceReportComponent implements OnInit {
                       bottom: 50
                   }
               },
-              responsive: true,
+              responsive: false,
               title : {
+                padding:30,
                 display: true,
                 fontSize: 25,
                 text: ['Are there are formalised mechanisms for including civil society',
@@ -690,11 +699,10 @@ export class FinanceReportComponent implements OnInit {
   getBase64Image(img){
 
     var canvas = document.createElement("canvas");
-    console.log("image");
     canvas.width = img.width;
     canvas.height = img.height;
     var ctx = canvas.getContext("2d");
-    ctx.drawImage(img, 0, 0);
+    ctx.drawImage(img, 0, 0, 1000, 600);
     var dataURL = canvas.toDataURL("image/png");
     return dataURL;
   }
@@ -704,7 +712,6 @@ export class FinanceReportComponent implements OnInit {
     let doc = new jsPDF('landscape');
     for(var i=1;i<6;i++){
      let imageData= this.getBase64Image(document.getElementById('canvas'+i));
-     console.log(imageData);
        doc.addImage(imageData, "JPG",0,0);
        if(i<5)
         doc.addPage();

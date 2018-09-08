@@ -48,7 +48,7 @@ export class PolicyReportComponent implements OnInit {
         var chart7_line_xlabels = [];
         var chart7_line_values_3d = [];
         var chart7_line_values_2d = [];
-                var blue_shades = [
+        var blue_shades = [
             'rgba(202,223,232, 1)',
             'rgba(180,212,224, 1)',
             'rgba(156,200,216, 1)',
@@ -127,7 +127,6 @@ export class PolicyReportComponent implements OnInit {
         for (let v of chart4_pie_values) chart4_total += v;
         for (let i in chart4_pie_values) chart4_pie_values[i] = parseFloat((chart4_pie_values[i]/chart4_total*100).toFixed(2));
 
-
         for(let cr in chart1_results){
           for(let scr in chart1_results[cr]){
               chart1_bar_ylabels.push(this.formatLabel(chart1_results[cr][scr]['sub_category_name'],80));
@@ -140,6 +139,15 @@ export class PolicyReportComponent implements OnInit {
               chart5_bar_ylabels.push(this.formatLabel(chart5_results[cr][scr]['sub_category_name'],16));
               chart5_bar_values.push(chart5_results[cr][scr]['value']);
           }
+        }
+
+        var step = 1, max=10;
+        for(var i=0; i<chart5_bar_values.length; i++)
+        if(chart5_bar_values[i] > max)
+          max = chart5_bar_values[i];
+        if(max>10){
+          step = Math.floor((max+10)/10);
+          max = (max+10)-max%10;
         }
 
         //converting above 3d array to 2d, to get result value arrays per sub-category to be shown as graph lines
@@ -165,6 +173,9 @@ export class PolicyReportComponent implements OnInit {
                 borderWidth: 1,
                 backgroundColor: 'orange',
                 datalabels : {
+                  formatter: function(value, context) {
+                      return value + '%';
+                  },
                   align	: 'end',
                   anchor : 'end',
                   display: true,
@@ -202,8 +213,9 @@ export class PolicyReportComponent implements OnInit {
                     bottom: 50
                 }
             },
-            responsive: true,
+            responsive: false,
             title : {
+              padding:30,
               display: true,
               fontSize: 25,
               text: ['Proportion of lead Government Ministries/Institutions that are considering',
@@ -231,89 +243,6 @@ export class PolicyReportComponent implements OnInit {
               }],
               yAxes: [{
                 display: true,
-              }],
-            },
-          gridLines: {
-            display: false
-          },
-          }
-        });
-
-        var step = 1, max=10;
-        for(var i=0; i<chart5_bar_values.length; i++)
-        if(chart5_bar_values[i] > max)
-          max = chart5_bar_values[i];
-        if(max>10){
-          step = Math.floor((max+10)/10);
-          max = (max+10)-max%10;
-        }
-
-        this.chart5 = new Chart('canvas5', {
-          type: 'bar',
-          data:{
-            labels: chart5_bar_ylabels,
-            datasets: [{
-                label: 'Percentage',
-                data: chart5_bar_values,
-                borderWidth: 1,
-                backgroundColor: 'orange',
-                datalabels : {
-                  align	: 'end',
-                  anchor : 'end',
-                  display: true,
-                  backgroundColor: function(context) {
-                    return context.dataset.backgroundColor;
-                  },
-                  borderRadius: 4,
-                  color: '#001f3f',
-                  font: {
-                    weight: 'bold'
-                  }
-                }
-            }]
-          },
-          options: {
-          tooltips: true,
-            plugins: {
-              datalabels: {
-                display: false
-              }
-            },
-            layout: {
-                padding: {
-                    left: 50,
-                    right: 50,
-                    top: 50,
-                    bottom: 50
-                }
-            },
-            responsive: true,
-            title : {
-              display: true,
-              fontSize: 25,
-              text: ['Number of Partners, including NGOs, International Organisations',
-                      'and Donors Paticipating in National Coordination']
-            },
-            legend: {
-              display: false
-            },
-            scales: {
-              xAxes: [{
-                display: true,
-                scaleLabel: {
-                    display: false,
-                    labelString: 'this label shows, set display true'
-                }
-              }],
-              yAxes: [{
-                display: true,
-                ticks: {
-                    autoSkip: false,
-                    beginAtZero:true,
-                    stepSize: step,
-                    min:0,
-                    max:max
-                },
               }],
             },
           gridLines: {
@@ -370,8 +299,9 @@ export class PolicyReportComponent implements OnInit {
                     bottom: 50
                 }
             },
-            responsive: true,
+            responsive: false,
             title : {
+              padding:30,
               display: true,
               fontSize: 25,
               text: ['Perception: Is a lack of human capacity an important challenge',
@@ -441,8 +371,9 @@ export class PolicyReportComponent implements OnInit {
                     bottom: 50
                 }
             },
-            responsive: true,
+            responsive: false,
             title : {
+              padding:30,
               display: true,
               fontSize: 25,
               text: ['Perception: Has the lead Government Ministry/Institution developed',
@@ -512,8 +443,9 @@ export class PolicyReportComponent implements OnInit {
                     bottom: 50
                 }
             },
-            responsive: true,
+            responsive: false,
             title : {
+              padding:30,
               display: true,
               fontSize: 25,
               text: ['Perception: What level of international cooperation exists',
@@ -532,6 +464,81 @@ export class PolicyReportComponent implements OnInit {
                   }
               }
             },
+          }
+        });
+
+        this.chart5 = new Chart('canvas5', {
+          type: 'bar',
+          data:{
+            labels: chart5_bar_ylabels,
+            datasets: [{
+                label: 'Percentage',
+                data: chart5_bar_values,
+                borderWidth: 1,
+                backgroundColor: 'orange',
+                datalabels : {
+                  align	: 'end',
+                  anchor : 'end',
+                  display: true,
+                  backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                  },
+                  borderRadius: 4,
+                  color: '#001f3f',
+                  font: {
+                    weight: 'bold'
+                  }
+                }
+            }]
+          },
+          options: {
+          tooltips: true,
+            plugins: {
+              datalabels: {
+                display: false
+              }
+            },
+            layout: {
+                padding: {
+                    left: 50,
+                    right: 50,
+                    top: 50,
+                    bottom: 50
+                }
+            },
+            responsive: false,
+            title : {
+              padding:30,
+              display: true,
+              fontSize: 25,
+              text: ['Number of Partners, including NGOs, International Organisations',
+                      'and Donors Paticipating in National Coordination']
+            },
+            legend: {
+              display: false
+            },
+            scales: {
+              xAxes: [{
+                display: true,
+                scaleLabel: {
+                    display: false,
+                    labelString: 'this label shows, set display true'
+                }
+              }],
+              yAxes: [{
+                display: true,
+                ticks: {
+                    autoSkip: false,
+                    beginAtZero:true,
+                    stepSize: step,
+                    min:0,
+                    max:max
+                },
+              }],
+            },
+          gridLines: {
+            display: false
+          },
           }
         });
 
@@ -619,8 +626,9 @@ export class PolicyReportComponent implements OnInit {
                 fill: false
               }
             },
-            responsive: true,
+            responsive: false,
             title : {
+              padding:30,
               display: true,
               fontSize: 25,
               text: 'Most Frequent Obstacles to Effective Coordination between Different Bodies'
@@ -655,7 +663,6 @@ export class PolicyReportComponent implements OnInit {
           },
           }
         });
-
 
         this.chart7 = new Chart('canvas7', {
           type: 'line',
@@ -741,8 +748,9 @@ export class PolicyReportComponent implements OnInit {
                 fill: false
               }
             },
-            responsive: true,
+            responsive: false,
             title : {
+              padding:30,
               display: true,
               fontSize: 25,
               text: 'Main Governance Challenges in Water Policy-making'
@@ -822,11 +830,10 @@ export class PolicyReportComponent implements OnInit {
   getBase64Image(img){
 
     var canvas = document.createElement("canvas");
-    console.log("image");
     canvas.width = img.width;
     canvas.height = img.height;
     var ctx = canvas.getContext("2d");
-    ctx.drawImage(img, 0, 0);
+    ctx.drawImage(img, 0, 0, 1000, 600);
     var dataURL = canvas.toDataURL("image/png");
     return dataURL;
   }
@@ -836,7 +843,6 @@ export class PolicyReportComponent implements OnInit {
     let doc = new jsPDF('landscape');
     for(var i=1;i<8;i++){
      let imageData= this.getBase64Image(document.getElementById('canvas'+i));
-     console.log(imageData);
        doc.addImage(imageData, "JPG",0,0);
        if(i<7)
         doc.addPage();
