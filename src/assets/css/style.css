@@ -350,6 +350,7 @@ a:hover, a:focus {
     padding-bottom: 0px;
 }
 .content-section table {
+    table-layout: fixed;
     font-size: 12px;
 }
 .content-section table thead {
@@ -357,6 +358,8 @@ a:hover, a:focus {
     color: #fff;
 }
 .content-section table thead th {
+    width: 200px;
+    word-break: break-all;
     font-weight: 400;
     vertical-align: middle;
     text-align: center;
@@ -369,6 +372,7 @@ a:hover, a:focus {
     background: #022550;
 }
 .content-section table tbody td {
+    word-break: break-all;
     vertical-align: middle;
     text-align: center;
 }
