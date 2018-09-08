@@ -230,6 +230,7 @@ a:hover, a:focus {
     background: #1f487c;
 }
 .btn-circle p {
+    white-space: normal;
     margin-top: 50px;
     font-size: 14px;
 }
@@ -350,6 +351,7 @@ a:hover, a:focus {
     padding-bottom: 0px;
 }
 .content-section table {
+    table-layout: fixed;
     font-size: 12px;
 }
 .content-section table thead {
@@ -357,6 +359,8 @@ a:hover, a:focus {
     color: #fff;
 }
 .content-section table thead th {
+    width: 200px;
+    word-break: break-all;
     font-weight: 400;
     vertical-align: middle;
     text-align: center;
@@ -369,6 +373,7 @@ a:hover, a:focus {
     background: #022550;
 }
 .content-section table tbody td {
+    word-break: break-all;
     vertical-align: middle;
     text-align: center;
 }
@@ -450,6 +455,11 @@ table#summaryTable tbody td
 .content-section .answers {
     padding: 5px 12px;
     color: #000;
+}
+.content-section .input-answers {
+    padding: 1px 15px 1px 0;
+    color: #000;
+    margin: 0 10px;
 }
 .content-section .answers p {
     margin-bottom: 0;

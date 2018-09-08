@@ -24,6 +24,7 @@ export class FinanceQuestComponent implements OnInit {
 
   sdgcomponent$ : Observable<SDGComponent>;
   finance_comp : any;
+  loading = false;
   values : Array<ValWt> = [];
   option1 : Array<ValWt> = [];
   option2 : Array<ValWt> = [];
@@ -178,6 +179,7 @@ export class FinanceQuestComponent implements OnInit {
 
 
   submitForm(){
+    this.loading = true;
     let user;
     if (localStorage.getItem('currentUserId')) {
         // logged in so return true
@@ -207,11 +209,13 @@ export class FinanceQuestComponent implements OnInit {
           this.router.navigateByUrl('/sdg/finance');
         } else {
           this.alertService.success("Form Saved Successfully");
+          window.scroll(0,0);
         }
+        this.loading = false;
       },
       error => {
           this.alertService.error(error);
-          //this.loading = false;
+          this.loading = false;
       });
 
   }

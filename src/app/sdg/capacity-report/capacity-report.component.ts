@@ -511,7 +511,7 @@ export class CapacityReportComponent implements OnInit {
   }
 
   resourcesBtnClick(){
-    this.router.navigateByUrl('/sdg/status')
+    this.router.navigateByUrl('/sdg/capacity-resource')
   }
 
   getBase64Image(img){

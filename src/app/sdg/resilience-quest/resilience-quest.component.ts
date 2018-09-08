@@ -131,6 +131,7 @@ export class ResilienceQuestComponent implements OnInit {
                 var op5 = question_cat.option5;
                 var op6 = question_cat.option6;
                 var qcat_qtype = question_cat.question_type;
+                var question_type_name = question.question_type_name;
 
                 let default_option = question_cat.default_option;
                 default_option = parseInt(default_option)-1;
@@ -176,8 +177,9 @@ export class ResilienceQuestComponent implements OnInit {
                     this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
                     this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
                     this.option=[this.option1,this.option2,this.option3,this.option4];
-                    if(question_text == '15b What amount of funding is allocated towards post-disaster infrastructure reconstruction for this indicator? (000,000 USD)')
-                      this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};
+                    if(question_type_name == 'r15b')
+                     { debugger;
+                      this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};}
                     else
                       this.values[question_id] = this.option[default_option][question_id];
                   }
@@ -277,6 +279,7 @@ export class ResilienceQuestComponent implements OnInit {
           this.router.navigateByUrl('/sdg/resilience');
         } else {
           this.alertService.success("Form Saved Successfully");
+          window.scroll(0,0);
         }
       },
       error => {

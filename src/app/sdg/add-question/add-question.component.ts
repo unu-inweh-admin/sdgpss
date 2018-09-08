@@ -71,6 +71,7 @@ export class AddQuestionComponent implements OnInit {
   }
 
   onSubmit() {
+    this.loading = true;
     // Make sure to create a deep copy of the form-model
     const result: Question = Object.assign({}, this.questionForm.value);
     //result.personalData = Object.assign({}, result.personalData);
@@ -89,6 +90,13 @@ export class AddQuestionComponent implements OnInit {
             this.loading = false;
         });
 
+  }
+  revert() {
+    // Resets to blank object
+    //this.questionForm.reset();
+
+    // Resets to provided model
+    this.questionForm.reset(this.question_var);
   }
 
 }
