@@ -455,6 +455,11 @@ table#summaryTable tbody td
     padding: 5px 12px;
     color: #000;
 }
+.content-section .input-answers {
+    padding: 1px 15px 1px 0;
+    color: #000;
+    margin: 0 10px;
+}
 .content-section .answers p {
     margin-bottom: 0;
 }

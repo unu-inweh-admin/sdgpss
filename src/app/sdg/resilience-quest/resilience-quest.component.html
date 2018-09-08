@@ -139,7 +139,9 @@ You may have to refer to information provided in previous components of the SDG 
                                   </div>
                                 </div>
                                 <div *ngIf="quecat.question_type=='TextField' || quecat.question_type=='NumberField'" class="col-md-6 pl">
-                                  <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
+                                  <div class="input-answers">
+                                    <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
+                                  </div>
                                 </div>
                   
                       </div>
@@ -177,7 +179,9 @@ You may have to refer to information provided in previous components of the SDG 
                   </mat-radio-group>
                   </div>
                   <div *ngIf="ques.question_type_name=='r15b'">
-                    <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
+                    <div class="input-answers"  style="padding:  0px;">
+                      <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
+                    </div>
                   </div>
                 </div>
                 <div *ngIf="quecat.question_type=='TextField' || quecat.question_type=='NumberField'" class="col-md-6 pl">
@@ -304,7 +308,9 @@ You may have to refer to information provided in previous components of the SDG 
                       </mat-radio-group>
                   </div>
                   <div *ngIf="ques.question_options=='1'" class="col-md-6 pl">
-                    <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
+                    <div class="input-answers" style="padding:  0px;">
+                      <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
+                    </div>
                   </div>
                 </div>
             </div>

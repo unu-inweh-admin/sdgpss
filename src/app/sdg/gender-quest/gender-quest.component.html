@@ -493,8 +493,10 @@
                       </mat-radio-group>
                   </div>
                   <div *ngIf="ques.question_options=='1'" class="col-md-6 pl">
+                  <div class="input-answers">
                     <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
                   </div>
+                </div>
                 </div>
             </div>
         </div>

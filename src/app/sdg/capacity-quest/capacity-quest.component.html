@@ -139,7 +139,9 @@
                 </mat-radio-group>
             </div>
             <div *ngIf="ques.question_type_name=='Details'" class="col-md-6 pl">
-              <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
+              <div class="input-answers">
+                <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
+              </div>
             </div>
           </div>
         </div>
@@ -188,7 +190,9 @@
                     </mat-radio-group>
                 </div>
                 <div *ngIf="ques.question_options=='1'" class="col-md-6 pl">
-                  <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
+                  <div class="input-answers">
+                    <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
+                  </div>
                 </div>
               </div>
           </div>
