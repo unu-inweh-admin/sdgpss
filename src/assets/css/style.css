@@ -230,6 +230,7 @@ a:hover, a:focus {
     background: #1f487c;
 }
 .btn-circle p {
+    white-space: normal;
     margin-top: 50px;
     font-size: 14px;
 }
