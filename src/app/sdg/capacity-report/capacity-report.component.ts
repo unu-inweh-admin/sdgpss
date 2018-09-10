@@ -523,7 +523,7 @@ export class CapacityReportComponent implements OnInit {
     var ctx = canvas.getContext("2d");
   //  ctx.rotate(90*Math.PI/180);
   //  ctx.scale(2,2);
-    ctx.drawImage(img, 0, 0, 1000, 600);
+    ctx.drawImage(img, 0, 0, 1000, 500);
     var dataURL = canvas.toDataURL("image/png");
     return dataURL;
   }
