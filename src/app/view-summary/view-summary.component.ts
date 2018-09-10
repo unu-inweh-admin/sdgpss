@@ -41,15 +41,8 @@ export class ViewSummaryComponent implements OnInit {
       "span": 1,
       "subComponents": {
         "Aspiration": {
-          "6.1.1": {},
-          "6.2.1": {},
-          "6.3.1": {},
-          "6.3.2": {},
-          "6.4.1": {},
-          "6.4.2": {},
-          "6.5.1": {},
-          "6.5.2": {},
-          "6.6.1": {}
+          "6.1.1": {}, "6.2.1": {}, "6.3.1": {}, "6.3.2": {}, "6.4.1": {},
+          "6.4.2": {}, "6.5.1": {}, "6.5.2": {}, "6.6.1": {}
         }
       }
     },
@@ -58,15 +51,8 @@ export class ViewSummaryComponent implements OnInit {
       "span": 1,
       "subComponents": {
         "% Goal":{
-          "6.1.1": {},
-          "6.2.1": {},
-          "6.3.1": {},
-          "6.3.2": {},
-          "6.4.1": {},
-          "6.4.2": {},
-          "6.5.1": {},
-          "6.5.2": {},
-          "6.6.1": {}
+          "6.1.1": {}, "6.2.1": {}, "6.3.1": {}, "6.3.2": {}, "6.4.1": {},
+          "6.4.2": {}, "6.5.1": {}, "6.5.2": {}, "6.6.1": {}
         }
       }
     },
@@ -412,7 +398,7 @@ export class ViewSummaryComponent implements OnInit {
             curr_qcat_name == "f8" || curr_qcat_name == "f9" || curr_qcat_name == "f10" ||
             curr_qcat_name == "f11"){
             this.calculateFinanceAdequacy(curr_qcat_name, row, funds_obj, flows_obj);
-          }
+        }
           //======================Accounta-bility====================== 
           else if(curr_qcat_name == "f13"){
             all_3_accountability = (row.value_weight == 3 && all_3_accountability);
