@@ -475,7 +475,7 @@ export class TransparencyReportComponent implements OnInit {
     canvas.width = img.width;
     canvas.height = img.height;
     var ctx = canvas.getContext("2d");
-    ctx.drawImage(img, 0, 0, 1000, 600);
+    ctx.drawImage(img, 0, 0, 1000, 500);
     var dataURL = canvas.toDataURL("image/png");
     return dataURL;
   }
