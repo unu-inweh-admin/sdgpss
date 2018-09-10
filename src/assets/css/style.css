@@ -351,20 +351,24 @@ a:hover, a:focus {
     padding-bottom: 0px;
 }
 .content-section table {
-    table-layout: fixed;
     font-size: 12px;
+}
+.content-section .resources-table {
+    table-layout: fixed;
 }
 .content-section table thead {
     background: #1f497d;
     color: #fff;
 }
 .content-section table thead th {
-    width: 200px;
-    word-break: break-all;
     font-weight: 400;
     vertical-align: middle;
     text-align: center;
     border-color: #696d71;
+}
+.content-section .resources-table thead th {
+    width: 200px;
+    word-break: break-all;
 }
 .content-section table thead th.first-row {
     background: #093163;
@@ -373,9 +377,11 @@ a:hover, a:focus {
     background: #022550;
 }
 .content-section table tbody td {
-    word-break: break-all;
     vertical-align: middle;
     text-align: center;
+}
+.content-section .resources-table tbody td {
+    word-break: break-all;
 }
 table#summaryTable tbody td
 {
