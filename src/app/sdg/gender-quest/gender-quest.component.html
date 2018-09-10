@@ -453,7 +453,7 @@
               <!-- If a pool question -->
         <div *ngIf="quecat.question_type=='Empty'">
 
-            <div class="row">
+            <div class="row" *ngIf="team_pool_questions>0">
                 <div class="col-md-6 pr">
                   <div class="questions-section">
                     {{quecat.name}}

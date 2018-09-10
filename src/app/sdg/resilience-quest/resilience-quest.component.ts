@@ -43,6 +43,7 @@ export class ResilienceQuestComponent implements OnInit {
   team : number;
   is_partial : any = "false";
   results$ : Observable<any>;
+  team_pool_questions: number;
   
 
   constructor(
@@ -64,6 +65,7 @@ export class ResilienceQuestComponent implements OnInit {
             user = JSON.parse(localStorage.getItem('currentUserId'));
             this.team = user.team;
         }
+        this.team_pool_questions = 0;
         //Assign policy question
 
         var categories = data.category;
@@ -203,19 +205,19 @@ export class ResilienceQuestComponent implements OnInit {
               }
               else{
                 //if question type in question category is "Empty"
-                if (data['category'][i].sub_category[j].question_category[k].question[l].team==this.team){
-                  if (data['category'][i].sub_category[j].question_category[k].question[l].question_options=='1'){ //1 means Input field
-                    this.values[data['category'][i].sub_category[j].question_category[k].question[l].id]= <ValWt>{'value':'', 'wt':1};
-                    }
-                    else {
-                      this.option1[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option1, 'wt':1};
-                      this.option2[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option2, 'wt':2};
-                      this.option3[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option3, 'wt':3};
-                      this.option4[data['category'][i].sub_category[j].question_category[k].question[l].id] = <ValWt>{'value':data['category'][i].sub_category[j].question_category[k].question[l].option4, 'wt':4};
-                      this.option=[this.option1,this.option2,this.option3,this.option4];
-                      this.values[data['category'][i].sub_category[j].question_category[k].question[l].id] = this.option[0][data['category'][i].sub_category[j].question_category[k].question[l].id];
-                    }
-                  }
+                this.option1[question.id] = <ValWt>{'value':question.option1, 'wt':1};
+                this.option2[question.id] = <ValWt>{'value':question.option2, 'wt':2};
+                this.option3[question.id] = <ValWt>{'value':question.option3, 'wt':3};
+                this.option4[question.id] = <ValWt>{'value':question.option4, 'wt':4};
+                this.option=[this.option1,this.option2,this.option3,this.option4];
+                //if question type in question category is "Empty"
+                if (question.team==this.team){
+                  this.team_pool_questions = this.team_pool_questions + 1;
+                  if (question.question_options=='1') //1 means Input field
+                    this.values[question.id]= <ValWt>{'value':'', 'wt':1};
+                  else
+                    this.values[question.id] = this.option[0][question.id];
+                }
                 }
               }
             }
