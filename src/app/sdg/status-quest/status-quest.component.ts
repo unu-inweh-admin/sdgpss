@@ -22,11 +22,11 @@ interface ValWt {
   styleUrls: ['./status-quest.component.css']
 })
 export class StatusQuestComponent implements OnInit {
-
   sdgcomponent$ : Observable<SDGComponent>;
   status_comp : any;
   values : Array<ValWt> = [];
   is_partial : any = "false";
+  loading = false;
   answers: Object = {};
   grp : number = 0;
   // global group number is used for all questions
@@ -159,6 +159,7 @@ export class StatusQuestComponent implements OnInit {
 
 
   submitForm(){
+  this.loading = true;
     let user;
     if (localStorage.getItem('currentUserId')) {
         // logged in so return true
@@ -184,11 +185,15 @@ export class StatusQuestComponent implements OnInit {
       data => {
         if (this.is_partial == "false")
           this.router.navigateByUrl('/sdg/status');
-        else
+        else{
           this.alertService.success("Form Saved Successfully");
+          window.scroll(0,0);
+        }
+        this.loading = false;
       },
       error => {
           this.alertService.error(error);
+          this.loading = false;
       });
 
   }
