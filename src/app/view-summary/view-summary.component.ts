@@ -371,6 +371,28 @@ export class ViewSummaryComponent implements OnInit {
       }
     }
   }
+  calculateFinanceAccountability(row, accountability_obj){
+    accountability_obj.all_3_accountability = (row.value_weight == 3 && accountability_obj.all_3_accountability);
+      if (row.value_weight == 1){
+        accountability_obj.count_1_accountability++;
+      }
+      if (row.question_type_name == "f13d"){
+        let res_val = 9999;
+        if (!accountability_obj.all_3_accountability){
+          res_val = accountability_obj.count_1_accountability/4
+          res_val *= 100
+        }
+
+        accountability_obj.all_3_accountability = true
+        accountability_obj.count_1_accountability = 0
+        let sub_category = String(row.sub_category)
+        sub_category = sub_category.substring(1);                            
+        let result = this.generateResult(res_val);
+
+        if(this.qcgToSSC[row.question_category_group] !== undefined)
+          this.summaryData["Finance"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+      }
+  }
   calculateFinance(){
     let finance_comp = environment.component.finance;
     this.financeResults$ = this.resultService.getSummaryResults(finance_comp);
@@ -385,8 +407,11 @@ export class ViewSummaryComponent implements OnInit {
         flows_obj = {
           "all_3_flows" : true, 
           "count_1_flows" : 0 
-        }, 
-        all_3_accountability = true, count_1_accountability = 0,
+        },
+        accountability_obj = {
+          "all_3_accountability" : true, 
+          "count_1_accountability" : 0
+        },
         all_3_sources = true, count_1_sources = 0, 
         all_3_equity = true, count_1_equity = 0
 
@@ -401,26 +426,7 @@ export class ViewSummaryComponent implements OnInit {
         }
           //======================Accounta-bility====================== 
           else if(curr_qcat_name == "f13"){
-            all_3_accountability = (row.value_weight == 3 && all_3_accountability);
-            if (row.value_weight == 1){
-              count_1_accountability++;
-            }
-            if (row.question_type_name == "f13d"){
-              let res_val = 9999;
-              if (!all_3_accountability){
-                res_val = count_1_accountability/4
-                res_val *= 100
-              }
-
-              all_3_accountability = true
-              count_1_accountability = 0
-              let sub_category = String(row.sub_category)
-              sub_category = sub_category.substring(1);                            
-              let result = this.generateResult(res_val);
-
-              if(this.qcgToSSC[row.question_category_group] !== undefined)
-                this.summaryData["Finance"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
-            }
+            this.calculateFinanceAccountability(row, accountability_obj);
           }
           //======================Funding Sources======================
           else if(curr_qcat_name == "f14" || curr_qcat_name == "f15" || curr_qcat_name == "f16" || curr_qcat_name == "f17" || curr_qcat_name == "f18"){
