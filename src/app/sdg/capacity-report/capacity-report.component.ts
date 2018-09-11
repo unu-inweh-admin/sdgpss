@@ -169,6 +169,89 @@ export class CapacityReportComponent implements OnInit {
         for (let v of chart5_count_array) chart5_total += v;
         for (let i in chart5_count_array) chart5_count_array[i] = parseFloat((chart5_count_array[i]/chart5_total*100).toFixed(2));
 
+        var barchart_layout = {
+            padding: {
+                left: 50,
+                right: 50,
+                top: 50,
+                bottom: 50
+            }
+        };
+        var piechart_layout = {
+            padding: {
+                left: 150,
+                right: 150,
+                top: 50,
+                bottom: 50
+            }
+        };
+        var piechart_colors = [
+            'rgba(255, 99, 132, 1)',
+            'rgba(54, 162, 235, 1)',
+            'rgba(255, 206, 86, 1)',
+            'rgba(75, 192, 192, 1)',
+            'rgba(153, 102, 255, 1)',
+            'rgba(255, 159, 64, 1)'
+        ];
+        var percentage_datalabels = {
+          display: true,
+          align	: 'end',
+          anchor : 'end',
+          borderRadius: 4,
+          color: '#001f3f',
+          font: {
+            weight: 'bold'
+          },
+          backgroundColor: function(context) {
+            return context.dataset.backgroundColor;
+          },
+          formatter: function(value, context) {
+              return value + '%';
+          },
+        };
+        var percentage_ticks = {
+            beginAtZero:true,
+            stepSize: 20,
+            min:0,
+            max:100,
+            callback: function(value, index, values) {
+                return value + '%';
+            },
+        };
+        var chart1_title = {
+          padding:30,
+          display: true,
+          fontSize: 25,
+          text: []
+        };
+        var chart2_title = Object.assign({}, chart1_title);
+        var chart3_title = Object.assign({}, chart1_title);
+        var chart4_title = Object.assign({}, chart1_title);
+        var chart5_title = Object.assign({}, chart1_title);
+        chart1_title.text = ['In which categories is it most critical to build capaciy', 'in lead Ministries/Agencies for SDG 6?'];
+        chart2_title.text = ['Which mechanisms have been adopted to build capacity at national level', 'and/or adjust it to new challenges under SDG 6?'];
+        chart3_title.text = ['How critical an issue is human capacity for the implementation of SDG 6?'];
+        chart4_title.text = ['How critical an issue is the capacity to manage', 'knowledge for the implementation of SDG 6?'];
+        chart5_title.text = ['How critical an issue is the capacity to make','policy for the implementation of SDG 6?'];
+
+        var piechart_tooltips = {
+          enabled: true,
+          mode: 'single',
+          callbacks: {
+              label: function(tooltipItems, data) {
+                  return data.labels[tooltipItems.index] + ': ' + data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+              }
+          }
+        };
+        var barchart_tooltips = {
+          enabled: true,
+          mode: 'single',
+          callbacks: {
+              label: function(tooltipItems, data) {
+                  return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+              }
+          }
+        };
         this.chart1 = new Chart('canvas1', {
           type: 'bar',
           data:{
@@ -177,56 +260,19 @@ export class CapacityReportComponent implements OnInit {
                 data: chart1_sum_type_array.splice(1),
                 borderWidth: 1,
                 backgroundColor: 'orange',
-                datalabels : {
-                  formatter: function(value, context) {
-                      return value + '%';
-                  },
-                  align	: 'end',
-                  anchor : 'end',
-                  display: true,
-                  backgroundColor: function(context) {
-                    return context.dataset.backgroundColor;
-                  },
-                  borderRadius: 4,
-                  color: '#001f3f',
-                  font: {
-                    weight: 'bold'
-                  }
-                }
+                datalabels : percentage_datalabels
             }]
           },
           options: {
-            tooltips: {
-              enabled: true,
-              mode: 'single',
-              callbacks: {
-                  label: function(tooltipItems, data) {
-//                      return data.labels[tooltipItems.index] +': '+ data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
-                      return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
-                  }
-              }
-            },
+            tooltips: barchart_tooltips,
             plugins: {
               datalabels: {
                 display: false
               }
             },
-            layout: {
-                padding: {
-                    left: 50,
-                    right: 50,
-                    top: 50,
-                    bottom: 50
-                }
-            },
+            layout: barchart_layout,
             responsive: false,
-            title : {
-              padding:30,
-              display: true,
-              fontSize: 25,
-              text: ['In which categories is it most critical to build capaciy',
-              'in lead Ministries/Agencies for SDG 6?']
-            },
+            title : chart1_title,
             legend: {
               display: false
             },
@@ -236,15 +282,7 @@ export class CapacityReportComponent implements OnInit {
               }],
               yAxes: [{
                 display: true,
-                ticks: {
-                    beginAtZero:true,
-                    callback: function(value, index, values) {
-                        return value + '%';
-                    },
-                    stepSize: 20,
-                    min:0,
-                    max:100
-                }
+                ticks: percentage_ticks
               }],
             },
           }
@@ -259,56 +297,19 @@ export class CapacityReportComponent implements OnInit {
                 data: chart2_sum_type_array.splice(1),
                 borderWidth: 1,
                 backgroundColor: 'orange',
-                datalabels : {
-                  formatter: function(value, context) {
-                      return value + '%';
-                  },
-                  align	: 'end',
-                  anchor : 'end',
-                  display: true,
-                  backgroundColor: function(context) {
-                    return context.dataset.backgroundColor;
-                  },
-                  borderRadius: 4,
-                  color: '#001f3f',
-                  font: {
-                    weight: 'bold'
-                  }
-                }
+                datalabels : percentage_datalabels
             }]
           },
           options: {
-            tooltips: {
-              enabled: true,
-              mode: 'single',
-              callbacks: {
-                  label: function(tooltipItems, data) {
-//                      return data.labels[tooltipItems.index] +': '+ data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
-                      return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
-                  }
-              }
-            },
+            tooltips: barchart_tooltips,
             plugins: {
               datalabels: {
                 display: false
               }
             },
-            layout: {
-                padding: {
-                    left: 50,
-                    right: 50,
-                    top: 50,
-                    bottom: 50
-                }
-            },
+            layout: barchart_layout,
             responsive: false,
-            title : {
-              padding:30,
-              display: true,
-              fontSize: 25,
-              text: ['Which mechanisms have been adopted to build capacity at national level',
-                     'and/or adjust it to new challenges under SDG 6?']
-            },
+            title : chart2_title,
             legend: {
               display: false
             },
@@ -321,15 +322,7 @@ export class CapacityReportComponent implements OnInit {
               }],
               yAxes: [{
                 display: true,
-                ticks: {
-                    beginAtZero:true,
-                    callback: function(value, index, values) {
-                        return value + '%';
-                    },
-                    stepSize: 20,
-                    min:0,
-                    max:100
-                }
+                ticks: percentage_ticks
               }],
             }
           }
@@ -341,50 +334,17 @@ export class CapacityReportComponent implements OnInit {
             labels: chart3_label_array,
 
             datasets: [{
-                datalabels : {
-                  formatter: function(value, context) {
-                      return value + '%';
-                  },
-                  align	: 'end',
-                  anchor : 'end',
-                  display: true,
-                  backgroundColor: function(context) {
-                    return context.dataset.backgroundColor;
-                  },
-                  borderRadius: 4,
-                  color: '#001f3f',
-                  font: {
-                    weight: 'bold'
-                  }
-                },
+                datalabels : percentage_datalabels,
                 data: chart3_count_array,
-                backgroundColor: [
-                    'rgba(255, 99, 132, 1)',
-                    'rgba(54, 162, 235, 1)',
-                    'rgba(255, 206, 86, 1)',
-                    'rgba(75, 192, 192, 1)',
-                    'rgba(153, 102, 255, 1)',
-                    'rgba(255, 159, 64, 1)'
-                ],
+                backgroundColor: piechart_colors,
 
             }],
           },
           options: {
-            layout: {
-                padding: {
-                    left: 150,
-                    right: 150,
-                    top: 50,
-                    bottom: 50
-                }
-            },
+            tooltips: piechart_tooltips,
+            layout: piechart_layout,
             responsive: false,
-            title : {
-              padding:30,
-              display: true,
-              fontSize: 25,
-              text: 'How critical an issue is human capacity for the implementation of SDG 6?'
-            },
+            title : chart3_title,
             legend: {
               display: true,
               position: 'right',
@@ -396,52 +356,18 @@ export class CapacityReportComponent implements OnInit {
           type: 'pie',
           data:{
             labels: chart4_label_array,
-
             datasets: [{
-                datalabels : {
-                  formatter: function(value, context) {
-                      return value + '%';
-                  },
-                  align	: 'end',
-                  anchor : 'end',
-                  display: true,
-                  backgroundColor: function(context) {
-                    return context.dataset.backgroundColor;
-                  },
-                  borderRadius: 4,
-                  color: '#001f3f',
-                  font: {
-                    weight: 'bold'
-                  }
-                },
+                datalabels : percentage_datalabels,
                 data: chart4_count_array,
-                backgroundColor: [
-                    'rgba(255, 99, 132, 1)',
-                    'rgba(54, 162, 235, 1)',
-                    'rgba(255, 206, 86, 1)',
-                    'rgba(75, 192, 192, 1)',
-                    'rgba(153, 102, 255, 1)',
-                    'rgba(255, 159, 64, 1)'
-                ],
+                backgroundColor: piechart_colors,
 
             }],
           },
           options: {
-            layout: {
-                padding: {
-                    left: 150,
-                    right: 150,
-                    top: 50,
-                    bottom: 50
-                }
-            },
+            tooltips: piechart_tooltips,
+            layout: piechart_layout,
             responsive: false,
-            title : {
-              padding:30,
-              display: true,
-              fontSize: 25,
-              text: ['How critical an issue is the capacity to manage','knowledge for the implementation of SDG 6?']
-            },
+            title : chart4_title,
             legend: {
               display: true,
               position: 'right',
@@ -453,52 +379,18 @@ export class CapacityReportComponent implements OnInit {
           type: 'pie',
           data:{
             labels: chart5_label_array,
-
             datasets: [{
-                datalabels : {
-                  formatter: function(value, context) {
-                      return value + '%';
-                  },
-                  align	: 'end',
-                  anchor : 'end',
-                  display: true,
-                  backgroundColor: function(context) {
-                    return context.dataset.backgroundColor;
-                  },
-                  borderRadius: 4,
-                  color: '#001f3f',
-                  font: {
-                    weight: 'bold'
-                  }
-                },
+                datalabels : percentage_datalabels,
                 data: chart5_count_array,
-                backgroundColor: [
-                    'rgba(255, 99, 132, 1)',
-                    'rgba(54, 162, 235, 1)',
-                    'rgba(255, 206, 86, 1)',
-                    'rgba(75, 192, 192, 1)',
-                    'rgba(153, 102, 255, 1)',
-                    'rgba(255, 159, 64, 1)'
-                ],
+                backgroundColor: piechart_colors,
 
             }],
           },
           options: {
-            layout: {
-                padding: {
-                    left: 150,
-                    right: 150,
-                    top: 50,
-                    bottom: 50
-                }
-            },
+            tooltips: piechart_tooltips,
+            layout: piechart_layout,
             responsive: false,
-            title : {
-              padding:30,
-              display: true,
-              fontSize: 25,
-              text: ['How critical an issue is the capacity to make','policy for the implementation of SDG 6?']
-            },
+            title : chart5_title,
             legend: {
               display: true,
               position: 'right'
@@ -506,8 +398,6 @@ export class CapacityReportComponent implements OnInit {
           }
         });
       });
-
-
   }
 
   resourcesBtnClick(){
