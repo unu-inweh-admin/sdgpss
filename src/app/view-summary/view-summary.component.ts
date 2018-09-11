@@ -399,6 +399,29 @@ export class ViewSummaryComponent implements OnInit {
         this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
     }
   }
+  calculateFinanceSources(row, curr_qcat_name, obj){
+    obj.all_3_sources = (row.value_weight == 3 && obj.all_3_sources);
+    if (row.value_weight == 1){
+      obj.count_1_sources++;
+    }
+    if (curr_qcat_name == "f18"){
+      let res_val = 9999;
+      if (!obj.all_3_sources){
+        res_val = obj.count_1_sources/5
+        res_val *= 100
+      }
+
+      obj.all_3_sources = true
+      obj.count_1_sources = 0
+      let sub_category = String(row.sub_category)
+      sub_category = sub_category.substring(1);                            
+      let result = this.generateResult(res_val);
+
+      let qcg = this.qcgToSSC[row.question_category_group]
+      if(qcg !== undefined)
+        this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
+    }
+  }
   calculateFinance(){
     let finance_comp = environment.component.finance;
     this.financeResults$ = this.resultService.getSummaryResults(finance_comp);
@@ -418,7 +441,10 @@ export class ViewSummaryComponent implements OnInit {
           "all_3_accountability" : true, 
           "count_1_accountability" : 0
         },
-        all_3_sources = true, count_1_sources = 0, 
+        sources_obj = {
+          "all_3_sources" : true, 
+          "count_1_sources" : 0 
+        },
         all_3_equity = true, count_1_equity = 0
 
         for(let row of data){
@@ -427,35 +453,17 @@ export class ViewSummaryComponent implements OnInit {
           if(curr_qcat_name == "f2" || curr_qcat_name == "f3" || curr_qcat_name == "f4" ||
             curr_qcat_name == "f5" || curr_qcat_name == "f6" || curr_qcat_name == "f7" ||
             curr_qcat_name == "f8" || curr_qcat_name == "f9" || curr_qcat_name == "f10" ||
-            curr_qcat_name == "f11"){
+            curr_qcat_name == "f11")
+          {
             this.calculateFinanceAdequacy(curr_qcat_name, row, funds_obj, flows_obj);
-        }
-        else if(curr_qcat_name == "f13"){
-          this.calculateFinanceAccountability(row, accountability_obj);
-        }
-          //======================Funding Sources======================
-          else if(curr_qcat_name == "f14" || curr_qcat_name == "f15" || curr_qcat_name == "f16" || curr_qcat_name == "f17" || curr_qcat_name == "f18"){
-            all_3_sources = (row.value_weight == 3 && all_3_sources);
-            if (row.value_weight == 1){
-              count_1_sources++;
-            }
-            if (curr_qcat_name == "f18"){
-              let res_val = 9999;
-              if (!all_3_sources){
-                res_val = count_1_sources/5
-                res_val *= 100
-              }
-
-              all_3_sources = true
-              count_1_sources = 0
-              let sub_category = String(row.sub_category)
-              sub_category = sub_category.substring(1);                            
-              let result = this.generateResult(res_val);
-
-              let qcg = this.qcgToSSC[row.question_category_group]
-              if(qcg !== undefined)
-                this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
-            }
+          }
+          else if(curr_qcat_name == "f13"){
+            this.calculateFinanceAccountability(row, accountability_obj);
+          }
+          else if(curr_qcat_name == "f14" || curr_qcat_name == "f15" || curr_qcat_name == "f16" || 
+            curr_qcat_name == "f17" || curr_qcat_name == "f18")
+          {
+            this.calculateFinanceSources(row, curr_qcat_name, sources_obj)
           }
           //======================Financing for equity======================
           else if(curr_qcat_name == "f19" || curr_qcat_name == "f20"){
