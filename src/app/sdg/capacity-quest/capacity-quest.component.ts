@@ -102,7 +102,7 @@ export class CapacityQuestComponent implements OnInit {
           }
         }
         data.category = ordered_categories;
-debugger;
+
         for(var i = 0; i< data['category'].length; i++){
           for(var j = 0; j< data['category'][i].sub_category.length; j++){
             for(var k = 0; k< data['category'][i].sub_category[j].question_category.length; k++){

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef} from '@angular/core';
 import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
@@ -54,12 +54,15 @@ export class StatusReportComponent implements OnInit {
   chart3 = [];
   chart4 = [];
   chart5 = [];
+  loading = true;
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private sdgComponentService: SDGComponentService,
     private alertService: AlertService,
-    private resultService: ResultService) { }
+    private resultService: ResultService,
+    private chRef: ChangeDetectorRef
+    ) { }
 
   ngOnInit() {
 
@@ -1139,6 +1142,11 @@ export class StatusReportComponent implements OnInit {
                 rows2.splice(0,1);
                 this.rows_final = rows2;
                 console.log(rows2);
+
+                setInterval(() => {
+                  this.loading = false;
+                  this.chRef.markForCheck();
+                }, 2000);
 
                 //document.getElementById("chart2").style.pageBreakAfter = "always";
               },
