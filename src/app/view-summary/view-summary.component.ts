@@ -247,8 +247,9 @@ export class ViewSummaryComponent implements OnInit {
       count_obj.count_non_empty = 0;
       let result = this.generateResult(avg_value);
       let sub_category = row.sub_category.substring(1);
-      if(this.qcgToSSC[row.question_category_group] !== undefined)
-        this.summaryData["DRR/Resilience"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+      let qcg = this.qcgToSSC[row.question_category_group]
+      if(qcg !== undefined)
+        this.summaryData["DRR/Resilience"]["subComponents"][qcg][sub_category] = result;
     }
   }
   calculateDRRAssessments(row, count_obj){
@@ -272,8 +273,9 @@ export class ViewSummaryComponent implements OnInit {
       count_obj.count_non_empty = 0;
       let result = this.generateResult(avg_value);
       let sub_category = row.sub_category.substring(1);
-      if(this.qcgToSSC[row.question_category_group] !== undefined)
-        this.summaryData["DRR/Resilience"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+      let qcg = this.qcgToSSC[row.question_category_group]
+      if(qcg !== undefined)
+        this.summaryData["DRR/Resilience"]["subComponents"][qcg][sub_category] = result;
     }
   }
   calculateDRRInfrastructure(row, value_obj){
@@ -287,8 +289,9 @@ export class ViewSummaryComponent implements OnInit {
       let avg_value = ((100-value_obj.r11_value)+value_obj.r12_value)/2;
       let result = this.generateResult(avg_value);
       let sub_category = row.sub_category.substring(1);
-      if(this.qcgToSSC[row.question_category_group] !== undefined)
-        this.summaryData["DRR/Resilience"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+      let qcg = this.qcgToSSC[row.question_category_group]
+      if(qcg !== undefined)
+        this.summaryData["DRR/Resilience"]["subComponents"][qcg][sub_category] = result;
     }
   }
 
@@ -329,8 +332,9 @@ export class ViewSummaryComponent implements OnInit {
               let sub_category = String(row.sub_category)
               sub_category = sub_category.substring(1);
               let result = this.generateResult(avg_value);
-              if(this.qcgToSSC[row.question_category_group] !== undefined)
-                this.summaryData["Integrity"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+              let qcg = this.qcgToSSC[row.question_category_group]
+              if(qcg !== undefined)
+                this.summaryData["Integrity"]["subComponents"][qcg][sub_category] = result;
               count_obj.count_yes = 0;
               count_obj.count_3_5 = 0;
               count_obj.count_non_empty = 0;
@@ -366,32 +370,34 @@ export class ViewSummaryComponent implements OnInit {
         sub_category = sub_category.substring(1);
         let result = this.generateResult(res_val);
 
-        if(this.qcgToSSC[row.question_category_group] !== undefined)
-          this.summaryData["Finance"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+        let qcg = this.qcgToSSC[row.question_category_group]
+        if(qcg !== undefined)
+          this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
       }
     }
   }
   calculateFinanceAccountability(row, accountability_obj){
     accountability_obj.all_3_accountability = (row.value_weight == 3 && accountability_obj.all_3_accountability);
-      if (row.value_weight == 1){
-        accountability_obj.count_1_accountability++;
+    if (row.value_weight == 1){
+      accountability_obj.count_1_accountability++;
+    }
+    if (row.question_type_name == "f13d"){
+      let res_val = 9999;
+      if (!accountability_obj.all_3_accountability){
+        res_val = accountability_obj.count_1_accountability/4
+        res_val *= 100
       }
-      if (row.question_type_name == "f13d"){
-        let res_val = 9999;
-        if (!accountability_obj.all_3_accountability){
-          res_val = accountability_obj.count_1_accountability/4
-          res_val *= 100
-        }
 
-        accountability_obj.all_3_accountability = true
-        accountability_obj.count_1_accountability = 0
-        let sub_category = String(row.sub_category)
-        sub_category = sub_category.substring(1);                            
-        let result = this.generateResult(res_val);
+      accountability_obj.all_3_accountability = true
+      accountability_obj.count_1_accountability = 0
+      let sub_category = String(row.sub_category)
+      sub_category = sub_category.substring(1);                            
+      let result = this.generateResult(res_val);
 
-        if(this.qcgToSSC[row.question_category_group] !== undefined)
-          this.summaryData["Finance"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
-      }
+      let qcg = this.qcgToSSC[row.question_category_group]
+      if(qcg !== undefined)
+        this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
+    }
   }
   calculateFinance(){
     let finance_comp = environment.component.finance;
@@ -424,10 +430,9 @@ export class ViewSummaryComponent implements OnInit {
             curr_qcat_name == "f11"){
             this.calculateFinanceAdequacy(curr_qcat_name, row, funds_obj, flows_obj);
         }
-          //======================Accounta-bility====================== 
-          else if(curr_qcat_name == "f13"){
-            this.calculateFinanceAccountability(row, accountability_obj);
-          }
+        else if(curr_qcat_name == "f13"){
+          this.calculateFinanceAccountability(row, accountability_obj);
+        }
           //======================Funding Sources======================
           else if(curr_qcat_name == "f14" || curr_qcat_name == "f15" || curr_qcat_name == "f16" || curr_qcat_name == "f17" || curr_qcat_name == "f18"){
             all_3_sources = (row.value_weight == 3 && all_3_sources);
@@ -447,8 +452,9 @@ export class ViewSummaryComponent implements OnInit {
               sub_category = sub_category.substring(1);                            
               let result = this.generateResult(res_val);
 
-              if(this.qcgToSSC[row.question_category_group] !== undefined)
-                this.summaryData["Finance"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+              let qcg = this.qcgToSSC[row.question_category_group]
+              if(qcg !== undefined)
+                this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
             }
           }
           //======================Financing for equity======================
@@ -470,13 +476,14 @@ export class ViewSummaryComponent implements OnInit {
               sub_category = sub_category.substring(1);                            
               let result = this.generateResult(res_val);
 
-              if(this.qcgToSSC[row.question_category_group] !== undefined)
-                this.summaryData["Finance"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+              let qcg = this.qcgToSSC[row.question_category_group]
+              if(qcg !== undefined)
+                this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
             }
           }
         }
       });
-}
+  }
   // ==========================Policy & Institutional==============================
   calculatePolicy(){
     let policy_comp = environment.component.policy;
@@ -508,8 +515,9 @@ export class ViewSummaryComponent implements OnInit {
               let sub_category = String(row.sub_category)
               sub_category = sub_category.substring(1);                            
               let result = this.generateResult(response_value);
-              if(this.qcgToSSC[row.question_category_group] !== undefined)
-                this.summaryData["Policy & Institutional"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+              let qcg = this.qcgToSSC[row.question_category_group]
+              if(qcg !== undefined)
+                this.summaryData["Policy & Institutional"]["subComponents"][qcg][sub_category] = result;
             }
           } else if(curr_qcat_name == 'p14'){
             let response_value;
@@ -526,8 +534,9 @@ export class ViewSummaryComponent implements OnInit {
               let sub_category = String(row.sub_category)
               sub_category = sub_category.substring(1);                            
               let result = this.generateResult(response_value);
-              if(this.qcgToSSC[row.question_category_group] !== undefined)
-                this.summaryData["Policy & Institutional"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+              let qcg = this.qcgToSSC[row.question_category_group]
+              if(qcg !== undefined)
+                this.summaryData["Policy & Institutional"]["subComponents"][qcg][sub_category] = result;
             }
           }
         }
@@ -576,8 +585,9 @@ export class ViewSummaryComponent implements OnInit {
               let sub_category = String(row.sub_category)
               sub_category = sub_category.substring(1);
               let result = this.generateResult(national_value);
-              if(this.qcgToSSC[row.question_category_group] !== undefined)
-                this.summaryData["Gender Mainstreaming"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+              let qcg = this.qcgToSSC[row.question_category_group]
+              if(qcg !== undefined)
+                this.summaryData["Gender Mainstreaming"]["subComponents"][qcg][sub_category] = result;
             }
           }
           //======================Governance======================
@@ -596,8 +606,9 @@ export class ViewSummaryComponent implements OnInit {
               let sub_category = String(row.sub_category)
               sub_category = sub_category.substring(1);
               let result = this.generateResult(res_val);
-              if(this.qcgToSSC[row.question_category_group] !== undefined)
-                this.summaryData["Gender Mainstreaming"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+              let qcg = this.qcgToSSC[row.question_category_group]
+              if(qcg !== undefined)
+                this.summaryData["Gender Mainstreaming"]["subComponents"][qcg][sub_category] = result;
             }
           }
           //======================Organization main-streaming======================
@@ -628,8 +639,9 @@ export class ViewSummaryComponent implements OnInit {
             let sub_category = String(row.sub_category)
             sub_category = sub_category.substring(1);
             let result = this.generateResult(res_val);
-            if(this.qcgToSSC[row.question_category_group] !== undefined)
-              this.summaryData["Gender Mainstreaming"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+            let qcg = this.qcgToSSC[row.question_category_group]
+            if(qcg !== undefined)
+              this.summaryData["Gender Mainstreaming"]["subComponents"][qcg][sub_category] = result;
           }
         }
       });
@@ -659,8 +671,9 @@ export class ViewSummaryComponent implements OnInit {
             let sub_category = String(row.sub_category)
             sub_category = sub_category.substring(1);                            
             let result = this.generateResult(response_value);
-            if(this.qcgToSSC[row.question_category_group] !== undefined)
-              this.summaryData["National Capacity"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+            let qcg = this.qcgToSSC[row.question_category_group]
+            if(qcg !== undefined)
+              this.summaryData["National Capacity"]["subComponents"][qcg][sub_category] = result;
           }
           //======================Strength-ening mechanisms======================
           else if(curr_qcat_name == 'c3'){
@@ -687,8 +700,9 @@ export class ViewSummaryComponent implements OnInit {
               let sub_category = String(row.sub_category)
               sub_category = sub_category.substring(1);                            
               let result = this.generateResult(response_value);
-              if(this.qcgToSSC[row.question_category_group] !== undefined)
-                this.summaryData["National Capacity"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+              let qcg = this.qcgToSSC[row.question_category_group]
+              if(qcg !== undefined)
+                this.summaryData["National Capacity"]["subComponents"][qcg][sub_category] = result;
             }
           }
           //======================Overall Progress======================
@@ -711,8 +725,9 @@ export class ViewSummaryComponent implements OnInit {
               let sub_category = String(row.sub_category)
               sub_category = sub_category.substring(1);                            
               let result = this.generateResult(response_value);
-              if(this.qcgToSSC[row.question_category_group] !== undefined)
-                this.summaryData["National Capacity"]["subComponents"][this.qcgToSSC[row.question_category_group]][sub_category] = result;
+              let qcg = this.qcgToSSC[row.question_category_group]
+              if(qcg !== undefined)
+                this.summaryData["National Capacity"]["subComponents"][qcg][sub_category] = result;
             }
           }
         }
