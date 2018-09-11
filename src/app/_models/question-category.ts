@@ -1,6 +1,5 @@
 import {Question} from "./question";
 
-
 export class QuestionCategory {
     id:number;
     name: string;

@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { SDGComponentService, ResultService, AlertService } from './index';
 import { Observable } from 'rxjs/Observable';
-
 import { environment } from '../../environments/environment';
 import { SDGComponent, Result } from '../_models/index';
 
@@ -11,12 +10,10 @@ var COMP = environment.component.status;
 export class StatusService {
     sdgcomponent$ : Observable<SDGComponent>;
     results$ : Observable<Result[]>;
-
     constructor(
         private sdgComponentService: SDGComponentService,
         private resultService: ResultService,
         private alertService: AlertService) { }
-
     prepareForStatusResult(): Observable<any> {
         return Observable.create(observer => {
             this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
@@ -31,7 +28,6 @@ export class StatusService {
         for(var i = 0; i< cl; i++){
             ordered_categories[categories[i].order-1] = categories[i];
         }
-
         //reordering sub_categories based on order field in each sub_categrory
         for(var i = 0; i< cl; i++){
             var oc_sc = ordered_categories[i].sub_category;
@@ -41,7 +37,6 @@ export class StatusService {
             }
             ordered_categories[i].sub_category = oc_osc;
         }
-
         for(var i = 0; i< cl; i++){
             var oc_sc = ordered_categories[i].sub_category;
             for(var j = 0; j< oc_sc.length; j++){
@@ -57,7 +52,6 @@ export class StatusService {
                 ordered_categories[i].sub_category[j].question_category = oqc1;
             }
         }
-
         for(var i = 0; i< cl; i++){
             var oc_sc = ordered_categories[i].sub_category;
             for(var j = 0; j< oc_sc.length; j++){
@@ -141,7 +135,6 @@ export class StatusService {
 for (var r = 1; r < rows1.length; r++){
           //assign span values for category c, subcategory sc and quesion category qc when unused
           //(i.e. in the first row for each of c,sc and qc) and make them zero after using them once
-
           if(cspans[rows1[r].catid]){
               rows1[r].cspan = cspans[rows1[r].catid];
               cspans[rows1[r].catid] = 0;
@@ -157,10 +150,6 @@ for (var r = 1; r < rows1.length; r++){
               qcspans[rows1[r].qcatid] = 0;
           }
       }
-
-
-
-
       rows1[1].ssim = '';
       rows1[1].ssimspan = 1;
       rows1[2].ssim = '';
