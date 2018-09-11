@@ -63,7 +63,6 @@ export class FinanceQuestComponent implements OnInit {
         }
         this.team_pool_questions = 0;
         //Assign policy question
-        debugger;
         var categories = data.category;
         var ordered_categories = [];
         var cl = categories.length;
