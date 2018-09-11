@@ -12,4 +12,3 @@ export class Question {
     default_option?: number;
     default_value?: string;
 }
-
