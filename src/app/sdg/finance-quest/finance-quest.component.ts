@@ -63,6 +63,52 @@ export class FinanceQuestComponent implements OnInit {
         }
         this.team_pool_questions = 0;
         //Assign policy question
+        debugger;
+        var categories = data.category;
+        var ordered_categories = [];
+        var cl = categories.length;
+
+        for(var i = 0; i< cl; i++){
+          ordered_categories[categories[i].order-1] = categories[i];
+        }
+
+        for(var i = 0; i< cl; i++){
+          var oc_sc = ordered_categories[i].sub_category;
+          var oc_osc = [];
+          for(var j = 0; j< oc_sc.length; j++){
+            oc_osc[oc_sc[j].order-1] = oc_sc[j];
+          }
+          ordered_categories[i].sub_category = oc_osc;
+        }
+        for(var i = 0; i< cl; i++){
+          var oc_sc = ordered_categories[i].sub_category;
+          for(var j = 0; j< oc_sc.length; j++){
+            var qc = oc_sc[j].question_category;
+            var oqc = [];
+            for(var k = 0; k < qc.length; k++){
+              oqc[qc[k].order-1] = qc[k];
+            }
+            ordered_categories[i].sub_category[j].question_category = oqc;
+          }
+        }
+
+        for(var i = 0; i< cl; i++){
+          var oc_sc = ordered_categories[i].sub_category;
+          for(var j = 0; j< oc_sc.length; j++){
+            var qc = oc_sc[j].question_category;
+            for(var k = 0; k < qc.length; k++){
+              var q = qc[k].question;
+              var oq = [];
+              for(var l = 0; l < q.length; l++){
+                oq[q[l].order-1] = q[l];
+              }
+              ordered_categories[i].sub_category[j].question_category[k].question = oq;
+            }
+          }
+        }
+        data.category = ordered_categories;
+
+
         this.finance_comp = data;
         for(var i = 0; i< this.finance_comp.category.length; i++){
           for(var j = 0; j< this.finance_comp.category[i].sub_category.length; j++){
