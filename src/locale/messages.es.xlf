@@ -2,6 +2,14 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en" datatype="plaintext" original="ng2.template">
     <body>
+      <trans-unit id="10e17b319fa6d3bda227db7fba141440b93ad617" datatype="html">
+        <source>SDG - Policy Support System</source>
+        <target>Sistema de soporte a las políticas ODS</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="bb694b49d408265c91c62799c2b3a7e3151c824d" datatype="html">
         <source>Logout</source>
         <target>Cerrar Sesión</target>
@@ -36,6 +44,22 @@
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
           <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="35439830261e309009897d7cfab10a6fb71f1f0b" datatype="html">
+        <source>The Policy Support System (PSS) was developed as a part of the Water in the World We Want project, which is managed in partnership by the United Nations University Institute for Water, Environment and Health (UNU-INWEH), the Korean Environment Corporation (K-eco), the Ministry of Environment - Republic of Korea and the United Nations Office for Sustainable Development (UNOSD).</source>
+        <target>El Sistema de soporte a las políticas fue desarrollado durante 2016-2018 como parte del proyecto “El Agua en el Mundo que Queremos” gestionado conjuntamente por el Instituto para el Agua, Medio Ambiente y Salud de la Universidad de las Naciones Unidas (UNU-INWEH), la Corporación Ambiental de Corea (K-eco), el Ministerio de Medio Ambiente de Corea y el United Nations Office for Sustainable Development (UNOSD).</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="f443b5a4c8e48c6b845d7b52289aa98f5c7c6e7a" datatype="html">
+        <source>© UNU-INWEH and UNOSD 2017</source>
+        <target>© UNU-INWEH y UNOSD 2017</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="11b072f5f8f63e46a12172294090f208c142c3c1" datatype="html">
@@ -252,7 +276,7 @@
       </trans-unit>
       <trans-unit id="08f51bad3379743cd61d8466fd966ca5f3bdecdd" datatype="html">
         <source>The SDG PSS is designed to enable Government actors to better collaborate to create an agreed, authoritative national-level evidence base. The evidence base will comprise all evidence that is critically needed to define policy on the water-related issues as defined by the 2030 Agenda on Sustainable Development and, more specifically, by Sustainable Development Goal 6 - to ensure access to water and sanitation for all.</source>
-        <target>The SDG PSS is designed to enable Government actors to better collaborate to create an agreed, authoritative national-level evidence base. The evidence base will comprise all evidence that is critically needed to define policy on the water-related issues as defined by the 2030 Agenda on Sustainable Development and, more specifically, by Sustainable Development Goal 6 - to ensure access to water and sanitation for all.</target>
+        <target>El SSP-ODS es diseñado para facilitar una mejor colaboración entre los actores gubernamentales y realizar un registro de datos, acordado y acreditado, a nivel nacional. La información establecida incluirá todos los datos e indicios claves para la elaboración de las políticas públicas del agua tal y como fue definida en la Agenda 2030 para el Desarrollo Sostenible, y más específicamente, en el Objetivo de Desarrollo Sostenible 6 (ODS 6) – Garantizar el acceso al agua y al saneamiento para todos. </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">36</context>
@@ -260,7 +284,7 @@
       </trans-unit>
       <trans-unit id="959ba902242f43622183c92a655c36a2ef38638f" datatype="html">
         <source>This excel-based version of the SDG PSS is &quot;generic&quot;. That is, it draws on tools, processes and practices that are commonly used for the water-related management at national and international levels. It is anticipated that over the two years of the project, participating countries will take the resources offered and adapt and contextualize, as and if required, the SDG PSS for their own country.</source>
-        <target>This excel-based version of the SDG PSS is &quot;generic&quot;. That is, it draws on tools, processes and practices that are commonly used for the water-related management at national and international levels. It is anticipated that over the two years of the project, participating countries will take the resources offered and adapt and contextualize, as and if required, the SDG PSS for their own country.</target>
+        <target>La versión actual del SSP es "genérica". Es decir, se basa en herramientas, procesos y prácticas que se utilizan comúnmente para la gestión relacionada con el agua en el ámbito nacional e internacional. Se planifica una adaptación SSP, el cual se pondrá en contexto de los países participantes y con base en sus necesidades especificas, con el apoyo de los recursos ofrecidos durante los dos primeros años del proyecto.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">38</context>
@@ -268,7 +292,7 @@
       </trans-unit>
       <trans-unit id="5f807aa6c1de98a91758cced4e92aa80745b06c2" datatype="html">
         <source>This version of the PSS is for 2017. At the beginning of every year, the project team will add more space to enable a new year&apos;s worth of data to be collated into the framework.</source>
-        <target>This version of the PSS is for 2017. At the beginning of every year, the project team will add more space to enable a new year&apos;s worth of data to be collated into the framework.</target>
+        <target>Esta versión del SSP-ODS data de 2016. Al comienzo de cada año, el equipo del proyecto expandirá el espacio disponible para facilitar el almacenamiento de nuevos datos en el Marco.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">39</context>
@@ -276,7 +300,7 @@
       </trans-unit>
       <trans-unit id="e3b639a2e200bdad2c802d106ed908dbf06d7719" datatype="html">
         <source>This generic version of the Evidence Framework consists of seven (7) components. These are:</source>
-        <target>This generic version of the Evidence Framework consists of seven (7) components. These are:</target>
+        <target>La versión genérica del Sistema de soporte a las políticas consta de siete (7) componentes. Los diferentes componentes de este Marco son los siguientes:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">40</context>
@@ -300,7 +324,7 @@
       </trans-unit>
       <trans-unit id="e510b9d1e68aed097965fec8345f69c2d002fac3" datatype="html">
         <source>Capacity Assessment</source>
-        <target>Capacity Assessment</target>
+        <target>Desarrollo de Capacidades</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">44</context>
@@ -324,7 +348,7 @@
       </trans-unit>
       <trans-unit id="92897e8ab14e2732368c5a799b87c74a9a9857b0" datatype="html">
         <source>Policy &amp; Institutional Assessment</source>
-        <target>Policy &amp; Institutional Assessment</target>
+        <target>Gobernabilidad</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">46</context>
@@ -332,7 +356,7 @@
       </trans-unit>
       <trans-unit id="e267a4d9574eb633c46e04a369d25bd386831f48" datatype="html">
         <source>Gender Mainstreaming</source>
-        <target>Gender Mainstreaming</target>
+        <target>Integración del género </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">47</context>
@@ -340,7 +364,7 @@
       </trans-unit>
       <trans-unit id="247822cf572f05611977d8697434cc1168b099a5" datatype="html">
         <source>DRR/Resilience Mainstreaming</source>
-        <target>DRR/Resilience Mainstreaming</target>
+        <target>Reducción del Riesgo de Desastres (RRD)/Incorporación de la Resiliencia</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">48</context>
@@ -348,7 +372,7 @@
       </trans-unit>
       <trans-unit id="69930c11eeeeaa4959775e9db65a532a5afa0768" datatype="html">
         <source>Transparency</source>
-        <target>Transparency</target>
+        <target>Tranparencia</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">49</context>
@@ -356,7 +380,7 @@
       </trans-unit>
       <trans-unit id="06d011a10ead8afab0b27ff0c0a0fba4a71e5711" datatype="html">
         <source>Each component has four elements, as shown in Figure 1: Resources, Questionnaire, Data and Reporting. These elements are described below.</source>
-        <target>Each component has four elements, as shown in Figure 1: Resources, Questionnaire, Data and Reporting. These elements are described below.</target>
+        <target>Cada componente comprende cuatro (4) elementos, como se muestra en la Figura 1: Recursos, Cuestionario y Datos. Estos elementos se describen a continuación.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">54</context>
@@ -364,7 +388,7 @@
       </trans-unit>
       <trans-unit id="6ffee7b15d93273d6a5549bacda0a8d00c0edf45" datatype="html">
         <source>For a description of the components, please go to the User Guide.</source>
-        <target>For a description of the components, please go to the User Guide.</target>
+        <target>Para una descripción de los componentes, refiérase a la Guía de Usuarios.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">55</context>
@@ -428,7 +452,7 @@
       </trans-unit>
       <trans-unit id="c88dc01b248a040e1e2b2a7c9d7eae85a8e07465" datatype="html">
         <source>The Summary View is the high-level overview of all components and elements of the SDG Policy Support System. It is the sheet where data truly useable evidence.</source>
-        <target>The Summary View is the high-level overview of all components and elements of the SDG Policy Support System. It is the sheet where data truly useable evidence.</target>
+        <target>La visualización resumida consiste en una visualización de todos los componentes y elementos del SSP-ODS y consiste de una hoja con datos de gran utilidad que demuestran avances y logros. </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
           <context context-type="linenumber">35</context>
@@ -436,7 +460,7 @@
       </trans-unit>
       <trans-unit id="11dafbecac829426953482de10818615f6bbf522" datatype="html">
         <source>Each component holds sets of data and information. In the summary view, the data have been synthesized and analyzed to present key evidence that best supports a picture of the progress against each national SDG 6 indicator.</source>
-        <target>Each component holds sets of data and information. In the summary view, the data have been synthesized and analyzed to present key evidence that best supports a picture of the progress against each national SDG 6 indicator.</target>
+        <target>Cada componente consiste de un conjunto de datos e información. La visualización resumida contiene datos sintetizados y analizados para presentar la información clave que apoya a una mejor visión sobre los progresos realizados en cuanto a las metas nacionales del Objetivo de Desarrollo Sustentable 6.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
           <context context-type="linenumber">36</context>
@@ -444,7 +468,7 @@
       </trans-unit>
       <trans-unit id="17b18334ec64ef4b6d3da6055d83033e2349ba1d" datatype="html">
         <source>The data were synthesized in two different ways, depending on the component.</source>
-        <target>The data were synthesized in two different ways, depending on the component.</target>
+        <target>Los datos fueron sintetizados en dos formas diferentes, dependiendo del componente</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
           <context context-type="linenumber">37</context>
@@ -452,7 +476,7 @@
       </trans-unit>
       <trans-unit id="ab4326ede92f01a227119b711809212035fe15b6" datatype="html">
         <source>Sometimes, it was possible to add different data together, and show an average or proportion of positive responses as a summary. This was possible when data were of the same type and when it was logically feasible to combine results from different, but similar, questions together.</source>
-        <target>Sometimes, it was possible to add different data together, and show an average or proportion of positive responses as a summary. This was possible when data were of the same type and when it was logically feasible to combine results from different, but similar, questions together.</target>
+        <target>A veces era posible añadir y juntar datos, resultando en un promediou otra medida que representa los datos en forma mas resumida. Esto fue posible para ciertos tipos de datos muy similares o idénticos. </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
           <context context-type="linenumber">40</context>
@@ -460,7 +484,7 @@
       </trans-unit>
       <trans-unit id="c364229ad29d15cca23dbd5bb93842d25e8b7110" datatype="html">
         <source>When a component contained a lot of different kinds of data, one critical indicator was chosen to best represent a picture of progress, or otherwise.</source>
-        <target>When a component contained a lot of different kinds of data, one critical indicator was chosen to best represent a picture of progress, or otherwise.</target>
+        <target>Cuando un componente contenía una gran cantidad de diferentes tipos de datos un indicador, considerado como fundamental y clave para mejorar la visión sobre los progresos realizados, ha sido seleccionado. </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
           <context context-type="linenumber">41</context>
@@ -468,7 +492,7 @@
       </trans-unit>
       <trans-unit id="825c09b83e7c5ba7428fbc2f5588b6a5f5e5e1e2" datatype="html">
         <source>In the summary view, the Status component is the first evidence column. It displayed red or green colours and a number that shows what percentage of the SDG target has been achieved in 2017, according to the data that were entered into the questionnaire. 100% achievement shows green; less than 33% achieved shows red, and values in between are not coloured. </source>
-        <target>In the summary view, the Status component is the first evidence column. It displayed red or green colours and a number that shows what percentage of the SDG target has been achieved in 2017, according to the data that were entered into the questionnaire. 100% achievement shows green; less than 33% achieved shows red, and values in between are not coloured. </target>
+        <target>En la visualización resumida, el componente Estado coincide con la primera columna. Se muestran flechas rojas, amarillas y verdes. Estas flechas indican el grado del progreso porcentual para alcanzar las metas predefinidas. Un progreso de 100% (las metas han sido cumplidas) coincide con un color verde, mientras los progresos menores a 33% son representados en rojo.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
           <context context-type="linenumber">44</context>
@@ -476,7 +500,7 @@
       </trans-unit>
       <trans-unit id="129c191546f0b99d3966e9cef84431c0254b452b" datatype="html">
         <source>Reading across the Summary view, each component from Capacity Achievement to DRR/Resilience Mainstreaming are summarized in three or four columns. In these components summaries, red again represent inadequate progress, and an area where progress towards achieving the target needs attention. Green represents significant progress, and shows an area of good progress towards achievement. Blank spaces show area of adequate progress. A blue colour shows an area where no data have been entered into the PSS, and therefore no analysis can be done. Again, these classifications are done simply and systematically; for example, where the results are shown in percent, less than 33% is displayed as inadequate, and more that 66% is shown as significant progress. Between those values the calls are not coloured, and are marked “adequate”. </source>
-        <target>Reading across the Summary view, each component from Capacity Achievement to DRR/Resilience Mainstreaming are summarized in three or four columns. In these components summaries, red again represent inadequate progress, and an area where progress towards achieving the target needs attention. Green represents significant progress, and shows an area of good progress towards achievement. Blank spaces show area of adequate progress. A blue colour shows an area where no data have been entered into the PSS, and therefore no analysis can be done. Again, these classifications are done simply and systematically; for example, where the results are shown in percent, less than 33% is displayed as inadequate, and more that 66% is shown as significant progress. Between those values the calls are not coloured, and are marked “adequate”. </target>
+        <target>La visualización resumida presenta cada componente, de desarrollo de capacidades a RRD/incorporación de la resiliencia, en tres o cuatro columnas. En la presentación resumida de los componentes, un color rojo significa nuevamente un avance insuficiente y requiere la atención necesaria para asegurar el logro de la meta. El color verde representa un progreso significativo y muestra una evolución favorable hacia las metas planteadas. Los espacios vacíos indican áreas de progreso adecuado. Un color azul indica un área donde no se han introducido datos en el sistema de soporte a las políticas a la decisión, y por lo tanto ningún análisis puede ser realizado. Estas clasificaciones se realizan de manera sencilla y consistente. Por ejemplo, cuando se reportan los resultados en unidades porcentuales, valores inferiores a 33% significan un avance insuficiente, mientras valores superiores a 66% indican un progreso significativo. Entre los dos valores, no se asigna color a la celda y se marcan como "adecuada".</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
           <context context-type="linenumber">45</context>
@@ -484,7 +508,7 @@
       </trans-unit>
       <trans-unit id="c744b726deb619265860f78f595388fb62233dcd" datatype="html">
         <source>In 2018, there will be a comparable Summary View made such that progress from 2017 to 2018 can be easily viewed. However, as 2017 is the first year the SDG PSS will be used, there is only one set information to summarize and progress cannot be shown. If a country would like to collect and display data for 2016 or 2017, <x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>UNU-INWEH<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> can help – please contact them.</source>
-        <target>In 2018, there will be a comparable Summary View made such that progress from 2017 to 2018 can be easily viewed. However, as 2017 is the first year the SDG PSS will be used, there is only one set information to summarize and progress cannot be shown. If a country would like to collect and display data for 2016 or 2017, <x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>UNU-INWEH<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> can help – please contact them.</target>
+        <target>En 2018 habrá una visualización resumida similar que permite ver fácilmente los progresos realizados de 2017 a 2018. Sin embargo, como 2017 es el primer año en que se utiliza el SSP ODS, solo un conjunto de datos (relativos a un único año) será resumido y no se podrá mostrar ningún progreso. Si un país quisiera recolectar y mostrar los datos para el año 2016 o 2017, la <x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>UNU-INWEH<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> puede ayudar - por favor, póngase en contacto con ellos.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
           <context context-type="linenumber">46</context>
@@ -536,7 +560,7 @@
       </trans-unit>
       <trans-unit id="746fb4f6d631754853c638538c14d0bd2bfcfe7d" datatype="html">
         <source>1 . Resource Element</source>
-        <target>1 . Resource Element</target>
+        <target>1. Elemento Recursos</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/resource-element/resource-element.component.ts</context>
           <context context-type="linenumber">36</context>
@@ -544,7 +568,7 @@
       </trans-unit>
       <trans-unit id="1d1f0cf8635bfb4b6948fd4382e6282ea2561918" datatype="html">
         <source>The project teams have listed all relevant, international level, existing tools that can be used to build evidence for each of the six components included in the PSS.</source>
-        <target>The project teams have listed all relevant, international level, existing tools that can be used to build evidence for each of the six components included in the PSS.</target>
+        <target>El equipo del proyecto ha enumerado las herramientas existentes que pueden ser utilizadas para crear una base empírica para la financiación.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/resource-element/resource-element.component.ts</context>
           <context context-type="linenumber">37</context>
@@ -552,7 +576,7 @@
       </trans-unit>
       <trans-unit id="13d3d599b47bab831d0423d4ba6a4c689ecbb27d" datatype="html">
         <source>There were specific criteria used to choose whether a tool would be included or not - see the User Guidelines for more details.</source>
-        <target>There were specific criteria used to choose whether a tool would be included or not - see the User Guidelines for more details.</target>
+        <target>La selección de las herramientas ha sido realizada en base a diferentes criterios específicos; para más detalles, se refiere a la Guía de Usuarios.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/resource-element/resource-element.component.ts</context>
           <context context-type="linenumber">39</context>
@@ -560,7 +584,7 @@
       </trans-unit>
       <trans-unit id="13b3b3572522ed6ebb619f609c58cc6158a5de58" datatype="html">
         <source>The Resource element or page lists the name of the tool, each indicator or measure used in the tool, and a link to it online (if available).</source>
-        <target>The Resource element or page lists the name of the tool, each indicator or measure used in the tool, and a link to it online (if available).</target>
+        <target>El elemento Recursos presenta el nombre de la herramienta, junto con cada uno de los indicadores o medidas, y un enlace hacia la herramienta (cuando esté disponible en internet). </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/resource-element/resource-element.component.ts</context>
           <context context-type="linenumber">41</context>
@@ -568,7 +592,7 @@
       </trans-unit>
       <trans-unit id="6bccce1c781693e358999cc7f026118310879e6d" datatype="html">
         <source>The Resources element also marks which indicators have been used in this generic version of the SDG PSS, and which have not. There were specific criteria used to choose whether an indicator or measure would be included in the generic or global version of the SDG PSS for 2017- see the User Guidelines for more details.</source>
-        <target>The Resources element also marks which indicators have been used in this generic version of the SDG PSS, and which have not. There were specific criteria used to choose whether an indicator or measure would be included in the generic or global version of the SDG PSS for 2017- see the User Guidelines for more details.</target>
+        <target>El elemento Recursos también distingue entre los indicadores que han sido utilizados en esta versión genérica del SSP-ODS y los indicadores sin aplicación previa. La selección de las herramientas para la versión genérica de 2017 ha sido realizada en base a diferentes criterios específicos; para más detalles se refiere a la Guía de Usarios.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/resource-element/resource-element.component.ts</context>
           <context context-type="linenumber">43</context>
@@ -576,7 +600,7 @@
       </trans-unit>
       <trans-unit id="a0706ca687a7e4ac9b245f2691b1e85e2c04d954" datatype="html">
         <source>Users are welcome to browse the resources to see if the tools and the indicators chosen for the generic SDG PSS suit their context. Throughout 2017, participating countries have the opportunity to contextualize the SDG PSS for their own country&apos;s conditions. Contextualization is discussed more in the User Guidelines.</source>
-        <target>Users are welcome to browse the resources to see if the tools and the indicators chosen for the generic SDG PSS suit their context. Throughout 2017, participating countries have the opportunity to contextualize the SDG PSS for their own country&apos;s conditions. Contextualization is discussed more in the User Guidelines.</target>
+        <target>Se invita a los usuarios de explorar el elemento Recursos e identificar si las herramientas e indicadores del SSP-ODS les parecen útiles. Más adelante en el presente documento se comenta como adaptar el SSP al contexto de cada país.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/resource-element/resource-element.component.ts</context>
           <context context-type="linenumber">45</context>
@@ -584,7 +608,7 @@
       </trans-unit>
       <trans-unit id="db9ca68f83dfae379d98af7cb9d61f4891a2b7c4" datatype="html">
         <source>After the Resources element and the inventory have been understood, the Questionnaire element should be viewed.</source>
-        <target>After the Resources element and the inventory have been understood, the Questionnaire element should be viewed.</target>
+        <target>Después de haber revisado el inventario y el elemento Recursos, se aconseja de seguir con el elemento Cuestionario.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/resource-element/resource-element.component.ts</context>
           <context context-type="linenumber">47</context>
@@ -592,7 +616,7 @@
       </trans-unit>
       <trans-unit id="4dc65b4cb3f4441fc4c0aa2c820bca9374d3a917" datatype="html">
         <source>2. Questionnaire Element </source>
-        <target>2. Questionnaire Element </target>
+        <target>2. Elemento Cuestionario </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
           <context context-type="linenumber">35</context>
@@ -600,7 +624,7 @@
       </trans-unit>
       <trans-unit id="4611601d9d58c3bea4bcb68c2e29489d1fb49902" datatype="html">
         <source>A key aim of the SDG Policy Support System is to bring together data that are collected from many different tools, national processes and local and national mechanisms. However, data entry can be prone to error, time consuming and difficult for people not used to the task. Therefore, the SDG PSS uses questionnaires to make data entry easier and more accurate.</source>
-        <target>A key aim of the SDG Policy Support System is to bring together data that are collected from many different tools, national processes and local and national mechanisms. However, data entry can be prone to error, time consuming and difficult for people not used to the task. Therefore, the SDG PSS uses questionnaires to make data entry easier and more accurate.</target>
+        <target>Un objetivo clave del SSP es de reunir los datos recolectados de diferentes herramientas, procesos y mecanismos, tanto locales como nacionales. Sin embargo, el ingreso de datos puede estar sujeto a errores, tomar mucho tiempo y resultar difícil para personas poco familiarizadas con esta tarea. En consecuencia, el SSP utiliza cuestionarios para hacer más fácil y preciso el ingreso de datos.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
           <context context-type="linenumber">36</context>
@@ -608,7 +632,7 @@
       </trans-unit>
       <trans-unit id="dfb4170f90a08af22c9a5d4765b6c0877dd6b91c" datatype="html">
         <source>It is anticipated that some questions might be easily answered, and some may take years to monitor and report on accurately. It is possible to use the PSS without having all the data available - answers can be left blank.</source>
-        <target>It is anticipated that some questions might be easily answered, and some may take years to monitor and report on accurately. It is possible to use the PSS without having all the data available - answers can be left blank.</target>
+        <target>Se prevé que ciertas preguntas pueden ser respondidas con facilidad, mientras otras respuestas requieren años de monitoreo para producir información exacta. Cabe mencionar que se puede utilizar el Marco, dejando ciertas respuestas en blanco.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
           <context context-type="linenumber">38</context>
@@ -616,7 +640,7 @@
       </trans-unit>
       <trans-unit id="d639c9d91ec232b04b0e1f8e7b50708897b73cf4" datatype="html">
         <source>The questionnaires are quite repetitive as the same questions are asked for each SDG 6 indicator. However, because the SDG 6 targets and indicators cover many different water management fields, it is anticipated that many different people from different agencies and institutions will answer different questions; or that one person, tasked with filling in the questionnaire for a particular component, will need to collaborate with many different people in order to find and enter the answers needed. These work processes need to be discussed and decided on between all partners who are interested in using the SDG PSS at a national level.</source>
-        <target>The questionnaires are quite repetitive as the same questions are asked for each SDG 6 indicator. However, because the SDG 6 targets and indicators cover many different water management fields, it is anticipated that many different people from different agencies and institutions will answer different questions; or that one person, tasked with filling in the questionnaire for a particular component, will need to collaborate with many different people in order to find and enter the answers needed. These work processes need to be discussed and decided on between all partners who are interested in using the SDG PSS at a national level.</target>
+        <target>Los cuestionarios son bastante repetitivos debido a que se hacen las mismas preguntas para cada meta o indicador del ODS 6. No obstante, dado que las metas relacionadas con el ODS 6 abarcan muchos campos diferentes de la gestión del agua, se anticipa que se requerirán diferentes personas de múltiples organismos e instituciones para poder responder las preguntas; o que la persona que esté encargada de completar el cuestionario para un componente en particular, tendrá que coordinar con diferentes personas para poder dar las respuestas necesarias. Estos procesos de trabajo deben ser discutidos y acordados entre las partes interesadas ​​en aplicar el SSP-ODS a nivel nacional.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
           <context context-type="linenumber">40</context>
@@ -624,7 +648,7 @@
       </trans-unit>
       <trans-unit id="545c44cffc5a68dbf38aeed507e59ad2fa4ba10a" datatype="html">
         <source>All answers entered into the questionnaire will automatically update the Data element.</source>
-        <target>All answers entered into the questionnaire will automatically update the Data element.</target>
+        <target>El elemento Datos será automáticamente actualizado en base a las respuestas del cuestionario. </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
           <context context-type="linenumber">42</context>
@@ -632,7 +656,7 @@
       </trans-unit>
       <trans-unit id="1b51521f67fb21c4642dc42104b75c3e0df09956" datatype="html">
         <source>The Questionnaire Element for the Status component- a note  </source>
-        <target>The Questionnaire Element for the Status component- a note  </target>
+        <target>Una nota sobre el elemento Cuestionario para el componente Estado  </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
           <context context-type="linenumber">44</context>
@@ -640,7 +664,7 @@
       </trans-unit>
       <trans-unit id="5a95aeeea7e9dfa4e56ebb26d43fca6d97883519" datatype="html">
         <source>For each question for the Status component, three answers are required: baseline value, current value, and aspirational value.</source>
-        <target>For each question for the Status component, three answers are required: baseline value, current value, and aspirational value.</target>
+        <target>Cada pregunta del componente Estado requiere tres respuestas: valor de referencia, valor actual y el valor meta.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
           <context context-type="linenumber">45</context>
@@ -648,7 +672,7 @@
       </trans-unit>
       <trans-unit id="b7d57af209ecbecbfe1c7c2023d2c5cd905a9d15" datatype="html">
         <source>The baseline value has been set at 2016, the start of the SDGs. However, international discussion may mean that a different year is chosen for the baseline of some indicators. On request, the project team can change the baseline year from 2016 to a different year.</source>
-        <target>The baseline value has been set at 2016, the start of the SDGs. However, international discussion may mean that a different year is chosen for the baseline of some indicators. On request, the project team can change the baseline year from 2016 to a different year.</target>
+        <target>El valor de referencia se ha fijado en 2015 y coincide con el inicio de los ODS. Sin embargo, la discusión internacional en curso puede resultar en que el año 2016 sea elegido como la base de referencia para algunos indicadores. El equipo del proyecto puede cambiar la base de referencia de 2015 a 2016 bajo pedido.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
           <context context-type="linenumber">47</context>
@@ -656,7 +680,7 @@
       </trans-unit>
       <trans-unit id="188c3e02fcf6fad65c18b9efcca58196c5437b48" datatype="html">
         <source>Baseline figures for many indicators may not be known yet. They should be left blank in that case, and when a value is known, the year that it is determined will become the baseline year for that indicator.</source>
-        <target>Baseline figures for many indicators may not be known yet. They should be left blank in that case, and when a value is known, the year that it is determined will become the baseline year for that indicator.</target>
+        <target>Los valores de referencia de muchos indicadores son aún desconocidos. En este caso, los valores deben dejarse en blanco, y al momento de conocer el valor se cambia el año de referencia en base a la fecha de los mediciones/valores iniciales. </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
           <context context-type="linenumber">49</context>
@@ -664,7 +688,7 @@
       </trans-unit>
       <trans-unit id="deaac079086723f3177954f07920126344830215" datatype="html">
         <source>The aspirational value is the measure of an indicator that is nationally agreed to be achievable and desirable by 2030.</source>
-        <target>The aspirational value is the measure of an indicator that is nationally agreed to be achievable and desirable by 2030.</target>
+        <target>El valor aspiracional es la medida de un indicador, que se acepta a nivel nacional, a lograr para el año 2030.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/questionnaire-element/questionnaire-element.component.ts</context>
           <context context-type="linenumber">51</context>
@@ -672,7 +696,7 @@
       </trans-unit>
       <trans-unit id="34f60b425625c7a4965df602250e9436e4897a9c" datatype="html">
         <source>3. Data Element </source>
-        <target>3. Data Element </target>
+        <target>3. Elementos Datos </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/data-element/data-element.component.ts</context>
           <context context-type="linenumber">34</context>
@@ -680,7 +704,7 @@
       </trans-unit>
       <trans-unit id="e57b3d6f63077958f505c7e16f53c51163d8a8ed" datatype="html">
         <source>This element is the worksheet (sheet) that holds all of the data — the measures, values, and responses that are put into the questionnaire.</source>
-        <target>This element is the worksheet (sheet) that holds all of the data — the measures, values, and responses that are put into the questionnaire.</target>
+        <target>Este elemento se presenta como una hoja de cálculo que contiene todos los datos: las medidas, los valores, y las respuestas que se han introducido en el cuestionario.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/data-element/data-element.component.ts</context>
           <context context-type="linenumber">35</context>
@@ -688,7 +712,7 @@
       </trans-unit>
       <trans-unit id="dfd5f4a9727cd925c04ca5cc48e6266c75f5579e" datatype="html">
         <source>This element often contains calculations and formulas designed by the project team. Therefore this element is locked; users will not normally be able to change anything on this sheet. To change a value in the data sheet, the user must go back to the questionnaire.</source>
-        <target>This element often contains calculations and formulas designed by the project team. Therefore this element is locked; users will not normally be able to change anything on this sheet. To change a value in the data sheet, the user must go back to the questionnaire.</target>
+        <target>Este elemento contiene a menudo cálculos y fórmulas, utilizados por el equipo de proyecto, y por lo tanto este elemento está bloqueado. Para cambiar un valor en la hoja Datos, el usuario debe volver al cuestionario.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/data-element/data-element.component.ts</context>
           <context context-type="linenumber">37</context>
@@ -696,7 +720,7 @@
       </trans-unit>
       <trans-unit id="34943a90a5451ae7f233ca5de4f5130f7a9ede6f" datatype="html">
         <source>At this stage, the data element can be viewed by country champions. However, who is able to view the data sheet in all its detail is a decision to be made at national level.</source>
-        <target>At this stage, the data element can be viewed by country champions. However, who is able to view the data sheet in all its detail is a decision to be made at national level.</target>
+        <target>Los datos que pueden ser  visualizados por los usuarios, responde a una decisión que se debe tomar dentro del ámbito nacional.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/data-element/data-element.component.ts</context>
           <context context-type="linenumber">39</context>
@@ -704,7 +728,7 @@
       </trans-unit>
       <trans-unit id="f9c7fc531f177dc04e4359fb7db456b10c4e482c" datatype="html">
         <source>The key users of the SDG PSS may decide that all users will be able to see the data elements. However, it is also possible to restrict access to the data elements. This may be preferable, and in this case normal users will only be able to view the reporting elements and the summary view which represents the data in the data in the PSS. However, in general, is assumed that all users will be able to see, but not change, the data elements.</source>
-        <target>The key users of the SDG PSS may decide that all users will be able to see the data elements. However, it is also possible to restrict access to the data elements. This may be preferable, and in this case normal users will only be able to view the reporting elements and the summary view which represents the data in the data in the PSS. However, in general, is assumed that all users will be able to see, but not change, the data elements.</target>
+        <target>Los usuarios clave del SSP-ODS pueden decidir que todos los usuarios podrán ver los elementos de datos. Sin embargo, también es posible restringir el acceso a los elementos de datos. Esto puede ser preferible y, en este caso, los usuarios normales sólo podrán ver los elementos de informe y la vista de resumen que representa los datos de los datos del SSP. Dicho esto, en general, se supone que todo usuario podrá ver, pero no cambiar, los elementos de datos.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/data-element/data-element.component.ts</context>
           <context context-type="linenumber">41</context>
@@ -712,7 +736,7 @@
       </trans-unit>
       <trans-unit id="50b33675b1464ee8b31c21e07a7b82b85798a43f" datatype="html">
         <source>4. Reporting </source>
-        <target>4. Reporting </target>
+        <target>4. Informes</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/reporting/reporting.component.ts</context>
           <context context-type="linenumber">34</context>
@@ -720,7 +744,7 @@
       </trans-unit>
       <trans-unit id="514321e9408c05e4b620eac74f70dc61c15ca0fa" datatype="html">
         <source>In discussion with participating countries, the SDG PSS will have automatic reporting added. This has only been partially completed for this release as each country needs to determine what they want reported, and how reports should look for national and international reporting cycles.</source>
-        <target>In discussion with participating countries, the SDG PSS will have automatic reporting added. This has only been partially completed for this release as each country needs to determine what they want reported, and how reports should look for national and international reporting cycles.</target>
+        <target>Según acordado con los países participantes, el SSP-ODS habrá un informe creado automáticamente. Esto se completó sólo parcialmente para esta versión, ya que cada país debe decidir lo que quiere incluir en el informe, y cómo los informes deben ser presentados con respecto a los ciclos de informes nacionales e internacionales. </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/reporting/reporting.component.ts</context>
           <context context-type="linenumber">35</context>
@@ -728,7 +752,7 @@
       </trans-unit>
       <trans-unit id="862782e7f8b227ab372ab07f342777ff04efa256" datatype="html">
         <source>With this caveat, this version has a very simple reporting element attached to each component. The reporting in this version is a simple series, graphs, charts or diagrams that represent selected data. There are typically four to five charts for each component. Each chart can be used to compliment the Summary View; it either shows evidence in more detail, or it shows additional evidence that has not been represented in the Summary View.</source>
-        <target>With this caveat, this version has a very simple reporting element attached to each component. The reporting in this version is a simple series, graphs, charts or diagrams that represent selected data. There are typically four to five charts for each component. Each chart can be used to compliment the Summary View; it either shows evidence in more detail, or it shows additional evidence that has not been represented in the Summary View.</target>
+        <target>Tomando lo anterior en cuenta, esta versión tiene un elemento 'Informes' muy simple, que está unido a cada componente. El informe de esta versión consiste en una simple serie de gráficos, cuadros o diagramas que representan los datos seleccionados. En general, hay cuatro a cinco tablas para cada componente. Cada tabla puede ser utilizada para completar la Visualización Resumida; se muestra una información más detallada o se muestran datos adicionales que aún no estaban representados en la Visualización Resumida. Se puede cortar y pegar las tablas en otros programas, como Word, para facilitar su uso. </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/reporting/reporting.component.ts</context>
           <context context-type="linenumber">37</context>
@@ -737,8 +761,8 @@
       <trans-unit id="cec7665ab042a972ceda6bc1b8910a9d6dfbfdba" datatype="html">
         <source>These charts can be cut and pasted into other software, for example documents in Word, for easy use.
             If a user wished to add a chart or graph to the reporting element, they can either request a password and add the chart themselves; or they can request <x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/> UNU-INWEH <x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> to add the graph for them.</source>
-        <target>These charts can be cut and pasted into other software, for example documents in Word, for easy use.
-            If a user wished to add a chart or graph to the reporting element, they can either request a password and add the chart themselves; or they can request <x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/> UNU-INWEH <x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> to add the graph for them.</target>
+        <target>Se puede cortar y pegar las tablas en otros programas, como Word, para facilitar su uso.  
+            Si un usuario desea adicionar una tabla o un gráfico al elemento 'Informes', puede solicitar una contraseña para añadir los gráficos; o sino puede pedir a<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/> UNU-INWEH <x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> de hacerlo.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/reporting/reporting.component.ts</context>
           <context context-type="linenumber">39</context>
@@ -794,7 +818,7 @@
       </trans-unit>
       <trans-unit id="f134bb03f4e7c8b9c3acdfb5b6ed1cdf416ad970" datatype="html">
         <source>SDG Policy Support System 2017</source>
-        <target>SDG Policy Support System 2017</target>
+        <target>Sistema de soporte a las políticas ODS - 2017</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
           <context context-type="linenumber">34</context>
@@ -806,7 +830,7 @@
       </trans-unit>
       <trans-unit id="dc5868854b4908e5d86181e9f77860fd2b06dc59" datatype="html">
         <source>The SDG PSS developed as a part of the Water in the World We Want project, which is managed in partnership by the United Nations University Institute for Water, Environment and Health (UNU-INWEH), the Korean Environment Corporation (KECO) and the Ministry of Environment, The Republic of Korea.</source>
-        <target>The SDG PSS developed as a part of the Water in the World We Want project, which is managed in partnership by the United Nations University Institute for Water, Environment and Health (UNU-INWEH), the Korean Environment Corporation (KECO) and the Ministry of Environment, The Republic of Korea.</target>
+        <target>El Sistema de soporte a las políticas ODS (SSP-ODS) fue desarrollado durante 2016-2018 como parte del proyecto “El Agua en el Mundo que Queremos”, gestionado conjuntamente por el Instituto para el Agua, Medio Ambiente y Salud de la Universidad de las Naciones Unidas (UNU-INWEH), la Corporación Ambiental de Corea (K-eco) y el Ministerio de Medio Ambiente de Corea.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
           <context context-type="linenumber">35</context>
@@ -814,7 +838,7 @@
       </trans-unit>
       <trans-unit id="026e14630b0f1944eb8c38bfe0a1d3c95a8e7721" datatype="html">
         <source> The SDG PSS is here in excel as a package or a series of worksheets. In 2018 it will be placed online and be freely and securely available for Government actors and their partners in any country to use. This welcome sheet outlines some details on how to use the SDG PSS; however for more details please go to the SDG PSS: User Guidelines here.</source>
-        <target> The SDG PSS is here in excel as a package or a series of worksheets. In 2018 it will be placed online and be freely and securely available for Government actors and their partners in any country to use. This welcome sheet outlines some details on how to use the SDG PSS; however for more details please go to the SDG PSS: User Guidelines here.</target>
+        <target> El SSP, presentado aquí como un conjunto o serie de hojas (de calculo) Excel, podrá ser consultado online en 2018, en forma gratuita y segura, por los actores gubernamentales y otras partes interesadas en cualquier país donde se desea aplicar. Esta página inicial orienta sobre cómo utilizar el SSP-ODS. Para más detalles sobre el SSP, se refiere a la Guía de Usuarios aquí. </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
           <context context-type="linenumber">36</context>
@@ -822,7 +846,7 @@
       </trans-unit>
       <trans-unit id="9dce8d85f899396356134662f7d2bdb1d1c3a763" datatype="html">
         <source>Click &apos;Next&apos; to continue to the overview, or &apos;Home&apos; to navigate directly to the component worksheets.</source>
-        <target>Click &apos;Next&apos; to continue to the overview, or &apos;Home&apos; to navigate directly to the component worksheets.</target>
+        <target>Haga clic en el botón 'Siguiente' para pasar a la información general, o en el botón 'Inicio' para navegar directamente a las hojas de los componentes.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
           <context context-type="linenumber">37</context>
@@ -1168,8 +1192,8 @@
           <context context-type="linenumber">11</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="c19e077e5d73771c45a9e6332e688b0a9edcdc71" datatype="html">
-        <source>Email is Send, Check your inbox</source>
+      <trans-unit id="14ed52388f70bc3e0b8d52a863eaf90cef678096" datatype="html">
+        <source>Email is sent, plz check your inbox</source>
         <target>El correo electrónico es Enviar, compruebe su bandeja de entrada</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
