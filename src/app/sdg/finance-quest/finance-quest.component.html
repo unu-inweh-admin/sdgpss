@@ -89,12 +89,12 @@
   				<div class="row">
   					<div class="col-md-6 pr" *ngIf="quecat.question_type=='TextField' || quecat.question_type=='NumberField'">
               <div class="questions-section">
-               {{quecat.name}}
+               {{quecat.order}}{{quecat.name}}
   					  </div>
   					</div>
             <div class="col-md-6 pr" *ngIf="quecat.question_type!='TextField' && quecat.question_type!='NumberField'">
               <div class="questions-section single_que">
-               {{quecat.name}}
+               {{quecat.order}}{{quecat.name}}
   					  </div>
   					</div>
 
@@ -189,7 +189,7 @@
           <div class="row">
             <div class="col-md-6 pr">
               <div class="questions-section">
-                {{quecat.name}}
+                {{quecat.order}}{{quecat.name}}
               </div>
             </div>
 
@@ -257,7 +257,7 @@
             <div class="row" *ngIf="team_pool_questions>0">
                 <div class="col-md-6 pr">
                   <div class="questions-section">
-                    {{quecat.name}}
+                    {{quecat.order}}{{quecat.name}}
                   </div>
                 </div>
                 <div class="col-md-6 pl">
