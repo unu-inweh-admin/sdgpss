@@ -422,6 +422,29 @@ export class ViewSummaryComponent implements OnInit {
         this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
     }
   }
+  calculateFinanceEquity(row, obj){
+    obj.all_3_equity = (row.value_weight == 3 && obj.all_3_equity);
+    if (row.value_weight == 1){
+      obj.count_1_equity++;
+    }
+    if (row.question_type_name == "f20k"){
+      var res_val = 9999;
+      if (!obj.all_3_equity){
+        res_val = obj.count_1_equity/12
+        res_val *= 100
+      }
+
+      obj.all_3_equity = true
+      obj.count_1_equity = 0
+      let sub_category = String(row.sub_category)
+      sub_category = sub_category.substring(1);                            
+      let result = this.generateResult(res_val);
+
+      let qcg = this.qcgToSSC[row.question_category_group]
+      if(qcg !== undefined)
+        this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
+    }
+  }
   calculateFinance(){
     let finance_comp = environment.component.finance;
     this.financeResults$ = this.resultService.getSummaryResults(finance_comp);
@@ -445,7 +468,10 @@ export class ViewSummaryComponent implements OnInit {
           "all_3_sources" : true, 
           "count_1_sources" : 0 
         },
-        all_3_equity = true, count_1_equity = 0
+        equity_obj = {
+          "all_3_equity": true, 
+          "count_1_equity": 0
+        }
 
         for(let row of data){
           curr_qcat_name = row.question_category_type_name;
@@ -465,29 +491,8 @@ export class ViewSummaryComponent implements OnInit {
           {
             this.calculateFinanceSources(row, curr_qcat_name, sources_obj)
           }
-          //======================Financing for equity======================
           else if(curr_qcat_name == "f19" || curr_qcat_name == "f20"){
-            all_3_equity = (row.value_weight == 3 && all_3_equity);
-            if (row.value_weight == 1){
-              count_1_equity++;
-            }
-            if (row.question_type_name == "f20k"){
-              var res_val = 9999;
-              if (!all_3_equity){
-                res_val = count_1_equity/12
-                res_val *= 100
-              }
-
-              all_3_equity = true
-              count_1_equity = 0
-              let sub_category = String(row.sub_category)
-              sub_category = sub_category.substring(1);                            
-              let result = this.generateResult(res_val);
-
-              let qcg = this.qcgToSSC[row.question_category_group]
-              if(qcg !== undefined)
-                this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
-            }
+            this.calculateFinanceEquity(row, equity_obj)
           }
         }
       });
