@@ -511,7 +511,6 @@ export class ViewSummaryComponent implements OnInit {
         response_value = obj.count_1/obj.count_non_empty;
         response_value *= 100
       }
-
       obj.all_3 = true
       obj.count_1 = 0
       obj.count_non_empty = 0;
@@ -519,7 +518,6 @@ export class ViewSummaryComponent implements OnInit {
       sub_category = sub_category.substring(1);                            
       let result = this.generateResult(response_value);
       let qcg = this.qcgToSSC[row.question_category_group]
-      console.log(qcg);
       if(qcg !== undefined)
         this.summaryData["Policy & Institutional"]["subComponents"][qcg][sub_category] = result;
     }
@@ -567,14 +565,52 @@ export class ViewSummaryComponent implements OnInit {
       });
   }
   // ==========================Gender Mainstreaming==============================
+  calculateGenderPolicy(resobj, curr_qcat_name, curr_qtype_name, obj){
+    if (resobj && curr_qcat_name == "g1"){
+      if(resobj.value_weight == 1){
+        obj.count_1_national++;
+      }
+      obj.count_non_empty_national++;
+    } else if (resobj && curr_qcat_name == "g2"){
+      if(resobj.value_weight == 1){
+        obj.count_1_national++;
+      }
+      obj.all_3_national = (resobj.value_weight == 3 && obj.all_3_national);
+      obj.count_non_empty_national++;
+    } else if (resobj && curr_qcat_name == "g3"){
+      if(resobj.value_weight == 1){
+        obj.count_1_national++;
+      }
+      obj.count_non_empty_national++;
+
+      if(curr_qtype_name == "g3b"){
+        let national_value = 9999;
+        if(!obj.all_3_national)
+          national_value = obj.count_1_national/obj.count_non_empty_national;
+
+        obj.count_1_national = 0, obj.count_non_empty_national =0;
+        national_value *= 100
+        let sub_category = String(resobj.sub_category)
+        sub_category = sub_category.substring(1);
+        let result = this.generateResult(national_value);
+        let qcg = this.qcgToSSC[resobj.question_category_group]
+        if(qcg !== undefined)
+          this.summaryData["Gender Mainstreaming"]["subComponents"][qcg][sub_category] = result;
+      }
+    }
+  }
   calculateGender(){
     let gender_comp = environment.component.gender;
     this.genderResults$ = this.resultService.getSummaryResults(gender_comp);
     this.genderResults$.subscribe(
       data => {
+        let national_obj = {
+          "all_3_national": true, 
+          "count_1_national": 0, 
+          "count_non_empty_national": 0
+        }
         let staff_count = 0, staff_male = 0, staff_female = 0, staff_per = 0,
         rep_count = 0, rep_male = 0, rep_female = 0, rep_per = 0;
-        let all_3_national = true, count_1_national = 0, count_non_empty_national = 0;
         let count_male_senior = 0, count_male_director = 0,
         count_female_senior = 0, count_female_director = 0;
         for(let row of data){
@@ -582,37 +618,8 @@ export class ViewSummaryComponent implements OnInit {
           let curr_qcat_name = row.question_category_type_name;
           let curr_qtype_name = row.question_type_name;
           //======================National policy======================
-          if (resobj && curr_qcat_name == "g1"){
-            if(resobj.value_weight == 1){
-              count_1_national++;
-            }
-            count_non_empty_national++;
-          } else if (resobj && curr_qcat_name == "g2"){
-            if(resobj.value_weight == 1){
-              count_1_national++;
-            }
-            all_3_national = (resobj.value_weight == 3 && all_3_national);
-            count_non_empty_national++;
-          } else if (resobj && curr_qcat_name == "g3"){
-            if(resobj.value_weight == 1){
-              count_1_national++;
-            }
-            count_non_empty_national++;
-
-            if(curr_qtype_name == "g3b"){
-              let national_value = 9999;
-              if(!all_3_national)
-                national_value = count_1_national/count_non_empty_national;
-
-              count_1_national = 0, count_non_empty_national =0;
-              national_value *= 100
-              let sub_category = String(row.sub_category)
-              sub_category = sub_category.substring(1);
-              let result = this.generateResult(national_value);
-              let qcg = this.qcgToSSC[row.question_category_group]
-              if(qcg !== undefined)
-                this.summaryData["Gender Mainstreaming"]["subComponents"][qcg][sub_category] = result;
-            }
+          if(curr_qcat_name == "g1" || curr_qcat_name == "g2" || curr_qcat_name == "g3"){
+            this.calculateGenderPolicy(resobj, curr_qcat_name, curr_qtype_name, national_obj);
           }
           //======================Governance======================
           if(curr_qcat_name == "g6"){
@@ -669,7 +676,7 @@ export class ViewSummaryComponent implements OnInit {
           }
         }
       });
-}
+  }
   // ==========================National Capacity==============================
   calculateCapacity(){
     let capacity_comp = environment.component.capacity;
