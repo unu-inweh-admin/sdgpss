@@ -195,7 +195,6 @@ export class ViewSummaryComponent implements OnInit {
     }
     return result_obj
   }
-
   // ==========================DRR==============================
   calculateDRR(){
     let drr_comp = environment.component.resilience;
@@ -294,7 +293,6 @@ export class ViewSummaryComponent implements OnInit {
         this.summaryData["DRR/Resilience"]["subComponents"][qcg][sub_category] = result;
     }
   }
-
   // ==========================Integrity==============================
   calculateIntegrity(){
     let integrity_comp = environment.component.transparency;
@@ -688,88 +686,96 @@ export class ViewSummaryComponent implements OnInit {
       });
   }
   // ==========================National Capacity==============================
+  calculateCapacityOverall(row){
+    let response_value = 0;
+    if(row.value_weight == 1)
+      response_value = 0.2;
+    if(row.value_weight == 2 || row.value_weight == 3)
+      response_value = 0.4;
+    if(row.value_weight == 4)
+      response_value = 0.8;
+    response_value *= 100
+    let sub_category = String(row.sub_category)
+    sub_category = sub_category.substring(1);                            
+    let result = this.generateResult(response_value);
+    let qcg = this.qcgToSSC[row.question_category_group]
+    if(qcg !== undefined)
+      this.summaryData["National Capacity"]["subComponents"][qcg][sub_category] = result;
+  }
+  calculateCapacityStrengthening(resobj, curr_qtype_name, obj){
+    if(curr_qtype_name != "Details"){
+      obj.count_non_empty++;
+      if(resobj.value_weight == 1)
+        obj.count_1++;
+    }
+    if( ['None', 'Other','Details'].indexOf(curr_qtype_name) < 0)
+      obj.all_3 = (resobj.value_weight == 3 && obj.all_3);
+    else if (curr_qtype_name == "None")
+      obj.none_1 = (resobj.value_weight == 1);
+    if (curr_qtype_name == 'Other'){
+      var v,response_value;
+      if(obj.all_3)
+        v = 9999;
+      else if (obj.none_1)
+        v = 0;
+      else
+        v = obj.count_1/obj.count_non_empty;
+      response_value = v;
+      obj.all_3 = true, obj.none_1 = false, obj.count_1 = 0, obj.count_non_empty = 0;
+      response_value *= 100
+      let sub_category = String(resobj.sub_category)
+      sub_category = sub_category.substring(1);                            
+      let result = this.generateResult(response_value);
+      let qcg = this.qcgToSSC[resobj.question_category_group]
+      if(qcg !== undefined)
+        this.summaryData["National Capacity"]["subComponents"][qcg][sub_category] = result;
+    }
+  }
+  calculateCapacityProgress(resobj, curr_qtype_name , obj){
+    if(curr_qtype_name != "Details"){
+      obj.count_non_empty++;
+      if(resobj.value_weight == 1)
+        obj.count_1++;
+    }
+    if( ['Other','Details'].indexOf(curr_qtype_name) < 0)
+      obj.all_3 = (resobj.value_weight == 3 && obj.all_3);
+    if (curr_qtype_name == 'Other'){
+      var response_value;
+      if(obj.all_3)
+        response_value = 9999;
+      else
+        response_value = obj.count_1/obj.count_non_empty;
+      obj.all_3 = true, obj.none_1 = false, obj.count_1 = 0, obj.count_non_empty = 0;
+      response_value *= 100
+      let sub_category = String(resobj.sub_category)
+      sub_category = sub_category.substring(1);                            
+      let result = this.generateResult(response_value);
+      let qcg = this.qcgToSSC[resobj.question_category_group]
+      if(qcg !== undefined)
+        this.summaryData["National Capacity"]["subComponents"][qcg][sub_category] = result;
+    }
+  }
   calculateCapacity(){
     let capacity_comp = environment.component.capacity;
     this.genderResults$ = this.resultService.getSummaryResults(capacity_comp);
     this.genderResults$.subscribe(
       data => {
-        let count_non_empty = 0, count_1 = 0, all_3 = true,  none_1 = false
+        let value_obj = {
+          "count_non_empty": 0, "count_1": 0, "all_3": true,  "none_1": false
+        }
 
         for(let row of data){
           let resobj = row;
           let curr_qcat_name = row.question_category_type_name;
           let curr_qtype_name = row.question_type_name;   
-          //======================Overall current capacity======================
           if(curr_qcat_name == "c2"){
-            let response_value = 0;
-            if(row.value_weight == 1)
-              response_value = 0.2;
-            if(row.value_weight == 2 || row.value_weight == 3)
-              response_value = 0.4;
-            if(row.value_weight == 4)
-              response_value = 0.8;
-            response_value *= 100
-            let sub_category = String(row.sub_category)
-            sub_category = sub_category.substring(1);                            
-            let result = this.generateResult(response_value);
-            let qcg = this.qcgToSSC[row.question_category_group]
-            if(qcg !== undefined)
-              this.summaryData["National Capacity"]["subComponents"][qcg][sub_category] = result;
+            this.calculateCapacityOverall(row);
           }
-          //======================Strength-ening mechanisms======================
           else if(curr_qcat_name == 'c3'){
-            if(curr_qtype_name != "Details"){
-              count_non_empty++;
-              if(resobj.value_weight == 1)
-                count_1++;
-            }
-            if( ['None', 'Other','Details'].indexOf(curr_qtype_name) < 0)
-              all_3 = (resobj.value_weight == 3 && all_3);
-            else if (curr_qtype_name == "None")
-              none_1 = (resobj.value_weight == 1);
-            if (curr_qtype_name == 'Other'){
-              var v,response_value;
-              if(all_3)
-                v = 9999;
-              else if (none_1)
-                v = 0;
-              else
-                v = count_1/count_non_empty;
-              response_value = v;
-              all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
-              response_value *= 100
-              let sub_category = String(row.sub_category)
-              sub_category = sub_category.substring(1);                            
-              let result = this.generateResult(response_value);
-              let qcg = this.qcgToSSC[row.question_category_group]
-              if(qcg !== undefined)
-                this.summaryData["National Capacity"]["subComponents"][qcg][sub_category] = result;
-            }
+            this.calculateCapacityStrengthening(resobj, curr_qtype_name, value_obj);
           }
-          //======================Overall Progress======================
           else if(curr_qcat_name == 'c4'){
-            if(curr_qtype_name != "Details"){
-              count_non_empty++;
-              if(resobj.value_weight == 1)
-                count_1++;
-            }
-            if( ['Other','Details'].indexOf(curr_qtype_name) < 0)
-              all_3 = (resobj.value_weight == 3 && all_3);
-            if (curr_qtype_name == 'Other'){
-              var response_value;
-              if(all_3)
-                response_value = 9999;
-              else
-                response_value = count_1/count_non_empty;
-              all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
-              response_value *= 100
-              let sub_category = String(row.sub_category)
-              sub_category = sub_category.substring(1);                            
-              let result = this.generateResult(response_value);
-              let qcg = this.qcgToSSC[row.question_category_group]
-              if(qcg !== undefined)
-                this.summaryData["National Capacity"]["subComponents"][qcg][sub_category] = result;
-            }
+            this.calculateCapacityProgress(resobj, curr_qtype_name , value_obj)
           }
         }
       });
