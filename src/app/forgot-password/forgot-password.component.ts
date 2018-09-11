@@ -12,16 +12,14 @@ export class ForgotPasswordComponent implements OnInit {
   loading = false;
   email_input : string;
   email_sent = false;
-
+  
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private authenticationService: AuthenticationService,
     private alertService: AlertService) { }
-
   ngOnInit() {
   }
-
   forgetPass() {
     this.loading = true;
     this.authenticationService.forgetPass(this.email_input)
@@ -35,5 +33,4 @@ export class ForgotPasswordComponent implements OnInit {
                 this.loading = false;
             });
   }
-
 }

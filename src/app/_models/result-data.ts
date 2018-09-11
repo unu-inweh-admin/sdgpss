@@ -14,4 +14,3 @@ export class ResultData{
   question_type_name:string;
   question_category_group:string;
 }
-

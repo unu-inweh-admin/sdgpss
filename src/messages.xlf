@@ -2,6 +2,13 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en" datatype="plaintext" original="ng2.template">
     <body>
+      <trans-unit id="10e17b319fa6d3bda227db7fba141440b93ad617" datatype="html">
+        <source>SDG - Policy Support System</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="bb694b49d408265c91c62799c2b3a7e3151c824d" datatype="html">
         <source>Logout</source>
         <context-group purpose="location">
@@ -32,6 +39,20 @@
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
           <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="35439830261e309009897d7cfab10a6fb71f1f0b" datatype="html">
+        <source>The Policy Support System (PSS) was developed as a part of the Water in the World We Want project, which is managed in partnership by the United Nations University Institute for Water, Environment and Health (UNU-INWEH), the Korean Environment Corporation (K-eco), the Ministry of Environment - Republic of Korea and the United Nations Office for Sustainable Development (UNOSD).</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="f443b5a4c8e48c6b845d7b52289aa98f5c7c6e7a" datatype="html">
+        <source>© UNU-INWEH and UNOSD 2017</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="11b072f5f8f63e46a12172294090f208c142c3c1" datatype="html">
@@ -1037,7 +1058,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
-          <context context-type="linenumber">39</context>
+          <context context-type="linenumber">36</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
@@ -1062,8 +1083,8 @@
           <context context-type="linenumber">11</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="c19e077e5d73771c45a9e6332e688b0a9edcdc71" datatype="html">
-        <source>Email is Send, Check your inbox</source>
+      <trans-unit id="14ed52388f70bc3e0b8d52a863eaf90cef678096" datatype="html">
+        <source>Email is sent, plz check your inbox</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
           <context context-type="linenumber">17</context>
@@ -1153,7 +1174,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
-          <context context-type="linenumber">42</context>
+          <context context-type="linenumber">39</context>
         </context-group>
       </trans-unit>
       <trans-unit id="903939a49191bea46facc585bfac586535c445e0" datatype="html">
@@ -1272,7 +1293,7 @@
         <source>Reporting - Status</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="01563428da127a79cb586361eda21a6c409c3802" datatype="html">

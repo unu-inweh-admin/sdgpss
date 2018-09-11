@@ -15,7 +15,6 @@ export class RoleGuard implements CanActivate {
             console.log("in guards authentication")
             return true;
         }
-
         // not logged in so redirect to login page with the return url
         this.router.navigate(['/']);
         return false;
