@@ -498,59 +498,70 @@ export class ViewSummaryComponent implements OnInit {
       });
   }
   // ==========================Policy & Institutional==============================
+  calculatePolicyResponse(row, curr_qtype_name, obj){
+    obj.count_non_empty++;
+    obj.all_3 = (row.value_weight == 3 && obj.all_3);
+    if(row.value_weight == 1)
+      obj.count_1++;
+    if(curr_qtype_name == '6j' || curr_qtype_name == '8p' || curr_qtype_name == '9m'){
+      let response_value;
+      if(obj.all_3)
+        response_value = 9999;
+      else {
+        response_value = obj.count_1/obj.count_non_empty;
+        response_value *= 100
+      }
+
+      obj.all_3 = true
+      obj.count_1 = 0
+      obj.count_non_empty = 0;
+      let sub_category = String(row.sub_category)
+      sub_category = sub_category.substring(1);                            
+      let result = this.generateResult(response_value);
+      let qcg = this.qcgToSSC[row.question_category_group]
+      console.log(qcg);
+      if(qcg !== undefined)
+        this.summaryData["Policy & Institutional"]["subComponents"][qcg][sub_category] = result;
+    }
+  }
+  calculatePolicyAwareness(row, curr_qtype_name){
+    let response_value;
+    if (curr_qtype_name == '14a'){
+      if(row.value_weight == 1)
+        response_value = 1;
+      if(row.value_weight == 2)
+        response_value = 0.75;
+      if(row.value_weight == 3)
+        response_value = 0.5;
+      if(row.value_weight == 4)
+        response_value = 0;
+      response_value *= 100
+      let sub_category = String(row.sub_category)
+      sub_category = sub_category.substring(1);                            
+      let result = this.generateResult(response_value);
+      let qcg = this.qcgToSSC[row.question_category_group]
+      if(qcg !== undefined)
+        this.summaryData["Policy & Institutional"]["subComponents"][qcg][sub_category] = result;
+    }
+  }
   calculatePolicy(){
     let policy_comp = environment.component.policy;
     this.policyResults$ = this.resultService.getSummaryResults(policy_comp);
     this.policyResults$.subscribe(
       data => {
-        let all_3 = true, count_1 = 0, count_non_empty = 0;
-        let curr_qcat_name = '', curr_qtype_name = '';
+        let count_obj = {
+          "all_3": true, 
+          "count_1": 0, 
+          "count_non_empty": 0
+        }, 
+        curr_qcat_name = '', curr_qtype_name = '';
         for(let row of data){
           curr_qcat_name = row.question_category_type_name;
           curr_qtype_name = row.question_type_name;
           if(curr_qcat_name == 'p6' || curr_qcat_name == 'p8' || curr_qcat_name == 'p9'){
-            count_non_empty++;
-            all_3 = (row.value_weight == 3 && all_3);
-            if(row.value_weight == 1)
-              count_1++;
-            if(curr_qtype_name == '6j' || curr_qtype_name == '8p' || curr_qtype_name == '9m'){
-              let response_value;
-              if(all_3)
-                response_value = 9999;
-              else {
-                response_value = count_1/count_non_empty;
-                response_value *= 100
-              }
-
-              all_3 = true
-              count_1 = 0
-              count_non_empty = 0;
-              let sub_category = String(row.sub_category)
-              sub_category = sub_category.substring(1);                            
-              let result = this.generateResult(response_value);
-              let qcg = this.qcgToSSC[row.question_category_group]
-              if(qcg !== undefined)
-                this.summaryData["Policy & Institutional"]["subComponents"][qcg][sub_category] = result;
-            }
+            this.calculatePolicyResponse(row, curr_qtype_name, count_obj);
           } else if(curr_qcat_name == 'p14'){
-            let response_value;
-            if (curr_qtype_name == '14a'){
-              if(row.value_weight == 1)
-                response_value = 1;
-              if(row.value_weight == 2)
-                response_value = 0.75;
-              if(row.value_weight == 3)
-                response_value = 0.5;
-              if(row.value_weight == 4)
-                response_value = 0;
-              response_value *= 100
-              let sub_category = String(row.sub_category)
-              sub_category = sub_category.substring(1);                            
-              let result = this.generateResult(response_value);
-              let qcg = this.qcgToSSC[row.question_category_group]
-              if(qcg !== undefined)
-                this.summaryData["Policy & Institutional"]["subComponents"][qcg][sub_category] = result;
-            }
+            this.calculatePolicyAwareness(row, curr_qtype_name)
           }
         }
       });
