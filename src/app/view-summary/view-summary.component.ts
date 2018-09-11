@@ -376,20 +376,20 @@ export class ViewSummaryComponent implements OnInit {
       }
     }
   }
-  calculateFinanceAccountability(row, accountability_obj){
-    accountability_obj.all_3_accountability = (row.value_weight == 3 && accountability_obj.all_3_accountability);
+  calculateFinanceAccountability(row, obj){
+    obj.all_3_accountability = (row.value_weight == 3 && obj.all_3_accountability);
     if (row.value_weight == 1){
-      accountability_obj.count_1_accountability++;
+      obj.count_1_accountability++;
     }
     if (row.question_type_name == "f13d"){
       let res_val = 9999;
-      if (!accountability_obj.all_3_accountability){
-        res_val = accountability_obj.count_1_accountability/4
+      if (!obj.all_3_accountability){
+        res_val = obj.count_1_accountability/4
         res_val *= 100
       }
 
-      accountability_obj.all_3_accountability = true
-      accountability_obj.count_1_accountability = 0
+      obj.all_3_accountability = true
+      obj.count_1_accountability = 0
       let sub_category = String(row.sub_category)
       sub_category = sub_category.substring(1);                            
       let result = this.generateResult(res_val);
