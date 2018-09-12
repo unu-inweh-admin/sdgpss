@@ -6,9 +6,11 @@ import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCatego
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Observable';
 import { environment } from '../../../environments/environment';
+import * as GlobalVariables from '../globals/globals';
 import * as jsPDF from 'jspdf';
 
 var COMP = environment.component.transparency;
+var cc = GlobalVariables.ChartConfig;
 
 @Component({
   selector: 'app-transparency-report',
@@ -21,7 +23,6 @@ export class TransparencyReportComponent implements OnInit {
   chart2 = [];
   chart3 = [];
   subcategories: String[] = [];
-  subcategories_format: String[][] = [];
   subcat_index : Array<number>=[];
   constructor(private router: Router,
     private sdgComponentService: SDGComponentService,
@@ -30,21 +31,16 @@ export class TransparencyReportComponent implements OnInit {
 
   ngOnInit() {
 
-
     this.sdgComponentService.getAll(COMP)
     .subscribe(data => {
-      console.log(data);
       let count=0;
       for (var i=0; i<data.category.length; i++)
-        for(var j=0; j<data.category[i].sub_category.length; j++)
-          {
+        for(var j=0; j<data.category[i].sub_category.length; j++){
           let xlabel= data.category[i].sub_category[j].name;
           this.subcategories.push(xlabel);
-          let xlabel_format = this.formatLabel(xlabel, 18);
-          this.subcategories_format.push(xlabel_format);
           this.subcat_index[data.category[i].sub_category[j].id] = count;
-          count++;}
-      console.log(this.subcategories);
+          count++;
+        }
 
       this.resultService.getResultData(COMP)
         .subscribe(res => {
@@ -152,11 +148,6 @@ export class TransparencyReportComponent implements OnInit {
             }
             regulatory_policy[i]=avg_value_rp.toFixed(2);
           }
-          // console.log(count_yes_fp);
-          // console.log(count_3_5_fp);
-          // console.log(count_non_empty_fp);
-          // console.log(formulation_policy);
-          // console.log(regulatory_policy);
 
           for (var i=0; i< equitable_access_count.length; i++)
             //convert this count array into percentage array to show in pie chart
@@ -166,186 +157,67 @@ export class TransparencyReportComponent implements OnInit {
             //convert this count array into percentage array to show in pie chart
             integrity_train_count[i]= +((integrity_train_count[i]/integrity_train_total_count)*100).toFixed(2);
 
-          // console.log(qt_r11_labels_perc);
-          // console.log(qt_r12_labels_perc);
+          var subcatlabels = [];
+          for(let cr of this.subcategories){
+              subcatlabels.push(this.formatLabel(cr,16));
+          }
 
-
+          var chart1_title = Object.assign({}, cc.chart_title);
+          var chart2_title = Object.assign({}, cc.chart_title);
+          var chart3_title = Object.assign({}, cc.chart_title);
+          chart1_title.text = ['Summary: Transparency of \'Formulation of Polices\' and \'Regulatory Policy\''];
+          chart2_title.text = ['Do all stakeholders have fair and equitable access to the',
+                                'development and implementation of policies for SDG 6?'];
+          chart3_title.text = ['Do the lead agencies for SDG 6 run integrity training',
+                                'for staff and contractors at least once a year?'];
 
           this.chart1 = new Chart('canvas1', {
             type: 'bar',
             data:{
-              labels: this.subcategories_format,
+              labels: subcatlabels,
               datasets: [{
                   label: 'Proportion of Positive Response for Formulation of Policy',
                   data: formulation_policy.slice(0, 9),
                   borderWidth: 1,
                   backgroundColor: 'orange',
-                  datalabels : {
-                    formatter: function(value, context) {
-                        return value + '%';
-                    },
-                    align	: 'end',
-                    anchor : 'end',
-                    display: true,
-                    backgroundColor: function(context) {
-                      return context.dataset.backgroundColor;
-                    },
-                    borderRadius: 4,
-                    color: '#001f3f',
-                    font: {
-                      size:10,
-                      weight: 'bold'
-                    }
-                  }
+                  datalabels : cc.percentage_datalabels
               },
               {
-                label: 'Proportion of Positive Response for Regulatory of Policy',
-                data: regulatory_policy.slice(0, 9),
-                borderWidth: 1,
-                backgroundColor: 'yellow',
-                  datalabels : {
-                    formatter: function(value, context) {
-                        return value + '%';
-                    },
-                    align	: 'end',
-                    anchor : 'end',
-                    display: true,
-                    backgroundColor: function(context) {
-                      return context.dataset.backgroundColor;
-                    },
-                    borderRadius: 4,
-                    color: '#001f3f',
-                    font: {
-                      weight: 'bold'
-                    }
-                  }
-            }]
+                  label: 'Proportion of Positive Response for Regulatory of Policy',
+                  data: regulatory_policy.slice(0, 9),
+                  borderWidth: 1,
+                  backgroundColor: 'yellow',
+                  datalabels : cc.percentage_datalabels
+              }]
             },
             options: {
-              tooltips: {
-                enabled: true,
-                mode: 'single',
-                callbacks: {
-                    label: function(tooltipItems, data) {
-                        return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
-                    }
-                }
-              },
-              layout: {
-                  padding: {
-                      left: 50,
-                      right: 50,
-                      top: 50,
-                      bottom: 50
-                  }
-              },
+              tooltips: cc.barchart_tooltips,
+              layout: cc.barchart_layout,
               responsive: false,
-              title : {
-                padding:30,
-                display: true,
-                fontSize: 25,
-                text: 'Summary: Transparency of \'Formulation of Polices\' and \'Regulatory Policy\''
-              },
-              legend: {
-                display: true,
-                position: 'bottom',
-              },
-              scales: {
-                xAxes: [{
-                  display: true,
-                  ticks: {
-                    autoSkip: false,
-                    maxRotation: 0,
-                    minRotation: 0
-                }
-                }],
-                yAxes: [{
-                  display: true,
-                ticks: {
-                    beginAtZero:true,
-                    callback: function(value, index, values) {
-                        return value + '%';
-                    },
-                    stepSize: 20,
-                    min:0,
-                    max:100
-                },
-                }],
-              },
+              title : chart1_title,
+              legend: cc.barchart_legend_bottom,
+              scales: cc.barchart_scales
             }
           });
-
-
-
-
-
 
           this.chart2 = new Chart('canvas2', {
             type: 'pie',
             data:{
               labels: equity_access_labels,
-
               datasets: [{
                   data: equitable_access_count,
-                  backgroundColor: [
-                      'rgba(255, 99, 132, 1)',
-                      'rgba(54, 162, 235, 1)',
-                      'rgba(255, 206, 86, 1)',
-                      'rgba(75, 192, 192, 1)',
-                      'rgba(153, 102, 255, 1)',
-                      'rgba(255, 159, 64, 1)'
-                  ],
-                datalabels : {
-                  formatter: function(value, context) {
-                      return value + '%';
-                  },
-                  align	: 'end',
-                  anchor : 'end',
-                  display: true,
-                  backgroundColor: function(context) {
-                    return context.dataset.backgroundColor;
-                  },
-                  borderRadius: 4,
-                  color: '#001f3f',
-                  font: {
-                    weight: 'bold'
-                  }
-                },
+                  backgroundColor: cc.piechart_colors,
+                  datalabels : cc.percentage_datalabels
               }],
             },
             options: {
-              tooltips: {
-                enabled: true,
-                mode: 'single',
-                callbacks: {
-                    label: function(tooltipItems, data) {
-                        return data.labels[tooltipItems.index] +': '+ data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + ' %';
-                    }
-                }
-              },
-              layout: {
-                  padding: {
-                      left: 150,
-                      right: 150,
-                      top: 50,
-                      bottom: 50
-                  }
-              },
+              tooltips: cc.piechart_tooltips,
+              layout: cc.piechart_layout,
               responsive: false,
-              title : {
-                padding:30,
-                display: true,
-                fontSize: 25,
-                text: ['Do all stakeholders have fair and equitable access to',
-                'the development and implementation of policies for SDG 6?']
-              },
-              legend: {
-                display: true,
-                position: 'right',
-              },
+              title : chart2_title,
+              legend: cc.piechart_legend
             }
           });
-
 
           this.chart3 = new Chart('canvas3', {
             type: 'pie',
@@ -353,62 +225,16 @@ export class TransparencyReportComponent implements OnInit {
               labels: integrity_train_labels,
               datasets: [{
                   data: integrity_train_count,
-                  backgroundColor: [
-                      'rgba(255, 99, 132, 1)',
-                      'rgba(54, 162, 235, 1)',
-                      'rgba(255, 206, 86, 1)',
-                      'rgba(75, 192, 192, 1)',
-                      'rgba(153, 102, 255, 1)',
-                      'rgba(255, 159, 64, 1)'
-                  ],
-                datalabels : {
-                  formatter: function(value, context) {
-                      return value + '%';
-                  },
-                  align	: 'end',
-                  anchor : 'end',
-                  display: true,
-                  backgroundColor: function(context) {
-                    return context.dataset.backgroundColor;
-                  },
-                  borderRadius: 4,
-                  color: '#001f3f',
-                  font: {
-                    weight: 'bold'
-                  }
-                },
+                  backgroundColor: cc.piechart_colors,
+                  datalabels : cc.percentage_datalabels
               }],
             },
             options: {
-              tooltips: {
-                enabled: true,
-                mode: 'single',
-                callbacks: {
-                    label: function(tooltipItems, data) {
-                        return data.labels[tooltipItems.index] +': '+ data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + ' %';
-                    }
-                }
-              },
-              layout: {
-                  padding: {
-                      left: 150,
-                      right: 150,
-                      top: 50,
-                      bottom: 50
-                  }
-              },
+              tooltips: cc.piechart_tooltips,
+              layout: cc.piechart_layout,
               responsive: false,
-              title : {
-                padding:30,
-                display: true,
-                fontSize: 25,
-                text: ['Do the lead agencies for SDG 6 run integrity training',
-                'for staff and contractors at least once a year?']
-              },
-              legend: {
-                display: true,
-                position: 'right',
-              },
+              title : chart3_title,
+              legend: cc.piechart_legend
             }
           });
         },error =>{

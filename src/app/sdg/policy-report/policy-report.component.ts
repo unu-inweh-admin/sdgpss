@@ -4,9 +4,11 @@ import { Chart } from 'chart.js';
 import 'chartjs-plugin-datalabels';
 import { ResultService } from '../../_services/index';
 import { environment } from '../../../environments/environment';
+import * as GlobalVariables from '../globals/globals';
 import * as jsPDF from 'jspdf';
 
 var COMP = environment.component.policy;
+var cc = GlobalVariables.ChartConfig;
 
 @Component({
   selector: 'app-policy-report',
@@ -48,17 +50,7 @@ export class PolicyReportComponent implements OnInit {
         var chart7_line_xlabels = [];
         var chart7_line_values_3d = [];
         var chart7_line_values_2d = [];
-        var blue_shades = [
-            'rgba(202,223,232, 1)',
-            'rgba(180,212,224, 1)',
-            'rgba(156,200,216, 1)',
-            'rgba(124,187,207, 1)',
-            'rgba(75,172,198, 1)',
-            'rgba(70,160,185, 1)',
-            'rgba(64,148,171, 1)',
-            'rgba(57,134,155, 1)',
-            'rgba(49,118,137, 1)'
-            ];
+
         //go through each result and fill data arrays for each of the charts
         for(var i = 0; i< results.length; i++){
           var r = results[i];
@@ -163,6 +155,26 @@ export class PolicyReportComponent implements OnInit {
           }
         }
 
+        var chart1_title = Object.assign({}, cc.chart_title);
+        var chart2_title = Object.assign({}, cc.chart_title);
+        var chart3_title = Object.assign({}, cc.chart_title);
+        var chart4_title = Object.assign({}, cc.chart_title);
+        var chart5_title = Object.assign({}, cc.chart_title);
+        var chart6_title = Object.assign({}, cc.chart_title);
+        var chart7_title = Object.assign({}, cc.chart_title);
+        chart1_title.text = ['Proportion of lead Government Ministries/Institutions that are considering',
+                  'structural or other changes in order to better achieve SDG 6 indicators'];
+        chart2_title.text = ['Perception: Is a lack of human capacity an important challenge',
+            'to effective coordination between different bodies for SDG 6 overall?'];
+        chart3_title.text = ['Perception: Has the lead Government Ministry/Institution developed',
+            'mechanisms for cooperation with private institutions for SDG 6 overall?'];
+        chart4_title.text = ['Perception: What level of international cooperation exists',
+            'that aims to exchange information and learning for SDG 6 overall?'];
+        chart5_title.text = ['Number of Partners, including NGOs, International Organisations',
+                    'and Donors Paticipating in National Coordination'];
+        chart6_title.text = ['Most Frequent Obstacles to Effective Coordination between Different Bodies'];
+        chart7_title.text = ['Main Governance Challenges in Water Policy-making'];
+
         this.chart1 = new Chart('canvas1', {
           type: 'horizontalBar',
           data:{
@@ -172,82 +184,16 @@ export class PolicyReportComponent implements OnInit {
                 data: chart1_bar_values,
                 borderWidth: 1,
                 backgroundColor: 'orange',
-                datalabels : {
-                  formatter: function(value, context) {
-                      return value + '%';
-                  },
-                  align	: 'end',
-                  anchor : 'end',
-                  display: true,
-                  backgroundColor: function(context) {
-                    return context.dataset.backgroundColor;
-                  },
-                  borderRadius: 4,
-                  color: '#001f3f',
-                  font: {
-                    weight: 'bold'
-                  }
-                }
+                datalabels : cc.percentage_datalabels
             }]
           },
           options: {
-              tooltips: {
-              enabled: true,
-              mode: 'single',
-              callbacks: {
-                  label: function(tooltipItems, data) {
-                      return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
-                  }
-              }
-            },
-            plugins: {
-              datalabels: {
-                display: false
-              }
-            },
-            layout: {
-                padding: {
-                    left: 50,
-                    right: 50,
-                    top: 50,
-                    bottom: 50
-                }
-            },
+            tooltips: cc.barchart_tooltips,
+            layout: cc.barchart_layout,
             responsive: false,
-            title : {
-              padding:30,
-              display: true,
-              fontSize: 25,
-              text: ['Proportion of lead Government Ministries/Institutions that are considering',
-                    'structural or other changes in order to better achieve SDG 6 indicators']
-            },
-            legend: {
-              display: false
-            },
-            scales: {
-              xAxes: [{
-                display: true,
-                ticks: {
-                    beginAtZero:true,
-                    callback: function(value, index, values) {
-                        return value + '%';
-                    },
-                    stepSize: 20,
-                    min:0,
-                    max:100
-                },
-                scaleLabel: {
-                    display: false,
-                    labelString: 'this label shows, set display true'
-                }
-              }],
-              yAxes: [{
-                display: true,
-              }],
-            },
-          gridLines: {
-            display: false
-          },
+            title : chart1_title,
+            legend: cc.barchart_legend,
+            scales: cc.horizontal_barchart_scales
           }
         });
 
@@ -255,71 +201,18 @@ export class PolicyReportComponent implements OnInit {
           type: 'pie',
           data:{
             labels: chart2_pie_legend_values,
-
             datasets: [{
-                datalabels : {
-                  formatter: function(value, context) {
-                      return value + '%';
-                  },
-                  align	: 'end',
-                  anchor : 'end',
-                  display: true,
-                  backgroundColor: function(context) {
-                    return context.dataset.backgroundColor;
-                  },
-                  borderRadius: 4,
-                  color: '#001f3f',
-                  font: {
-                    weight: 'bold'
-                  }
-                },
+                datalabels : cc.percentage_datalabels,
                 data: chart2_pie_values,
-                backgroundColor: [
-                    'rgba(255, 99, 132, 1)',
-                    'rgba(54, 162, 235, 1)',
-                    'rgba(255, 206, 86, 1)',
-                    'rgba(75, 192, 192, 1)',
-                    'rgba(153, 102, 255, 1)',
-                    'rgba(255, 159, 64, 1)'
-                ],
-
+                backgroundColor: cc.piechart_colors
             }],
           },
           options: {
-            plugins: {
-              datalabels: {
-                display: true
-              }
-            },
-            layout: {
-                padding: {
-                    left: 150,
-                    right: 150,
-                    top: 50,
-                    bottom: 50
-                }
-            },
+            layout: cc.piechart_layout,
             responsive: false,
-            title : {
-              padding:30,
-              display: true,
-              fontSize: 25,
-              text: ['Perception: Is a lack of human capacity an important challenge',
-              'to effective coordination between different bodies for SDG 6 overall?']
-            },
-            legend: {
-              display: true,
-              position: 'right',
-            },
-            tooltips: {
-            enabled: true,
-            mode: 'single',
-              callbacks: {
-                  label: function(tooltipItems, data) {
-                      return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
-                  }
-              }
-            },
+            title : chart2_title,
+            legend: cc.piechart_legend,
+            tooltips: cc.piechart_tooltips
           }
         });
 
@@ -327,71 +220,18 @@ export class PolicyReportComponent implements OnInit {
           type: 'pie',
           data:{
             labels: chart3_pie_legend_values,
-
             datasets: [{
-                datalabels : {
-                  formatter: function(value, context) {
-                      return value + '%';
-                  },
-                  align	: 'end',
-                  anchor : 'end',
-                  display: true,
-                  backgroundColor: function(context) {
-                    return context.dataset.backgroundColor;
-                  },
-                  borderRadius: 4,
-                  color: '#001f3f',
-                  font: {
-                    weight: 'bold'
-                  }
-                },
+                datalabels : cc.percentage_datalabels,
                 data: chart3_pie_values,
-                backgroundColor: [
-                    'rgba(255, 99, 132, 1)',
-                    'rgba(54, 162, 235, 1)',
-                    'rgba(255, 206, 86, 1)',
-                    'rgba(75, 192, 192, 1)',
-                    'rgba(153, 102, 255, 1)',
-                    'rgba(255, 159, 64, 1)'
-                ],
-
+                backgroundColor: cc.piechart_colors
             }],
           },
           options: {
-            plugins: {
-              datalabels: {
-                display: true
-              }
-            },
-            layout: {
-                padding: {
-                    left: 150,
-                    right: 150,
-                    top: 50,
-                    bottom: 50
-                }
-            },
+            layout: cc.piechart_layout,
             responsive: false,
-            title : {
-              padding:30,
-              display: true,
-              fontSize: 25,
-              text: ['Perception: Has the lead Government Ministry/Institution developed',
-              'mechanisms for cooperation with private institutions for SDG 6 overall?']
-            },
-            legend: {
-              display: true,
-              position: 'right',
-            },
-            tooltips: {
-            enabled: true,
-            mode: 'single',
-              callbacks: {
-                  label: function(tooltipItems, data) {
-                      return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
-                  }
-              }
-            },
+            title : chart3_title,
+            legend: cc.piechart_legend,
+            tooltips: cc.piechart_tooltips
           }
         });
 
@@ -399,71 +239,18 @@ export class PolicyReportComponent implements OnInit {
           type: 'pie',
           data:{
             labels: chart4_pie_legend_values,
-
             datasets: [{
-                datalabels : {
-                  formatter: function(value, context) {
-                      return value + '%';
-                  },
-                  align	: 'end',
-                  anchor : 'end',
-                  display: true,
-                  backgroundColor: function(context) {
-                    return context.dataset.backgroundColor;
-                  },
-                  borderRadius: 4,
-                  color: '#001f3f',
-                  font: {
-                    weight: 'bold'
-                  }
-                },
+                datalabels : cc.percentage_datalabels,
                 data: chart4_pie_values,
-                backgroundColor: [
-                    'rgba(255, 99, 132, 1)',
-                    'rgba(54, 162, 235, 1)',
-                    'rgba(255, 206, 86, 1)',
-                    'rgba(75, 192, 192, 1)',
-                    'rgba(153, 102, 255, 1)',
-                    'rgba(255, 159, 64, 1)'
-                ],
-
-            }],
+                backgroundColor: cc.piechart_colors
+            }]
           },
           options: {
-            plugins: {
-              datalabels: {
-                display: true
-              }
-            },
-            layout: {
-                padding: {
-                    left: 150,
-                    right: 150,
-                    top: 50,
-                    bottom: 50
-                }
-            },
+            layout: cc.piechart_layout,
             responsive: false,
-            title : {
-              padding:30,
-              display: true,
-              fontSize: 25,
-              text: ['Perception: What level of international cooperation exists',
-              'that aims to exchange information and learning for SDG 6 overall?']
-            },
-            legend: {
-              display: true,
-              position: 'right',
-            },
-            tooltips: {
-            enabled: true,
-            mode: 'single',
-              callbacks: {
-                  label: function(tooltipItems, data) {
-                      return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
-                  }
-              }
-            },
+            title : chart4_title,
+            legend: cc.piechart_legend,
+            tooltips: cc.piechart_tooltips
           }
         });
 
@@ -476,54 +263,18 @@ export class PolicyReportComponent implements OnInit {
                 data: chart5_bar_values,
                 borderWidth: 1,
                 backgroundColor: 'orange',
-                datalabels : {
-                  align	: 'end',
-                  anchor : 'end',
-                  display: true,
-                  backgroundColor: function(context) {
-                    return context.dataset.backgroundColor;
-                  },
-                  borderRadius: 4,
-                  color: '#001f3f',
-                  font: {
-                    weight: 'bold'
-                  }
-                }
+                datalabels : cc.simple_datalabels
             }]
           },
           options: {
-          tooltips: true,
-            plugins: {
-              datalabels: {
-                display: false
-              }
-            },
-            layout: {
-                padding: {
-                    left: 50,
-                    right: 50,
-                    top: 50,
-                    bottom: 50
-                }
-            },
+            tooltips: true,
+            layout: cc.barchart_layout,
             responsive: false,
-            title : {
-              padding:30,
-              display: true,
-              fontSize: 25,
-              text: ['Number of Partners, including NGOs, International Organisations',
-                      'and Donors Paticipating in National Coordination']
-            },
-            legend: {
-              display: false
-            },
+            title : chart5_title,
+            legend: cc.barchart_legend,
             scales: {
               xAxes: [{
-                display: true,
-                scaleLabel: {
-                    display: false,
-                    labelString: 'this label shows, set display true'
-                }
+                display: true
               }],
               yAxes: [{
                 display: true,
@@ -536,9 +287,6 @@ export class PolicyReportComponent implements OnInit {
                 },
               }],
             },
-          gridLines: {
-            display: false
-          },
           }
         });
 
@@ -549,90 +297,73 @@ export class PolicyReportComponent implements OnInit {
             datasets: [{
             label: '6.1.1',
                 data: chart6_line_values_2d[0],
-                borderColor: blue_shades[0],
-                backgroundColor: blue_shades[0],
+                borderColor: cc.blue_shades[0],
+                backgroundColor: cc.blue_shades[0],
             },
             {
             label: '6.2.1',
                 data: chart6_line_values_2d[1],
-                borderColor: blue_shades[1],
-                backgroundColor: blue_shades[1],
+                borderColor: cc.blue_shades[1],
+                backgroundColor: cc.blue_shades[1],
             },
             {
             label: '6.3.1',
                 data: chart6_line_values_2d[2],
-                borderColor: blue_shades[2],
-                backgroundColor: blue_shades[2],
+                borderColor: cc.blue_shades[2],
+                backgroundColor: cc.blue_shades[2],
             },
             {
             label: '6.3.2',
                 data: chart6_line_values_2d[3],
-                borderColor: blue_shades[3],
-                backgroundColor: blue_shades[3],
+                borderColor: cc.blue_shades[3],
+                backgroundColor: cc.blue_shades[3],
             },
             {
             label: '6.4.1',
                 data: chart6_line_values_2d[4],
-                borderColor: blue_shades[4],
-                backgroundColor: blue_shades[4],
+                borderColor: cc.blue_shades[4],
+                backgroundColor: cc.blue_shades[4],
                 hidden: true,
             },
             {
             label: '6.4.2',
                 data: chart6_line_values_2d[5],
-                borderColor: blue_shades[5],
-                backgroundColor: blue_shades[5],
+                borderColor: cc.blue_shades[5],
+                backgroundColor: cc.blue_shades[5],
                 hidden: true,
             },
             {
             label: '6.5.1',
                 data: chart6_line_values_2d[6],
-                borderColor: blue_shades[6],
-                backgroundColor: blue_shades[6],
+                borderColor: cc.blue_shades[6],
+                backgroundColor: cc.blue_shades[6],
                 hidden: true,
             },
             {
             label: '6.5.2',
                 data: chart6_line_values_2d[7],
-                borderColor: blue_shades[7],
-                backgroundColor: blue_shades[7],
+                borderColor: cc.blue_shades[7],
+                backgroundColor: cc.blue_shades[7],
                 hidden: true,
             },
             {
             label: '6.6.1',
                 data: chart6_line_values_2d[8],
-                borderColor: blue_shades[8],
-                backgroundColor: blue_shades[8],
+                borderColor: cc.blue_shades[8],
+                backgroundColor: cc.blue_shades[8],
                 hidden: true,
             }]
           },
           options: {
           tooltips: true,
-            plugins: {
-              datalabels: {
-                display: false
-              }
-            },
-            layout: {
-                padding: {
-                    left: 50,
-                    right: 50,
-                    top: 50,
-                    bottom: 50
-                }
-            },
+            layout: cc.barchart_layout,
             elements: {
               line: {
                 fill: false
               }
             },
             responsive: false,
-            title : {
-              padding:30,
-              display: true,
-              fontSize: 25,
-              text: 'Most Frequent Obstacles to Effective Coordination between Different Bodies'
-            },
+            title : chart6_title,
             legend: {
               display: true,
               position: 'right',
@@ -657,10 +388,7 @@ export class PolicyReportComponent implements OnInit {
                     },
                     display: true,
               }],
-            },
-          gridLines: {
-            display: false
-          },
+            }
           }
         });
 
@@ -671,95 +399,78 @@ export class PolicyReportComponent implements OnInit {
             datasets: [{
                 label: '6.1.1',
                 data: chart7_line_values_2d[0],
-                borderColor: blue_shades[0],
-                backgroundColor: blue_shades[0],
+                borderColor: cc.blue_shades[0],
+                backgroundColor: cc.blue_shades[0],
             },
             {
                 label: '6.2.1',
                 data: chart7_line_values_2d[1],
-                borderColor: blue_shades[1],
-                backgroundColor: blue_shades[1],
+                borderColor: cc.blue_shades[1],
+                backgroundColor: cc.blue_shades[1],
             },
             {
                 label: '6.3.1',
                 data: chart7_line_values_2d[2],
-                borderColor: blue_shades[2],
-                backgroundColor: blue_shades[2],
+                borderColor: cc.blue_shades[2],
+                backgroundColor: cc.blue_shades[2],
             },
             {
                 label: '6.3.2',
                 data: chart7_line_values_2d[3],
-                borderColor: blue_shades[3],
-                backgroundColor: blue_shades[3],
+                borderColor: cc.blue_shades[3],
+                backgroundColor: cc.blue_shades[3],
             },
             {
                 label: '6.4.1',
                 data: chart7_line_values_2d[4],
-                borderColor: blue_shades[4],
-                backgroundColor: blue_shades[4],
+                borderColor: cc.blue_shades[4],
+                backgroundColor: cc.blue_shades[4],
                 hidden: true,
             },
             {
                 label: '6.4.2',
                 data: chart7_line_values_2d[5],
-                borderColor: blue_shades[5],
-                backgroundColor: blue_shades[5],
+                borderColor: cc.blue_shades[5],
+                backgroundColor: cc.blue_shades[5],
                 hidden: true,
             },
             {
                 label: '6.5.1',
                 data: chart7_line_values_2d[6],
-                borderColor: blue_shades[6],
-                backgroundColor: blue_shades[6],
+                borderColor: cc.blue_shades[6],
+                backgroundColor: cc.blue_shades[6],
                 hidden: true,
             },
             {
                 label: '6.5.2',
                 data: chart7_line_values_2d[7],
-                borderColor: blue_shades[7],
-                backgroundColor: blue_shades[7],
+                borderColor: cc.blue_shades[7],
+                backgroundColor: cc.blue_shades[7],
                 hidden: true,
             },
             {
                 label: '6.6.1',
                 data: chart7_line_values_2d[8],
-                borderColor: blue_shades[8],
-                backgroundColor: blue_shades[8],
+                borderColor: cc.blue_shades[8],
+                backgroundColor: cc.blue_shades[8],
                 hidden: true,
             }]
           },
           options: {
           tooltips: true,
-            plugins: {
-              datalabels: {
-                display: false
-              }
-            },
-            layout: {
-                padding: {
-                    left: 50,
-                    right: 50,
-                    top: 50,
-                    bottom: 50
-                }
-            },
+            layout: cc.barchart_layout,
             elements: {
               line: {
                 fill: false
               }
             },
             responsive: false,
-            title : {
-              padding:30,
-              display: true,
-              fontSize: 25,
-              text: 'Main Governance Challenges in Water Policy-making'
-            },
+            title : chart7_title,
             legend: {
               display: true,
               position: 'right',
               labels: {
-                fontColor: "#000080",
+                fontColor: "#000080"
               }
             },
             scales: {
@@ -767,7 +478,7 @@ export class PolicyReportComponent implements OnInit {
                 display: true,
                 ticks: {
                   autoSkip: false
-                },
+                }
               }],
               yAxes: [{
                     ticks: {
@@ -777,12 +488,9 @@ export class PolicyReportComponent implements OnInit {
                       },
                       stepSize: 1
                     },
-                    display: true,
-              }],
-            },
-          gridLines: {
-            display: false
-          },
+                    display: true
+              }]
+            }
           }
         });
       });
