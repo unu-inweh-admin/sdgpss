@@ -26,8 +26,6 @@ export class FinanceReportComponent implements OnInit {
   chart5 = [];
   loading = true;
   subcategories: String[] = [];
-  subcategories_format: String[][] = [];
-  subcategories_format2: String[][] = [];
   subcat_index : Array<number>=[];
 
   constructor(private router: Router,
@@ -59,10 +57,6 @@ export class FinanceReportComponent implements OnInit {
         for(var j=0; j<data.category[i].sub_category.length; j++){
           let xlabel= data.category[i].sub_category[j].name;
           this.subcategories.push(xlabel);
-          let xlabel_format = this.formatLabel(xlabel, 16);
-          let xlabel_format2 = this.formatLabel(xlabel, 75);
-          this.subcategories_format.push(xlabel_format);
-          this.subcategories_format2.push(xlabel_format2);
           this.subcat_index[data.category[i].sub_category[j].id] = count;
           count++;
           }
@@ -215,6 +209,13 @@ export class FinanceReportComponent implements OnInit {
             //convert this count array into percentage array to show in pie chart
             qt_f12_labels_count[i]= +((qt_f12_labels_count[i]/f12_count)*100).toFixed(2);
 
+          var subcatlabels = [];
+          var subcatlabels_small = [];
+          for(let cr of this.subcategories){
+              subcatlabels.push(this.formatLabel(cr,80));
+              subcatlabels_small.push(this.formatLabel(cr,16));
+          }
+
           var chart1_title = Object.assign({}, cc.chart_title);
           var chart2_title = Object.assign({}, cc.chart_title);
           var chart3_title = Object.assign({}, cc.chart_title);
@@ -230,7 +231,7 @@ export class FinanceReportComponent implements OnInit {
           this.chart1 = new Chart('canvas1', {
             type: 'bar',
             data:{
-              labels: this.subcategories_format,
+              labels: subcatlabels_small,
               datasets: [{
                   label: 'Total available funds as % of funds needed in 2016',
                   data: funds_needed,
@@ -258,7 +259,7 @@ export class FinanceReportComponent implements OnInit {
           this.chart2 = new Chart('canvas2', {
             type: 'horizontalBar',
             data:{
-              labels: this.subcategories_format2,
+              labels: subcatlabels,
               datasets: [{
                   label: '\'000,000 USD',
                   data: qt_f1,
@@ -280,7 +281,7 @@ export class FinanceReportComponent implements OnInit {
           this.chart3 = new Chart('canvas3', {
             type: 'bar',
             data:{
-              labels: this.subcategories_format,
+              labels: subcatlabels_small,
               datasets: [{
                   label: ['Total Available Funds 2016','(000,000 USD)'],
                   data: qt_f2,
@@ -308,7 +309,7 @@ export class FinanceReportComponent implements OnInit {
           this.chart4 = new Chart('canvas4', {
             type: 'bar',
             data:{
-              labels: this.subcategories_format,
+              labels: subcatlabels_small,
               datasets: [{
                   label: 'Proportion of +ve Response (Accountability)',
                   data: accountability,
@@ -422,14 +423,14 @@ export class FinanceReportComponent implements OnInit {
     canvas.width = img.width;
     canvas.height = img.height;
     var ctx = canvas.getContext("2d");
-    ctx.drawImage(img, 0, 0, 1000, 500);
+    ctx.drawImage(img, 0, 0, 1200, 600);
     var dataURL = canvas.toDataURL("image/png");
     return dataURL;
   }
 
   exportBtnClick(){
 
-    let doc = new jsPDF('landscape');
+    let doc = new jsPDF('landscape', 'mm', 'legal');
     for(var i=1;i<6;i++){
      let imageData= this.getBase64Image(document.getElementById('canvas'+i));
        doc.addImage(imageData, "JPG",0,0);

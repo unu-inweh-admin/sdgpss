@@ -127,7 +127,7 @@ export class PolicyReportComponent implements OnInit {
 
         for(let cr in chart1_results){
           for(let scr in chart1_results[cr]){
-              chart1_bar_ylabels.push(this.formatLabel(chart1_results[cr][scr]['sub_category_name'],80));
+              chart1_bar_ylabels.push(this.formatLabel(chart1_results[cr][scr]['sub_category_name'],75));
               chart1_bar_values.push(chart1_results[cr][scr]['value']);
           }
         }
@@ -555,14 +555,14 @@ export class PolicyReportComponent implements OnInit {
     canvas.width = img.width;
     canvas.height = img.height;
     var ctx = canvas.getContext("2d");
-    ctx.drawImage(img, 0, 0, 1000, 500);
+    ctx.drawImage(img, 0, 0, 1200, 600);
     var dataURL = canvas.toDataURL("image/png");
     return dataURL;
   }
 
   exportBtnClick(){
 
-    let doc = new jsPDF('landscape');
+    let doc = new jsPDF('landscape', 'mm', 'legal');
     for(var i=1;i<8;i++){
      let imageData= this.getBase64Image(document.getElementById('canvas'+i));
        doc.addImage(imageData, "JPG",0,0);

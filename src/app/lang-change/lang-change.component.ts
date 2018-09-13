@@ -9,9 +9,6 @@ import 'rxjs/add/operator/filter';
 })
 export class LangChangeComponent implements OnInit {
   url = "";
-  // constructor(private router: Router) {
-  //   router.events.subscribe((url:any) => console.log(url));
-  //  }
 
   constructor(private router: Router) {
     router.events.filter((event: any) => event instanceof NavigationEnd)

@@ -306,14 +306,14 @@ export class TransparencyReportComponent implements OnInit {
     canvas.width = img.width;
     canvas.height = img.height;
     var ctx = canvas.getContext("2d");
-    ctx.drawImage(img, 0, 0, 1000, 500);
+    ctx.drawImage(img, 0, 0, 1200, 600);
     var dataURL = canvas.toDataURL("image/png");
     return dataURL;
   }
 
   exportBtnClick(){
 
-    let doc = new jsPDF('landscape');
+    let doc = new jsPDF('landscape', 'mm', 'legal');
     for(var i=1;i<4;i++){
      let imageData= this.getBase64Image(document.getElementById('canvas'+i));
        doc.addImage(imageData, "JPG",0,0);
