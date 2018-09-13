@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
 import 'chartjs-plugin-datalabels';
@@ -7,9 +7,11 @@ import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCatego
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Observable';
 import { environment } from '../../../environments/environment';
+import * as GlobalVariables from '../globals/globals';
 import * as jsPDF from 'jspdf';
 
 var COMP = environment.component.finance;
+var cc = GlobalVariables.ChartConfig;
 
 @Component({
   selector: 'app-finance-report',
@@ -22,14 +24,18 @@ export class FinanceReportComponent implements OnInit {
   chart3 = [];
   chart4 = [];
   chart5 = [];
+  loading = true;
   subcategories: String[] = [];
   subcategories_format: String[][] = [];
   subcategories_format2: String[][] = [];
   subcat_index : Array<number>=[];
+
   constructor(private router: Router,
     private sdgComponentService: SDGComponentService,
     private alertService: AlertService,
-    private resultService: ResultService) { }
+    private resultService: ResultService,
+    private chRef: ChangeDetectorRef
+    ) { }
 
   ngOnInit() {
 
@@ -165,7 +171,7 @@ export class FinanceReportComponent implements OnInit {
               }
             }
           }
-debugger;
+
           for (var ind=0; i< this.subcat_index.length; ind++){
           let i;
           if(this.subcat_index[ind]){
@@ -205,13 +211,21 @@ debugger;
             }
           }
 
-          console.log(count_yes_fe);
-          console.log(count_3_5_fe);
-          console.log(count_non_empty_fe);
-
           for (var i=0; i< qt_f12_labels_count.length; i++)
             //convert this count array into percentage array to show in pie chart
             qt_f12_labels_count[i]= +((qt_f12_labels_count[i]/f12_count)*100).toFixed(2);
+
+          var chart1_title = Object.assign({}, cc.chart_title);
+          var chart2_title = Object.assign({}, cc.chart_title);
+          var chart3_title = Object.assign({}, cc.chart_title);
+          var chart4_title = Object.assign({}, cc.chart_title);
+          var chart5_title = Object.assign({}, cc.chart_title);
+          chart1_title.text = ['Availability of Financial Flows for SDG 6 Indicators in 2017'];
+          chart2_title.text = ['Total Expense Estimate to Reach SDG 6 Indicators in 2030 (\'000,000 USD)'];
+          chart3_title.text = ['Annual Funding Needed vs Funding Available for SDG 6 Indicators in 2017'];
+          chart4_title.text = ['Progress on Accountability, Attracting Funding Sources and Funding for Equity'];
+          chart5_title.text = ['Are there are formalised mechanisms for including civil society',
+                                'in the financial planning process  as related to this indicator?'];
 
           this.chart1 = new Chart('canvas1', {
             type: 'bar',
@@ -222,96 +236,22 @@ debugger;
                   data: funds_needed,
                   borderWidth: 1,
                   backgroundColor: 'orange',
-                  datalabels : {
-                    formatter: function(value, context) {
-                        return value + '%';
-                    },
-                    align	: 'end',
-                    anchor : 'end',
-                    display: true,
-                    backgroundColor: function(context) {
-                      return context.dataset.backgroundColor;
-                    },
-                    borderRadius: 4,
-                    color: '#001f3f',
-                    font: {
-                      weight: 'bold'
-                    }
-                  }
+                  datalabels : cc.percentage_datalabels
               },{
                 label: 'Proportion of positive responses for financial flows',
                 data: financial_flows,
                 borderWidth: 1,
                 backgroundColor: 'yellow',
-                datalabels : {
-                  formatter: function(value, context) {
-                      return value + '%';
-                  },
-                  align	: 'end',
-                  anchor : 'end',
-                  display: true,
-                  backgroundColor: function(context) {
-                    return context.dataset.backgroundColor;
-                  },
-                  borderRadius: 4,
-                  color: '#001f3f',
-                  font: {
-                    weight: 'bold'
-                  }
-                }
+                datalabels : cc.percentage_datalabels
             }]
             },
             options: {
-              legend: {
-                display: true,
-                position: 'bottom'
-              },
-              tooltips: {
-                enabled: true,
-                mode: 'single',
-                callbacks: {
-                    label: function(tooltipItems, data) {
-                        return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
-                    }
-                }
-              },
-              layout: {
-                  padding: {
-                      left: 50,
-                      right: 50,
-                      top: 50,
-                      bottom: 50
-                  }
-              },
+              legend: cc.barchart_legend_bottom,
+              tooltips: cc.barchart_tooltips,
+              layout: cc.barchart_layout,
               responsive: false,
-              title : {
-                padding:30,
-                display: true,
-                fontSize: 25,
-                text: 'Availability of Financial Flows for SDG 6 Indicators in 2017'
-              },
-              scales: {
-                xAxes: [{
-                  display: true,
-                  ticks: {
-                    autoSkip: false,
-                    maxRotation: 0,
-                    minRotation: 0
-                }
-                }],
-                yAxes: [{
-                  display: true,
-                  ticks: {
-                      beginAtZero:true,
-                      callback: function(value, index, values) {
-                          return value + '%';
-                      },
-                      stepSize: 20,
-                      min:0,
-                      max:100
-                  }
-                }],
-              },
+              title : chart1_title,
+              scales: cc.barchart_scales,
             }
           });
 
@@ -324,62 +264,16 @@ debugger;
                   data: qt_f1,
                   borderWidth: 1,
                   backgroundColor: 'orange',
-                  datalabels : {
-                    align	: 'end',
-                    anchor : 'end',
-                    display: true,
-                    backgroundColor: function(context) {
-                      return context.dataset.backgroundColor;
-                    },
-                    borderRadius: 4,
-                    color: '#001f3f',
-                    font: {
-                      weight: 'bold'
-                    }
-                  }
+                  datalabels : cc.simple_datalabels
               }]
             },
             options: {
-            tooltips: {
-              enabled: true,
-              mode: 'single',
-              callbacks: {
-                  label: function(tooltipItems, data) {
-                      return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + ' (000,000 USD)';
-                  }
-              }
-            },
-              layout: {
-                  padding: {
-                      left: 50,
-                      right: 50,
-                      top: 50,
-                      bottom: 50
-                  }
-              },
+              tooltips: cc.barchart_tooltips_usd,
+              layout: cc.barchart_layout,
               responsive: false,
-              title : {
-                padding:30,
-                display: true,
-                fontSize: 25,
-                text: 'Total Expense Estimate to Reach SDG 6 Indicators in 2030 (\'000,000 USD)'
-              },
-              legend: {
-                display: false
-              },
-              scales: {
-                xAxes: [{
-                  display: true,
-                  ticks: {
-                      beginAtZero:true,
-                      stepSize: 10,
-                      min:0
-                  }
-                }],
-                yAxes: [{
-                  display: true,
-                }],
-              }
+              title : chart2_title,
+              legend: cc.barchart_legend,
+              scales: cc.barchart_scales_simple_y
             }
           });
 
@@ -392,73 +286,25 @@ debugger;
                   data: qt_f2,
                   borderWidth: 1,
                   backgroundColor: 'orange',
-                  datalabels : {
-                    align	: 'end',
-                    anchor : 'end',
-                    display: true,
-                    backgroundColor: function(context) {
-                      return context.dataset.backgroundColor;
-                    },
-                    borderRadius: 4,
-                    color: '#001f3f',
-                    font: {
-                      weight: 'bold'
-                    }
-                  }
-              },{
-                label: ['Funding needed 2016','(000,000 USD)'],
-                data: qt_f3,
-                borderWidth: 1,
-                backgroundColor: 'yellow',
-                  datalabels : {
-                    align	: 'end',
-                    anchor : 'end',
-                    display: true,
-                    backgroundColor: function(context) {
-                      return context.dataset.backgroundColor;
-                    },
-                    borderRadius: 4,
-                    color: '#001f3f',
-                    font: {
-                      weight: 'bold'
-                    }
-                  }
-            }]
+                  datalabels : cc.simple_datalabels
+              },
+              {
+                  label: ['Funding needed 2016','(000,000 USD)'],
+                  data: qt_f3,
+                  borderWidth: 1,
+                  backgroundColor: 'yellow',
+                  datalabels : cc.simple_datalabels
+              }]
             },
             options: {
-              layout: {
-                  padding: {
-                      left: 50,
-                      right: 50,
-                      top: 50,
-                      bottom: 50
-                  }
-              },
-              responsive: false,
-              title : {
-                padding:30,
-                display: true,
-                fontSize: 25,
-                text: 'Annual Funding Needed vs Funding Available for SDG 6 Indicators in 2017'
-              },
-              legend: {
-                display: true,
-                position: 'bottom',
-              },
-              scales: {
-                xAxes: [{
-                  display: true
-                }],
-                yAxes: [{
-                  display: true,
-                  ticks: {
-                      beginAtZero:true
-                  }
-                }],
-              }
+                layout: cc.barchart_layout,
+                responsive: false,
+                title : chart3_title,
+                legend: cc.barchart_legend_bottom,
+                scales: cc.barchart_scales_simple_x
             }
           });
-debugger;
+
           this.chart4 = new Chart('canvas4', {
             type: 'bar',
             data:{
@@ -468,106 +314,28 @@ debugger;
                   data: accountability,
                   borderWidth: 1,
                   backgroundColor: 'orange',
-                  datalabels : {
-                    align	: 'end',
-                    anchor : 'end',
-                    display: true,
-                    backgroundColor: function(context) {
-                      return context.dataset.backgroundColor;
-                    },
-                    borderRadius: 4,
-                    color: '#001f3f',
-                    font: {
-                    size: 10,
-                      weight: 'bold'
-                    }
-                  }
+                  datalabels : cc.simple_datalabels
               },{
-                label: 'Proportion of +ve Response (Funding Sources)',
-                data: funding_sources,
-                borderWidth: 1,
-                backgroundColor: 'yellow',
-                  datalabels : {
-                    align	: 'end',
-                    anchor : 'end',
-                    display: true,
-                    backgroundColor: function(context) {
-                      return context.dataset.backgroundColor;
-                    },
-                    borderRadius: 4,
-                    color: '#001f3f',
-                    font: {
-                    size: 10,
-                      weight: 'bold'
-                    }
-                  }
+                  label: 'Proportion of +ve Response (Funding Sources)',
+                  data: funding_sources,
+                  borderWidth: 1,
+                  backgroundColor: 'yellow',
+                  datalabels : cc.simple_datalabels
               },{
-              label: 'Proportion of +ve Response (Funding Equity)',
-              data: funding_equity,
-              borderWidth: 1,
-              backgroundColor: 'lightgreen',
-                  datalabels : {
-                    align	: 'end',
-                    anchor : 'end',
-                    display: true,
-                    backgroundColor: function(context) {
-                      return context.dataset.backgroundColor;
-                    },
-                    borderRadius: 4,
-                    color: '#001f3f',
-                    font: {
-                      size: 10,
-                      weight: 'bold'
-                    }
-                  }
+                  label: 'Proportion of +ve Response (Funding Equity)',
+                  data: funding_equity,
+                  borderWidth: 1,
+                  backgroundColor: 'lightgreen',
+                  datalabels : cc.simple_datalabels
               }]
             },
             options: {
-              tooltips: {
-                enabled: true,
-                mode: 'single',
-                callbacks: {
-                    label: function(tooltipItems, data) {
-                        return data.datasets[tooltipItems.datasetIndex].label + ':' + data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
-                    }
-                }
-              },
-              layout: {
-                  padding: {
-                      left: 50,
-                      right: 50,
-                      top: 50,
-                      bottom: 50
-                  }
-              },
+              tooltips: cc.barchart_tooltips_labels,
+              layout: cc.barchart_layout,
               responsive: false,
-              title : {
-                padding:30,
-                display: true,
-                fontSize: 25,
-                text: 'Progress on Accountability, Attracting Funding Sources and Funding for Equity'
-              },
-              legend: {
-                display: true,
-                position: 'bottom',
-              },
-              scales: {
-                xAxes: [{
-                  display: true
-                }],
-                yAxes: [{
-                  display: true,
-                  ticks: {
-                      beginAtZero:true,
-                      callback: function(value, index, values) {
-                          return value + '%';
-                      },
-                      stepSize: 20,
-                      min:0,
-                      max:100
-                  }
-                }],
-              }
+              title : chart4_title,
+              legend: cc.barchart_legend_bottom,
+              scales: cc.barchart_scales
             }
           });
 
@@ -576,75 +344,31 @@ debugger;
             data:{
               labels: qt_f12_labels,
               datasets: [{
-                  datalabels : {
-                    formatter: function(value, context) {
-                        return value + '%';
-                    },
-                    align	: 'end',
-                    anchor : 'end',
-                    display: true,
-                    backgroundColor: function(context) {
-                      return context.dataset.backgroundColor;
-                    },
-                    borderRadius: 4,
-                    color: '#001f3f',
-                    font: {
-                      weight: 'bold'
-                    }
-                  },
+                  datalabels : cc.percentage_datalabels,
                   data: qt_f12_labels_count,
-                  backgroundColor: [
-                      'rgba(255, 99, 132, 1)',
-                      'rgba(54, 162, 235, 1)',
-                      'rgba(255, 206, 86, 1)',
-                      'rgba(75, 192, 192, 1)',
-                      'rgba(153, 102, 255, 1)',
-                      'rgba(255, 159, 64, 1)'
-                  ],
-
+                  backgroundColor: cc.piechart_colors
               }],
             },
             options: {
-              tooltips: {
-                enabled: true,
-                mode: 'single',
-                callbacks: {
-                    label: function(tooltipItems, data) {
-                        return data.labels[tooltipItems.index] + ': ' + data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
-                    }
-                }
-              },
-              layout: {
-                  padding: {
-                      left: 150,
-                      right: 150,
-                      top: 50,
-                      bottom: 50
-                  }
-              },
+              tooltips: cc.piechart_tooltips,
+              layout: cc.piechart_layout,
               responsive: false,
-              title : {
-                padding:30,
-                display: true,
-                fontSize: 25,
-                text: ['Are there are formalised mechanisms for including civil society',
-                'in the financial planning process  as related to this indicator?']
-              },
-              legend: {
-                display: true,
-                position: 'right',
-              },
+              title : chart5_title,
+              legend: cc.piechart_legend
             }
           });
+
+        setInterval(() => {
+          this.loading = false;
+          this.chRef.markForCheck();
+        }, 2000);
 
         },error =>{
           this.alertService.error(error);
         });
-
     },error => {
       this.alertService.error(error);
     });
-
   }
 
   formatLabel(str, maxwidth){
@@ -673,28 +397,24 @@ debugger;
                 }
             }
         }
-
         if(index == (words.length-1))
         {
             sections.push(item);
             return;
         }
-
         if(item.length < maxwidth) {
             temp = item;
         }
         else {
             sections.push(item);
         }
-
     });
-
     return sections;
 }
 
-    financeBtnClick(){
-        this.router.navigateByUrl('/sdg/finance')
-    }
+  financeBtnClick(){
+      this.router.navigateByUrl('/sdg/finance')
+  }
 
   getBase64Image(img){
 

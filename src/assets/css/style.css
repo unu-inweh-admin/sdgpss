@@ -610,3 +610,7 @@ body {
   top: 0;
   pointer-events: none;
 }
+.disabledanchor {
+   pointer-events: none;
+   color: #e1e1e1;
+}

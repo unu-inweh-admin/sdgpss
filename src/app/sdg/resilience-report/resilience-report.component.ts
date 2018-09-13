@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
 import { error } from 'util';
@@ -6,9 +6,11 @@ import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCatego
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Observable';
 import { environment } from '../../../environments/environment';
+import * as GlobalVariables from '../globals/globals';
 import * as jsPDF from 'jspdf';
 
 var COMP = environment.component.resilience;
+var cc = GlobalVariables.ChartConfig;
 
 @Component({
   selector: 'app-resilience-report',
@@ -21,35 +23,31 @@ export class ResilienceReportComponent implements OnInit {
   chart2 = [];
   chart3 = [];
   chart4 = [];
+  loading = true;
   subcategories: String[] = [];
-  subcategories_format: String[][] = [];
   subcat_index : Array<number>=[];
+
   constructor(private router: Router,
     private sdgComponentService: SDGComponentService,
     private alertService: AlertService,
-    private resultService: ResultService) { }
+    private resultService: ResultService,
+    private chRef: ChangeDetectorRef
+    ) { }
 
   ngOnInit() {
-
-
     this.sdgComponentService.getAll(COMP)
     .subscribe(data => {
-      console.log(data);
       let count=0;
       for (var i=0; i<data.category.length; i++)
         for(var j=0; j<data.category[i].sub_category.length; j++)
           {
           let xlabel= data.category[i].sub_category[j].name;
           this.subcategories.push(xlabel);
-          let xlabel_format = this.formatLabel(xlabel, 20);
-          this.subcategories_format.push(xlabel_format);
           this.subcat_index[data.category[i].sub_category[j].id] = count;
           count++;}
-      console.log(this.subcategories);
 
       this.resultService.getResultData(COMP)
         .subscribe(res => {
-          console.log(res);
           let qt_r14 : Number[]=[];
           let qt_r15b : Number[]=[];
           //count each labels number of occurence in an index position
@@ -86,112 +84,88 @@ export class ResilienceReportComponent implements OnInit {
                     r13_count++;
                   }
               }
-
           }
 
           for (var i=0; i< qt_r13_labels_count.length; i++)
             //convert this count array into percentage array to show in pie chart
             qt_r13_labels_count[i]= +((qt_r13_labels_count[i]/r13_count)*100).toFixed(2);
 
+          var step = 1, max:any=10;
+          for(var i=0; i<qt_r14.length; i++)
+          if(qt_r14[i] > max)
+            max = qt_r14[i];
+          for(var i=0; i<qt_r15b.length; i++)
+          if(qt_r15b[i] > max)
+            max = qt_r15b[i];
+          if(max>10){
+            step = Math.floor((max+10)/10);
+            max = (max+10)-max%10;
+          }
 
-        var step = 1, max:any=10;
-        for(var i=0; i<qt_r14.length; i++)
-        if(qt_r14[i] > max)
-          max = qt_r14[i];
-        for(var i=0; i<qt_r15b.length; i++)
-        if(qt_r15b[i] > max)
-          max = qt_r15b[i];
-        if(max>10){
-          step = Math.floor((max+10)/10);
-          max = (max+10)-max%10;
-        }
+          var subcatlabels = [];
+          var subcatlabels_small = [];
+          for(let cr of this.subcategories){
+              subcatlabels.push(this.formatLabel(cr,80));
+              subcatlabels_small.push(this.formatLabel(cr,16));
+          }
+
+          var chart1_title = Object.assign({}, cc.chart_title);
+          var chart2_title = Object.assign({}, cc.chart_title);
+          var chart3_title = Object.assign({}, cc.chart_title);
+          var chart4_title = Object.assign({}, cc.chart_title);
+          chart1_title.text = ['Predicted Disaster Loss Compared to Allocated Funding:',
+                'Infrastructure per SDG 6 Indicator (USD 000,000)'];
+          chart2_title.text = ['Have lead agencies adopted and implemented relevant',
+                'critical infrastructure protection plans for SDG 6 overall?'];
+          chart3_title.text = ['What proportion of state and private critical infrastructure are located',
+                      'in high hazard/disaster risk areas for each SDG 6 indicator?'];
+          chart4_title.text = ['Proportion of State and Private Critical Infrastructure',
+                'that Have Hazard, Risk and Vulnerability Analysis Completed'];
 
           this.chart1 = new Chart('canvas1', {
             type: 'bar',
             data:{
-              labels: this.subcategories_format,
+              labels: subcatlabels_small,
               datasets: [{
                   label: 'What is the predicted economic loss, based on risk assessments completed, due to damage or destruction of critical infrastructure from disaster impact?',
                   data: qt_r14,
                   borderWidth: 1,
                   backgroundColor: 'orange',
-                  datalabels : {
-                    align	: 'end',
-                    anchor : 'end',
-                    display: true,
-                    backgroundColor: function(context) {
-                      return context.dataset.backgroundColor;
-                    },
-                    borderRadius: 4,
-                    color: '#001f3f',
-                    font: {
-                      weight: 'bold'
-                    }
-                  }
+                  datalabels : cc.simple_datalabels
               },
               {
                 label: 'What amount of funding is allocated towards post-disaster infrastructure reconstruction for this indicator?',
                 data: qt_r15b,
                 borderWidth: 1,
                 backgroundColor: 'yellow',
-                datalabels : {
-                  align	: 'end',
-                  anchor : 'end',
-                  display: true,
-                  backgroundColor: function(context) {
-                    return context.dataset.backgroundColor;
-                  },
-                  borderRadius: 4,
-                  color: '#001f3f',
-                  font: {
-                    weight: 'bold'
-                  }
-                }
+                datalabels : cc.simple_datalabels
             }]
             },
             options: {
-            tooltips: {
-              enabled: true,
-              mode: 'single',
-              callbacks: {
-                  label: function(tooltipItems, data) {
-                    var l = '';
-                    if(tooltipItems.datasetIndex == 0)
-                      l = 'predicted economic loss';
-                    else
-                      l = 'funding allocated';
-                    l = l + ': ' + data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + ' (000,000 USD)';
-                    return l;
-                  }
-              }
-            },
-              layout: {
-                  padding: {
-                      left: 50,
-                      right: 50,
-                      top: 50,
-                      bottom: 50
-                  }
+              tooltips: {
+                enabled: true,
+                mode: 'single',
+                callbacks: {
+                    label: function(tooltipItems, data) {
+                      var l = '';
+                      if(tooltipItems.datasetIndex == 0)
+                        l = 'predicted economic loss';
+                      else
+                        l = 'funding allocated';
+                      l = l + ': ' + data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + ' (000,000 USD)';
+                      return l;
+                    }
+                }
               },
+              layout: cc.barchart_layout,
               responsive: false,
-              title : {
-                padding:30,
-                display: true,
-                fontSize: 25,
-                text: ['Predicted Disaster Loss Compared to Allocated Funding:',
-                'Infrastructure per SDG 6 Indicator (USD 000,000)']
-              },
-              legend: {
-                display: true,
-                position: 'bottom',
-              },
+              title : chart1_title,
+              legend: cc.barchart_legend_bottom,
               scales: {
                 xAxes: [{
                   display: true,
                   ticks: {
-                    autoSkip: false,
-                    maxRotation: 0,
-                    minRotation: 0
+                    autoSkip: false
                 }
                 }],
                 yAxes: [{
@@ -215,70 +189,19 @@ export class ResilienceReportComponent implements OnInit {
             data:{
               labels: qt_r13_labels,
               datasets: [{
-                  datalabels : {
-                    formatter: function(value, context) {
-                        return value + '%';
-                    },
-                    align	: 'end',
-                    anchor : 'end',
-                    display: true,
-                    backgroundColor: function(context) {
-                      return context.dataset.backgroundColor;
-                    },
-                    borderRadius: 4,
-                    color: '#001f3f',
-                    font: {
-                      weight: 'bold'
-                    }
-                  },
+                  datalabels : cc.percentage_datalabels,
                   data: qt_r13_labels_count,
-                  backgroundColor: [
-                      'rgba(255, 99, 132, 1)',
-                      'rgba(54, 162, 235, 1)',
-                      'rgba(255, 206, 86, 1)',
-                      'rgba(75, 192, 192, 1)',
-                      'rgba(153, 102, 255, 1)',
-                      'rgba(255, 159, 64, 1)'
-                  ],
-
+                  backgroundColor: cc.piechart_colors
               }],
             },
             options: {
-              tooltips: {
-                enabled: true,
-                mode: 'single',
-                callbacks: {
-                    label: function(tooltipItems, data) {
-                        return data.labels[tooltipItems.index] +': '+ data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + ' %';
-                    }
-                }
-              },
-              layout: {
-                  padding: {
-                      left: 150,
-                      right: 150,
-                      top: 50,
-                      bottom: 50
-                  }
-              },
+              tooltips: cc.piechart_tooltips,
+              layout: cc.piechart_layout,
               responsive: false,
-              title : {
-                display: true,
-                fontSize: 25,
-                text: ['Have lead agencies adopted and implemented relevant',
-                'critical infrastructure protection plans for SDG 6 overall?']
-              },
-              legend: {
-                display: true,
-                position: 'right',
-              },
+              title : chart2_title,
+              legend: cc.piechart_legend
             }
           });
-
-          var subcatlabels = [];
-          for(let cr of this.subcategories){
-              subcatlabels.push(this.formatLabel(cr,80));
-          }
 
           this.chart3 = new Chart('canvas3', {
             type: 'horizontalBar',
@@ -289,73 +212,18 @@ export class ResilienceReportComponent implements OnInit {
                   data: qt_r11_labels_perc,
                   borderWidth: 1,
                   backgroundColor: 'orange',
-                  datalabels : {
-                    formatter: function(value, context) {
-                        return value + '%';
-                    },
-                    align	: 'end',
-                    anchor : 'end',
-                    display: true,
-                    backgroundColor: function(context) {
-                      return context.dataset.backgroundColor;
-                    },
-                    borderRadius: 4,
-                    color: '#001f3f',
-                    font: {
-                      weight: 'bold'
-                    }
-                  }
+                  datalabels : cc.percentage_datalabels
               }]
             },
             options: {
-              tooltips: {
-                enabled: true,
-                mode: 'single',
-                callbacks: {
-                    label: function(tooltipItems, data) {
-                        return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
-                    }
-                }
-              },
-              layout: {
-                  padding: {
-                      left: 50,
-                      right: 50,
-                      top: 50,
-                      bottom: 50
-                  }
-              },
+              tooltips: cc.barchart_tooltips,
+              layout: cc.barchart_layout,
               responsive: false,
-              title : {
-                padding:30,
-                display: true,
-                fontSize: 25,
-                text: ['What proportion of state and private critical infrastructure are located',
-                      'in high hazard/disaster risk areas for each SDG 6 indicator?']
-              },
-              legend: {
-                display: false
-              },
-              scales: {
-                xAxes: [{
-                  display: true,
-                  ticks: {
-                      beginAtZero:true,
-                      callback: function(value, index, values) {
-                          return value + '%';
-                      },
-                      stepSize: 20,
-                      min:0,
-                      max:100
-                  },
-                }],
-                yAxes: [{
-                  display: true,
-                }],
-              }
+              title : chart3_title,
+              legend: cc.barchart_legend,
+              scales: cc.horizontal_barchart_scales
             }
           });
-
 
           this.chart4 = new Chart('canvas4', {
             type: 'horizontalBar',
@@ -366,83 +234,30 @@ export class ResilienceReportComponent implements OnInit {
                   data: qt_r12_labels_perc,
                   borderWidth: 1,
                   backgroundColor: 'orange',
-                  datalabels : {
-                    formatter: function(value, context) {
-                        return value + '%';
-                    },
-                    align	: 'end',
-                    anchor : 'end',
-                    display: true,
-                    backgroundColor: function(context) {
-                      return context.dataset.backgroundColor;
-                    },
-                    borderRadius: 4,
-                    color: '#001f3f',
-                    font: {
-                      weight: 'bold'
-                    }
-                  }
+                  datalabels : cc.percentage_datalabels
               }]
             },
             options: {
-              tooltips: {
-                enabled: true,
-                mode: 'single',
-                callbacks: {
-                    label: function(tooltipItems, data) {
-                        return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
-                    }
-                }
-              },
-              layout: {
-                  padding: {
-                      left: 50,
-                      right: 50,
-                      top: 50,
-                      bottom: 50
-                  }
-              },
+              tooltips: cc.barchart_tooltips,
+              layout: cc.barchart_layout,
               responsive: false,
-              title : {
-                padding:30,
-                display: true,
-                fontSize: 25,
-                text: ['Proportion of State and Private Critical Infrastructure',
-                'that Have Hazard, Risk and Vulnerability Analysis Completed']
-              },
-              legend: {
-                display: false
-              },
-              scales: {
-                xAxes: [{
-                  display: true,
-                  ticks: {
-                      beginAtZero:true,
-                      callback: function(value, index, values) {
-                          return value + '%';
-                      },
-                      stepSize: 20,
-                      min:0,
-                      max:100
-                  },
-                  }],
-                yAxes: [{
-                  display: true,
-
-                }],
-              }
+              title : chart4_title,
+              legend: cc.barchart_legend,
+              scales: cc.horizontal_barchart_scales
             }
           });
 
+        setInterval(() => {
+          this.loading = false;
+          this.chRef.markForCheck();
+        }, 2000);
 
         },error =>{
           this.alertService.error(error);
         });
-
     },error => {
       this.alertService.error(error);
     });
-
   }
 
   formatLabel(str, maxwidth){
@@ -454,7 +269,6 @@ export class ResilienceReportComponent implements OnInit {
         if(temp.length > 0)
         {
             var concat = temp + ' ' + item;
-
             if(concat.length > maxwidth){
                 sections.push(temp);
                 temp = "";
@@ -471,22 +285,18 @@ export class ResilienceReportComponent implements OnInit {
                 }
             }
         }
-
         if(index == (words.length-1))
         {
             sections.push(item);
             return;
         }
-
         if(item.length < maxwidth) {
             temp = item;
         }
         else {
             sections.push(item);
         }
-
     });
-
     return sections;
 }
 
