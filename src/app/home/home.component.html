@@ -1,73 +1,33 @@
-﻿<head>
+﻿<!-- Theme CSS -->
+<link href="/assets/css/style.css" rel="stylesheet">
 
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="">
-
-    <title i18n>SDG - Policy Support System</title>
-
-    <!-- Bootstrap Core CSS -->
-    <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Custom Fonts -->
-    <link href="/assets/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-
-    <!-- Theme CSS -->
-    <link href="/assets/css/style.css" rel="stylesheet">
-
-
-
-</head>
-
-<body>
-    <lang-change></lang-change>
-    <div class="topbar-logo"> <img src="/assets/img/intro-bg-logo.jpg" class="img-responsive"> </div>
-   <!-- Intro Header -->
-    <header class="intro">
-        <div class="intro-body">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-6 brand-heading-text">
-                        <h5 class="brand-heading">SDG Policy Support System</h5>
-                  <!--       <a href="#about" class="btn btn-circle page-scroll">
-                            <i class="fa fa-angle-double-down animated"></i>
-                        </a> -->
-                    </div>
-                    <div class="col-md-6">
-                        <div class="col-xs-12 col-sm-6 col-md-8 btn btn-default pull-right btn-radius" style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px; " (click)= "introBtnClick()" i18n>Introduction</div>
-                        <div class="col-xs-12 col-sm-6 col-md-8 btn btn-default pull-right btn-radius" style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px;"  (click)= "compBtnClick()" i18n>Home (Components)</div>
-                        <div class="col-xs-12 col-sm-6 col-md-8 btn btn-default pull-right btn-radius" style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px;" (click)="viewSummaryBtnClick()" i18n>Summary View</div>
-                        <div class="col-xs-12 col-sm-6 col-md-8 btn btn-default pull-right btn-radius" style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px; " (click)= "logoutClick()" i18n>Logout</div>
-                    </div>
+<lang-change></lang-change>
+<div class="topbar-logo"> <img src="/assets/img/intro-bg-logo.jpg" class="img-responsive"> </div>
+<!-- Intro Header -->
+<header class="intro">
+    <div class="intro-body">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 brand-heading-text">
+                    <h5 class="brand-heading">SDG Policy Support System</h5>
+                </div>
+                <div class="col-md-6">
+                    <div class="col-xs-12 col-sm-6 col-md-8 btn btn-default pull-right btn-radius" style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px; " (click)= "introBtnClick()" i18n>Introduction</div>
+                    <div class="col-xs-12 col-sm-6 col-md-8 btn btn-default pull-right btn-radius" style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px;"  (click)= "compBtnClick()" i18n>Home (Components)</div>
+                    <div class="col-xs-12 col-sm-6 col-md-8 btn btn-default pull-right btn-radius" style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px;" (click)="viewSummaryBtnClick()" i18n>Summary View</div>
+                    <div class="col-xs-12 col-sm-6 col-md-8 btn btn-default pull-right btn-radius" style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px; " (click)= "logoutClick()" i18n>Logout</div>
                 </div>
             </div>
         </div>
-    </header>
-    <!-- About Section -->
-    <section id="about" class="container content-section">
-        <div class="row">
-            <div class="col-lg-12">
-                <p i18n>The Policy Support System (PSS) was developed as a part of the Water in the World We Want project, which is managed in partnership by the United Nations University Institute for Water, Environment and Health (UNU-INWEH), the Korean Environment Corporation (K-eco), the Ministry of Environment - Republic of Korea and the United Nations Office for Sustainable Development (UNOSD).</p>
-                <h6 i18n>© UNU-INWEH and UNOSD 2017</h6>
-                <div class="btn btn-default btn-radius" style="margin-bottom: 1px; margin-top: 15px; padding-top:12px; padding-bottom: 12px; min-width: 200px; " (click)="adminClick()" i18n>Administrative Menu</div>
-            </div>
+    </div>
+</header>
+<!-- About Section -->
+<section id="about" class="container content-section">
+    <div class="row">
+        <div class="col-lg-12">
+            <p i18n>The Policy Support System (PSS) was developed as a part of the Water in the World We Want project, which is managed in partnership by the United Nations University Institute for Water, Environment and Health (UNU-INWEH), the Korean Environment Corporation (K-eco), the Ministry of Environment - Republic of Korea and the United Nations Office for Sustainable Development (UNOSD).</p>
+            <h6 i18n>© UNU-INWEH and UNOSD 2017</h6>
+            <div class="btn btn-default btn-radius" style="margin-bottom: 1px; margin-top: 15px; padding-top:12px; padding-bottom: 12px; min-width: 200px; " (click)="adminClick()" i18n>Administrative Menu</div>
         </div>
-    </section>
-
-    <!-- jQuery -->
-    <script src="/assets/vendor/jquery/jquery.js"></script>
-
-    <!-- Bootstrap Core JavaScript -->
-    <script src="/assets/vendor/bootstrap/js/bootstrap.min.js"></script>
-
-    <!-- Plugin JavaScript -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.3/jquery.easing.min.js"></script>
-
-    <!-- Theme JavaScript -->
-    <script src="/assets/js/grayscale.min.js"></script>
-
-</body>
+    </div>
+</section>
