@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
 import 'chartjs-plugin-datalabels';
@@ -24,14 +24,18 @@ export class FinanceReportComponent implements OnInit {
   chart3 = [];
   chart4 = [];
   chart5 = [];
+  loading = true;
   subcategories: String[] = [];
   subcategories_format: String[][] = [];
   subcategories_format2: String[][] = [];
   subcat_index : Array<number>=[];
+
   constructor(private router: Router,
     private sdgComponentService: SDGComponentService,
     private alertService: AlertService,
-    private resultService: ResultService) { }
+    private resultService: ResultService,
+    private chRef: ChangeDetectorRef
+    ) { }
 
   ngOnInit() {
 
@@ -353,6 +357,12 @@ export class FinanceReportComponent implements OnInit {
               legend: cc.piechart_legend
             }
           });
+
+        setInterval(() => {
+          this.loading = false;
+          this.chRef.markForCheck();
+        }, 2000);
+
         },error =>{
           this.alertService.error(error);
         });

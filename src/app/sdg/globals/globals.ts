@@ -116,6 +116,15 @@ export const ChartConfig = {
             return context.dataset.backgroundColor;
         }
     },
+    percentage_ticks : {
+        beginAtZero:true,
+        stepSize: 20,
+        min:0,
+        max:100,
+        callback: function(value, index, values) {
+            return value + '%';
+        }
+    },
     barchart_scales : {
         xAxes: [{
             display: true,

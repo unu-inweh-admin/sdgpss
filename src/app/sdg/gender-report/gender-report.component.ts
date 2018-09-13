@@ -1,8 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
 import 'chartjs-plugin-datalabels';
-import { ResultService } from '../../_services/index';
+import { ResultService, AlertService } from '../../_services/index';
 import { environment } from '../../../environments/environment';
 import * as GlobalVariables from '../globals/globals';
 import * as jsPDF from 'jspdf';
@@ -24,7 +24,13 @@ export class GenderReportComponent implements OnInit {
   chart3 = [];
   chart4 = [];
   chart5 = [];
-  constructor(private router: Router,private result: ResultService) { }
+  loading = true;
+
+  constructor(private router: Router,
+  private alertService: AlertService,
+  private result: ResultService,
+  private chRef: ChangeDetectorRef
+  ) { }
 
   ngOnInit() {
 
@@ -316,6 +322,14 @@ export class GenderReportComponent implements OnInit {
             tooltips: cc.piechart_tooltips
           }
         });
+
+        setInterval(() => {
+          this.loading = false;
+          this.chRef.markForCheck();
+        }, 2000);
+      },
+      error => {
+        this.alertService.error(error);
       });
   }
 

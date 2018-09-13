@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
 import 'chartjs-plugin-datalabels';
@@ -22,12 +22,16 @@ export class TransparencyReportComponent implements OnInit {
   chart1 = [];
   chart2 = [];
   chart3 = [];
+  loading = true;
   subcategories: String[] = [];
   subcat_index : Array<number>=[];
+
   constructor(private router: Router,
     private sdgComponentService: SDGComponentService,
     private alertService: AlertService,
-    private resultService: ResultService) { }
+    private resultService: ResultService,
+    private chRef: ChangeDetectorRef
+  ) { }
 
   ngOnInit() {
 
@@ -237,14 +241,18 @@ export class TransparencyReportComponent implements OnInit {
               legend: cc.piechart_legend
             }
           });
+
+        setInterval(() => {
+          this.loading = false;
+          this.chRef.markForCheck();
+        }, 2000);
+
         },error =>{
           this.alertService.error(error);
         });
-
     },error => {
       this.alertService.error(error);
     });
-
   }
 
   formatLabel(str, maxwidth){
@@ -273,28 +281,25 @@ export class TransparencyReportComponent implements OnInit {
                 }
             }
         }
-
         if(index == (words.length-1))
         {
             sections.push(item);
             return;
         }
-
         if(item.length < maxwidth) {
             temp = item;
         }
         else {
             sections.push(item);
         }
-
     });
-
     return sections;
 }
 
-    transparencyBtnClick(){
-        this.router.navigateByUrl('/sdg/transparency')
-    }
+  transparencyBtnClick(){
+      this.router.navigateByUrl('/sdg/transparency')
+  }
+
   getBase64Image(img){
 
     var canvas = document.createElement("canvas");

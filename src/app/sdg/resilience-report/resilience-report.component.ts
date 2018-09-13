@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
 import { error } from 'util';
@@ -23,12 +23,16 @@ export class ResilienceReportComponent implements OnInit {
   chart2 = [];
   chart3 = [];
   chart4 = [];
+  loading = true;
   subcategories: String[] = [];
   subcat_index : Array<number>=[];
+
   constructor(private router: Router,
     private sdgComponentService: SDGComponentService,
     private alertService: AlertService,
-    private resultService: ResultService) { }
+    private resultService: ResultService,
+    private chRef: ChangeDetectorRef
+    ) { }
 
   ngOnInit() {
     this.sdgComponentService.getAll(COMP)
@@ -221,7 +225,6 @@ export class ResilienceReportComponent implements OnInit {
             }
           });
 
-
           this.chart4 = new Chart('canvas4', {
             type: 'horizontalBar',
             data:{
@@ -243,6 +246,12 @@ export class ResilienceReportComponent implements OnInit {
               scales: cc.horizontal_barchart_scales
             }
           });
+
+        setInterval(() => {
+          this.loading = false;
+          this.chRef.markForCheck();
+        }, 2000);
+
         },error =>{
           this.alertService.error(error);
         });
