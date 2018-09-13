@@ -58,6 +58,8 @@ export class GenderReportComponent implements OnInit {
         var chart5_label: string = '';
         var chart5_label_array = [];
 
+debugger;
+
         for(var i = 0; i< res.length; i++){
           //For Chart1
           if(res[i]['question_category_type'] == 'g9'){
@@ -114,24 +116,25 @@ export class GenderReportComponent implements OnInit {
           }
           // For chart3 & chart4
           if(res[i]['question_category_type'] == 'g1'){
-          	  if(res[i]['question_type'] == 'g1b'){
-			  	var index = chart3_label_array.indexOf(res[i]['value']);
-		        if(index > -1){
-		            chart3_count_array[index]+=1;
-		        }
-		        else {
-		            chart3_count_array.push(1);
-		            chart3_label_array.push(res[i]['value']);
-		        }
-	          } else if(res[i]['question_type'] == 'g1e'){
-			  	var index = chart4_label_array.indexOf(res[i]['value']);
-		        if(index > -1){
-		            chart4_count_array[index]+=1;
-		        }
-		        else {
-		            chart4_count_array.push(1);
-		            chart4_label_array.push(res[i]['value']);
-		        }
+            if(res[i]['question_type'] == 'g1b'){
+			  	    var index = chart3_label_array.indexOf(res[i]['value']);
+              if(index > -1){
+                  chart3_count_array[index]+=1;
+              }
+              else {
+                  chart3_count_array.push(1);
+                  chart3_label_array.push(res[i]['value']);
+              }
+	          }
+	          else if(res[i]['question_type'] == 'g1e'){
+			  	    var index = chart4_label_array.indexOf(res[i]['value']);
+              if(index > -1){
+                  chart4_count_array[index]+=1;
+              }
+              else {
+                  chart4_count_array.push(1);
+                  chart4_label_array.push(res[i]['value']);
+              }
 	          }
           }
           // For chart5
@@ -146,7 +149,8 @@ export class GenderReportComponent implements OnInit {
           else if(res[i]['question_category_type'] == 'g8' && res[i]['question_type'] == chart_quest_type){
             if(res[i]['question_type'] == 'g8' && chart5_label == res[i]['value']){
               chart5_count = chart5_count + 1;
-            } else if(res[i]['question_type'] == 'g8' && chart5_label != res[i]['value']){
+            }
+            else if(res[i]['question_type'] == 'g8' && chart5_label != res[i]['value']){
               chart5_label_array.push(chart5_label);
               chart5_count_array.push(chart5_count);
               chart5_label = res[i]['value'];
@@ -154,6 +158,8 @@ export class GenderReportComponent implements OnInit {
             }
           }
         }
+        chart5_label_array.push(chart5_label);
+        chart5_count_array.push(chart5_count);
         //Sorting Chart1 subcategories
         chart1_obj_array.sort((obj1, obj2) => {
           if (obj1.cat_order == obj2.cat_order){
@@ -197,9 +203,6 @@ export class GenderReportComponent implements OnInit {
         var chart5_total = 0;
         for (let v of chart5_count_array) chart5_total += v;
         for (let i in chart5_count_array) chart5_count_array[i] = (chart5_count_array[i]/chart5_total*100).toFixed(2);
-
-        chart5_label_array.push(chart5_label);
-        chart5_count_array.push(chart5_count);
 
         var chart1_title = Object.assign({}, cc.chart_title);
         var chart2_title = Object.assign({}, cc.chart_title);
@@ -378,14 +381,14 @@ export class GenderReportComponent implements OnInit {
     canvas.width = img.width;
     canvas.height = img.height;
     var ctx = canvas.getContext("2d");
-    ctx.drawImage(img, 0, 0, 1000, 500);
+    ctx.drawImage(img, 0, 0, 1200, 600);
     var dataURL = canvas.toDataURL("image/png");
     return dataURL;
   }
 
   exportBtnClick(){
 
-    let doc = new jsPDF('landscape');
+    let doc = new jsPDF('landscape', 'mm', 'legal');
     for(var i=1;i<6;i++){
      let imageData= this.getBase64Image(document.getElementById('canvas'+i));
        doc.addImage(imageData, "JPG",0,0);

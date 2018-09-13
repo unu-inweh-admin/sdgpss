@@ -297,7 +297,7 @@ export class CapacityReportComponent implements OnInit {
     var ctx = canvas.getContext("2d");
   //  ctx.rotate(90*Math.PI/180);
   //  ctx.scale(2,2);
-    ctx.drawImage(img, 0, 0, 1000, 500);
+    ctx.drawImage(img, 0, 0, 1200, 600);
     var dataURL = canvas.toDataURL("image/png");
     return dataURL;
   }
@@ -305,7 +305,7 @@ export class CapacityReportComponent implements OnInit {
   exportBtnClick(){
 
     debugger;
-    let doc = new jsPDF('landscape');
+    let doc = new jsPDF('landscape', 'mm', 'legal');
     for(var i=1;i<6;i++){
      let imageData= this.getBase64Image(document.getElementById('canvas'+i));
      console.log(imageData);
