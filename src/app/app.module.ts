@@ -18,7 +18,7 @@ import { JwtInterceptor } from './_helpers/index';
 import { AlertService, AuthenticationService, UserService, SDGComponentService, ResultService, SummaryService, AddQuestionService, StatusService } from './_services/index';
 import { HomeComponent } from './home/home.component';
 import { LoginComponent } from './login/login.component';
-import { RegisterComponent } from './register/index';
+import { RegisterComponent } from './register/register.component';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import { IntroductionComponent } from './introduction/introduction.component';
 import { IntroHomeComponent } from './introduction/intro-home/intro-home.component';
