@@ -1,0 +1,31 @@
+.content-section table thead {
+  background: transparent;
+}
+.content-section table thead th {
+  color: #1f497d;
+  font-size: 14px;
+  font-weight: 600;
+}
+.content-section table thead th {
+  border: none;
+  border-bottom: 2px solid #1f497d;
+}
+.content-section table thead tr th.border-none {
+  border: none;
+  color: #1f497d;
+}
+.content-section table tbody tr td.border-none {
+  border: none;
+  color: #1f497d;
+}
+.content-section table tbody tr td.blue {
+  background: #d9eefd;
+}
+.content-section table tbody tr td.green {
+  background: #46c389;
+  color: white;
+}
+.content-section table tbody tr td.red {
+ background: #CC4E49;
+ color: white;
+}
