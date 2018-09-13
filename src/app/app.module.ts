@@ -17,7 +17,7 @@ import { AuthGuard, RoleGuard } from './_guards/index';
 import { JwtInterceptor } from './_helpers/index';
 import { AlertService, AuthenticationService, UserService, SDGComponentService, ResultService, SummaryService, AddQuestionService, StatusService } from './_services/index';
 import { HomeComponent } from './home/home.component';
-import { LoginComponent } from './login/index';
+import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/index';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import { IntroductionComponent } from './introduction/introduction.component';
