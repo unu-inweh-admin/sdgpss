@@ -19,17 +19,17 @@ export class ResilienceComponent implements OnInit {
   }
   addQuestion(){
     this.router.navigateByUrl('/sdg/add-question/'+COMP)
-}
+  }
   quesBtnClick(){
     this.router.navigateByUrl('/sdg/resilience-quest')
-}
-dataBtnClick(){
+  }
+  dataBtnClick(){
     this.router.navigateByUrl('/sdg/resilience-data')
-}
-reportBtnClick(){
+  }
+  reportBtnClick(){
     this.router.navigateByUrl('/sdg/resilience-report')
-}        
-homeBtnClick(){
+  }        
+  homeBtnClick(){
     this.router.navigateByUrl('/sdg/sdg-home')
-}
+  }
 }
