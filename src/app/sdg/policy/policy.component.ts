@@ -11,7 +11,6 @@ var COMP = environment.component.policy;
 })
 export class PolicyComponent implements OnInit {
 
-
   userRole: boolean;
   constructor(private router: Router) { }
 

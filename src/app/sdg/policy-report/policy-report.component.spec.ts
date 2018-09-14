@@ -1,5 +1,4 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { PolicyReportComponent } from './policy-report.component';
 
 describe('PolicyReportComponent', () => {

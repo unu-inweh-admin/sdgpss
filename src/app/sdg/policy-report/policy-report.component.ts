@@ -86,7 +86,6 @@ export class PolicyReportComponent implements OnInit {
                 chart4_pie_values[3]++;
           }
 
-
           if(r['question_category_type'] == 'p8'){
             var qto = r['question_type_order'], sco = r['sub_category_order'] ;
             if(sco == 1)
@@ -550,7 +549,6 @@ export class PolicyReportComponent implements OnInit {
   }
 
   getBase64Image(img){
-
     var canvas = document.createElement("canvas");
     canvas.width = img.width;
     canvas.height = img.height;
@@ -561,7 +559,6 @@ export class PolicyReportComponent implements OnInit {
   }
 
   exportBtnClick(){
-
     let doc = new jsPDF('landscape', 'mm', 'legal');
     for(var i=1;i<8;i++){
      let imageData= this.getBase64Image(document.getElementById('canvas'+i));

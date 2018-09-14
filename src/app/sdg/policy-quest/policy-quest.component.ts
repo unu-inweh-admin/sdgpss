@@ -1,10 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result, ResultData } from '../../_models/index';
 import { Observable } from 'rxjs/Observable';
-
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.policy;
@@ -231,8 +229,6 @@ export class PolicyQuestComponent implements OnInit {
         });
   }
 
-
-
   submitForm(){
     this.loading = true;    
     let user;
@@ -242,11 +238,9 @@ export class PolicyQuestComponent implements OnInit {
         user = JSON.parse(user);
     }
 
-
     for(var i = 0; i< this.values.length; i++){
       if (typeof(this.values[i]) != "undefined"){
     this.answers[i]={
-          //user: user.id,
           question: i,
           value: this.values[i].value,
           value_weight: this.values[i].wt,
@@ -254,10 +248,6 @@ export class PolicyQuestComponent implements OnInit {
         };
       }
     }
-
-    // console.log('this.answers');
-    // console.log(Object.keys(this.answers).length);
-    // console.log(this.answers);
 
     this.resultService.create(this.answers, COMP, this.is_partial)
     .subscribe(
@@ -274,11 +264,9 @@ export class PolicyQuestComponent implements OnInit {
           this.alertService.error(error);
           this.loading = false;
       });
-
   }
 
     capacityBtnClick(){
         this.router.navigateByUrl('/sdg/policy')
     }
-
 }
