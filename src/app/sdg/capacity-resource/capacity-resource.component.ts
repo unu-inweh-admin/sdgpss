@@ -4855,7 +4855,7 @@ export interface Element {
 export class CapacityResourceComponent implements OnInit {
 
 
-@ViewChild(MatPaginator) paginator: MatPaginator;
+//@ViewChild(MatPaginator) paginator: MatPaginator;
 @ViewChild(MatSort) sort: MatSort;
 
   userRole: boolean;
@@ -4871,7 +4871,7 @@ export class CapacityResourceComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    this.dataSource.paginator = this.paginator;
+    //this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
   }
 
