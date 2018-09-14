@@ -58,12 +58,9 @@ export class GenderReportComponent implements OnInit {
         var chart5_label: string = '';
         var chart5_label_array = [];
 
-debugger;
-
         for(var i = 0; i< res.length; i++){
           //For Chart1
           if(res[i]['question_category_type'] == 'g9'){
-          	// console.log(res[i]);
       		var found = false;
           	if (chart1_obj_array.length > 0){
           		for (let j = 0; j < chart1_obj_array.length; j++){
@@ -335,7 +332,6 @@ debugger;
         this.alertService.error(error);
       });
   }
-
     genderBtnClick(){
         this.router.navigateByUrl('/sdg/gender')
     }
@@ -376,7 +372,6 @@ debugger;
   }
 
   getBase64Image(img){
-
     var canvas = document.createElement("canvas");
     canvas.width = img.width;
     canvas.height = img.height;
@@ -387,7 +382,6 @@ debugger;
   }
 
   exportBtnClick(){
-
     let doc = new jsPDF('landscape', 'mm', 'legal');
     for(var i=1;i<6;i++){
      let imageData= this.getBase64Image(document.getElementById('canvas'+i));
