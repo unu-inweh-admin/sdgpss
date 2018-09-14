@@ -139,12 +139,10 @@ for (var r = 1; r < rows1.length; r++){
               rows1[r].cspan = cspans[rows1[r].catid];
               cspans[rows1[r].catid] = 0;
           }
-
           if(scspans[rows1[r].scatid]){
               rows1[r].scspan = scspans[rows1[r].scatid];
               scspans[rows1[r].scatid] = 0;
           }
-
           if(qcspans[rows1[r].qcatid]){
               rows1[r].qcspan = qcspans[rows1[r].qcatid];
               qcspans[rows1[r].qcatid] = 0;

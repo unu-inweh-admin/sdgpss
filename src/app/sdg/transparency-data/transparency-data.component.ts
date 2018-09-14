@@ -3,7 +3,6 @@ import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Observable';
-
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.transparency;
@@ -16,8 +15,6 @@ var COMP = environment.component.transparency;
 export class TransparencyDataComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<ResultData[]>;
-  // result : Result[];
-  // sel: Array<Result> = [];
   qcgroups : Array<QuestionCategoryGroup>=[];
   qctypes : Array<QuestionCategoryType>=[];
   qtypes : Array<any>=[];
@@ -36,12 +33,11 @@ export class TransparencyDataComponent implements OnInit {
   ngOnInit() {
 
     this.results$ = this.resultService.getResultData(COMP);
-    // 1 for transparency component
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
     .subscribe(
        data => {
-        
+
         var qtindex = 0;
         var qtindexobj = {};
         var qtindexrevarr = [];
@@ -60,7 +56,7 @@ export class TransparencyDataComponent implements OnInit {
             "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
         }
         //slice the last element is for Pool
-        this.qctypes.splice(-1,1);  
+        this.qctypes.splice(-1,1);
 
         //create an array of question category type groups
         var qcgroup=this.qctypes[0].category_group;
@@ -172,10 +168,6 @@ export class TransparencyDataComponent implements OnInit {
                       avg_value = count_yes/(count_non_empty-1);
                       avg_value*=100;
                       }
-                      // console.log(count_yes);
-                      // console.log(count_3_5);
-                      // console.log(count_non_empty-1);
-                      // console.log(avg_value);
                       rowresults[rri] = {value:avg_value.toFixed(2) + "%"};
                       count_yes=0;
                       count_3_5=0;
@@ -194,8 +186,7 @@ export class TransparencyDataComponent implements OnInit {
            this.alertService.error(error);
        });
   }
-  transparencyBtnClick(){
+  resourcesBtnClick(){
       this.router.navigateByUrl('/sdg/transparency')
   }
-
 }
