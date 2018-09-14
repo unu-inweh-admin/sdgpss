@@ -1,10 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result } from '../../_models/index';
 import { Observable } from 'rxjs/Observable';
-
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.status;
@@ -44,10 +42,10 @@ export class StatusQuestComponent implements OnInit {
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
-      .subscribe(data => {
-          var categories = data.category;
-          var ordered_categories = [];
-          var cl = categories.length;
+    .subscribe(data => {
+      var categories = data.category;
+      var ordered_categories = [];
+      var cl = categories.length;
 
           //reordering categories based on order field in each categrory
           for(var i = 0; i< cl; i++){
@@ -72,9 +70,9 @@ export class StatusQuestComponent implements OnInit {
               for(var k = 0; k < qc.length; k++){
                 oqc[qc[k].order-1] = qc[k];
               }
-                var oqci=0;
-                while(!oqc[oqci]) oqci++;
-                for (var m=0; m < (oqc.length-oqci); m++)
+              var oqci=0;
+              while(!oqc[oqci]) oqci++;
+              for (var m=0; m < (oqc.length-oqci); m++)
                 oqc1[m] = oqc[m+oqci];
               ordered_categories[i].sub_category[j].question_category = oqc1;
             }
@@ -95,36 +93,36 @@ export class StatusQuestComponent implements OnInit {
                 var oqi=0;
                 while(!oq[oqi]) oqi++;
                 for (var m=0; m < (oq.length-oqi); m++)
-                oq1[m] = oq[m+oqi];
+                  oq1[m] = oq[m+oqi];
                 ordered_categories[i].sub_category[j].question_category[k].question = oq1;
               }
             }
           }
           data.category = ordered_categories;
 
-        this.status_comp = data;
+          this.status_comp = data;
 
-        for(var i = 0; i< this.status_comp.category.length; i++){
-          for(var j = 0; j< this.status_comp.category[i].sub_category.length; j++){
-            for(var k = 0; k< this.status_comp.category[i].sub_category[j].question_category.length; k++){
-              var qc = this.status_comp.category[i].sub_category[j].question_category[k]
-              var ql = qc.question.length;
-              for(var l = 0; l< ql; l++){
+          for(var i = 0; i< this.status_comp.category.length; i++){
+            for(var j = 0; j< this.status_comp.category[i].sub_category.length; j++){
+              for(var k = 0; k< this.status_comp.category[i].sub_category[j].question_category.length; k++){
+                var qc = this.status_comp.category[i].sub_category[j].question_category[k]
+                var ql = qc.question.length;
+                for(var l = 0; l< ql; l++){
 
-                var question_cat = this.status_comp.category[i].sub_category[j].question_category[k];
-                var qcat_qtype = question_cat.question_type;
-                var question = question_cat.question[l];
-                var question_id = question.id;
-                var q_qgroup = question.question_grp;
-                var question_text = question.question_text;
-                var qc_op1 = question_cat.option1;
-                var qc_op2 = question_cat.option2;
-                var qc_op3 = question_cat.option3;
-                var q_op1 = question.option1;
-                var q_op2 = question.option2;
-                var q_op3 = question.option3;
-                var grp = false;
-                var default_value = question_cat.default_value;
+                  var question_cat = this.status_comp.category[i].sub_category[j].question_category[k];
+                  var qcat_qtype = question_cat.question_type;
+                  var question = question_cat.question[l];
+                  var question_id = question.id;
+                  var q_qgroup = question.question_grp;
+                  var question_text = question.question_text;
+                  var qc_op1 = question_cat.option1;
+                  var qc_op2 = question_cat.option2;
+                  var qc_op3 = question_cat.option3;
+                  var q_op1 = question.option1;
+                  var q_op2 = question.option2;
+                  var q_op3 = question.option3;
+                  var grp = false;
+                  var default_value = question_cat.default_value;
                 //initialize questions into groups
                 if(!this.quesid_grp[q_qgroup]){
                   this.quesid_grp[q_qgroup]=[];
@@ -139,67 +137,59 @@ export class StatusQuestComponent implements OnInit {
         }
         this.results$
         .subscribe(
-         data1 => {
-           if (data1[0].is_partial){
-            for(var idx=0;idx<data1.length;idx++){
-              var res = data1[idx];
+          data1 => {
+            if (data1[0].is_partial){
+              for(var idx=0;idx<data1.length;idx++){
+                var res = data1[idx];
                 this.values[res.question] = <ValWt>{'value':res.value, 'wt':1, 'detail_value':'', 'display_value':''};
+              }
             }
-           }
-         },
-         error => {
-           this.alertService.error(error);
-        });
-        },
-        error => {
-          this.alertService.error(error);
-        });
-  }
-
-
-
-  submitForm(){
+          },
+          error => {
+            this.alertService.error(error);
+          });
+      },
+      error => {
+        this.alertService.error(error);
+      });
+}
+submitForm(){
   this.loading = true;
-    let user;
-    if (localStorage.getItem('currentUserId')) {
+  let user;
+  if (localStorage.getItem('currentUserId')) {
         // logged in so return true
         user = localStorage.getItem('currentUserId');
         user = JSON.parse(user);
-    }
-
-
-    for(var i = 0; i< this.values.length; i++){
-      if (typeof(this.values[i]) != "undefined"){
-    this.answers[i]={
-          //user: user.id,
-          question: i,
-          value: this.values[i].value,
-          value_weight: this.values[i].wt,
-          display_value: this.values[i].display_value
-        };
       }
-    }
-
-    this.resultService.create(this.answers, COMP, this.is_partial)
-    .subscribe(
-      data => {
-        if (this.is_partial == "false")
-          this.router.navigateByUrl('/sdg/status');
-        else{
-          this.alertService.success("Form Saved Successfully");
-          window.scroll(0,0);
+      for(var i = 0; i< this.values.length; i++){
+        if (typeof(this.values[i]) != "undefined"){
+          this.answers[i]={
+            question: i,
+            value: this.values[i].value,
+            value_weight: this.values[i].wt,
+            display_value: this.values[i].display_value
+          };
         }
-        this.loading = false;
-      },
-      error => {
+      }
+
+      this.resultService.create(this.answers, COMP, this.is_partial)
+      .subscribe(
+        data => {
+          if (this.is_partial == "false")
+            this.router.navigateByUrl('/sdg/status');
+          else{
+            this.alertService.success("Form Saved Successfully");
+            window.scroll(0,0);
+          }
+          this.loading = false;
+        },
+        error => {
           this.alertService.error(error);
           this.loading = false;
-      });
+        });
 
-  }
-
-    resourcesBtnClick(){
-        this.router.navigateByUrl('/sdg/status')
     }
-
-}
+    resourcesBtnClick(){
+      this.router.navigateByUrl('/sdg/status')
+    }
+  }

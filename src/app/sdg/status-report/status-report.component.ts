@@ -175,9 +175,7 @@ export class StatusReportComponent implements OnInit {
                       baseline:0,
                       current:0,
                       aspiration:0,
-//                      change_16_17:0,
                       changespan:0,
-//                      percent_of_2030:0,
                       percentspan:0,
                       cat_class:cat_class[i%2],
                       scat_class:scat_class[i%2]
