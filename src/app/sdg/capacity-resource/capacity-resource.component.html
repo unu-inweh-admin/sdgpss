@@ -62,7 +62,7 @@
       <mat-table #table [dataSource]="dataSource" matSort>
           
               <ng-container matColumnDef="column1">
-                <mat-header-cell *matHeaderCellDef> Theme/Source. </mat-header-cell>
+                <mat-header-cell *matHeaderCellDef mat-sort-header> Theme/Source. </mat-header-cell>
                 <mat-cell *matCellDef="let element">  {{element.column1}} </mat-cell>
               </ng-container>
           
@@ -72,7 +72,7 @@
               </ng-container>
           
               <ng-container matColumnDef="column3">
-                <mat-header-cell *matHeaderCellDef> International data sources <br>that can be used in 2017 </mat-header-cell>
+                <mat-header-cell *matHeaderCellDef mat-sort-header> International data sources <br>that can be used in 2017 </mat-header-cell>
                 <mat-cell *matCellDef="let element">  {{element.column3}}</mat-cell>
               </ng-container>
           
@@ -87,7 +87,7 @@
                 </ng-container>
             
                 <ng-container matColumnDef="column6">
-                  <mat-header-cell *matHeaderCellDef> Used in generic PSS?</mat-header-cell>
+                  <mat-header-cell *matHeaderCellDef mat-sort-header> Used in generic PSS?</mat-header-cell>
                   <mat-cell *matCellDef="let element">  {{element.column6}} </mat-cell>
                 </ng-container>
             
