@@ -1,80 +1,53 @@
-<head>
-
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="">
-  <meta name="author" content="">
-
-  <title>SDG - Policy Support System</title>
-
-  <!-- Bootstrap Core CSS -->
-  <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Custom Fonts -->
-  <link href="/assets/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
-  <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-
-  <!-- Theme CSS -->
-  <link href="/assets/css/style.css" rel="stylesheet">
-
-
-
-    </head>
-
-    <body>
-      <!-- Navigation -->
-      <!-- Intro Header -->
-      <header class="sdg-status">
-        <div class="intro-body">
-          <div class="container">
-            <div class="row">
-              <div class="col-md-12">
-                <div class="row">
-                  <div class="col-sm-6 title">
-                    <h4 class="page-heading">Water-Related Sustainable Development Goals</h4>
-                    <h2 class="intro-text" i18n>Resources - Status</h2>
-                  </div>
-                  <div class="col-sm-6">
-                    <a *ngIf="userRole" (click) = "quesBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center " style="margin-bottom: 15px;">
-                      <span i18n>Enter<br/>Data</span>
-                    </a>
-                    <a (click) = "dataBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center" style="margin-bottom: 15px;">
-                      <span i18n>See<br/>Data</span>
-                    </a>
-                    <a (click) = "reportBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center" style="margin-bottom: 15px;">
-                      <span i18n>See<br/>Reporting</span>
-                    </a>
-                    <a (click) = "homeBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center single-row" style="margin-bottom: 15px;">
-                      <span i18n>Home</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
+<!-- Intro Header -->
+<header class="sdg-status">
+  <div class="intro-body">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="row">
+            <div class="col-sm-6 title">
+              <h4 class="page-heading">Water-Related Sustainable Development Goals</h4>
+              <h2 class="intro-text" i18n>Resources - Status</h2>
+            </div>
+            <div class="col-sm-6">
+              <a *ngIf="userRole" (click) = "quesBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center " style="margin-bottom: 15px;">
+                <span i18n>Enter<br/>Data</span>
+              </a>
+              <a (click) = "dataBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center" style="margin-bottom: 15px;">
+                <span i18n>See<br/>Data</span>
+              </a>
+              <a (click) = "reportBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center" style="margin-bottom: 15px;">
+                <span i18n>See<br/>Reporting</span>
+              </a>
+              <a (click) = "homeBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center single-row" style="margin-bottom: 15px;">
+                <span i18n>Home</span>
+              </a>
             </div>
           </div>
         </div>
-    </header>
-    <section class="content-section">
-     <table class="table table-striped resources-table">
-       <thead>
-        <tr class="row-name ">
-         <th class="text-center" style="min-width: 200px;">Theme/Source</th>
-         <th class="text-center">Link to tools or support</th>
-         <th class="text-center">Indicator number</th>
-         <th class="text-center">Indicator</th>
-         <th class="text-center">International tier # <br>(September 2016)</th>
-         <th class="text-center">Sub-indicator number</th>
-         <th class="text-center">Sub-indicator (for measurement)</th>
-         <th class="text-center">Links to additional support </th>
-         <th class="text-center" style="min-width: 200px;">International data sources that<br> can be used in 2017</th>
-         <th class="text-center">Link to international level data used in 2017 </th>
-         <th class="text-center">Link to additional data used in 2017</th>
-         <th class="text-center">Calculations and Data descriptions</th>
-       </tr>
-     </thead>
-     <tbody class="text-center">
+      </div>
+    </div>
+  </div>
+</header>
+<section class="content-section">
+  <table class="table table-striped resources-table">
+    <thead>
+      <tr class="row-name ">
+        <th class="text-center" style="min-width: 200px;">Theme/Source</th>
+        <th class="text-center">Link to tools or support</th>
+        <th class="text-center">Indicator number</th>
+        <th class="text-center">Indicator</th>
+        <th class="text-center">International tier # <br>(September 2016)</th>
+        <th class="text-center">Sub-indicator number</th>
+        <th class="text-center">Sub-indicator (for measurement)</th>
+        <th class="text-center">Links to additional support </th>
+        <th class="text-center" style="min-width: 200px;">International data sources that<br> can be used in 2017</th>
+        <th class="text-center">Link to international level data used in 2017 </th>
+        <th class="text-center">Link to additional data used in 2017</th>
+        <th class="text-center">Calculations and Data descriptions</th>
+      </tr>
+    </thead>
+    <tbody class="text-center">
       <tr class="row-content">
         <td>United Nations Population Division</td>
         <td>https://esa.un.org/unpd/wpp/</td>
@@ -310,93 +283,76 @@
         <td>https://unstats.un.org/sdgs/metadata/</td>
 
       </tr>
-          <tr>
-            <td>The primary data source will be the National reports of the Ramsar Convention. </td>
-            <td>http://www.unwater.org/publications/step-step-methodology-monitoring-ecosystems-6-6-1/</td>
-            <td>6.6.1 </td>
-            <td>Percentage of change in the extent of water-related ecosystems over time</td>
-            <td>Tier 3</td>
-            <td>6.6.1.1</td>
-            <td>Change in the spatial extent of surface water-related ecosystems</td>
-            <td>http://www.sdg6monitoring.org/news/indicators/661</td>
-            <td>National reports to the Ramsar Convention. Other  possible data sources include EO (Earth Observation) methods – images and data describing the location and spatial extent of most water-related ecosystems are freely available at down to 10m resolution, which needs to be interpreted in order to determine ecosystem extent. </td>
-            <td>https://rsis.ramsar.org/ris-search/</td>
-            <td><s><br></s></td>
-            <td>C%i = (CPD/R)*100<br>and CPD = |R–PD|<br><br>Where: <br>C % = Percentage change of the Present Day condition score from the Reference condition for sub - indicator i. <br>CPD = Change of Present Day condition score from the Reference condition <br>R = Sub - indicator score set for the Reference Condition (section 3 .1) <br>PD = Sub - indicator score obtained for the Present Day Condition <br><br>See methodology for indicator 6.6.1, for details on calculations and measurement at: http://www.unwater.org/publications/step-step-methodology-monitoring-ecosystems-6-6-1/<br>Data collection and submission forms can be found at: https://www.dropbox.com/sh/5gptcb882admnb5/AABPK3kNrRJ_slPh0s99PIXea?dl=0<br></td>
-          </tr>
-          <tr>
-            <td>UN-Water suggests a combination of data sources. The flow of water in a river is best represented by collection of data from a flow measurement station, with long term (&gt;50 years) being ideal. As an alternative, the flow in a river may be modelled from one of the many available models that use climate and land-use data amongst others to estimate both the natural state and present day condition. </td>
-            <td>http://www.unwater.org/publications/step-step-methodology-monitoring-ecosystems-6-6-1/</td>
-            <td>6.6.1 </td>
-            <td>Percentage of change in the extent of water-related ecosystems over time</td>
-            <td>Tier 3</td>
-            <td>6.6.1.2</td>
-            <td>Change in quantity of water stored in rivers and open water bodies </td>
-            <td>http://www.sdg6monitoring.org/news/indicators/661</td>
-            <td>There are also global assessments and repositories of river flow data. For example the Global Runoff Database at GRDC, which is a unique collection of river discharge data collected at daily or monthly intervals from more than 9,000 stations in 160 countries. HydroWeb (LEGOS) is a database of water levels using altimetry (EO method), and changes to groundwater table/shallow aquifers are done by the Grace mission (NASA). Global Groundwater Information System (GGIS) of IGRAC, which is part of UNESCO. </td>
-            <td>http://www.fao.org/forest-resources-assessment/explore-data/flude/en/</td>
-            <td>http://www.fao.org/forestry/mangrove/statistics/en/</td>
-            <td>Stream-flow: See methodology<br>Lake and reservoir volume: V = 0.5H*(A1 + A2) Where V = volume of water; H = difference in depth between two successive depth contours; A1 = area of the lake within the outer depth contour being considered; A2 = area of the lake within the inner contour line under consideration.<br>Groundwater volume: ((∆Vaq1 +  ∆Vaq2 + ... + ∆Vaqn)/(Vrefaq1+ Vrefaq2 + ... + Vrefaqn)) * 100; Where: ∆V = A * ∆h * S; Vref = A * b * S; Where: A = aquifer areal extent, b = average saturated aquifer thickness, S = Storativity / storage coefficient (see below), and Δh = average change in hydraulic head (average change in groundwater level measured in monitoring wells relative to the natural reference). <br>See methodology for indicator 6.6.1, for details on calculations and measurement at: http://www.unwater.org/publications/step-step-methodology-monitoring-ecosystems-6-6-1/<br>Data collection and submission forms can be found at: https://www.dropbox.com/sh/5gptcb882admnb5/AABPK3kNrRJ_slPh0s99PIXea?dl=0</td>
-          </tr>
-          <tr>
-            <td>Since this sub-indicator is based on indicator 6.3.2, so deos the source. As monitoring capacities and coverage vary between countries, refer to UN-Water metadata to determine which parameters to use to measure 6.3.2. </td>
-            <td>http://www.unwater.org/publications/step-step-methodology-monitoring-ecosystems-6-6-1/</td>
-            <td>6.6.1 </td>
-            <td>Percentage of change in the extent of water-related ecosystems over time</td>
-            <td>Tier 3</td>
-            <td>6.6.1.3</td>
-            <td>Percentage change in the quality of water in water-related ecosystems</td>
-            <td>http://www.sdg6monitoring.org/news/indicators/661</td>
-            <td>See 6.3.2</td>
-            <td>None available</td>
-            <td></td>
-            <td>The procedure for monitoring of water quality is documented in the SDG Indicator 6.3.2. However indicator 6.6.1 requires the measure to be represented as percentage change over time. Accordingly, the data from indicator 6.3.2 needs to be converted in the following way:<br>An assumption is made for indicator 6.6.1 that if 100% of the water bodies are in “good” condition that would approximate a natural reference condition. Thus a 6.3.2 score of 65% (i.e. proportion of bodies of water with good ambient water quality), would equal a 6.6.1 score of 35% (i.e. a percentage change from the natural/good condition). <br>See methodology for indicator 6.6.1, for details on calculations and measurement at: http://www.unwater.org/publications/step-step-methodology-monitoring-ecosystems-6-6-1/<br>Data collection and submission forms can be found at: https://www.dropbox.com/sh/5gptcb882admnb5/AABPK3kNrRJ_slPh0s99PIXea?dl=0</td>
-          </tr>
-          <tr>
-            <td>Most of the data on ecosystem state or health will be collected and stored at a local or national level. UN-Water suggests a combination of data sources. <br></td>
-            <td>http://www.unwater.org/publications/step-step-methodology-monitoring-ecosystems-6-6-1/</td>
-            <td>6.6.1 </td>
-            <td>Percentage of change in the extent of water-related ecosystems over time</td>
-            <td>Tier 3</td>
-            <td>6.6.1.4</td>
-            <td>(Optional - only for national reporting)  Percentage change in health or state of water-related ecosystems [relative to natural state (100%)] </td>
-            <td>http://www.sdg6monitoring.org/news/indicators/661</td>
-            <td>For national reporting only and context dependent, therefore international sources do not exist</td>
-            <td>None available</td>
-            <td></td>
-            <td>Prioritise which ecosystems are to be assessed (i.e. Rivers and estuaries; open water (lakes); Vegetated wetlands – suggest limit to priority wetlands only).  methods used for monitoring health of water-related ecosystems  are different for each type of ecosystem. See methodology for examples (Habitat Integrity, fish condition indices, Benthic macroinvertebrate indices, Diatoms, Vegetation, Wetland health indices, lake health indices and Groundwater ecosystems). In order to change this to a situation suitable for SDG reporting, it is required that each method used be adapted so that the final score produced is presented as a percentage relative to natural where 100% equals the natural condition and 0% equals a situation where the services provided by the ecosystem are negligible. <br>See methodology for indicator 6.6.1, for details on calculations and measurement at: http://www.unwater.org/publications/step-step-methodology-monitoring-ecosystems-6-6-1/<br>Data collection and submission forms can be found at: https://www.dropbox.com/sh/5gptcb882admnb5/AABPK3kNrRJ_slPh0s99PIXea?dl=0</td>
-          </tr>
-          <tr>
-            <td>SIASAR (Rural Water and Sanitation Information System)-system classification - WSP</td>
-            <td>http://documents.worldbank.org/curated/en/709121468339566486/The-SIASAR-initiative-an-information-system-for-more-sustainable-rural-water-and-sanitation-services</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>None found</td>
-            <td>None</td>
-            <td></td>
-            <td></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-    <!-- jQuery -->
-    <script src="/assets/vendor/jquery/jquery.js"></script>
-
-    <!-- Bootstrap Core JavaScript -->
-    <script src="/assets/vendor/bootstrap/js/bootstrap.min.js"></script>
-
-    <!-- Plugin JavaScript -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.3/jquery.easing.min.js"></script>
-
-    <!-- Google Maps API Key - Use your own API key to enable the map feature. More information on the Google Maps API can be found at https://developers.google.com/maps/ -->
-    <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCRngKslUGJTlibkQ3FkfTxj3Xss1UlZDA&sensor=false"></script>
-
-    <!-- Theme JavaScript -->
-    <script src="/assets/js/custom.min.js"></script>
-
-  </body>
-  
+      <tr>
+        <td>The primary data source will be the National reports of the Ramsar Convention. </td>
+        <td>http://www.unwater.org/publications/step-step-methodology-monitoring-ecosystems-6-6-1/</td>
+        <td>6.6.1 </td>
+        <td>Percentage of change in the extent of water-related ecosystems over time</td>
+        <td>Tier 3</td>
+        <td>6.6.1.1</td>
+        <td>Change in the spatial extent of surface water-related ecosystems</td>
+        <td>http://www.sdg6monitoring.org/news/indicators/661</td>
+        <td>National reports to the Ramsar Convention. Other  possible data sources include EO (Earth Observation) methods – images and data describing the location and spatial extent of most water-related ecosystems are freely available at down to 10m resolution, which needs to be interpreted in order to determine ecosystem extent. </td>
+        <td>https://rsis.ramsar.org/ris-search/</td>
+        <td><s><br></s></td>
+        <td>C%i = (CPD/R)*100<br>and CPD = |R–PD|<br><br>Where: <br>C % = Percentage change of the Present Day condition score from the Reference condition for sub - indicator i. <br>CPD = Change of Present Day condition score from the Reference condition <br>R = Sub - indicator score set for the Reference Condition (section 3 .1) <br>PD = Sub - indicator score obtained for the Present Day Condition <br><br>See methodology for indicator 6.6.1, for details on calculations and measurement at: http://www.unwater.org/publications/step-step-methodology-monitoring-ecosystems-6-6-1/<br>Data collection and submission forms can be found at: https://www.dropbox.com/sh/5gptcb882admnb5/AABPK3kNrRJ_slPh0s99PIXea?dl=0<br></td>
+      </tr>
+      <tr>
+        <td>UN-Water suggests a combination of data sources. The flow of water in a river is best represented by collection of data from a flow measurement station, with long term (&gt;50 years) being ideal. As an alternative, the flow in a river may be modelled from one of the many available models that use climate and land-use data amongst others to estimate both the natural state and present day condition. </td>
+        <td>http://www.unwater.org/publications/step-step-methodology-monitoring-ecosystems-6-6-1/</td>
+        <td>6.6.1 </td>
+        <td>Percentage of change in the extent of water-related ecosystems over time</td>
+        <td>Tier 3</td>
+        <td>6.6.1.2</td>
+        <td>Change in quantity of water stored in rivers and open water bodies </td>
+        <td>http://www.sdg6monitoring.org/news/indicators/661</td>
+        <td>There are also global assessments and repositories of river flow data. For example the Global Runoff Database at GRDC, which is a unique collection of river discharge data collected at daily or monthly intervals from more than 9,000 stations in 160 countries. HydroWeb (LEGOS) is a database of water levels using altimetry (EO method), and changes to groundwater table/shallow aquifers are done by the Grace mission (NASA). Global Groundwater Information System (GGIS) of IGRAC, which is part of UNESCO. </td>
+        <td>http://www.fao.org/forest-resources-assessment/explore-data/flude/en/</td>
+        <td>http://www.fao.org/forestry/mangrove/statistics/en/</td>
+        <td>Stream-flow: See methodology<br>Lake and reservoir volume: V = 0.5H*(A1 + A2) Where V = volume of water; H = difference in depth between two successive depth contours; A1 = area of the lake within the outer depth contour being considered; A2 = area of the lake within the inner contour line under consideration.<br>Groundwater volume: ((∆Vaq1 +  ∆Vaq2 + ... + ∆Vaqn)/(Vrefaq1+ Vrefaq2 + ... + Vrefaqn)) * 100; Where: ∆V = A * ∆h * S; Vref = A * b * S; Where: A = aquifer areal extent, b = average saturated aquifer thickness, S = Storativity / storage coefficient (see below), and Δh = average change in hydraulic head (average change in groundwater level measured in monitoring wells relative to the natural reference). <br>See methodology for indicator 6.6.1, for details on calculations and measurement at: http://www.unwater.org/publications/step-step-methodology-monitoring-ecosystems-6-6-1/<br>Data collection and submission forms can be found at: https://www.dropbox.com/sh/5gptcb882admnb5/AABPK3kNrRJ_slPh0s99PIXea?dl=0</td>
+      </tr>
+      <tr>
+        <td>Since this sub-indicator is based on indicator 6.3.2, so deos the source. As monitoring capacities and coverage vary between countries, refer to UN-Water metadata to determine which parameters to use to measure 6.3.2. </td>
+        <td>http://www.unwater.org/publications/step-step-methodology-monitoring-ecosystems-6-6-1/</td>
+        <td>6.6.1 </td>
+        <td>Percentage of change in the extent of water-related ecosystems over time</td>
+        <td>Tier 3</td>
+        <td>6.6.1.3</td>
+        <td>Percentage change in the quality of water in water-related ecosystems</td>
+        <td>http://www.sdg6monitoring.org/news/indicators/661</td>
+        <td>See 6.3.2</td>
+        <td>None available</td>
+        <td></td>
+        <td>The procedure for monitoring of water quality is documented in the SDG Indicator 6.3.2. However indicator 6.6.1 requires the measure to be represented as percentage change over time. Accordingly, the data from indicator 6.3.2 needs to be converted in the following way:<br>An assumption is made for indicator 6.6.1 that if 100% of the water bodies are in “good” condition that would approximate a natural reference condition. Thus a 6.3.2 score of 65% (i.e. proportion of bodies of water with good ambient water quality), would equal a 6.6.1 score of 35% (i.e. a percentage change from the natural/good condition). <br>See methodology for indicator 6.6.1, for details on calculations and measurement at: http://www.unwater.org/publications/step-step-methodology-monitoring-ecosystems-6-6-1/<br>Data collection and submission forms can be found at: https://www.dropbox.com/sh/5gptcb882admnb5/AABPK3kNrRJ_slPh0s99PIXea?dl=0</td>
+      </tr>
+      <tr>
+        <td>Most of the data on ecosystem state or health will be collected and stored at a local or national level. UN-Water suggests a combination of data sources. <br></td>
+        <td>http://www.unwater.org/publications/step-step-methodology-monitoring-ecosystems-6-6-1/</td>
+        <td>6.6.1 </td>
+        <td>Percentage of change in the extent of water-related ecosystems over time</td>
+        <td>Tier 3</td>
+        <td>6.6.1.4</td>
+        <td>(Optional - only for national reporting)  Percentage change in health or state of water-related ecosystems [relative to natural state (100%)] </td>
+        <td>http://www.sdg6monitoring.org/news/indicators/661</td>
+        <td>For national reporting only and context dependent, therefore international sources do not exist</td>
+        <td>None available</td>
+        <td></td>
+        <td>Prioritise which ecosystems are to be assessed (i.e. Rivers and estuaries; open water (lakes); Vegetated wetlands – suggest limit to priority wetlands only).  methods used for monitoring health of water-related ecosystems  are different for each type of ecosystem. See methodology for examples (Habitat Integrity, fish condition indices, Benthic macroinvertebrate indices, Diatoms, Vegetation, Wetland health indices, lake health indices and Groundwater ecosystems). In order to change this to a situation suitable for SDG reporting, it is required that each method used be adapted so that the final score produced is presented as a percentage relative to natural where 100% equals the natural condition and 0% equals a situation where the services provided by the ecosystem are negligible. <br>See methodology for indicator 6.6.1, for details on calculations and measurement at: http://www.unwater.org/publications/step-step-methodology-monitoring-ecosystems-6-6-1/<br>Data collection and submission forms can be found at: https://www.dropbox.com/sh/5gptcb882admnb5/AABPK3kNrRJ_slPh0s99PIXea?dl=0</td>
+      </tr>
+      <tr>
+        <td>SIASAR (Rural Water and Sanitation Information System)-system classification - WSP</td>
+        <td>http://documents.worldbank.org/curated/en/709121468339566486/The-SIASAR-initiative-an-information-system-for-more-sustainable-rural-water-and-sanitation-services</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>None found</td>
+        <td>None</td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
