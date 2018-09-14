@@ -14,7 +14,6 @@ import * as jsPDF from 'jspdf';
   styleUrls: ['./view-summary.component.css']
 })
 
-
 export class ViewSummaryComponent implements OnInit {
   admin_url = environment.url_django;
   summaryColumns$ : Observable<any>;

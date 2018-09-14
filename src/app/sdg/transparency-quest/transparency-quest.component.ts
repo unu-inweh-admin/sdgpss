@@ -1,11 +1,8 @@
 import { Component, OnInit, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result, ResultData } from '../../_models/index';
 import { Observable } from 'rxjs/Observable';
-
-
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.transparency;
@@ -14,7 +11,6 @@ interface ValWt {
   value?: string;
   wt: number
 }
-
 
 @Component({
   selector: 'app-transparency-quest',
@@ -58,7 +54,6 @@ export class TransparencyQuestComponent implements OnInit {
         }
         this.team_pool_questions = 0;
 
-        // console.log("categories:");
         var categories = data.category;
         var ordered_categories = [];
         var cl = categories.length;
@@ -172,9 +167,6 @@ export class TransparencyQuestComponent implements OnInit {
         this.alertService.error(error);
       });
   }
-
-
-
   submitForm(){
     this.loading = true;
     let user;
@@ -183,20 +175,15 @@ export class TransparencyQuestComponent implements OnInit {
         user = localStorage.getItem('currentUserId');
         user = JSON.parse(user);
     }
-
-
     for(var i = 0; i< this.values.length; i++){
       if (typeof(this.values[i]) != "undefined"){
         this.answers[i]={
-              //user: user.id,
               question: i,
               value: this.values[i].value,
               value_weight: this.values[i].wt
         };
       }
     }
-
-    console.log(this.answers);
     this.resultService.create( this.answers,COMP, this.is_partial)
     .subscribe(
       data => {
@@ -212,9 +199,7 @@ export class TransparencyQuestComponent implements OnInit {
           this.alertService.error(error);
           this.loading = false;
       });
-
   }
-
     transparencyBtnClick(){
         this.router.navigateByUrl('/sdg/transparency')
     }
