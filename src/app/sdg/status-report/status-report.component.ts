@@ -655,7 +655,6 @@ export class StatusReportComponent implements OnInit {
       var q6=(rows2[2].baseline/rows2[1].baseline)*100;
       var r6=(rows2[2].current/rows2[1].current)*100;
       var chart1_bar_values = [q6,r6];
-//                var chart1_bar_values = [60,80];
       var chart1_bar_ytitle = '';
       var chart1_bar_xtitle = 'Proportion of population (%)';
 

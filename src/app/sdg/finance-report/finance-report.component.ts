@@ -82,7 +82,7 @@ export class FinanceReportComponent implements OnInit {
           let qt_r12_labels_perc : Number[]=[];
 
           let available_funds = 0, all_3_flows = true, count_1_flows = 0;
-
+debugger;
           //go through each results elements
           for (i=0; i<res.length; i++){
             if(res[i].question_type_name == 'f1'){
