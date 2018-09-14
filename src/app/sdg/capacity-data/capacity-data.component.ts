@@ -3,7 +3,6 @@ import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Observable';
-
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.capacity;
@@ -86,7 +85,6 @@ export class CapacityDataComponent implements OnInit {
               qtindexrevarr[qtindex] = "Response";
               qtindex++;
             }
-
           }
          this.qtindexobj = qtindexobj;
          this.qtindexrevarr = qtindexrevarr;

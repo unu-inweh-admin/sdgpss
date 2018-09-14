@@ -4,8 +4,6 @@ import { AlertService, AuthenticationService, AddQuestionService } from '../../_
 import { FormControl, FormGroup, FormBuilder } from '@angular/forms';
 import {Location} from '@angular/common';
 
-
-
 export class Question {
   question_text: string = '' ;
   component: number;
@@ -15,7 +13,6 @@ export class Question {
   option3: string = '';
   option4: string = '';
 }
-
 
 @Component({
   selector: 'app-add-question',
@@ -33,8 +30,7 @@ export class AddQuestionComponent implements OnInit {
     {name:'Resilience',id:5},
     {name:'Gender',id:6},
     {name:'Integrity',id:7}]; descriptions: number[] = [1,2,3,4];
- question_var = new Question();
-
+  question_var = new Question();
 
   constructor(
     private route: ActivatedRoute,
@@ -48,23 +44,10 @@ export class AddQuestionComponent implements OnInit {
       console.log(this.cid);
       this.question_var.component=this.cid;
       this.questionForm = this.createFormGroupWithBuilderAndModel(formBuilder);
-      //this.contactForm = this.createFormGroup();
      }
 
   ngOnInit() {
   }
-
-  // createFormGroup() {
-  //   return new FormGroup({
-  //     personalData: new FormGroup({
-  //       email: new FormControl(),
-  //       mobile: new FormControl(),
-  //       country: new FormControl()
-  //      }),
-  //     requestType: new FormControl(),
-  //     text: new FormControl()
-  //   });
-  // }
 
   createFormGroupWithBuilderAndModel(formBuilder: FormBuilder) {
     return formBuilder.group(this.question_var);
@@ -74,7 +57,6 @@ export class AddQuestionComponent implements OnInit {
     this.loading = true;
     // Make sure to create a deep copy of the form-model
     const result: Question = Object.assign({}, this.questionForm.value);
-    //result.personalData = Object.assign({}, result.personalData);
 
     // Do useful stuff with the gathered data
     console.log(result);
@@ -89,14 +71,9 @@ export class AddQuestionComponent implements OnInit {
             this.alertService.error(error);
             this.loading = false;
         });
-
   }
   revert() {
-    // Resets to blank object
-    //this.questionForm.reset();
-
     // Resets to provided model
     this.questionForm.reset(this.question_var);
   }
-
 }
