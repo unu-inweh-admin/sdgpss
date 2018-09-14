@@ -1,10 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result, ResultData } from '../../_models/index';
 import { Observable } from 'rxjs/Observable';
-
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.resilience;
@@ -14,7 +12,6 @@ interface ValWt {
   wt: number;
   detail_value?: string;
 }
-
 
 @Component({
   selector: 'app-resilience-quest',
@@ -35,7 +32,6 @@ export class ResilienceQuestComponent implements OnInit {
   option5 : Array<ValWt> = [];
   option6 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
-  // values_weight : Array<number> = [];
   sel: Object = {};
   grp : number = 0;
   // global group number is used for all questions
@@ -45,7 +41,6 @@ export class ResilienceQuestComponent implements OnInit {
   results$ : Observable<any>;
   team_pool_questions: number;
   
-
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -57,15 +52,15 @@ export class ResilienceQuestComponent implements OnInit {
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
-      .subscribe(data => {
-        console.log(data);
+    .subscribe(data => {
+      console.log(data);
 
-        let user: any ;
-        if (localStorage.getItem('currentUserId')) {
-            user = JSON.parse(localStorage.getItem('currentUserId'));
-            this.team = user.team;
-        }
-        this.team_pool_questions = 0;
+      let user: any ;
+      if (localStorage.getItem('currentUserId')) {
+        user = JSON.parse(localStorage.getItem('currentUserId'));
+        this.team = user.team;
+      }
+      this.team_pool_questions = 0;
         //Assign policy question
 
         var categories = data.category;
@@ -112,8 +107,6 @@ export class ResilienceQuestComponent implements OnInit {
           }
         }
         data.category = ordered_categories;
-
-
 
         this.resilient_comp = data;
         for(var i = 0; i< this.resilient_comp.category.length; i++){
@@ -180,30 +173,30 @@ export class ResilienceQuestComponent implements OnInit {
                     this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
                     this.option=[this.option1,this.option2,this.option3,this.option4];
                     if(question_type_name == 'r15b')
-                     { debugger;
-                      this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};}
-                    else
-                      this.values[question_id] = this.option[default_option][question_id];
-                  }
-                  else if (qcat_qtype=='Radother'){
-                    this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
-                    this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
-                    this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
-                    this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
-                    this.option5[question_id] = {'value':op5, 'wt':5, 'detail_value':''};
-                    this.option6[question_id] = {'value':default_value, 'wt':6, 'detail_value':''};
-                    this.option=[this.option1,this.option2,this.option3,this.option4,this.option5,this.option6];
-                    this.values[question_id] = this.option[default_option][question_id];
-                    if(question_text == 'Other')
-                      this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};
-                    else
-                      this.values[question_id] = this.option[default_option][question_id];
-                  }
-                  else if (qcat_qtype=='TextField' || qcat_qtype=='NumberField'){
-                    this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};
-                  }
-              }
-              else{
+                      { debugger;
+                        this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};}
+                        else
+                          this.values[question_id] = this.option[default_option][question_id];
+                      }
+                      else if (qcat_qtype=='Radother'){
+                        this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
+                        this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
+                        this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
+                        this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
+                        this.option5[question_id] = {'value':op5, 'wt':5, 'detail_value':''};
+                        this.option6[question_id] = {'value':default_value, 'wt':6, 'detail_value':''};
+                        this.option=[this.option1,this.option2,this.option3,this.option4,this.option5,this.option6];
+                        this.values[question_id] = this.option[default_option][question_id];
+                        if(question_text == 'Other')
+                          this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};
+                        else
+                          this.values[question_id] = this.option[default_option][question_id];
+                      }
+                      else if (qcat_qtype=='TextField' || qcat_qtype=='NumberField'){
+                        this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};
+                      }
+                    }
+                    else{
                 //if question type in question category is "Empty"
                 this.option1[question.id] = <ValWt>{'value':question.option1, 'wt':1};
                 this.option2[question.id] = <ValWt>{'value':question.option2, 'wt':2};
@@ -218,81 +211,71 @@ export class ResilienceQuestComponent implements OnInit {
                   else
                     this.values[question.id] = this.option[0][question.id];
                 }
-                }
               }
             }
           }
         }
-        console.log(this.values);
-        this.results$
-           .subscribe(
-             data1 => {
-               if (data1[0].is_partial){
-                for(var idx=0;idx<data1.length;idx++){
-                  var res = data1[idx];
-                  if (this.option[0][res.question]){
-                    this.values[res.question] = this.option[res.value_weight-1][res.question];
-                  }else {
-                    this.values[res.question] = <ValWt>{'value':res.value, 'wt':1};
-                  }
-                }
-               }
-             },
-             error => {
-               this.alertService.error(error);
-             });
+      }
+      this.results$
+      .subscribe(
+        data1 => {
+          if (data1[0].is_partial){
+            for(var idx=0;idx<data1.length;idx++){
+              var res = data1[idx];
+              if (this.option[0][res.question]){
+                this.values[res.question] = this.option[res.value_weight-1][res.question];
+              }else {
+                this.values[res.question] = <ValWt>{'value':res.value, 'wt':1};
+              }
+            }
+          }
         },
         error => {
           this.alertService.error(error);
         });
-  }
+    },
+    error => {
+      this.alertService.error(error);
+    });
+}
 
-
-
-  submitForm(){
-    this.loading = true;
-    let user;
-    if (localStorage.getItem('currentUserId')) {
+submitForm(){
+  this.loading = true;
+  let user;
+  if (localStorage.getItem('currentUserId')) {
         // logged in so return true
         user = localStorage.getItem('currentUserId');
         user = JSON.parse(user);
-    }
-
-
-    for(var i = 0; i< this.values.length; i++){
-      //console.log(this.values)
-      if (typeof(this.values[i]) != "undefined"){
-    this.sel[i]={
-          //team: user.team,
-          question: i,
-          value: this.values[i].value,
-          value_weight: this.values[i].wt
-          // detail_value: this.values[i].detail_value
-        };
       }
-    }
 
-      console.log(this.sel);
-    this.resultService.create(this.sel, COMP, this.is_partial)
-    .subscribe(
-      data => {
-        this.loading=false;
-        if (this.is_partial == "false"){
-          this.router.navigateByUrl('/sdg/resilience');
-        } else {
-          this.alertService.success("Form Saved Successfully");
-          window.scroll(0,0);
+      for(var i = 0; i< this.values.length; i++){
+        if (typeof(this.values[i]) != "undefined"){
+          this.sel[i]={
+            question: i,
+            value: this.values[i].value,
+            value_weight: this.values[i].wt
+          };
         }
-      },
-      error => {
+      }
+
+      this.resultService.create(this.sel, COMP, this.is_partial)
+      .subscribe(
+        data => {
+          this.loading=false;
+          if (this.is_partial == "false"){
+            this.router.navigateByUrl('/sdg/resilience');
+          } else {
+            this.alertService.success("Form Saved Successfully");
+            window.scroll(0,0);
+          }
+        },
+        error => {
           this.alertService.error(error);
           this.loading = false;
-      });
-
-  }
-
-    capacityBtnClick(){
-        this.router.navigateByUrl('/sdg/resilience')
+        });
     }
 
-}
+    capacityBtnClick(){
+      this.router.navigateByUrl('/sdg/resilience')
+    }
+  }
