@@ -1,5 +1,4 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { SdgHeaderComponent } from './sdg-header.component';
 
 describe('SdgHeaderComponent', () => {

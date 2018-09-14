@@ -1,10 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result, ResultData } from '../../_models/index';
 import { Observable } from 'rxjs/Observable';
-
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.finance;
@@ -33,7 +31,6 @@ export class FinanceQuestComponent implements OnInit {
   option5 : Array<ValWt> = [];
   option6 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
-  // values_weight : Array<number> = [];
   sel: Object = {};
   grp : number = 0;
   // global group number is used for all questions
@@ -54,12 +51,12 @@ export class FinanceQuestComponent implements OnInit {
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
-      .subscribe(data => {
+    .subscribe(data => {
         //get my user's team
         let user: any ;
         if (localStorage.getItem('currentUserId')) {
-            user = JSON.parse(localStorage.getItem('currentUserId'));
-            this.team = user.team;
+          user = JSON.parse(localStorage.getItem('currentUserId'));
+          this.team = user.team;
         }
         this.team_pool_questions = 0;
         //Assign policy question
@@ -106,8 +103,6 @@ export class FinanceQuestComponent implements OnInit {
           }
         }
         data.category = ordered_categories;
-
-
         this.finance_comp = data;
         for(var i = 0; i< this.finance_comp.category.length; i++){
           for(var j = 0; j< this.finance_comp.category[i].sub_category.length; j++){
@@ -199,74 +194,63 @@ export class FinanceQuestComponent implements OnInit {
           }
         }
         this.results$
-           .subscribe(
-             data1 => {
-               if (data1[0].is_partial){
-                for(var idx=0;idx<data1.length;idx++){
-                  var res = data1[idx];
-                  if (this.option[0][res.question]){
-                    this.values[res.question] = this.option[res.value_weight-1][res.question];
-                  }else {
-                    this.values[res.question] = <ValWt>{'value':res.value, 'wt':1};
-                  }
+        .subscribe(
+          data1 => {
+            if (data1[0].is_partial){
+              for(var idx=0;idx<data1.length;idx++){
+                var res = data1[idx];
+                if (this.option[0][res.question]){
+                  this.values[res.question] = this.option[res.value_weight-1][res.question];
+                }else {
+                  this.values[res.question] = <ValWt>{'value':res.value, 'wt':1};
                 }
-               }
-             },
-             error => {
-               this.alertService.error(error);
-             });
-        },
-        error => {
-          this.alertService.error(error);
-        });
-  }
+              }
+            }
+          },
+          error => {
+            this.alertService.error(error);
+          });
+      },
+      error => {
+        this.alertService.error(error);
+      });
+}
 
-
-
-  submitForm(){
-    this.loading = true;
-    let user;
-    if (localStorage.getItem('currentUserId')) {
+submitForm(){
+  this.loading = true;
+  let user;
+  if (localStorage.getItem('currentUserId')) {
         // logged in so return true
         user = localStorage.getItem('currentUserId');
         user = JSON.parse(user);
-    }
-
-
-    for(var i = 0; i< this.values.length; i++){
-      //console.log(this.values)
-      if (typeof(this.values[i]) != "undefined"){
-    this.sel[i]={
-          //user: user.id,
-          question: i,
-          value: this.values[i].value,
-          value_weight: this.values[i].wt
-          // detail_value: this.values[i].detail_value
-        };
       }
-    }
-
-      console.log(this.sel);
-    this.resultService.create(this.sel, COMP, this.is_partial)
-    .subscribe(
-      data => {
-        if (this.is_partial == "false"){
-          this.router.navigateByUrl('/sdg/finance');
-        } else {
-          this.alertService.success("Form Saved Successfully");
-          window.scroll(0,0);
+      for(var i = 0; i< this.values.length; i++){
+        if (typeof(this.values[i]) != "undefined"){
+          this.sel[i]={
+            question: i,
+            value: this.values[i].value,
+            value_weight: this.values[i].wt
+          };
         }
-        this.loading = false;
-      },
-      error => {
+      }
+      this.resultService.create(this.sel, COMP, this.is_partial)
+      .subscribe(
+        data => {
+          if (this.is_partial == "false"){
+            this.router.navigateByUrl('/sdg/finance');
+          } else {
+            this.alertService.success("Form Saved Successfully");
+            window.scroll(0,0);
+          }
+          this.loading = false;
+        },
+        error => {
           this.alertService.error(error);
           this.loading = false;
-      });
+        });
 
-  }
-
-    financeBtnClick(){
-        this.router.navigateByUrl('/sdg/finance')
     }
-
-}
+    financeBtnClick(){
+      this.router.navigateByUrl('/sdg/finance')
+    }
+  }

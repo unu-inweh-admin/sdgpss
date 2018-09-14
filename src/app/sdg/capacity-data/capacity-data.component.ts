@@ -117,7 +117,6 @@ export class CapacityDataComponent implements OnInit {
 
                for(var i=0;i<data.length;i++){
                  var res = data[i];
-                 // console.log(res);
                  var colidx = this.qtindexobj[res.question_type];
                  this.rowsobj[res.sub_category].resultsarr[colidx] = res;
                }
@@ -210,9 +209,7 @@ export class CapacityDataComponent implements OnInit {
                  if(data_valid)
                   this.rows.push(this.rowsobj[ri]);
                }
-
-               console.log(this.rows);
-             },
+            },
              error => {
                this.alertService.error(error);
              });

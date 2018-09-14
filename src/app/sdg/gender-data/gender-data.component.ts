@@ -3,7 +3,6 @@ import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Observable';
-
 import { environment } from '../../../environments/environment';
 
 @Component({
@@ -11,11 +10,10 @@ import { environment } from '../../../environments/environment';
   templateUrl: './gender-data.component.html',
   styleUrls: ['./gender-data.component.css']
 })
+
 export class GenderDataComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<ResultData[]>;
-  // result : Result[];
-  // sel: Array<Result> = [];
   qcgroups : Array<QuestionCategoryGroup>=[];
   qctypes : Array<any>=[];
   qtypes : Array<QuestionType>=[];
@@ -38,7 +36,6 @@ export class GenderDataComponent implements OnInit {
     this.sdgcomponent$
       .subscribe(
         data => {
-        debugger;
           var qtindex = 0;
           var qtindexobj = {};
           var qtindexrevarr = [];
@@ -81,7 +78,7 @@ export class GenderDataComponent implements OnInit {
             this.qctypes.splice(empty_qct_pos,0,empty_qct);
           }
           //slice the last element is for Pool
-          this.qctypes.splice(-1,1); 
+          this.qctypes.splice(-1,1);
 
           //create an array of question category type groups
           var qcgroup=this.qctypes[0].category_group;
@@ -103,8 +100,6 @@ export class GenderDataComponent implements OnInit {
 
             var qctypeobj = this.qctypes[i];
             var qtarr = this.qctypes[i].question_type;
-
-
             //create an array of qtypes in one qctype
             var arr = Array.apply(null, Array(qtarr.length)).map(function () {});
             for (var j=0; j < qtarr.length; j++)
@@ -113,13 +108,11 @@ export class GenderDataComponent implements OnInit {
             //add above qtypes into the lookup table for qtypeid => qtypeindex (column order)
             //and reverse lookup columnorder => qtype
             for (var k=0; k < arr.length; k++){
-//              if(qctypeobj.name != "g6" && qctypeobj.name != "g7" && qctypeobj.name != "g9" && qctypeobj.name != "g10")
                 this.qtypes.push(arr[k]);
               qtindexobj[arr[k].id] = qtindex;
               qtindexrevarr[qtindex] = arr[k].name;
               qtindex++;
             }
-
 
             if (qctypeobj.name == "g6"){
               this.qtypes.push({id:0, "name":"","display_text":"% Junior female paid positions",order:this.qtypes[this.qtypes.length-1].order});
@@ -174,7 +167,6 @@ export class GenderDataComponent implements OnInit {
               qtindexrevarr[qtindex] = "Response";
               qtindex++;
             }
-
           }
           this.qtindexobj = qtindexobj;
           this.qtindexrevarr = qtindexrevarr;
@@ -206,7 +198,6 @@ export class GenderDataComponent implements OnInit {
           this.results$
             .subscribe(
               data => {
-debugger;
                 for(var i=0;i<data.length;i++){
                   var res = data[i];
                   var colidx = this.qtindexobj[res.question_type];
@@ -372,7 +363,6 @@ debugger;
                   rowresults.splice(contrib_first_pos-6,6);
                   rowresults.splice(staff_first_pos-6-6,2);
                   rowresults.splice(rep_first_pos-6-6-2,2);
-                  debugger;
                   //removing question type starting with male or female
                   this.qtypes = this.qtypes.filter(function( obj ) {
                       return !obj.name.toLowerCase().startsWith("g6")
@@ -420,5 +410,4 @@ debugger;
   genderBtnClick(){
     this.router.navigateByUrl('/sdg/gender')
   }
-
 }

@@ -1,80 +1,53 @@
-<head>
-
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="">
-  <meta name="author" content="">
-
-  <title>SDG - Policy Support System</title>
-
-  <!-- Bootstrap Core CSS -->
-  <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Custom Fonts -->
-  <link href="/assets/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
-  <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-
-  <!-- Theme CSS -->
-  <link href="/assets/css/style.css" rel="stylesheet">
-
-
-
-    </head>
-
-    <body>
-      <!-- Navigation -->
-      <!-- Intro Header -->
-      <header class="sdg-status">
-        <div class="intro-body">
-          <div class="container">
-            <div class="row">
-              <div class="col-md-12">
-                <div class="row">
-                  <div class="col-sm-6 title">
-                    <h4 class="page-heading">Water-Related Sustainable Development Goals</h4>
-                    <h2 class="intro-text" i18n>Resources - Integrity</h2>
-                  </div>
-                  <div class="col-sm-6">
-                    <a (click) = "addQuestion()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center " style="margin-bottom: 15px;"> 
-                      <span i18n>Add<br/>Question</span>
-                    </a>
-                    <a *ngIf="userRole" (click) = "quesBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center " style="margin-bottom: 15px;"> 
-                      <span i18n>Enter<br/>Data</span>
-                    </a>
-                    <a (click) = "dataBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center" style="margin-bottom: 15px;">
-                      <span i18n>See<br/>Data</span>
-                    </a>
-                    <a (click) = "reportBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center" style="margin-bottom: 15px;">
-                      <span i18n>See<br/>Reporting</span>
-                    </a>
-                    <a (click) = "homeBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center single-row" style="margin-bottom: 15px;"> 
-                      <span i18n>Home</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
+<!-- Intro Header -->
+<header class="sdg-status">
+  <div class="intro-body">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="row">
+            <div class="col-sm-6 title">
+              <h4 class="page-heading">Water-Related Sustainable Development Goals</h4>
+              <h2 class="intro-text" i18n>Resources - Integrity</h2>
+            </div>
+            <div class="col-sm-6">
+              <a (click) = "addQuestion()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center " style="margin-bottom: 15px;"> 
+                <span i18n>Add<br/>Question</span>
+              </a>
+              <a *ngIf="userRole" (click) = "quesBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center " style="margin-bottom: 15px;"> 
+                <span i18n>Enter<br/>Data</span>
+              </a>
+              <a (click) = "dataBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center" style="margin-bottom: 15px;">
+                <span i18n>See<br/>Data</span>
+              </a>
+              <a (click) = "reportBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center" style="margin-bottom: 15px;">
+                <span i18n>See<br/>Reporting</span>
+              </a>
+              <a (click) = "homeBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center single-row" style="margin-bottom: 15px;"> 
+                <span i18n>Home</span>
+              </a>
             </div>
           </div>
         </div>
-    </header>
-    <section class="content-section">
-     <table class="table table-striped resources-table" >
-       <thead>
-        <tr class="row-name ">
-         <th class="text-center">Theme/Source</th>
-         <th class="text-center">Link to Tool</th>
-         <th class="text-center">International data sources that<br> can be used in 2017</th>
-         <th class="text-center">Link to international level<br> data used in 2017</th>
-         <th class="text-center">Indicator number</th>
-         <th class="text-center">Used in generic SDG PSS?</th>
-         <th class="text-center">Suggested Indicator</th>
-         <th class="text-center">Measure/Question/Sub-indicator</th>
-         <th class="text-center">Calculation and Data Description</th>
-       </tr>
-     </thead>   
-     <tbody class="text-center">
+      </div>
+    </div>
+  </div>
+</header>
+<section class="content-section">
+  <table class="table table-striped resources-table" >
+    <thead>
+      <tr class="row-name ">
+        <th class="text-center">Theme/Source</th>
+        <th class="text-center">Link to Tool</th>
+        <th class="text-center">International data sources that<br> can be used in 2017</th>
+        <th class="text-center">Link to international level<br> data used in 2017</th>
+        <th class="text-center">Indicator number</th>
+        <th class="text-center">Used in generic SDG PSS?</th>
+        <th class="text-center">Suggested Indicator</th>
+        <th class="text-center">Measure/Question/Sub-indicator</th>
+        <th class="text-center">Calculation and Data Description</th>
+      </tr>
+    </thead>   
+    <tbody class="text-center">
       <tr>
         <td>Toolkit for Integrity: OECD</td>
         <td>http://www.oecd.org/gov/regional-policy/integrity-in-the-water-sector.htm</td>
@@ -1035,19 +1008,3 @@
     </tbody>
   </table>
 </section>
-<!-- jQuery -->
-<script src="/assets/vendor/jquery/jquery.js"></script>
-
-<!-- Bootstrap Core JavaScript -->
-<script src="/assets/vendor/bootstrap/js/bootstrap.min.js"></script>
-
-<!-- Plugin JavaScript -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.3/jquery.easing.min.js"></script>
-
-<!-- Google Maps API Key - Use your own API key to enable the map feature. More information on the Google Maps API can be found at https://developers.google.com/maps/ -->
-<script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCRngKslUGJTlibkQ3FkfTxj3Xss1UlZDA&sensor=false"></script>
-
-<!-- Theme JavaScript -->
-<script src="/assets/js/custom.min.js"></script>
-
-</body>

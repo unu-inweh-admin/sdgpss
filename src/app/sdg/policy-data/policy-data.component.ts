@@ -3,7 +3,6 @@ import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Observable';
-
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.policy;
@@ -16,8 +15,6 @@ var COMP = environment.component.policy;
 export class PolicyDataComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<ResultData[]>;
-  // result : Result[];
-  // sel: Array<Result> = [];
   qcgroups : Array<QuestionCategoryGroup>=[];
   qctypes : Array<any>=[];
   qtypes : Array<any>=[];
@@ -63,8 +60,8 @@ export class PolicyDataComponent implements OnInit {
               "aggregate_title": qct[i].aggregate_title }
           }
           //slice the last element is for Pool
-          this.qctypes.splice(-1,1); 
-          
+          this.qctypes.splice(-1,1);
+
           //create an array of question category type groups
           var qcgroup=this.qctypes[0].category_group;
           var groupspan=0;
@@ -105,7 +102,7 @@ export class PolicyDataComponent implements OnInit {
               }
             }
 
-//            move qtindex forward to add columns for avearage and response if needed
+            //move qtindex forward to add columns for avearage and response if needed
              if(qctypeobj.average){
                this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order, display_text: qctypeobj.aggregate_title});
                qtindexrevarr[qtindex] = "Average";
@@ -248,8 +245,6 @@ export class PolicyDataComponent implements OnInit {
                   if(data_valid)
                     this.rows.push(this.rowsobj[ri]);
                 }
-
-                console.log(this.rows);
               },
               error => {
                 this.alertService.error(error);
@@ -262,5 +257,4 @@ export class PolicyDataComponent implements OnInit {
   policyBtnClick(){
     this.router.navigateByUrl('/sdg/policy')
   }
-
 }

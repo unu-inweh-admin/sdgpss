@@ -565,4 +565,3 @@ export class GenderComponent implements OnInit {
         this.router.navigateByUrl('/sdg/gender-report')
     }
 }
-

@@ -3,21 +3,19 @@ import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Observable';
-
 import { environment } from '../../../environments/environment';
 
-
 var COMPONENT = environment.component.resilience;
+
 @Component({
   selector: 'app-resilience-data',
   templateUrl: './resilience-data.component.html',
   styleUrls: ['./resilience-data.component.css']
 })
+
 export class ResilienceDataComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<ResultData[]>;
-  // result : Result[];
-  // sel: Array<Result> = [];
   qcgroups : Array<QuestionCategoryGroup>=[];
   qctypes : Array<QuestionCategoryType>=[];
   qtypes : Array<any>=[];
@@ -57,7 +55,6 @@ export class ResilienceDataComponent implements OnInit {
               "category_group":qct[i].category_group, "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
           }
-          debugger;
           //Remove the last element
           this.qctypes.splice(-1,1);
 
@@ -116,7 +113,6 @@ export class ResilienceDataComponent implements OnInit {
               qtindexrevarr[qtindex] = "Response";
               qtindex++;
             }
-
           }
           this.qtindexobj = qtindexobj;
           this.qtindexrevarr = qtindexrevarr;
@@ -150,7 +146,6 @@ export class ResilienceDataComponent implements OnInit {
 
                 for(var i=0;i<data.length;i++){
                   var res = data[i];
-                  // console.log(res);
                   var colidx = this.qtindexobj[res.question_type];
                   this.rowsobj[res.sub_category].resultsarr[colidx] = res;
                 }
@@ -221,10 +216,7 @@ export class ResilienceDataComponent implements OnInit {
                       }
                       else if (this.qtindexrevarr[rri] == 'Average'){
                         //var avg_weight = weight_sum/qcat_count;
-                        console.log(100-r11_value);
-                        console.log((100-r11_value)+r12_value);
-                       avg_value = ((100-r11_value)+r12_value)/2;
-
+                        avg_value = ((100-r11_value)+r12_value)/2;
                         rowresults[rri] = {value:avg_value.toFixed(2) + "%"};
                       }
                     }
@@ -236,8 +228,6 @@ export class ResilienceDataComponent implements OnInit {
                   if(data_valid)
                     this.rows.push(this.rowsobj[ri]);
                 }
-
-                console.log(this.rows);
               },
               error => {
                 this.alertService.error(error);
@@ -250,5 +240,4 @@ export class ResilienceDataComponent implements OnInit {
   resilientBtnClick(){
     this.router.navigateByUrl('/sdg/resilience')
   }
-
 }
