@@ -1,11 +1,8 @@
 import { Component, OnInit, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result, ResultData } from '../../_models/index';
 import { Observable } from 'rxjs/Observable';
-
-
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.capacity;
@@ -14,7 +11,6 @@ interface ValWt {
   value?: string;
   wt: number
 }
-
 
 @Component({
   // changeDetection: ChangeDetectionStrategy.OnPush,
@@ -57,8 +53,6 @@ export class CapacityQuestComponent implements OnInit {
             this.team = user.team;
         }
         this.team_pool_questions = 0;
-        // console.log("categories:");
-        console.log("team:",this.team);
         var categories = data.category;
         var ordered_categories = [];
         var cl = categories.length;
@@ -205,9 +199,8 @@ export class CapacityQuestComponent implements OnInit {
           this.alertService.error(error);
           this.loading = false;
       });
-
   }
-
+  
     capacityBtnClick(){
         this.router.navigateByUrl('/sdg/capacity-resource')
     }

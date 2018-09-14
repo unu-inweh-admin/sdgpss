@@ -1,5 +1,4 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { CapacityQuestComponent } from './capacity-quest.component';
 
 describe('CapacityQuestComponent', () => {
