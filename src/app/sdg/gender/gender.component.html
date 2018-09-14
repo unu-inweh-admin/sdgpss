@@ -33,7 +33,52 @@
   </div>
 </header>
 <section class="content-section">
-  <table class="table table-striped resources-table" >
+    <mat-table #table [dataSource]="dataSource" matSort>
+        
+            <ng-container matColumnDef="column1">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Theme/Source. </mat-header-cell>
+              <mat-cell *matCellDef="let element">  {{element.column1}} </mat-cell>
+            </ng-container>
+        
+            <ng-container matColumnDef="column2">
+              <mat-header-cell *matHeaderCellDef> Link to tools or support </mat-header-cell>
+              <mat-cell *matCellDef="let element">  {{element.column2}} </mat-cell>
+            </ng-container>
+        
+            <ng-container matColumnDef="column3">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> International data sources <br>that can be used in 2017 </mat-header-cell>
+              <mat-cell *matCellDef="let element">  {{element.column3}}</mat-cell>
+            </ng-container>
+        
+            <ng-container matColumnDef="column4">
+              <mat-header-cell *matHeaderCellDef> Link to international level <br>data used in 2017 </mat-header-cell>
+              <mat-cell *matCellDef="let element"> {{element.column4}} </mat-cell>
+            </ng-container>
+        
+            <ng-container matColumnDef="column5">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Indicator number </mat-header-cell>
+              <mat-cell *matCellDef="let element">  {{element.column5}} </mat-cell>
+            </ng-container>
+        
+            <ng-container matColumnDef="column6">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Used in generic PSS?</mat-header-cell>
+              <mat-cell *matCellDef="let element">  {{element.column6}} </mat-cell>
+            </ng-container>
+        
+            <ng-container matColumnDef="column7">
+              <mat-header-cell *matHeaderCellDef>Suggested Indicator</mat-header-cell>
+              <mat-cell *matCellDef="let element">  {{element.column7}}</mat-cell>
+            </ng-container>
+        
+            <ng-container matColumnDef="column8">
+              <mat-header-cell *matHeaderCellDef> Measure/Question/Sub-indicator</mat-header-cell>
+              <mat-cell *matCellDef="let element"> {{element.column8}} </mat-cell>
+            </ng-container>
+        
+            <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+            <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+      </mat-table>
+  <!-- <table class="table table-striped resources-table" >
     <thead>
       <tr class="row-name ">
         <th class="text-center">Theme/Source</th>
@@ -509,5 +554,5 @@
         <td>Are resources allocated to implement gender strategies (e.g. participatory approaches, gender assessments, specially targeted projects) within agency service activities? </td>
       </tr>
     </tbody>
-  </table>
+  </table> -->
 </section>
