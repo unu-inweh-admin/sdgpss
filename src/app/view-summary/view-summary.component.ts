@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../_models/index';
-import { AlertService, SDGComponentService, ResultService, SummaryService, StatusService } from '../_services/index';
+import { AlertService, SDGComponentService, ResultService, SummaryService } from '../_services/index';
+import { StatusService } from '../_services/status.service'
 import { Observable } from 'rxjs/Observable';
 
 import { environment } from '../../environments/environment';
