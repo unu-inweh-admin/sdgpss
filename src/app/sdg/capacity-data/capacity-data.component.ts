@@ -3,7 +3,6 @@ import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Observable';
-
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.capacity;
@@ -16,8 +15,6 @@ var COMP = environment.component.capacity;
 export class CapacityDataComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<ResultData[]>;
-  // result : Result[];
-  // sel: Array<Result> = [];
   qctypes : Array<any>=[];
   qtypes : Array<any>=[];
   rows: Array<Object>=[];
@@ -88,7 +85,6 @@ export class CapacityDataComponent implements OnInit {
               qtindexrevarr[qtindex] = "Response";
               qtindex++;
             }
-
           }
          this.qtindexobj = qtindexobj;
          this.qtindexrevarr = qtindexrevarr;
@@ -228,5 +224,4 @@ export class CapacityDataComponent implements OnInit {
   capacityBtnClick(){
       this.router.navigateByUrl('/sdg/capacity-resource')
   }
-
 }
