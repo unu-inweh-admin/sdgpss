@@ -16,8 +16,6 @@ var COMP = environment.component.policy;
 export class PolicyDataComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<ResultData[]>;
-  // result : Result[];
-  // sel: Array<Result> = [];
   qcgroups : Array<QuestionCategoryGroup>=[];
   qctypes : Array<any>=[];
   qtypes : Array<any>=[];
@@ -63,8 +61,8 @@ export class PolicyDataComponent implements OnInit {
               "aggregate_title": qct[i].aggregate_title }
           }
           //slice the last element is for Pool
-          this.qctypes.splice(-1,1); 
-          
+          this.qctypes.splice(-1,1);
+
           //create an array of question category type groups
           var qcgroup=this.qctypes[0].category_group;
           var groupspan=0;
@@ -248,8 +246,6 @@ export class PolicyDataComponent implements OnInit {
                   if(data_valid)
                     this.rows.push(this.rowsobj[ri]);
                 }
-
-                console.log(this.rows);
               },
               error => {
                 this.alertService.error(error);
@@ -262,5 +258,4 @@ export class PolicyDataComponent implements OnInit {
   policyBtnClick(){
     this.router.navigateByUrl('/sdg/policy')
   }
-
 }

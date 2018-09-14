@@ -16,8 +16,6 @@ var COMP = environment.component.finance;
 export class FinanceDataComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<ResultData[]>;
-  // result : Result[];
-  // sel: Array<Result> = [];
   qcgroups : Array<QuestionCategoryGroup>=[];
   qctypes : Array<any>=[];
   qtypes : Array<any>=[];
@@ -90,8 +88,8 @@ export class FinanceDataComponent implements OnInit {
           }
 
           //slice the last element is for Pool
-          this.qctypes.splice(-1,1); 
-          
+          this.qctypes.splice(-1,1);
+
           //create an array of question category type groups
           var qcgroup=this.qctypes[0].category_group;
           var groupspan=0;
@@ -274,9 +272,6 @@ export class FinanceDataComponent implements OnInit {
                       }
                    }
                  }
-
-
-
                  for(var rri = 0; rri < rowresults.length; rri++){
                    if(!rowresults[rri]){
                      rowresults[rri]='to be calculated';
@@ -284,7 +279,6 @@ export class FinanceDataComponent implements OnInit {
                    }
                  }
                  if(data_valid) {
-                   console.log("data_valid::", data_valid)
                    this.rows.push(this.rowsobj[ri]);
                  }
                }
@@ -300,5 +294,4 @@ export class FinanceDataComponent implements OnInit {
   financeBtnClick(){
     this.router.navigateByUrl('/sdg/finance')
 }
-
 }
