@@ -64,6 +64,7 @@ a:hover, a:focus {
     color: #fff;
 }
 .navbar-custom .nav li a {
+    font-weight: bold;
     -webkit-transition: background .3s ease-in-out;
     -moz-transition: background .3s ease-in-out;
     transition: background .3s ease-in-out;
@@ -584,7 +585,6 @@ body {
 }
 
 .brand-heading-text{
-    background: rgba(0, 0, 0, 0.2);
     padding: 0px 15px 0px 15px;
 }
 .single_que {

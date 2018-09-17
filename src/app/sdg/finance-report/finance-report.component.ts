@@ -93,7 +93,7 @@ export class FinanceReportComponent implements OnInit {
           		available_funds = Number(res[i].value);
           	}else if(res[i].question_type_name == 'f3'){
           		qt_f3[this.subcat_index[res[i].sub_category]]= Number(res[i].value);
-          		funds_needed[this.subcat_index[res[i].sub_category]] = Number(((available_funds/Number(res[i].value)) * 100).toFixed(2));
+          		funds_needed[this.subcat_index[res[i].sub_category]] = Number(((available_funds/Number(res[i].value)) * 100).toFixed(0));
           	}
           	else if(res[i].question_type_name == "f4" || res[i].question_type_name == "f5" || res[i].question_type_name == "f6" ||
                 res[i].question_type_name == "f7" || res[i].question_type_name == "f8" || res[i].question_type_name == "f9" ||
@@ -111,7 +111,7 @@ export class FinanceReportComponent implements OnInit {
 	                if (!all_3_flows){
 	                	res_val = count_1_flows/8
 	                }
-	                financial_flows[this.subcat_index[res[i].sub_category]] = Number((res_val*100).toFixed(2));
+	                financial_flows[this.subcat_index[res[i].sub_category]] = Number((res_val*100).toFixed(0));
                 }
             } else if(res[i].question_type_name == "f12"){
                 var index=qt_f12_labels.indexOf(res[i].value);
@@ -180,7 +180,7 @@ export class FinanceReportComponent implements OnInit {
             avg_value_fp = count_yes_ac[i]/(count_non_empty_fp[i]);
             avg_value_fp*=100;
             }
-            accountability[i]=avg_value_fp.toFixed(2);
+            accountability[i]=avg_value_fp.toFixed(0);
 
             //calcualte proportion of response of regulatory policy
             if (count_non_empty_fs[i]==count_3_5_fs[i]){
@@ -190,7 +190,7 @@ export class FinanceReportComponent implements OnInit {
             avg_value_rp = count_yes_fs[i]/(count_non_empty_fs[i]);
             avg_value_rp*=100;
             }
-            funding_sources[i]=avg_value_rp.toFixed(2);
+            funding_sources[i]=avg_value_rp.toFixed(0);
 
             //calcualte proportion of response of regulatory policy
             //count_non_empty_fe[i]-1 means, we have not count the f20k column
@@ -201,13 +201,13 @@ export class FinanceReportComponent implements OnInit {
             avg_value_fe = count_yes_fe[i]/(count_non_empty_fe[i]);
             avg_value_fe*=100;
             }
-            funding_equity[i]=avg_value_fe.toFixed(2);
+            funding_equity[i]=avg_value_fe.toFixed(0);
             }
           }
 
           for (var i=0; i< qt_f12_labels_count.length; i++)
             //convert this count array into percentage array to show in pie chart
-            qt_f12_labels_count[i]= +((qt_f12_labels_count[i]/f12_count)*100).toFixed(2);
+            qt_f12_labels_count[i]= +((qt_f12_labels_count[i]/f12_count)*100).toFixed(0);
 
           var subcatlabels = [];
           var subcatlabels_small = [];

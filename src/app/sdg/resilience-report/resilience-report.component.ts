@@ -88,7 +88,7 @@ export class ResilienceReportComponent implements OnInit {
 
           for (var i=0; i< qt_r13_labels_count.length; i++)
             //convert this count array into percentage array to show in pie chart
-          qt_r13_labels_count[i]= +((qt_r13_labels_count[i]/r13_count)*100).toFixed(2);
+          qt_r13_labels_count[i]= +((qt_r13_labels_count[i]/r13_count)*100).toFixed(0);
 
           var step = 1, max:any=10;
           for(var i=0; i<qt_r14.length; i++)

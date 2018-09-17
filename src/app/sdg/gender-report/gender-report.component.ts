@@ -180,26 +180,26 @@ export class GenderReportComponent implements OnInit {
         for (let i=0; i<chart1_obj_array.length; i++){
           chart1_label_array.push(this.formatLabel(chart1_obj_array[i].cat,75));
           var staff_per = (parseInt(chart1_obj_array[i].staff_female)) / (parseInt(chart1_obj_array[i].staff_female) + parseInt(chart1_obj_array[i].staff_male));
-          chart1_staff_array.push((staff_per * 100).toFixed(2));
+          chart1_staff_array.push((staff_per * 100).toFixed(0));
           var rep_per = (parseInt(chart1_obj_array[i].rep_female)) / (parseInt(chart1_obj_array[i].rep_female) + parseInt(chart1_obj_array[i].rep_male));
-                chart1_rep_array.push((rep_per * 100).toFixed(2));
+                chart1_rep_array.push((rep_per * 100).toFixed(0));
         }
 
         var chart2_total = 0;
         for (let v of chart2_count_array) chart2_total += v;
-        for (let i in chart2_count_array) chart2_count_array[i] = (chart2_count_array[i]/chart2_total*100).toFixed(2);
+        for (let i in chart2_count_array) chart2_count_array[i] = (chart2_count_array[i]/chart2_total*100).toFixed(0);
 
         var chart3_total = 0;
         for (let v of chart3_count_array) chart3_total += v;
-        for (let i in chart3_count_array) chart3_count_array[i] = (chart3_count_array[i]/chart3_total*100).toFixed(2);
+        for (let i in chart3_count_array) chart3_count_array[i] = (chart3_count_array[i]/chart3_total*100).toFixed(0);
 
         var chart4_total = 0;
         for (let v of chart4_count_array) chart4_total += v;
-        for (let i in chart4_count_array) chart4_count_array[i] = (chart4_count_array[i]/chart4_total*100).toFixed(2);
+        for (let i in chart4_count_array) chart4_count_array[i] = (chart4_count_array[i]/chart4_total*100).toFixed(0);
 
         var chart5_total = 0;
         for (let v of chart5_count_array) chart5_total += v;
-        for (let i in chart5_count_array) chart5_count_array[i] = (chart5_count_array[i]/chart5_total*100).toFixed(2);
+        for (let i in chart5_count_array) chart5_count_array[i] = (chart5_count_array[i]/chart5_total*100).toFixed(0);
 
         var chart1_title = Object.assign({}, cc.chart_title);
         var chart2_title = Object.assign({}, cc.chart_title);

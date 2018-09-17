@@ -140,7 +140,7 @@ export class TransparencyReportComponent implements OnInit {
               avg_value_fp = count_yes_fp[i]/(count_non_empty_fp[i]);
               avg_value_fp*=100;
             }
-            formulation_policy[i]=avg_value_fp.toFixed(2);
+            formulation_policy[i]=avg_value_fp.toFixed(0);
 
             //calcualte proportion of response of regulatory policy
             if (count_non_empty_rp[i]==count_3_5_rp[i]){
@@ -150,16 +150,16 @@ export class TransparencyReportComponent implements OnInit {
               avg_value_rp = count_yes_rp[i]/(count_non_empty_rp[i]);
               avg_value_rp*=100;
             }
-            regulatory_policy[i]=avg_value_rp.toFixed(2);
+            regulatory_policy[i]=avg_value_rp.toFixed(0);
           }
 
           for (var i=0; i< equitable_access_count.length; i++)
             //convert this count array into percentage array to show in pie chart
-          equitable_access_count[i]= +((equitable_access_count[i]/equity_access_total_count)*100).toFixed(2);
+          equitable_access_count[i]= +((equitable_access_count[i]/equity_access_total_count)*100).toFixed(0);
 
           for (var i=0; i< integrity_train_count.length; i++)
             //convert this count array into percentage array to show in pie chart
-          integrity_train_count[i]= +((integrity_train_count[i]/integrity_train_total_count)*100).toFixed(2);
+          integrity_train_count[i]= +((integrity_train_count[i]/integrity_train_total_count)*100).toFixed(0);
 
           var subcatlabels = [];
           for(let cr of this.subcategories){

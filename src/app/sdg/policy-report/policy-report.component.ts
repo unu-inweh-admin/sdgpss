@@ -114,15 +114,15 @@ export class PolicyReportComponent implements OnInit {
 
         var chart2_total = 0;
         for (let v of chart2_pie_values) chart2_total += v;
-        for (let i in chart2_pie_values) chart2_pie_values[i] = parseFloat((chart2_pie_values[i]/chart2_total*100).toFixed(2));
+        for (let i in chart2_pie_values) chart2_pie_values[i] = parseFloat((chart2_pie_values[i]/chart2_total*100).toFixed(0));
 
         var chart3_total = 0;
         for (let v of chart3_pie_values) chart3_total += v;
-        for (let i in chart3_pie_values) chart3_pie_values[i] = parseFloat((chart3_pie_values[i]/chart3_total*100).toFixed(2));
+        for (let i in chart3_pie_values) chart3_pie_values[i] = parseFloat((chart3_pie_values[i]/chart3_total*100).toFixed(0));
 
         var chart4_total = 0;
         for (let v of chart4_pie_values) chart4_total += v;
-        for (let i in chart4_pie_values) chart4_pie_values[i] = parseFloat((chart4_pie_values[i]/chart4_total*100).toFixed(2));
+        for (let i in chart4_pie_values) chart4_pie_values[i] = parseFloat((chart4_pie_values[i]/chart4_total*100).toFixed(0));
 
         for(let cr in chart1_results){
           for(let scr in chart1_results[cr]){
