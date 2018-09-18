@@ -371,24 +371,21 @@ export class GenderReportComponent implements OnInit {
     return sections;
   }
 
-  getBase64Image(img){
-    var canvas = document.createElement("canvas");
-    canvas.width = img.width;
-    canvas.height = img.height;
-    var ctx = canvas.getContext("2d");
-    ctx.drawImage(img, 0, 0, 1200, 600);
-    var dataURL = canvas.toDataURL("image/png");
-    return dataURL;
-  }
-
   exportBtnClick(){
-    let doc = new jsPDF('landscape', 'mm', 'legal');
-    for(var i=1;i<6;i++){
-     let imageData= this.getBase64Image(document.getElementById('canvas'+i));
-       doc.addImage(imageData, "JPG",0,0);
-       if(i<5)
-        doc.addPage();
-    }
+    
+        debugger;
+        let doc = new jsPDF('landscape');
+        //doc.internal.scaleFactor = 30;
+    
+        let canvas = document.getElementsByTagName('canvas');
+        console.log(canvas)
+        for(var i=0;i<canvas.length;i++){
+         let height = (297 * canvas[i].height)/canvas[i].width;
+         let y = (210/2) - (height/2);
+         doc.addImage(canvas[i].toDataURL("image/png"), "PNG",0,y,297,height);
+           if(i<5)
+            doc.addPage();
+        }
     doc.save('Gender Report.pdf');
   }
 }

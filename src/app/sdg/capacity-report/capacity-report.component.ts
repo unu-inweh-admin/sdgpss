@@ -288,32 +288,21 @@ export class CapacityReportComponent implements OnInit {
     this.router.navigateByUrl('/sdg/capacity-resource')
   }
 
-  getBase64Image(img){
-
-    var canvas = document.createElement("canvas");
-    console.log("image");
-    canvas.width = img.width;
-    canvas.height = img.height;
-    var ctx = canvas.getContext("2d");
-    // ctx.webkitImageSmoothingEnabled = true;
-    // ctx.mozImageSmoothingEnabled = true;
-    // ctx.imageSmoothingEnabled = true;
-  //  ctx.rotate(90*Math.PI/180);
-  //  ctx.scale(2,2);
-    ctx.drawImage(img, 0, 0, 1200, 600);
-    var dataURL = canvas.toDataURL("image/png");
-    return dataURL;
-  }
-
   exportBtnClick(){
 
     debugger;
-    let doc = new jsPDF('landscape', 'mm', 'legal');
+    let doc = new jsPDF('landscape');
     //doc.internal.scaleFactor = 30;
-    for(var i=1;i<6;i++){
-     let imageData= this.getBase64Image(document.getElementById('canvas'+i));
-     console.log(imageData);
-       doc.addImage(imageData, "JPG",0,0);
+
+    let canvas = document.getElementsByTagName('canvas');
+    console.log(canvas)
+    for(var i=0;i<canvas.length;i++){
+     //let imageData= this.getBase64Image(document.getElementById('canvas'+i));
+     //console.log(imageData);
+     let height = (297 * canvas[i].height)/canvas[i].width;
+     let y = (210/2) - (height/2);
+     doc.addImage(canvas[i].toDataURL("image/png"), "PNG",0,y,297,height);
+       //doc.addImage(imageData, "PNG",0,0);
        if(i<5)
         doc.addPage();
     }
