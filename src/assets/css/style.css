@@ -19,6 +19,13 @@ p {
     font-size: 18px;
     line-height: 1.5;
 }
+.mat-header-row {
+    background: #1f497d; 
+    color: #fff; 
+}
+.mat-header-cell {
+    color: #fff; 
+}
 @media (min-width: 768px) {
     p {
      margin: 0 0 35px;
