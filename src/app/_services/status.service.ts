@@ -237,33 +237,33 @@ for (var r = 1; r < rows1.length; r++){
       rows1[6].unit2 = '000,000 people';
       rows1[2].unit2 = '% pop.';
       rows1[4].unit2 = '% pop.';
-      rows1[7].unit2 = '109 m3';
-      rows1[8].unit2 = '109 m3';
-      rows1[9].unit2 = '109 m3';
-      rows1[10].unit2 = '109 m3';
-      rows1[11].unit2 = '109 m3';
+      rows1[7].unit2 = '109 m3E1';                       //E means it is an exponent unit
+      rows1[8].unit2 = '109 m3E1';
+      rows1[9].unit2 = '109 m3E1';
+      rows1[10].unit2 = '109 m3E1';
+      rows1[11].unit2 = '109 m3E1';
       rows1[12].unit2 = '#';
       rows1[13].unit2 = '#';
       rows1[14].unit2 = 'USD 000,000';
-      rows1[15].unit2 = '000,000 m3';
+      rows1[15].unit2 = '000,000 m3E3';
       rows1[16].unit2 = 'USD 000,000';
       rows1[17].unit2 = '%';
-      rows1[18].unit2 = '000,000 m3';
+      rows1[18].unit2 = '000,000 m3E3';
       rows1[19].unit2 = 'USD 000,000';
-      rows1[20].unit2 = '000,000 m3';
-      rows1[21].unit2 = '109 m3';
-      rows1[22].unit2 = '109 m3';
-      rows1[23].unit2 = '109 m3';
+      rows1[20].unit2 = '000,000 m3E3';
+      rows1[21].unit2 = '109 m3E1';
+      rows1[22].unit2 = '109 m3E1';
+      rows1[23].unit2 = '109 m3E1';
       rows1[24].unit2 = 'score (1-100)';
       rows1[25].unit2 = 'score (1-100)';
       rows1[26].unit2 = 'score (1-100)';
       rows1[27].unit2 = 'score (1-100)';
-      rows1[28].unit2 = 'km2';
-      rows1[29].unit2 = 'km2';
-      rows1[30].unit2 = 'km2';
-      rows1[31].unit2 = 'mm3';
-      rows1[32].unit2 = 'mm3';
-      rows1[33].unit2 = 'mm3';
+      rows1[28].unit2 = 'km2E2';
+      rows1[29].unit2 = 'km2E2';
+      rows1[30].unit2 = 'km2E2';
+      rows1[31].unit2 = 'mm3E2';
+      rows1[32].unit2 = 'mm3E2';
+      rows1[33].unit2 = 'mm3E2';
       rows1[34].unit2 = '%';
       rows1[35].unit2 = '%';
 
@@ -285,11 +285,11 @@ calculateStatusResult(rows): Observable<any>{
                 for(var i=0;i<data.length;i++){
                     var res = data[i];
                     if(res.question_type_order==1)
-                        rows[res.question_grp]['baseline'] = parseInt(res.value);
+                        rows[res.question_grp]['baseline'] = parseFloat(res.value);
                     if(res.question_type_order==2)
-                        rows[res.question_grp]['current'] = parseInt(res.value);
+                        rows[res.question_grp]['current'] = parseFloat(res.value);
                     if(res.question_type_order==3)
-                        rows[res.question_grp]['aspiration'] = parseInt(res.value);
+                        rows[res.question_grp]['aspiration'] = parseFloat(res.value);
                 }
                 var rows1 = rows;
         //column4:National Aspiration-SDG indicator value (nasiv)
