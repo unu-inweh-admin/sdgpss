@@ -77,7 +77,7 @@ import { LangChangeComponent } from './lang-change/lang-change.component';
         BrowserAnimationsModule,
         MaterialAppModule,
         ReactiveFormsModule,
-
+        FormsModule
     ],
     declarations: [
         AppComponent,

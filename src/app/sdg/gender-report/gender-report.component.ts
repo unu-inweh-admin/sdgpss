@@ -58,8 +58,6 @@ export class GenderReportComponent implements OnInit {
         var chart5_label: string = '';
         var chart5_label_array = [];
 
-debugger;
-
         for(var i = 0; i< res.length; i++){
           //For Chart1
           if(res[i]['question_category_type'] == 'g9'){

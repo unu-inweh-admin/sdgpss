@@ -78,41 +78,46 @@ export class StatusService {
         var cat_class = ['blue1','blue2'];
         var scat_class = ['blue3','blue4'];
         for(var i = 0; i < data.category.length; i++){
-            var cc = data.category[i];
-            cspans[cc.id] = 0;
+            var cur_cat = data.category[i];
+            cspans[cur_cat.id] = 0;
 
-            for(var j = 0; j < cc.sub_category.length; j++){
-                var csc = data.category[i].sub_category[j]
-                scspans[csc.id] = 0;
+            for(var j = 0; j < cur_cat.sub_category.length; j++){
+              var cur_scat = data.category[i].sub_category[j]
+              scspans[cur_scat.id] = 0;
 
-                for(var k = 0; k < csc.question_category.length; k++){
-                    var cqc = data.category[i].sub_category[j].question_category[k];
-                    qcspans[cqc.id] = 0;
-                    var qcat_qtype = cqc.question_type;
+              for(var k = 0; k < cur_scat.question_category.length; k++){
+                var cur_qcat = data.category[i].sub_category[j].question_category[k];
+                qcspans[cur_qcat.id] = 0;
+                var qcat_qtype = cur_qcat.question_type;
                     var qgroup = 0;
 
-                    for(var l = 0; l < cqc.question.length; l++){
-                        var cq = cqc.question[l];
-                        var cg = cq.question_grp;
-
-                        if(!rows1[cg]){
+                for(var l = 0; l < cur_qcat.question.length; l++){
+                  var cur_ques = cur_qcat.question[l];
+                    //shuffle row index (question group) to change questionairre sheet ordering to data sheet ordering
+                  var cur_grp = cur_ques.question_grp;
+                    if (cur_grp == 3) cur_grp = 2;
+                    else if (cur_grp == 5) cur_grp = 3;
+                    else if (cur_grp == 6) cur_grp = 4;
+                    else if (cur_grp == 2) cur_grp = 5;
+                    else if (cur_grp == 4) cur_grp = 6;
+                  if(!rows1[cur_grp]){
                 //add a row indexed by question group as soon as the first question from this group is encountered
-                rows1[cg] = {
-                    catid:cc.id,
-                    scatid:csc.id,
-                    qcatid:cqc.id,
-                    cat:cc.name,
+                    rows1[cur_grp] = {
+                      catid:cur_cat.id,
+                      scatid:cur_scat.id,
+                      qcatid:cur_qcat.id,
+                      cat:cur_cat.name,
                     cspan:0,
-                    scat:csc.name,
+                      scat:cur_scat.name,
                     scspan:0,
-                    qcat:cqc.name,
+                      qcat:cur_qcat.name,
                     qcspan:0,
                     nasivspan:0,
                     ssim:'',
                     ssimspan:0,
                     unit1:'',
                     unit1span:0,
-                    ques:cq.question_text,
+                      measure:cur_ques.question_text,
                     unit2:'',
                     baseline:0,
                     current:0,
@@ -120,16 +125,18 @@ export class StatusService {
                     changespan:0,
                     percentspan:0,
                     cat_class:cat_class[i%2],
-                    scat_class:scat_class[i%2]
+                    scat_class:scat_class[i%2],
+                    nasiv:null,
+                    change_16_17:null,
+                    percent_of_2030:null
                 }
                   //keep span values for each or c,sc and qc in separate objects
-                  cspans[cc.id]++;
-                  scspans[csc.id]++;
-                  qcspans[cqc.id]++;
-                  cl
-              }
-          }
-      }
+                    cspans[cur_cat.id]++;
+                    scspans[cur_scat.id]++;
+                    qcspans[cur_qcat.id]++;
+            }
+        }
+    }
   }
 }
 for (var r = 1; r < rows1.length; r++){
@@ -150,14 +157,14 @@ for (var r = 1; r < rows1.length; r++){
       }
       rows1[1].ssim = '';
       rows1[1].ssimspan = 1;
-      rows1[2].ssim = '';
+      rows1[5].ssim = '';
+      rows1[5].ssimspan = 1;
+      rows1[6].ssim = '';
+      rows1[6].ssimspan = 1;
+      rows1[2].ssim = 'Percentage population using safely managed drinking water services';
       rows1[2].ssimspan = 1;
-      rows1[4].ssim = '';
-      rows1[4].ssimspan = 1;
-      rows1[3].ssim = 'Percentage population using safely managed drinking water services';
-      rows1[3].ssimspan = 1;
-      rows1[5].ssim = 'Percentage of population using safely managed sanitation and hygiene services';
-      rows1[5].ssimspan = 2;
+      rows1[3].ssim = 'Percentage of population using safely managed sanitation and hygiene services';
+      rows1[3].ssimspan = 2;
       rows1[7].ssim = 'Percentage of (hazardous) wastewater from economic activities that is safely treated';
       rows1[7].ssimspan = 4;
       rows1[11].ssim = 'Percentage of wastewater from households [sewerage and faecal sludge] that is safely treated';
@@ -192,14 +199,14 @@ for (var r = 1; r < rows1.length; r++){
       rows1[35].ssimspan = 1;
 
       rows1[1].unit1span = 1;
+      rows1[5].unit1 = '%';
+      rows1[5].unit1span = 1;
       rows1[2].unit1 = '%';
       rows1[2].unit1span = 1;
+      rows1[6].unit1 = '%';
+      rows1[6].unit1span = 1;
       rows1[3].unit1 = '%';
-      rows1[3].unit1span = 1;
-      rows1[4].unit1 = '%';
-      rows1[4].unit1span = 1;
-      rows1[5].unit1 = '%';
-      rows1[5].unit1span = 2;
+      rows1[3].unit1span = 2;
       rows1[7].unit1 = '%';
       rows1[7].unit1span = 5;
       rows1[12].unit1 = '%';
@@ -232,11 +239,11 @@ for (var r = 1; r < rows1.length; r++){
       rows1[35].unit1span = 1;
 
       rows1[1].unit2 = '000,000 people';
+      rows1[2].unit2 = '000,000 people';
       rows1[3].unit2 = '000,000 people';
-      rows1[5].unit2 = '000,000 people';
-      rows1[6].unit2 = '000,000 people';
-      rows1[2].unit2 = '% pop.';
-      rows1[4].unit2 = '% pop.';
+      rows1[4].unit2 = '000,000 people';
+      rows1[5].unit2 = '% pop.';
+      rows1[6].unit2 = '% pop.';
       rows1[7].unit2 = '109 m3';
       rows1[8].unit2 = '109 m3';
       rows1[9].unit2 = '109 m3';
@@ -284,23 +291,31 @@ calculateStatusResult(rows): Observable<any>{
             data => {
                 for(var i=0;i<data.length;i++){
                     var res = data[i];
+                    //shuffle row index (question group) to change ordering from questionairre to ordering in data sheet
+                    var rowindex_qgroup = res.question_grp;
+                    if (rowindex_qgroup == 3) rowindex_qgroup = 2;
+                    else if (rowindex_qgroup == 5) rowindex_qgroup = 3;
+                    else if (rowindex_qgroup == 6) rowindex_qgroup = 4;
+                    else if (rowindex_qgroup == 2) rowindex_qgroup = 5;
+                    else if (rowindex_qgroup == 4) rowindex_qgroup = 6;
+
                     if(res.question_type_order==1)
-                        rows[res.question_grp]['baseline'] = parseInt(res.value);
-                    if(res.question_type_order==2)
-                        rows[res.question_grp]['current'] = parseInt(res.value);
-                    if(res.question_type_order==3)
-                        rows[res.question_grp]['aspiration'] = parseInt(res.value);
+                        rows[rowindex_qgroup]['baseline'] = parseInt(res.value);
+                    else if(res.question_type_order==2)
+                        rows[rowindex_qgroup]['current'] = parseInt(res.value);
+                    else if(res.question_type_order==3)
+                        rows[rowindex_qgroup]['aspiration'] = parseInt(res.value);
                 }
                 var rows1 = rows;
         //column4:National Aspiration-SDG indicator value (nasiv)
 
         rows1[1].nasivspan = 1;
+        rows1[5].nasivspan = 1;
+        rows1[6].nasivspan = 1;
+        rows1[2].nasiv = rows1[2].aspiration/rows1[1].aspiration;
         rows1[2].nasivspan = 1;
-        rows1[4].nasivspan = 1;
-        rows1[3].nasiv = rows1[3].aspiration/rows1[1].aspiration;
-        rows1[3].nasivspan = 1;
-        rows1[5].nasiv = rows1[5].aspiration/rows1[1].aspiration + rows1[6].aspiration/rows1[1].aspiration;
-        rows1[5].nasivspan = 2;
+        rows1[3].nasiv = rows1[3].aspiration/rows1[1].aspiration + rows1[4].aspiration/rows1[1].aspiration;
+        rows1[3].nasivspan = 2;
         rows1[7].nasiv = (rows1[10].aspiration/rows1[9].aspiration + rows1[11].aspiration/100)/2;
         rows1[7].nasivspan = 5;
         rows1[12].nasiv = rows1[13].aspiration/rows1[12].aspiration;
@@ -338,33 +353,33 @@ calculateStatusResult(rows): Observable<any>{
 
         //column12: Change between 2017 & 2016 baseline (change_16_17)
         rows1[1].changespan = 1;
-        rows1[2].changespan = 1;
-        rows1[4].changespan = 1;
+        rows1[5].changespan = 1;
+        rows1[6].changespan = 1;
 
-        if((rows1[6].baseline+rows1[6].current)==0)
+        if((rows1[4].baseline+rows1[4].current)==0)
+            rows1[2].change_16_17 = 9999;
+        else
+            rows1[2].change_16_17 =
+        (rows1[4].current/rows1[3].current)-
+        (rows1[4].baseline/rows1[3].baseline);
+        rows1[2].changespan = 1;
+
+        if((rows1[3].baseline+rows1[3].current+rows1[3].aspiration)==0)
             rows1[3].change_16_17 = 9999;
         else
             rows1[3].change_16_17 =
-        (rows1[6].current/rows1[5].current)-
-        (rows1[6].baseline/rows1[5].baseline);
+        (rows1[3].current/rows1[1].current)-
+        (rows1[3].baseline/rows1[1].baseline);
+
         rows1[3].changespan = 1;
 
-        if((rows1[7].baseline+rows1[7].current+rows1[7].aspiration)==0)
-            rows1[5].change_16_17 = 9999;
+        if((rows1[4].baseline+rows1[4].current+rows1[4].aspiration)==0)
+            rows1[4].change_16_17 = 9999;
         else
-            rows1[5].change_16_17 =
-        (rows1[7].current/rows1[5].current)-
-        (rows1[7].baseline/rows1[5].baseline);
-
-        rows1[5].changespan = 1;
-
-        if((rows1[8].baseline+rows1[8].current+rows1[8].aspiration)==0)
-            rows1[6].change_16_17 = 9999;
-        else
-            rows1[6].change_16_17 =
-        (rows1[8].current/rows1[5].current)-
-        (rows1[8].baseline/rows1[5].baseline);
-        rows1[6].changespan = 1;
+            rows1[4].change_16_17 =
+        (rows1[4].current/rows1[1].current)-
+        (rows1[4].baseline/rows1[1].baseline);
+        rows1[4].changespan = 1;
 
         if((rows1[13].baseline+rows1[13].current+rows1[14].baseline+rows1[14].current)==0)
             rows1[7].change_16_17 =9999;
@@ -492,22 +507,22 @@ calculateStatusResult(rows): Observable<any>{
 
         //column13:Percentage of 2030 National aspiration [column D] achieved in 2017 (percent_of_2030)
         rows1[1].percentspan = 1;
-        rows1[2].percentspan = 1;
-        rows1[4].percentspan = 1;
+        rows1[5].percentspan = 1;
+        rows1[6].percentspan = 1;
 
-        if(rows1[3].current==0 && rows1[3].aspiration==0)
+        if(rows1[2].current==0 && rows1[2].aspiration==0)
+            rows1[2].percent_of_2030 = 9999;
+        else
+            rows1[2].percent_of_2030 = (rows1[2].current/rows1[1].current)/rows1[2].nasiv;
+        rows1[2].percentspan = 1;
+
+        if((rows1[3].current+rows1[3].aspiration+rows1[4].current+rows1[4].aspiration)==0)
             rows1[3].percent_of_2030 = 9999;
         else
-            rows1[3].percent_of_2030 = (rows1[3].current/rows1[1].current)/rows1[3].nasiv;
-        rows1[3].percentspan = 1;
-
-        if((rows1[5].current+rows1[5].aspiration+rows1[6].current+rows1[6].aspiration)==0)
-            rows1[5].percent_of_2030 = 9999;
-        else
-            rows1[5].percent_of_2030 =
-        (((rows1[5].current/rows1[1].current)/(rows1[5].aspiration/rows1[1].aspiration))+
-            ((rows1[6].current/rows1[1].current)/(rows1[6].aspiration/rows1[1].aspiration)))/2;
-        rows1[5].percentspan = 2;
+            rows1[3].percent_of_2030 =
+        (((rows1[3].current/rows1[1].current)/(rows1[3].aspiration/rows1[1].aspiration))+
+            ((rows1[4].current/rows1[1].current)/(rows1[4].aspiration/rows1[1].aspiration)))/2;
+        rows1[3].percentspan = 2;
 
         if((rows1[9].current+rows1[9].aspiration+rows1[10].current+rows1[10].aspiration+rows1[11].current+rows1[11].aspiration) == 0)
             rows1[7].percent_of_2030 = 9999;
@@ -574,35 +589,40 @@ calculateStatusResult(rows): Observable<any>{
         rows1[35].percent_of_2030 = 0;
         rows1[35].percentspan = 1;
 
-        var rows2=rows1.slice();
-        rows2[2] = rows1[3];
-        rows2[3] = rows1[5];
-        rows2[4] = rows1[6];
-        rows2[5] = rows1[2];
-        rows2[6] = rows1[4];
+        rows1[1].cat = 'Supporting Information';
+        rows1[1].cspan = 1;
+        rows1[1].cat_class = 'gray1';
+        rows1[1].scat_class = 'gray1';
+        rows1[1].scspan = 1;
+        rows1[2].cspan = 1;
+        rows1[2].scspan = 1;
+        rows1[3].cspan = 2;
+        rows1[3].scspan = 2;
+        rows1[5].cspan = 2;
+        rows1[5].scspan = 2;
+        rows1[5].cat = 'Supporting Information';
+        rows1[5].scat = '';
+        rows1[5].measure = '% of population using an improved drinking water source';
+        rows1[6].measure = '%  population of population using an improved sanitation facility';
+        rows1[5].cat_class = 'gray1';
+        rows1[5].scat_class = 'gray1';
+        rows1[6].scat_class = 'gray1';
 
-        rows2[1].cat = 'Supporting Information';
-        rows2[1].cspan = 1;
-        rows2[1].cat_class = 'gray1';
-        rows2[1].scat_class = 'gray1';
-        rows2[1].scspan = 1;
-        rows2[2].cspan = 1;
-        rows2[2].scspan = 1;
-        rows2[3].cspan = 2;
-        rows2[3].scspan = 2;
-        rows2[5].cspan = 2;
-        rows2[5].scspan = 2;
-        rows2[5].cat = 'Supporting Information';
-        rows2[5].scat = '';
-        rows2[5].cat_class = 'gray1';
-        rows2[5].scat_class = 'gray1';
-        rows2[6].scat_class = 'gray1';
-        rows2[6].cspan = 0;
-        rows2[6].scspan = 0;
+        for (var r = 1; r < rows1.length; r++){
+            if(rows1[r].nasiv!=null)
+            if(rows1[r].nasiv % 1 != 0)
+                rows1[r].nasiv = rows1[r].nasiv.toFixed(2);
+            if(rows1[r].change_16_17!=null)
+            if(rows1[r].change_16_17 % 1 != 0)
+                rows1[r].change_16_17 = rows1[r].change_16_17.toFixed(2);
+            if(rows1[r].percent_of_2030!=null)
+            if(rows1[r].percent_of_2030 % 1 != 0)
+                rows1[r].percent_of_2030 = rows1[r].percent_of_2030.toFixed(2);
+        }
 
-        rows2.splice(0,1);
+        rows1.splice(0,1);
 
-        observer.next(rows2);
+        observer.next(rows1);
         observer.complete();
     },
     error => {

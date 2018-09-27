@@ -61,9 +61,10 @@
         </div>
       </div>
 	</header>
+    
 
+<form name="form" (ngSubmit)="submitForm(f.form.valid)" #f="ngForm" *ngIf="sdgcomponent$ | async as sdgcomponent">
 
-<form name="form" (ngSubmit)="f.form.valid && submitForm()" #f="ngForm" novalidate *ngIf="sdgcomponent$ | async as sdgcomponent">
     <section class="content-section" *ngFor="let cat of status_comp.category; let i = index">
       <div class="container">
 
@@ -131,40 +132,69 @@
               </div>
               <div class="col-md-4">
                 <div class="input-section-status">
-                    <div class="column"><input [(ngModel)]="values[quesid_grp[ques.question_grp][0]].value" [ngModelOptions]="{standalone: true}" type="text" maxlength="255"/></div>
-                    <div class="column"><input *ngIf="quesid_grp[ques.question_grp][1]" [(ngModel)]="values[quesid_grp[ques.question_grp][1]].value" [ngModelOptions]="{standalone: true}" type="text" maxlength="255"/></div>
-                    <div class="column"><input *ngIf="quesid_grp[ques.question_grp][2]" [(ngModel)]="values[quesid_grp[ques.question_grp][2]].value" [ngModelOptions]="{standalone: true}" type="text" maxlength="255"/></div>
+
+                      <div class="column">
+                      <div *ngFor="let q1 of [questions[quesid_grp[ques.question_grp][0]]]">
+                      <input name="name{{q1.id}}" class="form-control" [(ngModel)]="values[quesid_grp[ques.question_grp][0]].value"
+                             #baseline="ngModel" [required]="q1.required" [pattern]="q1.pattern" tabindex="l">
+                      <div *ngIf="baseline.invalid && (baseline.dirty || baseline.touched || submit_attempted)" class="alert alert-danger">
+                        <div *ngIf="baseline.errors.required && q1.required">
+                          Required
+                        </div>
+                        <div *ngIf="baseline.errors.pattern && q1.is_pattern">
+                          {{q1.pattern_error}}
+                        </div>
+                      </div>
+                      </div>
+                      </div>
+
+                      <div class="column">
+                      <div *ngIf="quesid_grp[ques.question_grp][1]">
+                        <div *ngFor="let q2 of [questions[quesid_grp[ques.question_grp][1]]]">
+                      <input name="current{{q2.id}}" class="form-control"
+                             [(ngModel)]="values[quesid_grp[ques.question_grp][1]].value"
+                             #current="ngModel" [required]="q2.required" [pattern]="q2.pattern">
+                      <div *ngIf="current.invalid && (current.dirty || current.touched || submit_attempted)" class="alert alert-danger">
+                        <div *ngIf="current.errors.required && q2.required">
+                          Required
+                        </div>
+                        <div *ngIf="current.errors.pattern && q2.is_pattern">
+                          {{q2.pattern_error}}
+                        </div>
+                      </div>
+                      </div>
+                      </div>
+                      </div>
+
+                      <div class="column">
+                        <div  *ngIf="quesid_grp[ques.question_grp][2]">
+                          <div *ngFor="let q3 of [questions[quesid_grp[ques.question_grp][2]]]">
+                      <input name="aspiration{{q3.id}}" class="form-control"
+                              [(ngModel)]="values[quesid_grp[ques.question_grp][2]].value"
+                             #aspiration="ngModel" [required]="q3.required" [pattern]="q3.pattern">
+                      <div *ngIf="aspiration.invalid && (aspiration.dirty || aspiration.touched || submit_attempted)" class="alert alert-danger">
+                        <div *ngIf="aspiration.errors.required && q3.required">
+                          Required
+                        </div>
+                        <div *ngIf="aspiration.errors.pattern && q3.is_pattern">
+                          {{q3.pattern_error}}
+                        </div>
+                      </div>
+                      </div>
+                      </div>
+                      </div>
                 </div>
               </div>
             </div>
           </div>
 </div>
-
-
-
-      <!-- <div class="questions-section">
-          <div class="row">
-            <div class="col-md-8"> Proportion of population covered by improved water in 2015 as
-              reported under MDGs (% population)
-            </div>
-            <div class="col-md-4">
-              <div class="input-section">
-                <div class="column"></div>
-                <div class="column"><input type="text" name="baseline" style="width: 65px;" ></div>
-                <div class="column"></div>
-                <div class="column"></div>
-              </div>
-            </div>
-          </div>
-        </div> -->
-
-
-
-
 </div>
 </div>
 </div>
 </section>
+
+
+
 <div class="container">
     <div class="form-group col-md-6 col-md-offset-6" style="margin-top: 15px;">
         <div class="pull-right">
@@ -176,8 +206,10 @@
         </button>
         </div>
     </div>
-    </div>
+</div>
 </form>
+
+-->
 
 <!-- jQuery -->
 <script src="/assets/vendor/jquery/jquery.js"></script>

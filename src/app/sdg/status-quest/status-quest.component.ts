@@ -1,16 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result } from '../../_models/index';
 import { Observable } from 'rxjs/Observable';
-
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.status;
+var testmode = environment.testmode;
 
 interface ValWt {
-  value?: string;
+  value?: any;
   wt: number;
   detail_value?: string;
   display_value?: string;
@@ -21,15 +20,18 @@ interface ValWt {
   templateUrl: './status-quest.component.html',
   styleUrls: ['./status-quest.component.css']
 })
+
 export class StatusQuestComponent implements OnInit {
+
   sdgcomponent$ : Observable<SDGComponent>;
   status_comp : any;
   values : Array<ValWt> = [];
   is_partial : any = "false";
   loading = false;
+  submit_attempted = false;
   answers: Object = {};
+  questions: Object = {};
   grp : number = 0;
-  // global group number is used for all questions
   quesid_grp : Array<Array<Number>>=[[]];
   results$ : Observable<any>;
 
@@ -41,6 +43,7 @@ export class StatusQuestComponent implements OnInit {
     private resultService: ResultService) { }
 
   ngOnInit() {
+
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
@@ -117,26 +120,66 @@ export class StatusQuestComponent implements OnInit {
                 var question_id = question.id;
                 var q_qgroup = question.question_grp;
                 var question_text = question.question_text;
-                var qc_op1 = question_cat.option1;
-                var qc_op2 = question_cat.option2;
-                var qc_op3 = question_cat.option3;
-                var q_op1 = question.option1;
-                var q_op2 = question.option2;
-                var q_op3 = question.option3;
                 var grp = false;
                 var default_value = question_cat.default_value;
                 //initialize questions into groups
                 if(!this.quesid_grp[q_qgroup]){
-                  this.quesid_grp[q_qgroup]=[];
-                  grp=true;
+                    this.quesid_grp[q_qgroup]=[];
+                    grp=true;
                 }
                 this.status_comp.category[i].sub_category[j].question_category[k].question[l].grp=grp;
+
+                var pattern = /.*/;//anything
+                var is_pattern = true;
+                var pattern_error = '';
+                if(question.non_zero && question.percentage){
+                    pattern = /^[0]?[.][0-9]*[1-9]+[0-9]*$|^[1-9][0-9]?([.][0-9]+)*$|^100$/;//non zero percentage
+                    pattern_error = 'Percent >0'
+                    }
+                else if(question.non_zero){
+                    pattern = /^[0]?[.][0-9]*[1-9]+[0-9]*$|^[1-9][0-9]*([.][0-9]+)*$/;//non zero number
+                    pattern_error = 'Number >0'
+                    }
+                else if(question.percentage){
+                    pattern = /^[1-9][0-9]?([.][0-9]+)*$|^100$|^[0]?([.][0-9]+)*$/;//percentage 0-100
+                    pattern_error = 'Percent 0-100'
+                    }
+                else
+                    is_pattern = false;
+
+                var value=question.default_value;
+                if(testmode){
+                  if(question.question_type_name=="Baseline")
+                    if(question.percentage)
+                      value=getRndInteger(1,20);
+                    else
+                      value=getRndInteger(1,2);
+
+                  if(question.question_type_name=="Current")
+                    if(question.percentage)
+                      value=getRndInteger(21,40);
+                    else
+                      value=getRndInteger(3,5);
+
+                  if(question.question_type_name=="Aspiration")
+                    if(question.percentage)
+                      value=getRndInteger(41,100);
+                    else
+                      value=getRndInteger(6,10);
+                }
+
+                question.pattern=pattern;
+                question.is_pattern=is_pattern;
+                question.pattern_error=pattern_error;
+                this.questions[question_id] = question;
                 this.quesid_grp[q_qgroup].push(question_id);
-                this.values[question_id]= {'value':default_value, 'wt':1, 'detail_value':'', 'display_value':''};
+                this.values[question_id]= {'value':value, 'wt':1, 'detail_value':'', 'display_value':''};
               }
             }
           }
         }
+
+
         this.results$
         .subscribe(
          data1 => {
@@ -154,11 +197,16 @@ export class StatusQuestComponent implements OnInit {
         error => {
           this.alertService.error(error);
         });
+
   }
 
+  its_invalid(id){
+    return true;
+  }
 
-
-  submitForm(){
+  submitForm(valid){
+  this.submit_attempted = true;
+  if(!valid) return;
   this.loading = true;
     let user;
     if (localStorage.getItem('currentUserId')) {
@@ -199,7 +247,11 @@ export class StatusQuestComponent implements OnInit {
   }
 
     resourcesBtnClick(){
-        this.router.navigateByUrl('/sdg/status')
+        this.router.navigateByUrl('/sdg/status');
     }
 
+}
+
+function getRndInteger(min, max) {
+    return Math.floor(Math.random() * (max - min) ) + min;
 }

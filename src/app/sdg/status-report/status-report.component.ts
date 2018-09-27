@@ -22,20 +22,20 @@ interface Row {
   scspan:number;
   qcat:string;
   qcspan:number;
-  nasiv:number;
+  nasiv:any;
   nasivspan:number;
   ssim:string;
   ssimspan:number;
   unit1:string;
   unit1span:number;
-  ques:string;
+  measure:string;
   unit2:string;
   baseline:number;
   current:number;
   aspiration:number;
-  change_16_17:number;
+  change_16_17:any;
   changespan:number;
-  percent_of_2030:number;
+  percent_of_2030:any;
   percentspan:number;
   cat_class:string;
   scat_class:string;
@@ -150,8 +150,13 @@ export class StatusReportComponent implements OnInit {
 
                 for(var l = 0; l < cur_qcat.question.length; l++){
                   var cur_ques = cur_qcat.question[l];
+                  //shuffle row index (question group) to change questionairre sheet ordering to data sheet ordering
                   var cur_grp = cur_ques.question_grp;
-
+                    if (cur_grp == 3) cur_grp = 2;
+                    else if (cur_grp == 5) cur_grp = 3;
+                    else if (cur_grp == 6) cur_grp = 4;
+                    else if (cur_grp == 2) cur_grp = 5;
+                    else if (cur_grp == 4) cur_grp = 6;
                   if(!rows1[cur_grp]){
                   //add a row indexed by question group as soon as the first question from this group is encountered
                     rows1[cur_grp] = {
@@ -164,23 +169,23 @@ export class StatusReportComponent implements OnInit {
                       scspan:0,
                       qcat:cur_qcat.name,
                       qcspan:0,
-//                      nasiv:0,
                       nasivspan:0,
                       ssim:'',
                       ssimspan:0,
                       unit1:'',
                       unit1span:0,
-                      ques:cur_ques.question_text,
+                      measure:cur_ques.question_text,
                       unit2:'',
                       baseline:0,
                       current:0,
                       aspiration:0,
-//                      change_16_17:0,
                       changespan:0,
-//                      percent_of_2030:0,
                       percentspan:0,
                       cat_class:cat_class[i%2],
-                      scat_class:scat_class[i%2]
+                      scat_class:scat_class[i%2],
+                      nasiv:null,
+                      change_16_17:null,
+                      percent_of_2030:null
                     }
                     //keep span values for each or c,sc and qc in separate objects
                     cspans[cur_cat.id]++;
@@ -211,14 +216,14 @@ export class StatusReportComponent implements OnInit {
 
           rows1[1].ssim = '';
           rows1[1].ssimspan = 1;
-          rows1[2].ssim = '';
+          rows1[5].ssim = '';
+          rows1[5].ssimspan = 1;
+          rows1[6].ssim = '';
+          rows1[6].ssimspan = 1;
+          rows1[2].ssim = 'Percentage population using safely managed drinking water services';
           rows1[2].ssimspan = 1;
-          rows1[4].ssim = '';
-          rows1[4].ssimspan = 1;
-          rows1[3].ssim = 'Percentage population using safely managed drinking water services';
-          rows1[3].ssimspan = 1;
-          rows1[5].ssim = 'Percentage of population using safely managed sanitation and hygiene services';
-          rows1[5].ssimspan = 2;
+          rows1[3].ssim = 'Percentage of population using safely managed sanitation and hygiene services';
+          rows1[3].ssimspan = 2;
           rows1[7].ssim = 'Percentage of (hazardous) wastewater from economic activities that is safely treated';
           rows1[7].ssimspan = 4;
           rows1[11].ssim = 'Percentage of wastewater from households [sewerage and faecal sludge] that is safely treated';
@@ -253,14 +258,14 @@ export class StatusReportComponent implements OnInit {
           rows1[35].ssimspan = 1;
 
           rows1[1].unit1span = 1;
+          rows1[5].unit1 = '%';
+          rows1[5].unit1span = 1;
           rows1[2].unit1 = '%';
           rows1[2].unit1span = 1;
+          rows1[6].unit1 = '%';
+          rows1[6].unit1span = 1;
           rows1[3].unit1 = '%';
-          rows1[3].unit1span = 1;
-          rows1[4].unit1 = '%';
-          rows1[4].unit1span = 1;
-          rows1[5].unit1 = '%';
-          rows1[5].unit1span = 2;
+          rows1[3].unit1span = 2;
           rows1[7].unit1 = '%';
           rows1[7].unit1span = 5;
           rows1[12].unit1 = '%';
@@ -293,11 +298,11 @@ export class StatusReportComponent implements OnInit {
           rows1[35].unit1span = 1;
 
           rows1[1].unit2 = '000,000 people';
+          rows1[2].unit2 = '000,000 people';
           rows1[3].unit2 = '000,000 people';
-          rows1[5].unit2 = '000,000 people';
-          rows1[6].unit2 = '000,000 people';
-          rows1[2].unit2 = '% pop.';
-          rows1[4].unit2 = '% pop.';
+          rows1[4].unit2 = '000,000 people';
+          rows1[5].unit2 = '% pop.';
+          rows1[6].unit2 = '% pop.';
           rows1[7].unit2 = '109 m3';
           rows1[8].unit2 = '109 m3';
           rows1[9].unit2 = '109 m3';
@@ -331,27 +336,33 @@ export class StatusReportComponent implements OnInit {
           this.rows = rows1;
 
     this.results$.subscribe( data => {
-
+      var rows1 = this.rows;
       for(var i=0;i<data.length;i++){
         var res = data[i];
+        //shuffle row index (question group) to change ordering from questionairre to ordering in data sheet
+        var rowindex_qgroup = res.question_grp;
+        if (rowindex_qgroup == 3) rowindex_qgroup = 2;
+        else if (rowindex_qgroup == 5) rowindex_qgroup = 3;
+        else if (rowindex_qgroup == 6) rowindex_qgroup = 4;
+        else if (rowindex_qgroup == 2) rowindex_qgroup = 5;
+        else if (rowindex_qgroup == 4) rowindex_qgroup = 6;
+
         if(res.question_type_order==1)
-          this.rows[res.question_grp]['baseline'] = parseInt(res.value);
-        if(res.question_type_order==2)
-          this.rows[res.question_grp]['current'] = parseInt(res.value);
-        if(res.question_type_order==3)
-          this.rows[res.question_grp]['aspiration'] = parseInt(res.value);
+            rows1[rowindex_qgroup]['baseline'] = parseInt(res.value);
+        else if(res.question_type_order==2)
+            rows1[rowindex_qgroup]['current'] = parseInt(res.value);
+        else if(res.question_type_order==3)
+            rows1[rowindex_qgroup]['aspiration'] = parseInt(res.value);
       }
 
-      var rows1 = this.rows;
       //column4:National Aspiration-SDG indicator value (nasiv)
-
       rows1[1].nasivspan = 1;
+      rows1[5].nasivspan = 1;
+      rows1[6].nasivspan = 1;
+      rows1[2].nasiv = rows1[2].aspiration/rows1[1].aspiration;
       rows1[2].nasivspan = 1;
-      rows1[4].nasivspan = 1;
-      rows1[3].nasiv = rows1[3].aspiration/rows1[1].aspiration;
-      rows1[3].nasivspan = 1;
-      rows1[5].nasiv = rows1[5].aspiration/rows1[1].aspiration + rows1[6].aspiration/rows1[1].aspiration;
-      rows1[5].nasivspan = 2;
+      rows1[3].nasiv = rows1[3].aspiration/rows1[1].aspiration + rows1[4].aspiration/rows1[1].aspiration;
+      rows1[3].nasivspan = 2;
       rows1[7].nasiv = (rows1[10].aspiration/rows1[9].aspiration + rows1[11].aspiration/100)/2;
       rows1[7].nasivspan = 5;
       rows1[12].nasiv = rows1[13].aspiration/rows1[12].aspiration;
@@ -389,33 +400,33 @@ export class StatusReportComponent implements OnInit {
 
       //column12: Change between 2017 & 2016 baseline (change_16_17)
       rows1[1].changespan = 1;
-      rows1[2].changespan = 1;
-      rows1[4].changespan = 1;
+      rows1[5].changespan = 1;
+      rows1[6].changespan = 1;
 
-      if((rows1[6].baseline+rows1[6].current)==0)
-        rows1[3].change_16_17 = 9999;
+      if((rows1[4].baseline+rows1[4].current)==0)
+          rows1[2].change_16_17 = 9999;
       else
-        rows1[3].change_16_17 =
-        (rows1[6].current/rows1[5].current)-
-        (rows1[6].baseline/rows1[5].baseline);
+          rows1[2].change_16_17 =
+      (rows1[4].current/rows1[3].current)-
+      (rows1[4].baseline/rows1[3].baseline);
+      rows1[2].changespan = 1;
+
+      if((rows1[3].baseline+rows1[3].current+rows1[3].aspiration)==0)
+          rows1[3].change_16_17 = 9999;
+      else
+          rows1[3].change_16_17 =
+      (rows1[3].current/rows1[1].current)-
+      (rows1[3].baseline/rows1[1].baseline);
+
       rows1[3].changespan = 1;
 
-      if((rows1[7].baseline+rows1[7].current+rows1[7].aspiration)==0)
-        rows1[5].change_16_17 = 9999;
+      if((rows1[4].baseline+rows1[4].current+rows1[4].aspiration)==0)
+          rows1[4].change_16_17 = 9999;
       else
-        rows1[5].change_16_17 =
-        (rows1[7].current/rows1[5].current)-
-        (rows1[7].baseline/rows1[5].baseline);
-
-      rows1[5].changespan = 1;
-
-      if((rows1[8].baseline+rows1[8].current+rows1[8].aspiration)==0)
-        rows1[6].change_16_17 = 9999;
-      else
-        rows1[6].change_16_17 =
-        (rows1[8].current/rows1[5].current)-
-        (rows1[8].baseline/rows1[5].baseline);
-      rows1[6].changespan = 1;
+          rows1[4].change_16_17 =
+      (rows1[4].current/rows1[1].current)-
+      (rows1[4].baseline/rows1[1].baseline);
+      rows1[4].changespan = 1;
 
       if((rows1[13].baseline+rows1[13].current+rows1[14].baseline+rows1[14].current)==0)
         rows1[7].change_16_17 =9999;
@@ -543,22 +554,22 @@ export class StatusReportComponent implements OnInit {
 
       //column13:Percentage of 2030 National aspiration [column D] achieved in 2017 (percent_of_2030)
       rows1[1].percentspan = 1;
+      rows1[5].percentspan = 1;
+      rows1[6].percentspan = 1;
+
+      if(rows1[2].current==0 && rows1[2].aspiration==0)
+          rows1[2].percent_of_2030 = 9999;
+      else
+          rows1[2].percent_of_2030 = (rows1[2].current/rows1[1].current)/rows1[2].nasiv;
       rows1[2].percentspan = 1;
-      rows1[4].percentspan = 1;
 
-      if(rows1[3].current==0 && rows1[3].aspiration==0)
-        rows1[3].percent_of_2030 = 9999;
+      if((rows1[3].current+rows1[3].aspiration+rows1[4].current+rows1[4].aspiration)==0)
+          rows1[3].percent_of_2030 = 9999;
       else
-        rows1[3].percent_of_2030 = (rows1[3].current/rows1[1].current)/rows1[3].nasiv;
-      rows1[3].percentspan = 1;
-
-      if((rows1[5].current+rows1[5].aspiration+rows1[6].current+rows1[6].aspiration)==0)
-        rows1[5].percent_of_2030 = 9999;
-      else
-        rows1[5].percent_of_2030 =
-        (((rows1[5].current/rows1[1].current)/(rows1[5].aspiration/rows1[1].aspiration))+
-        ((rows1[6].current/rows1[1].current)/(rows1[6].aspiration/rows1[1].aspiration)))/2;
-      rows1[5].percentspan = 2;
+          rows1[3].percent_of_2030 =
+      (((rows1[3].current/rows1[1].current)/(rows1[3].aspiration/rows1[1].aspiration))+
+          ((rows1[4].current/rows1[1].current)/(rows1[4].aspiration/rows1[1].aspiration)))/2;
+      rows1[3].percentspan = 2;
 
       if((rows1[9].current+rows1[9].aspiration+rows1[10].current+rows1[10].aspiration+rows1[11].current+rows1[11].aspiration) == 0)
         rows1[7].percent_of_2030 = 9999;
@@ -625,42 +636,45 @@ export class StatusReportComponent implements OnInit {
       rows1[35].percent_of_2030 = 0;
       rows1[35].percentspan = 1;
 
-      var rows2=rows1.slice();
-      rows2[2] = rows1[3];
-      rows2[3] = rows1[5];
-      rows2[4] = rows1[6];
-      rows2[5] = rows1[2];
-      rows2[6] = rows1[4];
+      rows1[1].cat = 'Supporting Information';
+      rows1[1].cspan = 1;
+      rows1[1].cat_class = 'gray1';
+      rows1[1].scat_class = 'gray1';
+      rows1[1].scspan = 1;
+      rows1[2].cspan = 1;
+      rows1[2].scspan = 1;
+      rows1[3].cspan = 2;
+      rows1[3].scspan = 2;
+      rows1[5].cspan = 2;
+      rows1[5].scspan = 2;
+      rows1[5].cat = 'Supporting Information';
+      rows1[5].scat = '';
+      rows1[5].cat_class = 'gray1';
+      rows1[5].scat_class = 'gray1';
+      rows1[6].scat_class = 'gray1';
 
-      rows2[1].cat = 'Supporting Information';
-      rows2[1].cspan = 1;
-      rows2[1].cat_class = 'gray1';
-      rows2[1].scat_class = 'gray1';
-      rows2[1].scspan = 1;
-      rows2[2].cspan = 1;
-      rows2[2].scspan = 1;
-      rows2[3].cspan = 2;
-      rows2[3].scspan = 2;
-      rows2[5].cspan = 2;
-      rows2[5].scspan = 2;
-      rows2[5].cat = 'Supporting Information';
-      rows2[5].scat = '';
-      rows2[5].cat_class = 'gray1';
-      rows2[5].scat_class = 'gray1';
-      rows2[6].scat_class = 'gray1';
-      rows2[6].cspan = 0;
-      rows2[6].scspan = 0;
+      for (var r = 1; r < rows1.length; r++){
+          if(rows1[r].nasiv!=null)
+          if(rows1[r].nasiv % 1 != 0)
+              rows1[r].nasiv = rows1[r].nasiv.toFixed(2);
+          if(rows1[r].change_16_17!=null)
+          if(rows1[r].change_16_17 % 1 != 0)
+              rows1[r].change_16_17 = rows1[r].change_16_17.toFixed(2);
+          if(rows1[r].percent_of_2030!=null)
+          if(rows1[r].percent_of_2030 % 1 != 0)
+              rows1[r].percent_of_2030 = rows1[r].percent_of_2030.toFixed(2);
+      }
 
       var chart1_bar_ylabels = ['Baseline (2016)', 'Current (2017)'];
-      var q6=(rows2[2].baseline/rows2[1].baseline)*100;
-      var r6=(rows2[2].current/rows2[1].current)*100;
+      var q6=(rows1[2].baseline/rows1[1].baseline)*100;
+      var r6=(rows1[2].current/rows1[1].current)*100;
       var chart1_bar_values = [q6,r6];
       var chart1_bar_ytitle = '';
       var chart1_bar_xtitle = 'Proportion of population (%)';
 
       var chart2_bar_ylabels = ['Baseline (2016)', 'Current (2017)'];
-      var q7=(rows2[3].baseline/rows2[1].baseline)*100;
-      var r7=(rows2[3].current/rows2[1].current)*100;
+      var q7=(rows1[3].baseline/rows1[1].baseline)*100;
+      var r7=(rows1[3].current/rows1[1].current)*100;
       var chart2_bar_values = [q7,r7];
       var chart2_bar_ytitle = '';
       var chart2_bar_xtitle = 'Proportion of population (%)';
@@ -671,18 +685,22 @@ export class StatusReportComponent implements OnInit {
       'Water use efficiency of municipal water supply'];
       var chart3_bar_ytitle = '';
       var chart3_bar_xtitle = '';
-      var chart3_pie_values = [50,80,60];
+      var chart3_pie_values = [50,20,30];
+//=IF(COUNTIF(N18:O19,{0})=6,9999,1-(((I18*1000000)/((I19*1000000)-(#REF!*1000000)))/((J18*1000000)/((J19*1000000)-(#REF!*1000000)))))
+//=IF(COUNTIF(N20:O22,{0})=8,9999,1-(((I20*1000000*(1-I21))/((I22*1000000)-(#REF!*1000000)))/((J20*1000000*(1-J21))/((J22*1000000)-(#REF!*1000000)))))
+//=IF(COUNTIF(#REF!,{0})=6,9999,(1-((#REF!*1000000)/(#REF!*1000000)))-(1-((#REF!*1000000)/(#REF!*1000000))))
+
 
       var chart4_bar_ytitle = 'Aspects of IWRM';
       var chart4_bar_xtitle = 'Degree of implementation (%)';
-      var i28=rows2[24].baseline;
-      var i29=rows2[25].baseline;
-      var i30=rows2[26].baseline;
-      var i31=rows2[27].baseline;
-      var j28=rows2[24].current;
-      var j29=rows2[25].current;
-      var j30=rows2[26].current;
-      var j31=rows2[27].current;
+      var i28=rows1[24].baseline;
+      var i29=rows1[25].baseline;
+      var i30=rows1[26].baseline;
+      var i31=rows1[27].baseline;
+      var j28=rows1[24].current;
+      var j29=rows1[25].current;
+      var j30=rows1[26].current;
+      var j31=rows1[27].current;
       var q28='Enabling environment score';
       var q29='Institutions and participation score';
       var q30='Management instruments score';
@@ -693,15 +711,15 @@ export class StatusReportComponent implements OnInit {
 
       var chart5_bar_ytitle = '';
       var chart5_bar_xtitle = '';
-      var y1 = this.formatLabel(rows2[2].ques,50);
-      var y2 = this.formatLabel(rows2[3].ques,50);
-      var y3 = this.formatLabel(rows2[4].ques,50);
-      var i6=rows2[2].baseline;
-      var i7=rows2[3].baseline;
-      var i8=rows2[4].baseline;
-      var j6=rows2[2].current;
-      var j7=rows2[3].current;
-      var j8=rows2[4].current;
+      var y1 = this.formatLabel(rows1[2].measure,50);
+      var y2 = this.formatLabel(rows1[3].measure,50);
+      var y3 = this.formatLabel(rows1[4].measure,50);
+      var i6=rows1[2].baseline;
+      var i7=rows1[3].baseline;
+      var i8=rows1[4].baseline;
+      var j6=rows1[2].current;
+      var j7=rows1[3].current;
+      var j8=rows1[4].current;
       var chart5_bar_ylabels = [y1,y2,y3];
       var chart5_bar_values1 = [i6,i7,i8];
       var chart5_bar_values2 = [j6,j7,j8];
@@ -722,7 +740,6 @@ export class StatusReportComponent implements OnInit {
         data:{
           labels: chart1_bar_ylabels,
           datasets: [{
-              label: 'Percentage',
               data: chart1_bar_values,
               borderWidth: 1,
               backgroundColor: 'rgb(36,148,104)',
@@ -730,8 +747,8 @@ export class StatusReportComponent implements OnInit {
           }]
         },
         options: {
+          tooltips: cc.barchart_tooltips,
           responsive: false,
-          tooltips: true,
           layout: cc.barchart_layout,
           title : chart1_title,
           legend: cc.barchart_legend,
@@ -765,7 +782,7 @@ export class StatusReportComponent implements OnInit {
           }]
         },
         options: {
-          tooltips: true,
+          tooltips: cc.barchart_tooltips,
           layout: cc.barchart_layout,
           responsive: false,
           title : chart2_title,
@@ -798,10 +815,10 @@ export class StatusReportComponent implements OnInit {
           }],
         },
         options: {
+          tooltips: cc.piechart_tooltips,
           layout: cc.piechart_layout,
           responsive: false,
           title : chart3_title,
-          tooltips: cc.piechart_tooltips,
           legend: cc.piechart_legend,
         }
       });
@@ -815,18 +832,18 @@ export class StatusReportComponent implements OnInit {
               data: chart4_bar_values1,
               borderWidth: 1,
               backgroundColor: 'rgb(36,148,104)',
-              datalabels : cc.simple_datalabels
+              datalabels : cc.percentage_datalabels
           },
           {
               label: 'Baseline (2016)',
               data: chart4_bar_values2,
               borderWidth: 1,
               backgroundColor: 'rgb(136,193,164)',
-              datalabels : cc.simple_datalabels
+              datalabels : cc.percentage_datalabels
           }]
         },
         options: {
-          tooltips: true,
+          tooltips: cc.barchart_tooltips,
           layout: cc.barchart_layout,
           responsive: false,
           title : chart4_title,
@@ -861,18 +878,18 @@ export class StatusReportComponent implements OnInit {
               data: chart5_bar_values1,
               borderWidth: 1,
               backgroundColor: 'rgb(136,193,164)',
-              datalabels : cc.simple_datalabels
+              datalabels : cc.percentage_datalabels
           },
           {
               label: 'Current (2017)',
               data: chart5_bar_values2,
               borderWidth: 1,
               backgroundColor: 'rgb(36,148,104)',
-              datalabels : cc.simple_datalabels
+              datalabels : cc.percentage_datalabels
           }]
         },
         options: {
-          tooltips: true,
+          tooltips: cc.barchart_tooltips,
           layout: cc.barchart_layout,
           responsive: false,
           title : chart5_title,
@@ -881,8 +898,8 @@ export class StatusReportComponent implements OnInit {
         },
       });
 
-        rows2.splice(0,1);
-        this.rows_final = rows2;
+        rows1.splice(0,1);
+        this.rows_final = rows1;
 
         setInterval(() => {
           this.loading = false;
