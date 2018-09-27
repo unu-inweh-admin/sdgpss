@@ -180,7 +180,6 @@ export class StatusQuestComponent implements OnInit {
           }
         }
 
-
         this.results$
         .subscribe(
           data1 => {
@@ -190,8 +189,6 @@ export class StatusQuestComponent implements OnInit {
                 this.values[res.question] = <ValWt>{'value':res.value, 'wt':1, 'detail_value':'', 'display_value':''};
               }
             }
-<<<<<<< HEAD
-           }
          },
          error => {
            this.alertService.error(error);
@@ -200,7 +197,6 @@ export class StatusQuestComponent implements OnInit {
         error => {
           this.alertService.error(error);
         });
-
   }
 
   submitForm(valid){
