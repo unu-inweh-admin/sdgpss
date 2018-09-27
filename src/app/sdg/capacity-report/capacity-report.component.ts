@@ -80,7 +80,7 @@ export class CapacityReportComponent implements OnInit {
             }
             chart1_quest_type = res[i]['question_type']
             chart1_quest_type_array.push(chart1_quest_type)
-            chart1_sum_type = parseFloat((((chart1_sum_type/chart1_count)/4) * 100).toFixed(2));
+            chart1_sum_type = parseFloat((((chart1_sum_type/chart1_count)/4) * 100).toFixed(0));
             chart1_sum_type_array.push(chart1_sum_type)
             chart1_sum_type = 0
             chart1_sum_type = res[i]['value_weight']
@@ -125,7 +125,7 @@ export class CapacityReportComponent implements OnInit {
           else if(res[i]['question_category_type'] == 'c3' && res[i]['question_type'] != chart2_quest_type){
             chart2_quest_type = res[i]['question_type']
             chart2_quest_type_array.push(chart2_quest_type)
-            chart2_sum_type = parseFloat((((chart2_sum_type/chart2_count)/4) * 100).toFixed(2));
+            chart2_sum_type = parseFloat((((chart2_sum_type/chart2_count)/4) * 100).toFixed(0));
             chart2_sum_type_array.push(chart2_sum_type)
             chart2_sum_type = 0
             chart2_sum_type = res[i]['value_weight']
@@ -136,10 +136,10 @@ export class CapacityReportComponent implements OnInit {
           }
         }
 
-        chart1_sum_type = parseFloat((((chart1_sum_type/chart1_count)/4) * 100).toFixed(2));
+        chart1_sum_type = parseFloat((((chart1_sum_type/chart1_count)/4) * 100).toFixed(0));
         chart1_sum_type_array.push(chart1_sum_type)
 
-        chart2_sum_type = parseFloat((((chart2_sum_type/chart2_count)/4) * 100).toFixed(2));
+        chart2_sum_type = parseFloat((((chart2_sum_type/chart2_count)/4) * 100).toFixed(0));
         chart2_sum_type_array.push(chart2_sum_type)
 
         chart3_label_array.push(chart3_label);
@@ -153,15 +153,15 @@ export class CapacityReportComponent implements OnInit {
 
         var chart3_total = 0;
         for (let v of chart3_count_array) chart3_total += v;
-        for (let i in chart3_count_array) chart3_count_array[i] = parseFloat((chart3_count_array[i]/chart3_total*100).toFixed(2));
+        for (let i in chart3_count_array) chart3_count_array[i] = parseFloat((chart3_count_array[i]/chart3_total*100).toFixed(0));
 
         var chart4_total = 0;
         for (let v of chart4_count_array) chart4_total += v;
-        for (let i in chart4_count_array) chart4_count_array[i] = parseFloat((chart4_count_array[i]/chart4_total*100).toFixed(2));
+        for (let i in chart4_count_array) chart4_count_array[i] = parseFloat((chart4_count_array[i]/chart4_total*100).toFixed(0));
 
         var chart5_total = 0;
         for (let v of chart5_count_array) chart5_total += v;
-        for (let i in chart5_count_array) chart5_count_array[i] = parseFloat((chart5_count_array[i]/chart5_total*100).toFixed(2));
+        for (let i in chart5_count_array) chart5_count_array[i] = parseFloat((chart5_count_array[i]/chart5_total*100).toFixed(0));
 
         var chart1_title = Object.assign({}, cc.chart_title);
         var chart2_title = Object.assign({}, cc.chart_title);
@@ -288,28 +288,21 @@ export class CapacityReportComponent implements OnInit {
     this.router.navigateByUrl('/sdg/capacity-resource')
   }
 
-  getBase64Image(img){
-
-    var canvas = document.createElement("canvas");
-    console.log("image");
-    canvas.width = img.width;
-    canvas.height = img.height;
-    var ctx = canvas.getContext("2d");
-  //  ctx.rotate(90*Math.PI/180);
-  //  ctx.scale(2,2);
-    ctx.drawImage(img, 0, 0, 1200, 600);
-    var dataURL = canvas.toDataURL("image/png");
-    return dataURL;
-  }
-
   exportBtnClick(){
 
     debugger;
-    let doc = new jsPDF('landscape', 'mm', 'legal');
-    for(var i=1;i<6;i++){
-     let imageData= this.getBase64Image(document.getElementById('canvas'+i));
-     console.log(imageData);
-       doc.addImage(imageData, "JPG",0,0);
+    let doc = new jsPDF('landscape');
+    //doc.internal.scaleFactor = 30;
+
+    let canvas = document.getElementsByTagName('canvas');
+    console.log(canvas)
+    for(var i=0;i<canvas.length;i++){
+     //let imageData= this.getBase64Image(document.getElementById('canvas'+i));
+     //console.log(imageData);
+     let height = (297 * canvas[i].height)/canvas[i].width;
+     let y = (210/2) - (height/2);
+     doc.addImage(canvas[i].toDataURL("image/png"), "PNG",0,y,297,height);
+       //doc.addImage(imageData, "PNG",0,0);
        if(i<5)
         doc.addPage();
     }

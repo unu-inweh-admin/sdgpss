@@ -31,7 +31,7 @@ export class TransparencyReportComponent implements OnInit {
     private alertService: AlertService,
     private resultService: ResultService,
     private chRef: ChangeDetectorRef
-  ) { }
+    ) { }
 
   ngOnInit() {
 
@@ -46,7 +46,7 @@ export class TransparencyReportComponent implements OnInit {
           count++;
         }
 
-      this.resultService.getResultData(COMP)
+        this.resultService.getResultData(COMP)
         .subscribe(res => {
           console.log(res);
           let formulation_policy : Number[]=[];
@@ -70,7 +70,7 @@ export class TransparencyReportComponent implements OnInit {
           //maintain state of value for each subcategory(9) of Formulation of Policy
           let count_yes_fp = [0,0,0,0,0,0,0,0,0],count_non_empty_fp=[0,0,0,0,0,0,0,0,0], count_3_5_fp=[0,0,0,0,0,0,0,0,0];
            //maintain state of value for each subcategory(9) of Formulation of Policy
-          let count_yes_rp = [0,0,0,0,0,0,0,0,0],count_non_empty_rp=[0,0,0,0,0,0,0,0,0], count_3_5_rp=[0,0,0,0,0,0,0,0,0];
+           let count_yes_rp = [0,0,0,0,0,0,0,0,0],count_non_empty_rp=[0,0,0,0,0,0,0,0,0], count_3_5_rp=[0,0,0,0,0,0,0,0,0];
 
           //go through each results elements
           for (i=0; i<res.length; i++){
@@ -80,16 +80,16 @@ export class TransparencyReportComponent implements OnInit {
               {
                 var index=equity_access_labels.indexOf(res[i].value);
                 if(index > -1)
-                  {
-                    equitable_access_count[index]+=1;
-                    equity_access_total_count++;
-                  }
+                {
+                  equitable_access_count[index]+=1;
+                  equity_access_total_count++;
+                }
                 else
-                  {
-                    equitable_access_count.push(1);
-                    equity_access_labels.push(res[i].value);
-                    equity_access_total_count++;
-                  }
+                {
+                  equitable_access_count.push(1);
+                  equity_access_labels.push(res[i].value);
+                  equity_access_total_count++;
+                }
               }
               //Count the total column in a group
               count_non_empty_fp[this.subcat_index[res[i].sub_category]]++;
@@ -114,16 +114,16 @@ export class TransparencyReportComponent implements OnInit {
               {
                 var index=integrity_train_labels.indexOf(res[i].value);
                 if(index > -1)
-                  {
-                    integrity_train_count[index]+=1;
-                    integrity_train_total_count++;
-                  }
+                {
+                  integrity_train_count[index]+=1;
+                  integrity_train_total_count++;
+                }
                 else
-                  {
-                    integrity_train_count.push(1);
-                    integrity_train_labels.push(res[i].value);
-                    integrity_train_total_count++;
-                  }
+                {
+                  integrity_train_count.push(1);
+                  integrity_train_labels.push(res[i].value);
+                  integrity_train_total_count++;
+                }
               }
             }
           }
@@ -137,33 +137,33 @@ export class TransparencyReportComponent implements OnInit {
               avg_value_fp=0;
             }
             else {
-            avg_value_fp = count_yes_fp[i]/(count_non_empty_fp[i]);
-            avg_value_fp*=100;
+              avg_value_fp = count_yes_fp[i]/(count_non_empty_fp[i]);
+              avg_value_fp*=100;
             }
-            formulation_policy[i]=avg_value_fp.toFixed(2);
+            formulation_policy[i]=avg_value_fp.toFixed(0);
 
             //calcualte proportion of response of regulatory policy
             if (count_non_empty_rp[i]==count_3_5_rp[i]){
               avg_value_rp=0;
             }
             else {
-            avg_value_rp = count_yes_rp[i]/(count_non_empty_rp[i]);
-            avg_value_rp*=100;
+              avg_value_rp = count_yes_rp[i]/(count_non_empty_rp[i]);
+              avg_value_rp*=100;
             }
-            regulatory_policy[i]=avg_value_rp.toFixed(2);
+            regulatory_policy[i]=avg_value_rp.toFixed(0);
           }
 
           for (var i=0; i< equitable_access_count.length; i++)
             //convert this count array into percentage array to show in pie chart
-            equitable_access_count[i]= +((equitable_access_count[i]/equity_access_total_count)*100).toFixed(2);
+          equitable_access_count[i]= +((equitable_access_count[i]/equity_access_total_count)*100).toFixed(0);
 
           for (var i=0; i< integrity_train_count.length; i++)
             //convert this count array into percentage array to show in pie chart
-            integrity_train_count[i]= +((integrity_train_count[i]/integrity_train_total_count)*100).toFixed(2);
+          integrity_train_count[i]= +((integrity_train_count[i]/integrity_train_total_count)*100).toFixed(0);
 
           var subcatlabels = [];
           for(let cr of this.subcategories){
-              subcatlabels.push(this.formatLabel(cr,16));
+            subcatlabels.push(this.formatLabel(cr,16));
           }
 
           var chart1_title = Object.assign({}, cc.chart_title);
@@ -171,27 +171,27 @@ export class TransparencyReportComponent implements OnInit {
           var chart3_title = Object.assign({}, cc.chart_title);
           chart1_title.text = ['Summary: Transparency of \'Formulation of Polices\' and \'Regulatory Policy\''];
           chart2_title.text = ['Do all stakeholders have fair and equitable access to the',
-                                'development and implementation of policies for SDG 6?'];
+          'development and implementation of policies for SDG 6?'];
           chart3_title.text = ['Do the lead agencies for SDG 6 run integrity training',
-                                'for staff and contractors at least once a year?'];
+          'for staff and contractors at least once a year?'];
 
           this.chart1 = new Chart('canvas1', {
             type: 'bar',
             data:{
               labels: subcatlabels,
               datasets: [{
-                  label: 'Proportion of Positive Response for Formulation of Policy',
-                  data: formulation_policy.slice(0, 9),
-                  borderWidth: 1,
-                  backgroundColor: 'orange',
-                  datalabels : cc.percentage_datalabels
+                label: 'Proportion of Positive Response for Formulation of Policy',
+                data: formulation_policy.slice(0, 9),
+                borderWidth: 1,
+                backgroundColor: 'orange',
+                datalabels : cc.percentage_datalabels
               },
               {
-                  label: 'Proportion of Positive Response for Regulatory of Policy',
-                  data: regulatory_policy.slice(0, 9),
-                  borderWidth: 1,
-                  backgroundColor: 'yellow',
-                  datalabels : cc.percentage_datalabels
+                label: 'Proportion of Positive Response for Regulatory of Policy',
+                data: regulatory_policy.slice(0, 9),
+                borderWidth: 1,
+                backgroundColor: 'yellow',
+                datalabels : cc.percentage_datalabels
               }]
             },
             options: {
@@ -209,9 +209,9 @@ export class TransparencyReportComponent implements OnInit {
             data:{
               labels: equity_access_labels,
               datasets: [{
-                  data: equitable_access_count,
-                  backgroundColor: cc.piechart_colors,
-                  datalabels : cc.percentage_datalabels
+                data: equitable_access_count,
+                backgroundColor: cc.piechart_colors,
+                datalabels : cc.percentage_datalabels
               }],
             },
             options: {
@@ -228,9 +228,9 @@ export class TransparencyReportComponent implements OnInit {
             data:{
               labels: integrity_train_labels,
               datasets: [{
-                  data: integrity_train_count,
-                  backgroundColor: cc.piechart_colors,
-                  datalabels : cc.percentage_datalabels
+                data: integrity_train_count,
+                backgroundColor: cc.piechart_colors,
+                datalabels : cc.percentage_datalabels
               }],
             },
             options: {
@@ -242,84 +242,79 @@ export class TransparencyReportComponent implements OnInit {
             }
           });
 
-        setInterval(() => {
-          this.loading = false;
-          this.chRef.markForCheck();
-        }, 2000);
+          setInterval(() => {
+            this.loading = false;
+            this.chRef.markForCheck();
+          }, 2000);
 
         },error =>{
           this.alertService.error(error);
         });
-    },error => {
-      this.alertService.error(error);
-    });
-  }
-
-  formatLabel(str, maxwidth){
-    var sections = [];
-    var words = str.split(" ");
-    var temp = "";
-
-    words.forEach(function(item, index){
-        if(temp.length > 0)
-        {
-            var concat = temp + ' ' + item;
-
-            if(concat.length > maxwidth){
-                sections.push(temp);
-                temp = "";
-            }
-            else{
-                if(index == (words.length-1))
-                {
-                    sections.push(concat);
-                    return;
-                }
-                else{
-                    temp = concat;
-                    return;
-                }
-            }
-        }
-        if(index == (words.length-1))
-        {
-            sections.push(item);
-            return;
-        }
-        if(item.length < maxwidth) {
-            temp = item;
-        }
-        else {
-            sections.push(item);
-        }
-    });
-    return sections;
+},error => {
+  this.alertService.error(error);
+});
 }
 
-  transparencyBtnClick(){
-      this.router.navigateByUrl('/sdg/transparency')
-  }
+formatLabel(str, maxwidth){
+  var sections = [];
+  var words = str.split(" ");
+  var temp = "";
 
-  getBase64Image(img){
+  words.forEach(function(item, index){
+    if(temp.length > 0)
+    {
+      var concat = temp + ' ' + item;
 
-    var canvas = document.createElement("canvas");
-    canvas.width = img.width;
-    canvas.height = img.height;
-    var ctx = canvas.getContext("2d");
-    ctx.drawImage(img, 0, 0, 1200, 600);
-    var dataURL = canvas.toDataURL("image/png");
-    return dataURL;
-  }
-
-  exportBtnClick(){
-
-    let doc = new jsPDF('landscape', 'mm', 'legal');
-    for(var i=1;i<4;i++){
-     let imageData= this.getBase64Image(document.getElementById('canvas'+i));
-       doc.addImage(imageData, "JPG",0,0);
-       if(i<3)
-        doc.addPage();
+      if(concat.length > maxwidth){
+        sections.push(temp);
+        temp = "";
+      }
+      else{
+        if(index == (words.length-1))
+        {
+          sections.push(concat);
+          return;
+        }
+        else{
+          temp = concat;
+          return;
+        }
+      }
     }
-    doc.save('Transparency Report.pdf');
-  }
+    if(index == (words.length-1))
+    {
+      sections.push(item);
+      return;
+    }
+    if(item.length < maxwidth) {
+      temp = item;
+    }
+    else {
+      sections.push(item);
+    }
+  });
+  return sections;
+}
+
+transparencyBtnClick(){
+  this.router.navigateByUrl('/sdg/transparency')
+}
+
+exportBtnClick(){
+  
+      debugger;
+      let doc = new jsPDF('landscape');
+      //doc.internal.scaleFactor = 30;
+  
+      let canvas = document.getElementsByTagName('canvas');
+      console.log(canvas)
+      for(var i=0;i<canvas.length;i++){
+       let height = (297 * canvas[i].height)/canvas[i].width;
+       let y = (210/2) - (height/2);
+       doc.addImage(canvas[i].toDataURL("image/png"), "PNG",0,y,297,height);
+         if(i<5)
+          doc.addPage();
+      }
+  doc.save('Transparency Report.pdf');
+}
 }

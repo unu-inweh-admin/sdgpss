@@ -1,30 +1,3 @@
-<head>
-
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="">
-  <meta name="author" content="">
-
-  <title>SDG - Policy Support System</title>
-
-  <!-- Bootstrap Core CSS -->
-  <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Custom Fonts -->
-  <link href="/assets/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
-  <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-
-  <!-- Theme CSS -->
-  <link href="/assets/css/style.css" rel="stylesheet">
-
-
-
-</head>
-
-<body>
-
 <!-- Intro Header -->
 <header class="sdg-status">
   <div class="intro-body">
@@ -73,31 +46,23 @@
         <td *ngIf="r.cspan" [attr.rowspan]="r.cspan" class="{{r.cat_class}}">{{r.cat}}</td>
         <td *ngIf="r.scspan" [attr.rowspan]="r.scspan" class="{{r.scat_class}}">{{r.scat}}</td>
         <td *ngIf="r.qcspan" [attr.rowspan]="r.qcspan" class="{{r.scat_class}}">{{r.qcat}}</td>
-        <td *ngIf="r.nasivspan" [attr.rowspan]="r.nasivspan" class="{{r.scat_class}}">{{r.nasiv}}</td>
+        <td *ngIf="r.nasivspan" [attr.rowspan]="r.nasivspan" class="{{r.scat_class}}">{{r.nasiv | percent:'1.0-2'}}</td>
         <td *ngIf="r.ssimspan" [attr.rowspan]="r.ssimspan" class="{{r.scat_class}}">{{r.ssim}}</td>
         <td *ngIf="r.unit1span" [attr.rowspan]="r.unit1span" class="{{r.scat_class}}">{{r.unit1}}</td>
         <td>{{r.measure}}</td>
-        <td>{{r.unit2}}</td>
+        <td>
+          <div *ngIf="r.unit2.indexOf('E1') !== -1">{{r.unit2 | slice:0:2}}<sup>{{r.unit2 | slice:2:3}}</sup>{{r.unit2 | slice:3:5}}<sup>{{r.unit2 | slice:5:6}}</sup></div>
+          <div *ngIf="r.unit2.indexOf('E2') !== -1">{{r.unit2 | slice:0:2}}<sup>{{r.unit2 | slice:2:3}}</sup></div>
+          <div *ngIf="r.unit2.indexOf('E3') !== -1">{{r.unit2 | slice:0:9}}<sup>{{r.unit2 | slice:9:10}}</sup></div>
+          <div *ngIf="r.unit2.indexOf('E') === -1">{{r.unit2}}</div>
+        </td>
         <td>{{r.baseline}}</td>
         <td>{{r.current}}</td>
         <td>{{r.aspiration}}</td>
-        <td *ngIf="r.changespan" [attr.rowspan]="r.changespan">{{r.change_16_17}}</td>
-        <td *ngIf="r.percentspan" [attr.rowspan]="r.percentspan">{{r.percent_of_2030}}</td>
+        <td *ngIf="r.changespan" [attr.rowspan]="r.changespan">{{r.change_16_17 | percent:'1.0-2'}}</td>
+        <td *ngIf="r.percentspan" [attr.rowspan]="r.percentspan">{{r.percent_of_2030 | percent:'1.0-2'}}</td>
       </tr>
       </tbody>
     </table>
   </section>
 </div>
-
-<!-- jQuery -->
-<script src="/assets/vendor/jquery/jquery.js"></script>
-<!-- Bootstrap Core JavaScript -->
-<script src="/assets/vendor/bootstrap/js/bootstrap.min.js"></script>
-<!-- Plugin JavaScript -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.3/jquery.easing.min.js"></script>
-<!-- Google Maps API Key - Use your own API key to enable the map feature. More information on the Google Maps API can be found at https://developers.google.com/maps/ -->
-<script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCRngKslUGJTlibkQ3FkfTxj3Xss1UlZDA&sensor=false"></script>
-<!-- Theme JavaScript -->
-<script src="/assets/js/custom.min.js"></script>
-
-</body>

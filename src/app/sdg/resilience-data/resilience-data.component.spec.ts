@@ -1,5 +1,4 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { ResilienceDataComponent } from './resilience-data.component';
 
 describe('ResilienceDataComponent', () => {

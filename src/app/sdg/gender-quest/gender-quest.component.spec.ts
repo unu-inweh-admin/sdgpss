@@ -1,5 +1,4 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { GenderQuestComponent } from './gender-quest.component';
 
 describe('GenderQuestComponent', () => {

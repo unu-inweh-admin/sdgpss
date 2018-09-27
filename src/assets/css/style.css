@@ -19,6 +19,13 @@ p {
     font-size: 18px;
     line-height: 1.5;
 }
+.mat-header-row {
+    background: #1f497d; 
+    color: #fff; 
+}
+.mat-header-cell {
+    color: #fff; 
+}
 @media (min-width: 768px) {
     p {
      margin: 0 0 35px;
@@ -64,6 +71,7 @@ a:hover, a:focus {
     color: #fff;
 }
 .navbar-custom .nav li a {
+    font-weight: bold;
     -webkit-transition: background .3s ease-in-out;
     -moz-transition: background .3s ease-in-out;
     transition: background .3s ease-in-out;
@@ -584,7 +592,6 @@ body {
 }
 
 .brand-heading-text{
-    background: rgba(0, 0, 0, 0.2);
     padding: 0px 15px 0px 15px;
 }
 .single_que {

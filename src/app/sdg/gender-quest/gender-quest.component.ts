@@ -1,10 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result, ResultData } from '../../_models/index';
 import { Observable } from 'rxjs/Observable';
-
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.gender;
@@ -34,7 +32,6 @@ export class GenderQuestComponent implements OnInit {
   option5 : Array<ValWt> = [];
   option6 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
-  // values_weight : Array<number> = [];
   answers: Object = {};
   grp : number = 0;
   // global group number is used for all questions
@@ -55,12 +52,12 @@ export class GenderQuestComponent implements OnInit {
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
-      .subscribe(data => {
+    .subscribe(data => {
         //get my user's team
         let user: any ;
         if (localStorage.getItem('currentUserId')) {
-            user = JSON.parse(localStorage.getItem('currentUserId'));
-            this.team = user.team;
+          user = JSON.parse(localStorage.getItem('currentUserId'));
+          this.team = user.team;
         }
         this.team_pool_questions = 0;
 
@@ -114,7 +111,7 @@ export class GenderQuestComponent implements OnInit {
           for(var j = 0; j< this.gender_comp.category[i].sub_category.length; j++){
             for(var k = 0; k< this.gender_comp.category[i].sub_category[j].question_category.length; k++){
               for(var l = 0; l< this.gender_comp.category[i].sub_category[j].question_category[k].question.length; l++){
-               
+
                 var question_cat = this.gender_comp.category[i].sub_category[j].question_category[k];
                 var question = question_cat.question[l];
                 var question_id = question.id;
@@ -130,13 +127,13 @@ export class GenderQuestComponent implements OnInit {
 
                 if(data['category'][i].sub_category[j].question_category[k].question_type != "Empty"){
 
-                let default_option = question_cat.default_option;
-                default_option = parseInt(default_option)-1;
-                let default_value = '';
-                if(question_cat.default_value)
-                  default_value = question_cat.default_value;
-                else if(question.default_value)
-                  default_value = question.default_value;
+                  let default_option = question_cat.default_option;
+                  default_option = parseInt(default_option)-1;
+                  let default_value = '';
+                  if(question_cat.default_value)
+                    default_value = question_cat.default_value;
+                  else if(question.default_value)
+                    default_value = question.default_value;
 
                 //initialize questions into groups
                 if(this.quesid_grp[q_qgroup]){
@@ -204,7 +201,7 @@ export class GenderQuestComponent implements OnInit {
                 else if (qcat_qtype=='TextField' || qcat_qtype=='NumberField'){
                   this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};
                 }
-                } else {
+              } else {
                   //if question type in question category is "Empty"
                   this.option1[question.id] = <ValWt>{'value':question.option1, 'wt':1};
                   this.option2[question.id] = <ValWt>{'value':question.option2, 'wt':2};
@@ -226,74 +223,61 @@ export class GenderQuestComponent implements OnInit {
         }
         console.log(this.values);
         this.results$
-           .subscribe(
-             data1 => {
-               if (data1[0].is_partial){
-                for(var idx=0;idx<data1.length;idx++){
-                  var res = data1[idx];
-                  if (this.option[res.value_weight-1] && this.option[res.value_weight-1][res.question]){
-                    this.values[res.question] = this.option[res.value_weight-1][res.question];
-                  }else {
-                    this.values[res.question] = <ValWt>{'value':res.value, 'wt':1};
-                  }
+        .subscribe(
+          data1 => {
+            if (data1[0].is_partial){
+              for(var idx=0;idx<data1.length;idx++){
+                var res = data1[idx];
+                if (this.option[res.value_weight-1] && this.option[res.value_weight-1][res.question]){
+                  this.values[res.question] = this.option[res.value_weight-1][res.question];
+                }else {
+                  this.values[res.question] = <ValWt>{'value':res.value, 'wt':1};
                 }
-               }
-             },
-             error => {
-               this.alertService.error(error);
-             });
-        },
-        error => {
-          this.alertService.error(error);
-        });
-  }
-
-
-
-  submitForm(){
-    this.loading = true;
-    let user;
-    if (localStorage.getItem('currentUserId')) {
-        // logged in so return true
-        user = localStorage.getItem('currentUserId');
-        user = JSON.parse(user);
-    }
-
-
-    for(var i = 0; i< this.values.length; i++){
-      if (typeof(this.values[i]) != "undefined"){
-    this.answers[i]={
-          //user: user.id,
-          question: i,
-          value: this.values[i].value,
-          value_weight: this.values[i].wt
-          // detail_value: this.values[i].detail_value
-        };
-      }
-    }
-
-      console.log(this.answers);
-    this.resultService.create(this.answers, COMP, this.is_partial)
-    .subscribe(
-      data => {
-        this.loading=false;
-        if (this.is_partial == "false"){
-          this.router.navigateByUrl('/sdg/gender');
-        } else {
-          this.alertService.success("Form Saved Successfully");
-          window.scroll(0,0);
-        }
+              }
+            }
+          },
+          error => {
+            this.alertService.error(error);
+          });
       },
       error => {
-        this.loading=false;
-          this.alertService.error(error);
-          //this.loading = false;
+        this.alertService.error(error);
       });
-
+}
+submitForm(){
+  this.loading = true;
+  let user;
+  if (localStorage.getItem('currentUserId')) {
+    // logged in so return true
+    user = localStorage.getItem('currentUserId');
+    user = JSON.parse(user);
   }
-
-    genderBtnClick(){
-        this.router.navigateByUrl('/sdg/gender')
+  for(var i = 0; i< this.values.length; i++){
+    if (typeof(this.values[i]) != "undefined"){
+      this.answers[i]={
+        question: i,
+        value: this.values[i].value,
+        value_weight: this.values[i].wt
+      };
     }
-
+  }
+  this.resultService.create(this.answers, COMP, this.is_partial)
+  .subscribe(
+    data => {
+      this.loading=false;
+      if (this.is_partial == "false"){
+        this.router.navigateByUrl('/sdg/gender');
+      } else {
+        this.alertService.success("Form Saved Successfully");
+        window.scroll(0,0);
+      }
+    },
+    error => {
+      this.loading=false;
+      this.alertService.error(error);
+    });
+}
+genderBtnClick(){
+  this.router.navigateByUrl('/sdg/gender')
+}
 }

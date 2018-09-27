@@ -244,33 +244,33 @@ for (var r = 1; r < rows1.length; r++){
       rows1[4].unit2 = '000,000 people';
       rows1[5].unit2 = '% pop.';
       rows1[6].unit2 = '% pop.';
-      rows1[7].unit2 = '109 m3';
-      rows1[8].unit2 = '109 m3';
-      rows1[9].unit2 = '109 m3';
-      rows1[10].unit2 = '109 m3';
-      rows1[11].unit2 = '109 m3';
+      rows1[7].unit2 = '109 m3E1';                       //E means it is an exponent unit
+      rows1[8].unit2 = '109 m3E1';
+      rows1[9].unit2 = '109 m3E1';
+      rows1[10].unit2 = '109 m3E1';
+      rows1[11].unit2 = '109 m3E1';
       rows1[12].unit2 = '#';
       rows1[13].unit2 = '#';
       rows1[14].unit2 = 'USD 000,000';
-      rows1[15].unit2 = '000,000 m3';
+      rows1[15].unit2 = '000,000 m3E3';
       rows1[16].unit2 = 'USD 000,000';
       rows1[17].unit2 = '%';
-      rows1[18].unit2 = '000,000 m3';
+      rows1[18].unit2 = '000,000 m3E3';
       rows1[19].unit2 = 'USD 000,000';
-      rows1[20].unit2 = '000,000 m3';
-      rows1[21].unit2 = '109 m3';
-      rows1[22].unit2 = '109 m3';
-      rows1[23].unit2 = '109 m3';
+      rows1[20].unit2 = '000,000 m3E3';
+      rows1[21].unit2 = '109 m3E1';
+      rows1[22].unit2 = '109 m3E1';
+      rows1[23].unit2 = '109 m3E1';
       rows1[24].unit2 = 'score (1-100)';
       rows1[25].unit2 = 'score (1-100)';
       rows1[26].unit2 = 'score (1-100)';
       rows1[27].unit2 = 'score (1-100)';
-      rows1[28].unit2 = 'km2';
-      rows1[29].unit2 = 'km2';
-      rows1[30].unit2 = 'km2';
-      rows1[31].unit2 = 'mm3';
-      rows1[32].unit2 = 'mm3';
-      rows1[33].unit2 = 'mm3';
+      rows1[28].unit2 = 'km2E2';
+      rows1[29].unit2 = 'km2E2';
+      rows1[30].unit2 = 'km2E2';
+      rows1[31].unit2 = 'mm3E2';
+      rows1[32].unit2 = 'mm3E2';
+      rows1[33].unit2 = 'mm3E2';
       rows1[34].unit2 = '%';
       rows1[35].unit2 = '%';
 
@@ -341,11 +341,11 @@ calculateStatusResult(rows): Observable<any>{
         rows1[28].nasiv =rows1[28].aspiration/rows1[29].aspiration;
         rows1[28].nasivspan = 2;
 
-        rows1[30].nasiv =((((rows1[32].aspiration-
-            rows1[32].baseline)/rows1[32].baseline)+
-        (((rows1[33].aspiration+rows1[34].aspiration+rows1[35].aspiration)-
-            (rows1[33].baseline+rows1[34].baseline+rows1[35].baseline))/
-        (rows1[33].baseline+rows1[34].baseline+rows1[35].baseline))+
+        rows1[30].nasiv =((((rows1[30].aspiration-
+            rows1[30].baseline)/rows1[30].baseline)+
+        (((rows1[31].aspiration+rows1[32].aspiration+rows1[33].aspiration)-
+            (rows1[31].baseline+rows1[32].baseline+rows1[33].baseline))/
+        (rows1[31].baseline+rows1[32].baseline+rows1[33].baseline))+
         ((rows1[34].aspiration-rows1[34].baseline))))/3;
         rows1[30].nasivspan = 5;
         rows1[35].nasiv = 0;
@@ -381,79 +381,79 @@ calculateStatusResult(rows): Observable<any>{
         (rows1[4].baseline/rows1[1].baseline);
         rows1[4].changespan = 1;
 
-        if((rows1[13].baseline+rows1[13].current+rows1[14].baseline+rows1[14].current)==0)
+        if((rows1[9].baseline+rows1[9].current+rows1[10].baseline+rows1[10].current)==0)
             rows1[7].change_16_17 =9999;
         else
             rows1[7].change_16_17 =
-        (rows1[14].current/rows1[13].current)-
-        (rows1[14].baseline/rows1[13].baseline);
+        (rows1[10].current/rows1[9].current)-
+        (rows1[10].baseline/rows1[9].baseline);
 
         rows1[7].changespan = 4;
 
-        if((rows1[15].baseline+rows1[15].current)==0)
+        if((rows1[11].baseline+rows1[11].current)==0)
             rows1[11].change_16_17 = 9999;
         else
-            rows1[11].change_16_17 = (rows1[15].current-rows1[15].baseline)/100;
+            rows1[11].change_16_17 = (rows1[11].current-rows1[11].baseline)/100;
         rows1[11].changespan = 1;
 
-        if((rows1[16].baseline+rows1[16].current+rows1[17].baseline+rows1[17].current)==0)
+        if((rows1[12].baseline+rows1[12].current+rows1[13].baseline+rows1[13].current)==0)
             rows1[12].change_16_17 = 9999;
         else
             rows1[12].change_16_17 =
-        (rows1[16].current/rows1[17].current)-
-        (rows1[16].baseline/rows1[17].baseline);
+        (rows1[12].current/rows1[13].current)-
+        (rows1[12].baseline/rows1[13].baseline);
 
         rows1[12].changespan = 2;
 
-        if((rows1[18].baseline+rows1[18].current+rows1[19].baseline+rows1[19].current)==0)
+        if((rows1[14].baseline+rows1[14].current+rows1[15].baseline+rows1[15].current)==0)
             rows1[14].change_16_17 = 9999;
         else
             rows1[14].change_16_17 =
-        ((rows1[18].current/rows1[19].current)-
-            (rows1[18].baseline/rows1[19].baseline))
-        /(rows1[18].baseline/rows1[19].baseline);
+        ((rows1[14].current/rows1[15].current)-
+            (rows1[14].baseline/rows1[15].baseline))
+        /(rows1[14].baseline/rows1[15].baseline);
 
         rows1[14].changespan = 2;
 
-        if((rows1[20].baseline+rows1[20].current+rows1[21].baseline+rows1[21].current+rows1[22].baseline+rows1[22].current)==0)
+        if((rows1[16].baseline+rows1[16].current+rows1[17].baseline+rows1[17].current+rows1[18].baseline+rows1[18].current)==0)
             rows1[16].change_16_17 = 9999;
         else
             rows1[16].change_16_17 =
-        (((rows1[20].current*(1-rows1[21].current))/rows1[22].current)-
-            ((rows1[20].baseline*(1-rows1[21].baseline))/rows1[22].baseline))/
-        ((rows1[20].baseline*(1-rows1[21].baseline))/rows1[22].baseline);
+        (((rows1[16].current*(1-rows1[17].current))/rows1[18].current)-
+            ((rows1[16].baseline*(1-rows1[17].baseline))/rows1[18].baseline))/
+        ((rows1[16].baseline*(1-rows1[17].baseline))/rows1[18].baseline);
 
         rows1[16].changespan = 3;
 
-        if((rows1[23].baseline+rows1[23].current+rows1[24].baseline+rows1[24].current)==0)
+        if((rows1[19].baseline+rows1[19].current+rows1[20].baseline+rows1[20].current)==0)
             rows1[19].change_16_17 = 9999;
         else
             rows1[19].change_16_17 =
-        ((rows1[23].current/rows1[24].current)-
-            (rows1[23].baseline/rows1[24].baseline))/
-        (rows1[23].baseline/rows1[24].baseline);
+        ((rows1[19].current/rows1[20].current)-
+            (rows1[19].baseline/rows1[20].baseline))/
+        (rows1[19].baseline/rows1[20].baseline);
 
         rows1[19].changespan = 2;
 
-        if((rows1[25].baseline+rows1[25].current+rows1[26].baseline+rows1[26].current+rows1[27].baseline+rows1[27].current)==0)
+        if((rows1[21].baseline+rows1[21].current+rows1[22].baseline+rows1[22].current+rows1[23].baseline+rows1[23].current)==0)
             rows1[21].change_16_17 = 9999;
         else
             rows1[21].change_16_17 =
-        ((rows1[26].current/(rows1[25].current-rows1[27].current))-
-            (rows1[26].baseline/(rows1[25].baseline-rows1[27].baseline)));
+        ((rows1[22].current/(rows1[21].current-rows1[23].current))-
+            (rows1[22].baseline/(rows1[21].baseline-rows1[23].baseline)));
 
         rows1[21].changespan = 3;
 
-        if((rows1[28].baseline+rows1[28].current)==0)
+        if((rows1[24].baseline+rows1[24].current)==0)
             rows1[24].change_16_17 = 9999;
         else
-            rows1[24].change_16_17 = (rows1[28].current-rows1[28].baseline)/100;
+            rows1[24].change_16_17 = (rows1[24].current-rows1[24].baseline)/100;
         rows1[24].changespan = 1;
 
-        if((rows1[29].baseline+rows1[29].current)==0)
+        if((rows1[25].baseline+rows1[25].current)==0)
             rows1[25].change_16_17 = 9999;
         else
-            rows1[25].change_16_17 = (rows1[29].current-rows1[29].baseline)/100;
+            rows1[25].change_16_17 = (rows1[25].current-rows1[25].baseline)/100;
         rows1[25].changespan = 1;
 
         if((rows1[26].baseline+rows1[26].current)==0)
@@ -462,18 +462,18 @@ calculateStatusResult(rows): Observable<any>{
             rows1[26].change_16_17 = (rows1[26].current-rows1[26].baseline)/100;
         rows1[26].changespan = 1;
 
-        if((rows1[31].baseline+rows1[31].current)==0)
+        if((rows1[27].baseline+rows1[27].current)==0)
             rows1[27].change_16_17 = 9999;
         else
-            rows1[27].change_16_17 = (rows1[31].current-rows1[31].baseline)/100;
+            rows1[27].change_16_17 = (rows1[27].current-rows1[27].baseline)/100;
         rows1[27].changespan = 1;
 
-        if((rows1[32].baseline+rows1[32].current)==0)
+        if((rows1[28].baseline+rows1[28].current)==0)
             rows1[28].change_16_17 = 9999;
         else
             rows1[28].change_16_17 =
-        (rows1[32].current/rows1[33].current)-
-        (rows1[32].baseline/rows1[33].baseline);
+        (rows1[28].current/rows1[29].current)-
+        (rows1[28].baseline/rows1[29].baseline);
 
         rows1[28].changespan = 2;
 
@@ -496,13 +496,13 @@ calculateStatusResult(rows): Observable<any>{
         if((rows1[34].baseline+rows1[34].current)==0)
             rows1[34].change_16_17 = 9999;
         else
-            rows1[34].change_16_17 = rows1[34].current-rows1[34].baseline;
+            rows1[34].change_16_17 = (rows1[34].current-rows1[34].baseline)/100;    //because we are converting values into percentage in template
         rows1[34].changespan = 1;
 
         if((rows1[35].baseline+rows1[35].current)==0)
             rows1[35].change_16_17 = 9999;
         else
-            rows1[35].change_16_17 = 0-(rows1[35].current-rows1[35].baseline);
+            rows1[35].change_16_17 = (0-(rows1[35].current-rows1[35].baseline))/100;   //because we are converting values into percentage in template
         rows1[35].changespan = 1;
 
         //column13:Percentage of 2030 National aspiration [column D] achieved in 2017 (percent_of_2030)
@@ -585,6 +585,7 @@ calculateStatusResult(rows): Observable<any>{
             (rows1[31].baseline+rows1[32].baseline+rows1[33].baseline))+
             (rows1[34].current-rows1[34].baseline))/3)/rows1[30].nasiv;
         rows1[30].percentspan = 5;
+        rows1[30].nasiv = rows1[30].nasiv/100;              //because we are converting it into percentage on template
 
         rows1[35].percent_of_2030 = 0;
         rows1[35].percentspan = 1;

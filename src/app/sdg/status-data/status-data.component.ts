@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router , ActivatedRoute} from '@angular/router';
-import { AlertService, StatusService } from '../../_services/index';
+import { AlertService } from '../../_services/index';
+import { StatusService } from '../../_services/status.service'
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.status;

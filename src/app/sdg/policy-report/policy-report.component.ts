@@ -86,7 +86,6 @@ export class PolicyReportComponent implements OnInit {
                 chart4_pie_values[3]++;
           }
 
-
           if(r['question_category_type'] == 'p8'){
             var qto = r['question_type_order'], sco = r['sub_category_order'] ;
             if(sco == 1)
@@ -115,15 +114,15 @@ export class PolicyReportComponent implements OnInit {
 
         var chart2_total = 0;
         for (let v of chart2_pie_values) chart2_total += v;
-        for (let i in chart2_pie_values) chart2_pie_values[i] = parseFloat((chart2_pie_values[i]/chart2_total*100).toFixed(2));
+        for (let i in chart2_pie_values) chart2_pie_values[i] = parseFloat((chart2_pie_values[i]/chart2_total*100).toFixed(0));
 
         var chart3_total = 0;
         for (let v of chart3_pie_values) chart3_total += v;
-        for (let i in chart3_pie_values) chart3_pie_values[i] = parseFloat((chart3_pie_values[i]/chart3_total*100).toFixed(2));
+        for (let i in chart3_pie_values) chart3_pie_values[i] = parseFloat((chart3_pie_values[i]/chart3_total*100).toFixed(0));
 
         var chart4_total = 0;
         for (let v of chart4_pie_values) chart4_total += v;
-        for (let i in chart4_pie_values) chart4_pie_values[i] = parseFloat((chart4_pie_values[i]/chart4_total*100).toFixed(2));
+        for (let i in chart4_pie_values) chart4_pie_values[i] = parseFloat((chart4_pie_values[i]/chart4_total*100).toFixed(0));
 
         for(let cr in chart1_results){
           for(let scr in chart1_results[cr]){
@@ -549,26 +548,21 @@ export class PolicyReportComponent implements OnInit {
     return sections;
   }
 
-  getBase64Image(img){
-
-    var canvas = document.createElement("canvas");
-    canvas.width = img.width;
-    canvas.height = img.height;
-    var ctx = canvas.getContext("2d");
-    ctx.drawImage(img, 0, 0, 1200, 600);
-    var dataURL = canvas.toDataURL("image/png");
-    return dataURL;
-  }
-
   exportBtnClick(){
-
-    let doc = new jsPDF('landscape', 'mm', 'legal');
-    for(var i=1;i<8;i++){
-     let imageData= this.getBase64Image(document.getElementById('canvas'+i));
-       doc.addImage(imageData, "JPG",0,0);
-       if(i<7)
-        doc.addPage();
-    }
+    
+        debugger;
+        let doc = new jsPDF('landscape');
+        //doc.internal.scaleFactor = 30;
+    
+        let canvas = document.getElementsByTagName('canvas');
+        console.log(canvas)
+        for(var i=0;i<canvas.length;i++){
+         let height = (297 * canvas[i].height)/canvas[i].width;
+         let y = (210/2) - (height/2);
+         doc.addImage(canvas[i].toDataURL("image/png"), "PNG",0,y,297,height);
+           if(i<5)
+            doc.addPage();
+        }
     doc.save('Policy Report.pdf');
   }
 }

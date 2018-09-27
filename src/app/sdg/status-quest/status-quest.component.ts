@@ -47,10 +47,10 @@ export class StatusQuestComponent implements OnInit {
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
-      .subscribe(data => {
-          var categories = data.category;
-          var ordered_categories = [];
-          var cl = categories.length;
+    .subscribe(data => {
+      var categories = data.category;
+      var ordered_categories = [];
+      var cl = categories.length;
 
           //reordering categories based on order field in each categrory
           for(var i = 0; i< cl; i++){
@@ -75,9 +75,9 @@ export class StatusQuestComponent implements OnInit {
               for(var k = 0; k < qc.length; k++){
                 oqc[qc[k].order-1] = qc[k];
               }
-                var oqci=0;
-                while(!oqc[oqci]) oqci++;
-                for (var m=0; m < (oqc.length-oqci); m++)
+              var oqci=0;
+              while(!oqc[oqci]) oqci++;
+              for (var m=0; m < (oqc.length-oqci); m++)
                 oqc1[m] = oqc[m+oqci];
               ordered_categories[i].sub_category[j].question_category = oqc1;
             }
@@ -98,7 +98,7 @@ export class StatusQuestComponent implements OnInit {
                 var oqi=0;
                 while(!oq[oqi]) oqi++;
                 for (var m=0; m < (oq.length-oqi); m++)
-                oq1[m] = oq[m+oqi];
+                  oq1[m] = oq[m+oqi];
                 ordered_categories[i].sub_category[j].question_category[k].question = oq1;
               }
             }
@@ -122,6 +122,7 @@ export class StatusQuestComponent implements OnInit {
                 var question_text = question.question_text;
                 var grp = false;
                 var default_value = question_cat.default_value;
+
                 //initialize questions into groups
                 if(!this.quesid_grp[q_qgroup]){
                     this.quesid_grp[q_qgroup]=[];
@@ -182,12 +183,14 @@ export class StatusQuestComponent implements OnInit {
 
         this.results$
         .subscribe(
-         data1 => {
-           if (data1[0].is_partial){
-            for(var idx=0;idx<data1.length;idx++){
-              var res = data1[idx];
+          data1 => {
+            if (data1[0].is_partial){
+              for(var idx=0;idx<data1.length;idx++){
+                var res = data1[idx];
                 this.values[res.question] = <ValWt>{'value':res.value, 'wt':1, 'detail_value':'', 'display_value':''};
+              }
             }
+<<<<<<< HEAD
            }
          },
          error => {
@@ -200,56 +203,48 @@ export class StatusQuestComponent implements OnInit {
 
   }
 
-  its_invalid(id){
-    return true;
-  }
-
   submitForm(valid){
   this.submit_attempted = true;
   if(!valid) return;
+
   this.loading = true;
-    let user;
-    if (localStorage.getItem('currentUserId')) {
+  let user;
+  if (localStorage.getItem('currentUserId')) {
         // logged in so return true
         user = localStorage.getItem('currentUserId');
         user = JSON.parse(user);
-    }
-
-
-    for(var i = 0; i< this.values.length; i++){
-      if (typeof(this.values[i]) != "undefined"){
-    this.answers[i]={
-          //user: user.id,
-          question: i,
-          value: this.values[i].value,
-          value_weight: this.values[i].wt,
-          display_value: this.values[i].display_value
-        };
       }
-    }
-
-    this.resultService.create(this.answers, COMP, this.is_partial)
-    .subscribe(
-      data => {
-        if (this.is_partial == "false")
-          this.router.navigateByUrl('/sdg/status');
-        else{
-          this.alertService.success("Form Saved Successfully");
-          window.scroll(0,0);
+      for(var i = 0; i< this.values.length; i++){
+        if (typeof(this.values[i]) != "undefined"){
+          this.answers[i]={
+            question: i,
+            value: this.values[i].value,
+            value_weight: this.values[i].wt,
+            display_value: this.values[i].display_value
+          };
         }
-        this.loading = false;
-      },
-      error => {
+      }
+
+      this.resultService.create(this.answers, COMP, this.is_partial)
+      .subscribe(
+        data => {
+          if (this.is_partial == "false")
+            this.router.navigateByUrl('/sdg/status');
+          else{
+            this.alertService.success("Form Saved Successfully");
+            window.scroll(0,0);
+          }
+          this.loading = false;
+        },
+        error => {
           this.alertService.error(error);
           this.loading = false;
-      });
+        });
 
-  }
-
+    }
     resourcesBtnClick(){
         this.router.navigateByUrl('/sdg/status');
     }
-
 }
 
 function getRndInteger(min, max) {

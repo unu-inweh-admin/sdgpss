@@ -108,7 +108,6 @@ export class GenderDataComponent implements OnInit {
             //add above qtypes into the lookup table for qtypeid => qtypeindex (column order)
             //and reverse lookup columnorder => qtype
             for (var k=0; k < arr.length; k++){
-//              if(qctypeobj.name != "g6" && qctypeobj.name != "g7" && qctypeobj.name != "g9" && qctypeobj.name != "g10")
                 this.qtypes.push(arr[k]);
               qtindexobj[arr[k].id] = qtindex;
               qtindexrevarr[qtindex] = arr[k].name;

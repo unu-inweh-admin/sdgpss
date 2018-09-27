@@ -72,8 +72,6 @@ export class ResilienceDataComponent implements OnInit {
             }
           }
           this.qcgroups.push({"name":qcgroup,"span":groupspan});
-          //Remove the last element
-          //this.qcgroups.slice(-1,1);
 
           //create an array of question types using order as array index going through all qctypes and all qtypes within each qctype
           for (var i=0; i < this.qctypes.length; i++){
@@ -143,7 +141,6 @@ export class ResilienceDataComponent implements OnInit {
           this.results$
             .subscribe(
               data => {
-
                 for(var i=0;i<data.length;i++){
                   var res = data[i];
                   var colidx = this.qtindexobj[res.question_type];
@@ -215,7 +212,6 @@ export class ResilienceDataComponent implements OnInit {
                         r12_value=Number(resobj.value);
                       }
                       else if (this.qtindexrevarr[rri] == 'Average'){
-                        //var avg_weight = weight_sum/qcat_count;
                         avg_value = ((100-r11_value)+r12_value)/2;
                         rowresults[rri] = {value:avg_value.toFixed(2) + "%"};
                       }
