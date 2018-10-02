@@ -23,8 +23,8 @@ export class SdgHeaderComponent implements OnInit {
     }
     financeBtnClick(){
         this.router.navigateByUrl('/sdg/finance')
-    }    
-    transparencyBtnClick(){
+    }
+    integrityBtnClick(){
         this.router.navigateByUrl('/sdg/transparency')
     }
     genderBtnClick(){
@@ -35,5 +35,5 @@ export class SdgHeaderComponent implements OnInit {
     }
     resilienceBtnClick(){
         this.router.navigateByUrl('/sdg/resilience')
-    }            
+    }
 }

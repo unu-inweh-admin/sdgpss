@@ -36,7 +36,6 @@ export class GenderReportComponent implements OnInit {
 
     this.result.getAll(COMP)
       .subscribe(res => {
-        console.log(res);
         var chart_quest_type = '';
 
         var chart1_obj_array = [];
@@ -88,7 +87,6 @@ export class GenderReportComponent implements OnInit {
           	}
           }
           if(res[i]['question_category_type'] == 'g10'){
-          	console.log(res[i]);
           	for (let j = 0; j < chart1_obj_array.length; j++){
       			if (chart1_obj_array[j].cat == res[i]['sub_category_name']){
       				if (res[i]['question_type'] == 'g10m'){
@@ -179,9 +177,14 @@ export class GenderReportComponent implements OnInit {
 
         for (let i=0; i<chart1_obj_array.length; i++){
           chart1_label_array.push(this.formatLabel(chart1_obj_array[i].cat,75));
-          var staff_per = (parseInt(chart1_obj_array[i].staff_female)) / (parseInt(chart1_obj_array[i].staff_female) + parseInt(chart1_obj_array[i].staff_male));
+          var total_staff = parseInt(chart1_obj_array[i].staff_female) + parseInt(chart1_obj_array[i].staff_male);
+          var total_rep = parseInt(chart1_obj_array[i].rep_female) + parseInt(chart1_obj_array[i].rep_male);
+          if(total_staff==0) total_staff=1;
+          if(total_rep==0) total_rep=1;
+
+          var staff_per = parseInt(chart1_obj_array[i].staff_female) / total_staff;
           chart1_staff_array.push((staff_per * 100).toFixed(0));
-          var rep_per = (parseInt(chart1_obj_array[i].rep_female)) / (parseInt(chart1_obj_array[i].rep_female) + parseInt(chart1_obj_array[i].rep_male));
+          var rep_per = parseInt(chart1_obj_array[i].rep_female) / total_rep;
                 chart1_rep_array.push((rep_per * 100).toFixed(0));
         }
 
@@ -337,53 +340,49 @@ export class GenderReportComponent implements OnInit {
     }
 
     formatLabel(str, maxwidth){
-    var sections = [];
-    var words = str.split(" ");
-    var temp = "";
+      var sections = [];
+      var words = str.split(" ");
+      var temp = "";
 
-    words.forEach(function(item, index){
-        if(temp.length > 0){
-            var concat = temp + ' ' + item;
-            if(concat.length > maxwidth){
-                sections.push(temp);
-                temp = "";
-            }
-            else{
-                if(index == (words.length-1)){
-                    sections.push(concat);
-                    return;
-                }
-                else{
-                    temp = concat;
-                    return;
-                }
-            }
-        }
-        if(index == (words.length-1)){
-            sections.push(item);
-            return;
-        }
-        if(item.length < maxwidth)
-            temp = item;
-        else
-            sections.push(item);
-    });
-    return sections;
+      words.forEach(function(item, index){
+          if(temp.length > 0){
+              var concat = temp + ' ' + item;
+              if(concat.length > maxwidth){
+                  sections.push(temp);
+                  temp = "";
+              }
+              else{
+                  if(index == (words.length-1)){
+                      sections.push(concat);
+                      return;
+                  }
+                  else{
+                      temp = concat;
+                      return;
+                  }
+              }
+          }
+          if(index == (words.length-1)){
+              sections.push(item);
+              return;
+          }
+          if(item.length < maxwidth)
+              temp = item;
+          else
+              sections.push(item);
+      });
+      return sections;
   }
 
   exportBtnClick(){
-    
-        debugger;
+
         let doc = new jsPDF('landscape');
-        //doc.internal.scaleFactor = 30;
-    
         let canvas = document.getElementsByTagName('canvas');
-        console.log(canvas)
         for(var i=0;i<canvas.length;i++){
          let height = (297 * canvas[i].height)/canvas[i].width;
          let y = (210/2) - (height/2);
          doc.addImage(canvas[i].toDataURL("image/png"), "PNG",0,y,297,height);
-           if(i<5)
+         if(i<(canvas.length-1))
             doc.addPage();
         }
     doc.save('Gender Report.pdf');

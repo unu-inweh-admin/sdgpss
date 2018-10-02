@@ -41,7 +41,6 @@ export class AddQuestionComponent implements OnInit {
     private questionService: AddQuestionService,
     private _location: Location) {
       this.route.params.subscribe( params => { this.cid=params.cid} );
-      console.log(this.cid);
       this.question_var.component=this.cid;
       this.questionForm = this.createFormGroupWithBuilderAndModel(formBuilder);
      }
@@ -59,7 +58,6 @@ export class AddQuestionComponent implements OnInit {
     const result: Question = Object.assign({}, this.questionForm.value);
 
     // Do useful stuff with the gathered data
-    console.log(result);
     //save it into backend
     this.questionService.create(result)
     .subscribe(

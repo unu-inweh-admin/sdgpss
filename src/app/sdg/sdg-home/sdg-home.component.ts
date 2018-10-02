@@ -14,7 +14,7 @@ export class SdgHomeComponent implements OnInit {
   }
     frontBtnClick(){
         this.router.navigateByUrl('/')
-    }  
+    }
     homeBtnClick(){
         this.router.navigateByUrl('/sdg/sdg-home')
     }
@@ -26,10 +26,10 @@ export class SdgHomeComponent implements OnInit {
     }
     financeBtnClick(){
         this.router.navigateByUrl('/sdg/finance')
-    }    
-    transparencyBtnClick(){
+    }
+    integrityBtnClick(){
         this.router.navigateByUrl('/sdg/transparency')
-    }        
+    }
     genderBtnClick(){
         this.router.navigateByUrl('/sdg/gender')
     }

@@ -23,6 +23,7 @@ export class FinanceQuestComponent implements OnInit {
   sdgcomponent$ : Observable<SDGComponent>;
   finance_comp : any;
   loading = false;
+  submit_attempted = false;
   values : Array<ValWt> = [];
   option1 : Array<ValWt> = [];
   option2 : Array<ValWt> = [];
@@ -104,6 +105,7 @@ export class FinanceQuestComponent implements OnInit {
         }
         data.category = ordered_categories;
         this.finance_comp = data;
+
         for(var i = 0; i< this.finance_comp.category.length; i++){
           for(var j = 0; j< this.finance_comp.category[i].sub_category.length; j++){
             for(var k = 0; k< this.finance_comp.category[i].sub_category[j].question_category.length; k++){
@@ -132,6 +134,14 @@ export class FinanceQuestComponent implements OnInit {
                 }
                 this.quesid_grp[q_qgroup].push(question_id);
                 this.finance_comp.category[i].sub_category[j].question_category[k].question[l].grp=grp;
+
+                if(question.question_type_numeric=="True"){
+                    var pattern = /.*/;//anything
+                    if(question.question_type_non_zero=="True")
+                        pattern = /^[0]?[.][0-9]*[1-9]+[0-9]*$|^[1-9][0-9]*([.][0-9]+)*$/;//non zero number
+
+                    this.finance_comp.category[i].sub_category[j].question_category[k].question[l].pattern=pattern;
+                }
 
                 if (qcat_qtype=='Tabular' || qcat_qtype=='TextField' || qcat_qtype=='NumberField'){
                   var default_value = '';
@@ -216,7 +226,9 @@ export class FinanceQuestComponent implements OnInit {
       });
 }
 
-submitForm(){
+  submitForm(valid){
+  this.submit_attempted = true;
+  if(!valid) return;
   this.loading = true;
   let user;
   if (localStorage.getItem('currentUserId')) {

@@ -143,7 +143,6 @@ export class TransparencyQuestComponent implements OnInit {
             }
           }
           this.ordered_component = data;
-          console.log(ordered_categories);
         }
         this.results$
            .subscribe(

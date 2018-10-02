@@ -63,7 +63,6 @@ export class FinanceReportComponent implements OnInit {
 
       this.resultService.getResultData(COMP)
         .subscribe(res => {
-          console.log(res);
           let funds_needed : Number[]=[];
           let financial_flows : Number[]=[];
           let qt_f1 : Number[]=[];
@@ -418,18 +417,15 @@ export class FinanceReportComponent implements OnInit {
   }
 
   exportBtnClick(){
-    
-        debugger;
+
         let doc = new jsPDF('landscape');
-        //doc.internal.scaleFactor = 30;
-    
+
         let canvas = document.getElementsByTagName('canvas');
-        console.log(canvas)
         for(var i=0;i<canvas.length;i++){
          let height = (297 * canvas[i].height)/canvas[i].width;
          let y = (210/2) - (height/2);
          doc.addImage(canvas[i].toDataURL("image/png"), "PNG",0,y,297,height);
-           if(i<5)
+           if(i<(canvas.length-1))
             doc.addPage();
         }
     doc.save('Finance Report.pdf');

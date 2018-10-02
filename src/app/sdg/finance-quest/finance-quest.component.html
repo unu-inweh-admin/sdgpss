@@ -31,7 +31,7 @@
 </header>
 
 
-<form name="form" (ngSubmit)="f.form.valid && submitForm()" #f="ngForm" novalidate *ngIf="sdgcomponent$ | async as sdgcomponent">
+<form name="form" (ngSubmit)="submitForm(f.form.valid)" #f="ngForm" *ngIf="sdgcomponent$ | async as sdgcomponent">
   <section class="content-section" *ngFor="let cat of finance_comp.category; let i = index">
     <div class="container">
       <div class="row">
@@ -106,7 +106,16 @@
 
                       <div *ngIf="quecat.question_type=='TextField' || quecat.question_type=='NumberField'" class="col-md-6 pl">
                         <div class="input-answers">
-                          <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}"  type="text" class="form-control" maxlength="255"/>
+                          <input name="name{{ques.id}}" class="form-control" [(ngModel)]="values[ques.id].value"
+                                 #amount="ngModel" [required]="ques.question_type_required=='True'" tabindex="l" [pattern]="ques.pattern" type="number">
+                          <div *ngIf="amount.invalid && (amount.dirty || amount.touched || submit_attempted)" class="alert alert-danger">
+                            <div *ngIf="amount.errors.required && ques.question_type_required=='True'">
+                              Required
+                            </div>
+                            <div *ngIf="amount.errors.pattern && ques.question_type_non_zero=='True'">
+                              Non Zero Number
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>

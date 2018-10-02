@@ -34,7 +34,6 @@ export class CapacityReportComponent implements OnInit {
 
     this.result.getAll(COMP)
       .subscribe(res => {
-        console.log(res);
         var chart1_quest_type = '';
         var chart1_quest_type_array = [];
         var chart1_sum_type: number = 0;
@@ -290,20 +289,14 @@ export class CapacityReportComponent implements OnInit {
 
   exportBtnClick(){
 
-    debugger;
     let doc = new jsPDF('landscape');
-    //doc.internal.scaleFactor = 30;
 
     let canvas = document.getElementsByTagName('canvas');
-    console.log(canvas)
     for(var i=0;i<canvas.length;i++){
-     //let imageData= this.getBase64Image(document.getElementById('canvas'+i));
-     //console.log(imageData);
      let height = (297 * canvas[i].height)/canvas[i].width;
      let y = (210/2) - (height/2);
      doc.addImage(canvas[i].toDataURL("image/png"), "PNG",0,y,297,height);
-       //doc.addImage(imageData, "PNG",0,0);
-       if(i<5)
+       if(i<(canvas.length-1))
         doc.addPage();
     }
     doc.save('Capacity Report.pdf');

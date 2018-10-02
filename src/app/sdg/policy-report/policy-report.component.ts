@@ -114,14 +114,17 @@ export class PolicyReportComponent implements OnInit {
 
         var chart2_total = 0;
         for (let v of chart2_pie_values) chart2_total += v;
+        if(chart2_total==0) chart2_total=1;
         for (let i in chart2_pie_values) chart2_pie_values[i] = parseFloat((chart2_pie_values[i]/chart2_total*100).toFixed(0));
 
         var chart3_total = 0;
         for (let v of chart3_pie_values) chart3_total += v;
+        if(chart3_total==0) chart3_total=1;
         for (let i in chart3_pie_values) chart3_pie_values[i] = parseFloat((chart3_pie_values[i]/chart3_total*100).toFixed(0));
 
         var chart4_total = 0;
         for (let v of chart4_pie_values) chart4_total += v;
+        if(chart4_total==0) chart4_total=1;
         for (let i in chart4_pie_values) chart4_pie_values[i] = parseFloat((chart4_pie_values[i]/chart4_total*100).toFixed(0));
 
         for(let cr in chart1_results){
@@ -549,18 +552,14 @@ export class PolicyReportComponent implements OnInit {
   }
 
   exportBtnClick(){
-    
-        debugger;
+
         let doc = new jsPDF('landscape');
-        //doc.internal.scaleFactor = 30;
-    
         let canvas = document.getElementsByTagName('canvas');
-        console.log(canvas)
         for(var i=0;i<canvas.length;i++){
          let height = (297 * canvas[i].height)/canvas[i].width;
          let y = (210/2) - (height/2);
          doc.addImage(canvas[i].toDataURL("image/png"), "PNG",0,y,297,height);
-           if(i<5)
+         if(i<(canvas.length-1))
             doc.addPage();
         }
     doc.save('Policy Report.pdf');

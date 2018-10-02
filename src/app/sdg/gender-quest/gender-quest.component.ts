@@ -6,6 +6,8 @@ import { Observable } from 'rxjs/Observable';
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.gender;
+var testmode = environment.testmode;
+testmode= false;
 
 interface ValWt {
   value?: string;
@@ -22,6 +24,7 @@ export class GenderQuestComponent implements OnInit {
   testmode = environment.testmode;
   admin_url = environment.url_django;
   loading = false;
+  submit_attempted = false;
   sdgcomponent$ : Observable<SDGComponent>;
   gender_comp : any;
   values : Array<ValWt> = [];
@@ -33,6 +36,7 @@ export class GenderQuestComponent implements OnInit {
   option6 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
   answers: Object = {};
+  questions: Object = {};
   grp : number = 0;
   // global group number is used for all questions
   quesid_grp : Array<Array<Number>>=[[]];
@@ -146,9 +150,24 @@ export class GenderQuestComponent implements OnInit {
                   this.gender_comp.category[i].sub_category[j].question_category[k].question[l].grp=true;
                 }
 
-
                 if (qcat_qtype=='Tabular'){
-                  this.values[question_id] = {'value':default_value, 'wt':1, 'detail_value':''};
+                  var value=default_value;
+                  if(testmode)
+                    value=getRndInteger(1,10);
+                  this.values[question_id] = {'value':value, 'wt':1, 'detail_value':''};
+
+                  var pattern = /.*/;//anything
+                  var is_pattern = true;
+                  var pattern_error = '';
+                  if(question.question_type_numeric=="True"){
+                      pattern = /^\d+$/;
+                      pattern_error = '+ve Number'
+                      }
+
+                  question.pattern=pattern;
+                  question.is_pattern=is_pattern;
+                  question.pattern_error=pattern_error;
+                  this.questions[question_id] = question;
                 }
                 else if (qcat_qtype=='Radetail1'){
                   this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
@@ -221,7 +240,6 @@ export class GenderQuestComponent implements OnInit {
             }
           }
         }
-        console.log(this.values);
         this.results$
         .subscribe(
           data1 => {
@@ -244,7 +262,10 @@ export class GenderQuestComponent implements OnInit {
         this.alertService.error(error);
       });
 }
-submitForm(){
+
+submitForm(valid){
+  this.submit_attempted = true;
+  if(!valid) return;
   this.loading = true;
   let user;
   if (localStorage.getItem('currentUserId')) {
@@ -280,4 +301,7 @@ submitForm(){
 genderBtnClick(){
   this.router.navigateByUrl('/sdg/gender')
 }
+}
+function getRndInteger(min, max) {
+    return Math.floor(Math.random() * (max - min) ) + min;
 }

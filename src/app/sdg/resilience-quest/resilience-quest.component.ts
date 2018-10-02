@@ -22,6 +22,7 @@ export class ResilienceQuestComponent implements OnInit {
   testmode = environment.testmode;
   admin_url = environment.url_django;
   loading = false;
+  submit_attempted = false;
   sdgcomponent$ : Observable<SDGComponent>;
   resilient_comp : any;
   values : Array<ValWt> = [];
@@ -40,7 +41,7 @@ export class ResilienceQuestComponent implements OnInit {
   is_partial : any = "false";
   results$ : Observable<any>;
   team_pool_questions: number;
-  
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -53,8 +54,6 @@ export class ResilienceQuestComponent implements OnInit {
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.sdgcomponent$
     .subscribe(data => {
-      console.log(data);
-
       let user: any ;
       if (localStorage.getItem('currentUserId')) {
         user = JSON.parse(localStorage.getItem('currentUserId'));
@@ -148,74 +147,51 @@ export class ResilienceQuestComponent implements OnInit {
                 }
 
                 if(data['category'][i].sub_category[j].question_category[k].question_type != "Empty"){
-                  //if question type in question category is not "Empty"
-                  if (qcat_qtype=='Tabular'){
-                    this.values[question_id]= {'value':default_value, 'wt':1, 'detail_value':''};
-                  }
-                  else if (qcat_qtype=='Radetail1'){
-                    this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
-                    this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
-                    this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
-                    this.option=[this.option1,this.option2,this.option3];
-                    this.values[question_id] = this.option[default_option][question_id];
-                  }
-                  else if (qcat_qtype=='Radetail2'){
-                    this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
-                    this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
-                    this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
-                    this.option=[this.option1,this.option2,this.option3];
-                    this.values[question_id] = this.option[default_option][question_id];
-                  }
-                  else if (qcat_qtype=='RadioButtons'){
+
+                  var pattern = null;
+                  if(question.question_type_numeric=="True")
+                    pattern = /^\d+$/;
+                  else if(question.question_type_percentage=="True")
+                    pattern = /^[1-9][0-9]?([.][0-9]+)*$|^100$|^[0]?([.][0-9]+)*$/;//percentage 0-100
+
+                  if(pattern)
+                    this.resilient_comp.category[i].sub_category[j].question_category[k].question[l].pattern=pattern;
+
+                  if (qcat_qtype=='RadioButtons'){
                     this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
                     this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
                     this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
                     this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
                     this.option=[this.option1,this.option2,this.option3,this.option4];
                     if(question_type_name == 'r15b')
-                      { debugger;
-                        this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};}
-                        else
-                          this.values[question_id] = this.option[default_option][question_id];
-                      }
-                      else if (qcat_qtype=='Radother'){
-                        this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
-                        this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
-                        this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
-                        this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
-                        this.option5[question_id] = {'value':op5, 'wt':5, 'detail_value':''};
-                        this.option6[question_id] = {'value':default_value, 'wt':6, 'detail_value':''};
-                        this.option=[this.option1,this.option2,this.option3,this.option4,this.option5,this.option6];
-                        this.values[question_id] = this.option[default_option][question_id];
-                        if(question_text == 'Other')
-                          this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};
-                        else
-                          this.values[question_id] = this.option[default_option][question_id];
-                      }
-                      else if (qcat_qtype=='TextField' || qcat_qtype=='NumberField'){
-                        this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};
-                      }
-                    }
-                    else{
-                //if question type in question category is "Empty"
-                this.option1[question.id] = <ValWt>{'value':question.option1, 'wt':1};
-                this.option2[question.id] = <ValWt>{'value':question.option2, 'wt':2};
-                this.option3[question.id] = <ValWt>{'value':question.option3, 'wt':3};
-                this.option4[question.id] = <ValWt>{'value':question.option4, 'wt':4};
-                this.option=[this.option1,this.option2,this.option3,this.option4];
-                //if question type in question category is "Empty"
-                if (question.team==this.team){
-                  this.team_pool_questions = this.team_pool_questions + 1;
-                  if (question.question_options=='1') //1 means Input field
-                    this.values[question.id]= <ValWt>{'value':'', 'wt':1};
-                  else
-                    this.values[question.id] = this.option[0][question.id];
+                      this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};
+                    else
+                      this.values[question_id] = this.option[default_option][question_id];
+                  }
+                  else if (qcat_qtype=='TextField' || qcat_qtype=='NumberField'){
+                    this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};
+                  }
+                }
+                else{
+                  //if question type in question category is "Empty"
+                  this.option1[question.id] = <ValWt>{'value':question.option1, 'wt':1};
+                  this.option2[question.id] = <ValWt>{'value':question.option2, 'wt':2};
+                  this.option3[question.id] = <ValWt>{'value':question.option3, 'wt':3};
+                  this.option4[question.id] = <ValWt>{'value':question.option4, 'wt':4};
+                  this.option=[this.option1,this.option2,this.option3,this.option4];
+                  //if question type in question category is "Empty"
+                  if (question.team==this.team){
+                    this.team_pool_questions = this.team_pool_questions + 1;
+                    if (question.question_options=='1') //1 means Input field
+                      this.values[question.id]= <ValWt>{'value':'', 'wt':1};
+                    else
+                      this.values[question.id] = this.option[0][question.id];
+                  }
                 }
               }
             }
           }
         }
-      }
       this.results$
       .subscribe(
         data1 => {
@@ -239,7 +215,9 @@ export class ResilienceQuestComponent implements OnInit {
     });
 }
 
-submitForm(){
+submitForm(valid){
+  this.submit_attempted = true;
+  if(!valid) return;
   this.loading = true;
   let user;
   if (localStorage.getItem('currentUserId')) {

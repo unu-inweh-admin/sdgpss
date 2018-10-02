@@ -23,7 +23,8 @@ export class PolicyQuestComponent implements OnInit {
 
   sdgcomponent$ : Observable<SDGComponent>;
   policy_comp : any;
-  loading = false;  
+  loading = false;
+  submit_attempted = false;
   values : Array<ValWt> = [];
   option1 : Array<ValWt> = [];
   option2 : Array<ValWt> = [];
@@ -32,9 +33,9 @@ export class PolicyQuestComponent implements OnInit {
   option5 : Array<ValWt> = [];
   option6 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
+  questions: Object = {};
   answers: Object = {};
   grp : number = 0;
-  // global group number is used for all questions
   quesid_grp : Array<Array<Number>>=[[]];
   team : number;
   team_pool_questions: number;
@@ -152,6 +153,27 @@ export class PolicyQuestComponent implements OnInit {
                     else if(question.default_value || question.default_value == 0)
                       default_value = question.default_value;
                     this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':'', 'display_value':''};
+
+
+                  var pattern = /.*/;//anything
+                  var is_pattern = true;
+                  var pattern_error = '';
+                  if(question.question_type_numeric=="True"){
+                      pattern = /^\d+$/;
+                      pattern_error = 'Number'
+                      }
+                  else if(question.question_type_percentage=="True"){
+                      pattern = /^[1-9][0-9]?([.][0-9]+)*$|^100$|^[0]?([.][0-9]+)*$/;//percentage 0-100
+                      pattern_error = 'Score 0-100'
+                      }
+                  else
+                      is_pattern = false;
+
+                  question.pattern=pattern;
+                  question.is_pattern=is_pattern;
+                  question.pattern_error=pattern_error;
+                  this.questions[question_id] = question;
+
                   }
                   else if (qcat_qtype=='Radetail1'){
                     this.option1[question_id] = {'value':qc_op1, 'wt':1, 'detail_value':'', 'display_value':q_op1};
@@ -229,8 +251,10 @@ export class PolicyQuestComponent implements OnInit {
         });
   }
 
-  submitForm(){
-    this.loading = true;    
+submitForm(valid){
+  this.submit_attempted = true;
+  if(!valid) return;
+    this.loading = true;
     let user;
     if (localStorage.getItem('currentUserId')) {
         // logged in so return true
@@ -258,7 +282,7 @@ export class PolicyQuestComponent implements OnInit {
           this.alertService.success("Form Saved Successfully");
           window.scroll(0,0);
         }
-        this.loading = false;        
+        this.loading = false;
       },
       error => {
           this.alertService.error(error);
