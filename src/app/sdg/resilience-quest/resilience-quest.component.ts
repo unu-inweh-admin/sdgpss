@@ -215,6 +215,11 @@ export class ResilienceQuestComponent implements OnInit {
     });
 }
 
+  ngOnDestroy() {
+    this.sdgcomponent$.unsubscribe();
+    this.results$.unsubscribe();
+  }
+
 submitForm(valid){
   this.submit_attempted = true;
   if(!valid) return;

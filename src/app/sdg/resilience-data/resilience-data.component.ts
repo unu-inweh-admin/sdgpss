@@ -233,6 +233,12 @@ export class ResilienceDataComponent implements OnInit {
           this.alertService.error(error);
         });
   }
+
+  ngOnDestroy() {
+    this.sdgcomponent$.unsubscribe();
+    this.results$.unsubscribe();
+  }
+
   resilientBtnClick(){
     this.router.navigateByUrl('/sdg/resilience')
   }
