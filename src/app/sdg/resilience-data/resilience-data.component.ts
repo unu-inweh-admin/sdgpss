@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Observable';
+import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
 
 var COMPONENT = environment.component.resilience;
@@ -13,9 +14,11 @@ var COMPONENT = environment.component.resilience;
   styleUrls: ['./resilience-data.component.css']
 })
 
-export class ResilienceDataComponent implements OnInit {
+export class ResilienceDataComponent implements OnInit, OnDestroy {
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<ResultData[]>;
+  subscription1:Subscription;
+  subscription2:Subscription;
   qcgroups : Array<QuestionCategoryGroup>=[];
   qctypes : Array<QuestionCategoryType>=[];
   qtypes : Array<any>=[];
@@ -35,7 +38,7 @@ export class ResilienceDataComponent implements OnInit {
 
     this.results$ = this.resultService.getResultData(COMPONENT);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMPONENT);
-    this.sdgcomponent$
+    this.subscription1 = this.sdgcomponent$
       .subscribe(
         data => {
           var qtindex = 0;
@@ -138,7 +141,7 @@ export class ResilienceDataComponent implements OnInit {
             }
           }
           this.rowsobj = rows;
-          this.results$
+          this.subscription2 = this.results$
             .subscribe(
               data => {
                 for(var i=0;i<data.length;i++){
@@ -234,10 +237,12 @@ export class ResilienceDataComponent implements OnInit {
         });
   }
 
-  ngOnDestroy() {
-    this.sdgcomponent$.unsubscribe();
-    this.results$.unsubscribe();
-  }
+ngOnDestroy() {
+  if(this.subscription1)
+    this.subscription1.unsubscribe();
+  if(this.subscription2)
+    this.subscription2.unsubscribe();
+}
 
   resilientBtnClick(){
     this.router.navigateByUrl('/sdg/resilience')

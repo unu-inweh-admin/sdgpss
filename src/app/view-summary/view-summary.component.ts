@@ -1,10 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../_models/index';
 import { AlertService, SDGComponentService, ResultService, SummaryService } from '../_services/index';
 import { StatusService } from '../_services/status.service'
 import { Observable } from 'rxjs/Observable';
-
+import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../environments/environment';
 import * as html2canvas from 'html2canvas';
 import * as jsPDF from 'jspdf';
@@ -15,7 +15,7 @@ import * as jsPDF from 'jspdf';
   styleUrls: ['./view-summary.component.css']
 })
 
-export class ViewSummaryComponent implements OnInit {
+export class ViewSummaryComponent implements OnInit, OnDestroy {
   admin_url = environment.url_django;
   summaryColumns$ : Observable<any>;
   columnHeading: Array<any>;
@@ -29,6 +29,15 @@ export class ViewSummaryComponent implements OnInit {
   policyResults$ : Observable<ResultData[]>;
   genderResults$ : Observable<ResultData[]>;
   capacityResults$ : Observable<ResultData[]>;
+
+  subscription1:Subscription;
+  subscription2:Subscription;
+  subscription3:Subscription;
+  subscription4:Subscription;
+  subscription5:Subscription;
+  subscription6:Subscription;
+  subscription7:Subscription;
+  subscription8:Subscription;
 
   summaryData : Object = {
     "Water-related SDG Targets": {
@@ -76,7 +85,7 @@ export class ViewSummaryComponent implements OnInit {
   ngOnInit() {
     this.objectKeys = Object.keys;
     this.summaryColumns$ = this.summaryService.getAll();
-    this.summaryColumns$.subscribe(
+    this.subscription1 = this.summaryColumns$.subscribe(
       data => {
         this.extractColumns(data);
         this.extractRows(data);
@@ -128,7 +137,7 @@ export class ViewSummaryComponent implements OnInit {
     this.rowHeadings = tsrh;
   }
   generateResult(avg_value){
-    let result_obj = { 
+    let result_obj = {
       "class":"",
       "result":""
     }
@@ -148,7 +157,7 @@ export class ViewSummaryComponent implements OnInit {
     return result_obj
   }
   generateStatusResult(avg_value){
-    let result_obj = { 
+    let result_obj = {
       "class":"",
       "result":""
     }
@@ -167,7 +176,7 @@ export class ViewSummaryComponent implements OnInit {
     return result_obj
   }
   generateNationalAspirationResult(avg_value, sub_category){
-    let result_obj = { 
+    let result_obj = {
       "class":"",
       "result":""
     }
@@ -199,7 +208,7 @@ export class ViewSummaryComponent implements OnInit {
   calculateDRR(){
     let drr_comp = environment.component.resilience;
     this.drrResults$ = this.resultService.getSummaryResults(drr_comp);
-    this.drrResults$.subscribe(
+    this.subscription2 = this.drrResults$.subscribe(
       data => {
         let curr_qcat_name;
         let count_obj = {
@@ -208,7 +217,7 @@ export class ViewSummaryComponent implements OnInit {
           "count_yes": 0
         }
         let value_obj = {
-          "r11_value": 0, 
+          "r11_value": 0,
           "r12_value": 0
         }
         for(let row of data){
@@ -241,7 +250,7 @@ export class ViewSummaryComponent implements OnInit {
         avg_value = count_obj.count_yes/(count_obj.count_non_empty);
         avg_value *= 100;
       }
-      count_obj.count_unknown = 0; 
+      count_obj.count_unknown = 0;
       count_obj.count_yes = 0;
       count_obj.count_non_empty = 0;
       let result = this.generateResult(avg_value);
@@ -297,7 +306,7 @@ export class ViewSummaryComponent implements OnInit {
   calculateIntegrity(){
     let integrity_comp = environment.component.transparency;
     this.integrityResults$ = this.resultService.getSummaryResults(integrity_comp);
-    this.integrityResults$.subscribe(
+    this.subscription3 = this.integrityResults$.subscribe(
       data => {
         let curr_qcat_name;
         let count_obj = {
@@ -317,7 +326,7 @@ export class ViewSummaryComponent implements OnInit {
             }
             if (row.question_type_name == 't2a' || row.question_type_name == 't3d' ||
               row.question_type_name == 't4e' || row.question_type_name == 't5h' ||
-              row.question_type_name == 't6e') 
+              row.question_type_name == 't6e')
             {
               let avg_value;
               if (count_obj.count_non_empty == count_obj.count_3_5){
@@ -348,7 +357,7 @@ export class ViewSummaryComponent implements OnInit {
     } else if(curr_qcat_name == "f3"){
       funds_obj.needed_funds = parseInt(row.value);
       funds_obj.total_available_funds = funds_obj.available_funds / funds_obj.needed_funds
-    } else if(curr_qcat_name == "f4" || curr_qcat_name == "f5" || curr_qcat_name == "f6" || 
+    } else if(curr_qcat_name == "f4" || curr_qcat_name == "f5" || curr_qcat_name == "f6" ||
       curr_qcat_name == "f7" || curr_qcat_name == "f8" || curr_qcat_name == "f9" ||
       curr_qcat_name == "f10" || curr_qcat_name == "f11"){
       flows_obj.all_3_flows = (row.value_weight == 3 && flows_obj.all_3_flows);
@@ -389,7 +398,7 @@ export class ViewSummaryComponent implements OnInit {
       obj.all_3_accountability = true
       obj.count_1_accountability = 0
       let sub_category = String(row.sub_category)
-      sub_category = sub_category.substring(1);                            
+      sub_category = sub_category.substring(1);
       let result = this.generateResult(res_val);
 
       let qcg = this.qcgToSSC[row.question_category_group]
@@ -412,7 +421,7 @@ export class ViewSummaryComponent implements OnInit {
       obj.all_3_sources = true
       obj.count_1_sources = 0
       let sub_category = String(row.sub_category)
-      sub_category = sub_category.substring(1);                            
+      sub_category = sub_category.substring(1);
       let result = this.generateResult(res_val);
 
       let qcg = this.qcgToSSC[row.question_category_group]
@@ -435,7 +444,7 @@ export class ViewSummaryComponent implements OnInit {
       obj.all_3_equity = true
       obj.count_1_equity = 0
       let sub_category = String(row.sub_category)
-      sub_category = sub_category.substring(1);                            
+      sub_category = sub_category.substring(1);
       let result = this.generateResult(res_val);
 
       let qcg = this.qcgToSSC[row.question_category_group]
@@ -446,28 +455,28 @@ export class ViewSummaryComponent implements OnInit {
   calculateFinance(){
     let finance_comp = environment.component.finance;
     this.financeResults$ = this.resultService.getSummaryResults(finance_comp);
-    this.financeResults$.subscribe(
+    this.subscription4 = this.financeResults$.subscribe(
       data => {
-        let curr_qcat_name = "", 
+        let curr_qcat_name = "",
         funds_obj = {
-          "available_funds" : 0, 
+          "available_funds" : 0,
           "needed_funds" : 0,
           "total_available_funds" : 0
         },
         flows_obj = {
-          "all_3_flows" : true, 
-          "count_1_flows" : 0 
+          "all_3_flows" : true,
+          "count_1_flows" : 0
         },
         accountability_obj = {
-          "all_3_accountability" : true, 
+          "all_3_accountability" : true,
           "count_1_accountability" : 0
         },
         sources_obj = {
-          "all_3_sources" : true, 
-          "count_1_sources" : 0 
+          "all_3_sources" : true,
+          "count_1_sources" : 0
         },
         equity_obj = {
-          "all_3_equity": true, 
+          "all_3_equity": true,
           "count_1_equity": 0
         }
 
@@ -484,7 +493,7 @@ export class ViewSummaryComponent implements OnInit {
           else if(curr_qcat_name == "f13"){
             this.calculateFinanceAccountability(row, accountability_obj);
           }
-          else if(curr_qcat_name == "f14" || curr_qcat_name == "f15" || curr_qcat_name == "f16" || 
+          else if(curr_qcat_name == "f14" || curr_qcat_name == "f15" || curr_qcat_name == "f16" ||
             curr_qcat_name == "f17" || curr_qcat_name == "f18")
           {
             this.calculateFinanceSources(row, curr_qcat_name, sources_obj)
@@ -513,7 +522,7 @@ export class ViewSummaryComponent implements OnInit {
       obj.count_1 = 0
       obj.count_non_empty = 0;
       let sub_category = String(row.sub_category)
-      sub_category = sub_category.substring(1);                            
+      sub_category = sub_category.substring(1);
       let result = this.generateResult(response_value);
       let qcg = this.qcgToSSC[row.question_category_group]
       if(qcg !== undefined)
@@ -533,7 +542,7 @@ export class ViewSummaryComponent implements OnInit {
         response_value = 0;
       response_value *= 100
       let sub_category = String(row.sub_category)
-      sub_category = sub_category.substring(1);                            
+      sub_category = sub_category.substring(1);
       let result = this.generateResult(response_value);
       let qcg = this.qcgToSSC[row.question_category_group]
       if(qcg !== undefined)
@@ -543,13 +552,13 @@ export class ViewSummaryComponent implements OnInit {
   calculatePolicy(){
     let policy_comp = environment.component.policy;
     this.policyResults$ = this.resultService.getSummaryResults(policy_comp);
-    this.policyResults$.subscribe(
+    this.subscription5 = this.policyResults$.subscribe(
       data => {
         let count_obj = {
-          "all_3": true, 
-          "count_1": 0, 
+          "all_3": true,
+          "count_1": 0,
           "count_non_empty": 0
-        }, 
+        },
         curr_qcat_name = '', curr_qtype_name = '';
         for(let row of data){
           curr_qcat_name = row.question_category_type_name;
@@ -607,7 +616,7 @@ export class ViewSummaryComponent implements OnInit {
     } else if (curr_qtype_name == "g6f3"){
       obj.count_female_director = parseInt(resobj.value);
       var res_val = 9999;
-      res_val = (obj.count_female_senior + obj.count_female_director) / 
+      res_val = (obj.count_female_senior + obj.count_female_director) /
       (obj.count_female_senior + obj.count_female_director + obj.count_male_senior + obj.count_male_director);
       res_val *= 100
       let sub_category = String(resobj.sub_category)
@@ -626,7 +635,7 @@ export class ViewSummaryComponent implements OnInit {
         obj.staff_female = parseInt(resobj.value);
         obj.staff_per = (obj.staff_female) / (obj.staff_female + obj.staff_male);
         obj.staff_count = -1;
-      } 
+      }
       obj.staff_count++;
     }
     if(curr_qcat_name == "g10"){
@@ -654,11 +663,11 @@ export class ViewSummaryComponent implements OnInit {
   calculateGender(){
     let gender_comp = environment.component.gender;
     this.genderResults$ = this.resultService.getSummaryResults(gender_comp);
-    this.genderResults$.subscribe(
+    this.subscription5 = this.genderResults$.subscribe(
       data => {
         let national_obj = {
-          "all_3_national": true, 
-          "count_1_national": 0, 
+          "all_3_national": true,
+          "count_1_national": 0,
           "count_non_empty_national": 0
         },
         count_obj = {
@@ -696,7 +705,7 @@ export class ViewSummaryComponent implements OnInit {
       response_value = 0.8;
     response_value *= 100
     let sub_category = String(row.sub_category)
-    sub_category = sub_category.substring(1);                            
+    sub_category = sub_category.substring(1);
     let result = this.generateResult(response_value);
     let qcg = this.qcgToSSC[row.question_category_group]
     if(qcg !== undefined)
@@ -724,7 +733,7 @@ export class ViewSummaryComponent implements OnInit {
       obj.all_3 = true, obj.none_1 = false, obj.count_1 = 0, obj.count_non_empty = 0;
       response_value *= 100
       let sub_category = String(resobj.sub_category)
-      sub_category = sub_category.substring(1);                            
+      sub_category = sub_category.substring(1);
       let result = this.generateResult(response_value);
       let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
@@ -748,7 +757,7 @@ export class ViewSummaryComponent implements OnInit {
       obj.all_3 = true, obj.none_1 = false, obj.count_1 = 0, obj.count_non_empty = 0;
       response_value *= 100
       let sub_category = String(resobj.sub_category)
-      sub_category = sub_category.substring(1);                            
+      sub_category = sub_category.substring(1);
       let result = this.generateResult(response_value);
       let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
@@ -758,7 +767,7 @@ export class ViewSummaryComponent implements OnInit {
   calculateCapacity(){
     let capacity_comp = environment.component.capacity;
     this.genderResults$ = this.resultService.getSummaryResults(capacity_comp);
-    this.genderResults$.subscribe(
+    this.subscription6 = this.genderResults$.subscribe(
       data => {
         let value_obj = {
           "count_non_empty": 0, "count_1": 0, "all_3": true,  "none_1": false
@@ -767,7 +776,7 @@ export class ViewSummaryComponent implements OnInit {
         for(let row of data){
           let resobj = row;
           let curr_qcat_name = row.question_category_type_name;
-          let curr_qtype_name = row.question_type_name;   
+          let curr_qtype_name = row.question_type_name;
           if(curr_qcat_name == "c2"){
             this.calculateCapacityOverall(row);
           }
@@ -782,11 +791,11 @@ export class ViewSummaryComponent implements OnInit {
   }
   // ==========================Status==============================
   calculateStatus(){
-    this.statusService.prepareForStatusResult().subscribe(
+    this.subscription7 = this.statusService.prepareForStatusResult().subscribe(
       data => {
-        this.statusService.calculateStatusResult(data).subscribe(
+        this.subscription8 = this.statusService.calculateStatusResult(data).subscribe(
           data => {
-            let count  = 0; 
+            let count  = 0;
             for (let row of data){
               if (row.percent_of_2030 != undefined && row.nasiv != undefined && count < 9){
                 count ++;
@@ -800,6 +809,26 @@ export class ViewSummaryComponent implements OnInit {
           });
       });
   }
+
+  ngOnDestroy() {
+  if(this.subscription1)
+    this.subscription1.unsubscribe();
+  if(this.subscription2)
+    this.subscription2.unsubscribe();
+  if(this.subscription3)
+    this.subscription3.unsubscribe();
+  if(this.subscription4)
+    this.subscription4.unsubscribe();
+  if(this.subscription5)
+    this.subscription5.unsubscribe();
+  if(this.subscription6)
+    this.subscription6.unsubscribe();
+  if(this.subscription7)
+    this.subscription7.unsubscribe();
+  if(this.subscription8)
+    this.subscription8.unsubscribe();
+}
+
   // ==========================Generate PDF==============================
   generatePDF(){
     let doc = new jsPDF('landscape');

@@ -1,8 +1,9 @@
-import { Component, OnInit, ChangeDetectorRef} from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef} from '@angular/core';
 import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Observable';
+import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
 import * as GlobalVariables from '../globals/globals';
 import { Chart } from 'chart.js';
@@ -46,9 +47,11 @@ interface Row {
   templateUrl: './status-report.component.html',
   styleUrls: ['./status-report.component.css']
 })
-export class StatusReportComponent implements OnInit {
+export class StatusReportComponent implements OnInit, OnDestroy {
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<Result[]>;
+  subscription1:Subscription;
+  subscription2:Subscription;
   rows: Array<Row>=[];
   rows_final: Array<Row>=[];
   chart1 = [];
@@ -70,8 +73,7 @@ export class StatusReportComponent implements OnInit {
 
     this.results$ = this.resultService.getAll(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
-
-    this.sdgcomponent$
+    this.subscription1 = this.sdgcomponent$
       .subscribe(
         data => {
           var categories = data.category;
@@ -914,6 +916,13 @@ export class StatusReportComponent implements OnInit {
       this.alertService.error(error);
     });
   }
+
+ngOnDestroy() {
+  if(this.subscription1)
+    this.subscription1.unsubscribe();
+  if(this.subscription2)
+    this.subscription2.unsubscribe();
+}
 
   resourcesBtnClick(){
     this.router.navigateByUrl('/sdg/status')

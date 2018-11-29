@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router , ActivatedRoute} from '@angular/router';
 import { AlertService } from '../../_services/index';
 import { StatusService } from '../../_services/status.service'
 import { environment } from '../../../environments/environment';
+import { Subscription } from 'rxjs/Subscription';
 
 var COMP = environment.component.status;
 
@@ -40,8 +41,10 @@ interface Row {
   templateUrl: './status-data.component.html',
   styleUrls: ['./status-data.component.css']
 })
-export class StatusDataComponent implements OnInit {
+export class StatusDataComponent implements OnInit, OnDestroy {
   rows_final: Array<Row>=[];
+  subscription1:Subscription;
+  subscription2:Subscription;
 
   constructor(
     private route: ActivatedRoute,
@@ -50,7 +53,7 @@ export class StatusDataComponent implements OnInit {
     private statusService: StatusService) { }
 
   ngOnInit() {
-    this.statusService.prepareForStatusResult()
+    this.subscription1 = this.statusService.prepareForStatusResult()
     .subscribe((data)=>{
       this.statusService.calculateStatusResult(data)
       .subscribe((data)=>{
@@ -58,6 +61,13 @@ export class StatusDataComponent implements OnInit {
       });
     });
   }
+
+ngOnDestroy() {
+  if(this.subscription1)
+    this.subscription1.unsubscribe();
+  if(this.subscription2)
+    this.subscription2.unsubscribe();
+}
 
 policyBtnClick(){
   this.router.navigateByUrl('/sdg/status')

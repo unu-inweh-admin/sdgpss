@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
 import 'chartjs-plugin-datalabels';
@@ -6,6 +6,7 @@ import { ResultService, AlertService } from '../../_services/index';
 import { environment } from '../../../environments/environment';
 import * as GlobalVariables from '../globals/globals';
 import * as jsPDF from 'jspdf';
+import { Subscription } from 'rxjs/Subscription';
 
 var COMP = environment.component.gender;
 var cc = GlobalVariables.ChartConfig;
@@ -16,7 +17,7 @@ var cc = GlobalVariables.ChartConfig;
   styleUrls: ['./gender-report.component.css']
 })
 
-export class GenderReportComponent implements OnInit {
+export class GenderReportComponent implements OnInit, OnDestroy {
 
   chart = []; // This will hold our chart info
   chart1 = [];
@@ -25,6 +26,8 @@ export class GenderReportComponent implements OnInit {
   chart4 = [];
   chart5 = [];
   loading = true;
+  subscription1:Subscription;
+  subscription2:Subscription;
 
   constructor(private router: Router,
   private alertService: AlertService,
@@ -335,6 +338,13 @@ export class GenderReportComponent implements OnInit {
         this.alertService.error(error);
       });
   }
+
+  ngOnDestroy() {
+  if(this.subscription1)
+    this.subscription1.unsubscribe();
+  if(this.subscription2)
+    this.subscription2.unsubscribe();
+}
     genderBtnClick(){
         this.router.navigateByUrl('/sdg/gender')
     }

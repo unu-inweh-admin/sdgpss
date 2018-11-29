@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
 import 'chartjs-plugin-datalabels';
@@ -6,6 +6,7 @@ import { AlertService, ResultService } from '../../_services/index';
 import { environment } from '../../../environments/environment';
 import * as GlobalVariables from '../globals/globals';
 import * as jsPDF from 'jspdf';
+import { Subscription } from 'rxjs/Subscription';
 
 var COMP = environment.component.capacity;
 var cc = GlobalVariables.ChartConfig;
@@ -15,7 +16,7 @@ var cc = GlobalVariables.ChartConfig;
   templateUrl: './capacity-report.component.html',
   styleUrls: ['./capacity-report.component.css']
 })
-export class CapacityReportComponent implements OnInit {
+export class CapacityReportComponent implements OnInit, OnDestroy {
 
   chart1 = [];
   chart2 = [];
@@ -23,6 +24,8 @@ export class CapacityReportComponent implements OnInit {
   chart4 = [];
   chart5 = [];
   loading = true;
+  subscription1:Subscription;
+  subscription2:Subscription;
 
   constructor(private router: Router,
     private alertService: AlertService,
@@ -282,6 +285,13 @@ export class CapacityReportComponent implements OnInit {
         this.alertService.error(error);
       });
   }
+
+  ngOnDestroy() {
+  if(this.subscription1)
+    this.subscription1.unsubscribe();
+  if(this.subscription2)
+    this.subscription2.unsubscribe();
+}
 
   resourcesBtnClick(){
     this.router.navigateByUrl('/sdg/capacity-resource')

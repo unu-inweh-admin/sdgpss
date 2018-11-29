@@ -1,8 +1,9 @@
-import { Component, OnInit, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result, ResultData } from '../../_models/index';
 import { Observable } from 'rxjs/Observable';
+import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.capacity;
@@ -13,12 +14,13 @@ interface ValWt {
 }
 
 @Component({
-  // changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-capacity-quest',
   templateUrl: './capacity-quest.component.html',
   styleUrls: ['./capacity-quest.component.css']
 })
-export class CapacityQuestComponent implements OnInit {
+export class CapacityQuestComponent implements OnInit, OnDestroy {
+  testmode = environment.testmode;
+  admin_url = environment.url_django;
   sdgcomponent$ : Observable<SDGComponent>;
   ordered_component: Object={};
   loading = false;
@@ -31,6 +33,8 @@ export class CapacityQuestComponent implements OnInit {
   answers: Object = {};
   is_partial : any = "false";
   results$ : Observable<any>;
+  subscription1:Subscription;
+  subscription2:Subscription;
   team : number;
   team_pool_questions: number;
 
@@ -44,7 +48,7 @@ export class CapacityQuestComponent implements OnInit {
   ngOnInit() {
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
-    this.sdgcomponent$
+    this.subscription1 = this.sdgcomponent$
       .subscribe(data => {
         //get my user's team
         let user: any ;
@@ -91,6 +95,11 @@ export class CapacityQuestComponent implements OnInit {
               for(var l = 0; l < q.length; l++){
                 oq[q[l].order-1] = q[l];
               }
+              for(var l = 0; l < oq.length; l++){
+                if(!oq[l]){
+                  oq.splice(l,1);
+                }
+              }
               ordered_categories[i].sub_category[j].question_category[k].question = oq;
             }
           }
@@ -111,30 +120,30 @@ export class CapacityQuestComponent implements OnInit {
                   default_value = '';
 
                 if(question_cat.question_type != "Empty"){
-                  this.option1[question.id] = <ValWt>{'value':question_cat.option1, 'wt':1};
-                  this.option2[question.id] = <ValWt>{'value':question_cat.option2, 'wt':2};
-                  this.option3[question.id] = <ValWt>{'value':question_cat.option3, 'wt':3};
-                  this.option4[question.id] = <ValWt>{'value':question_cat.option4, 'wt':4};
-                  this.option=[this.option1,this.option2,this.option3,this.option4];
-                  //if question type in question category is not "Empty"
                   if (question.question_type_name=='Details')
-                    this.values[question.id]= <ValWt>{'value':default_value, 'wt':1};
-                  else
+                    this.values[question.id]= <ValWt>{'value':default_value, 'wt':0};
+                  else{
+                    this.option1[question.id] = <ValWt>{'value':question_cat.option1, 'wt':1};
+                    this.option2[question.id] = <ValWt>{'value':question_cat.option2, 'wt':2};
+                    this.option3[question.id] = <ValWt>{'value':question_cat.option3, 'wt':3};
+                    this.option4[question.id] = <ValWt>{'value':question_cat.option4, 'wt':4};
+                    this.option=[this.option1,this.option2,this.option3,this.option4];
                     this.values[question.id] = this.option[default_option][question.id];
+                  }
                 }
                 else{
-                  this.option1[question.id] = <ValWt>{'value':question.option1, 'wt':1};
-                  this.option2[question.id] = <ValWt>{'value':question.option2, 'wt':2};
-                  this.option3[question.id] = <ValWt>{'value':question.option3, 'wt':3};
-                  this.option4[question.id] = <ValWt>{'value':question.option4, 'wt':4};
-                  this.option=[this.option1,this.option2,this.option3,this.option4];
-                  //if question type in question category is "Empty"
                   if (question.team==this.team){
                     this.team_pool_questions = this.team_pool_questions + 1;
                     if (question.question_options=='1') //1 means Input field
                       this.values[question.id]= <ValWt>{'value':'', 'wt':1};
-                    else
+                    else{
+                      this.option1[question.id] = <ValWt>{'value':question.option1, 'wt':1};
+                      this.option2[question.id] = <ValWt>{'value':question.option2, 'wt':2};
+                      this.option3[question.id] = <ValWt>{'value':question.option3, 'wt':3};
+                      this.option4[question.id] = <ValWt>{'value':question.option4, 'wt':4};
+                      this.option=[this.option1,this.option2,this.option3,this.option4];
                       this.values[question.id] = this.option[0][question.id];
+                  }
                   }
                 }
               }
@@ -142,7 +151,8 @@ export class CapacityQuestComponent implements OnInit {
           }
           this.ordered_component = data;
           }
-          this.results$
+
+          this.subscription2 = this.results$
            .subscribe(
              data1 => {
                if (data1[0].is_partial){
@@ -163,6 +173,13 @@ export class CapacityQuestComponent implements OnInit {
         error => {
           this.alertService.error(error);
         });
+  }
+
+  ngOnDestroy() {
+  if(this.subscription1)
+    this.subscription1.unsubscribe();
+  if(this.subscription2)
+    this.subscription2.unsubscribe();
   }
 
   submitForm(){
@@ -200,7 +217,7 @@ export class CapacityQuestComponent implements OnInit {
           this.loading = false;
       });
   }
-  
+
     capacityBtnClick(){
         this.router.navigateByUrl('/sdg/capacity-resource')
     }

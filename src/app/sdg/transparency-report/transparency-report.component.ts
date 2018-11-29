@@ -1,10 +1,11 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
 import 'chartjs-plugin-datalabels';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Observable';
+import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
 import * as GlobalVariables from '../globals/globals';
 import * as jsPDF from 'jspdf';
@@ -17,7 +18,7 @@ var cc = GlobalVariables.ChartConfig;
   templateUrl: './transparency-report.component.html',
   styleUrls: ['./transparency-report.component.css']
 })
-export class TransparencyReportComponent implements OnInit {
+export class TransparencyReportComponent implements OnInit, OnDestroy {
 
   chart1 = [];
   chart2 = [];
@@ -25,6 +26,8 @@ export class TransparencyReportComponent implements OnInit {
   loading = true;
   subcategories: String[] = [];
   subcat_index : Array<number>=[];
+  subscription1:Subscription;
+  subscription2:Subscription;
 
   constructor(private router: Router,
     private sdgComponentService: SDGComponentService,
@@ -35,7 +38,7 @@ export class TransparencyReportComponent implements OnInit {
 
   ngOnInit() {
 
-    this.sdgComponentService.getAll(COMP)
+    this.subscription1 = this.sdgComponentService.getAll(COMP)
     .subscribe(data => {
       let count=0;
       for (var i=0; i<data.category.length; i++)
@@ -252,6 +255,13 @@ export class TransparencyReportComponent implements OnInit {
 },error => {
   this.alertService.error(error);
 });
+}
+
+ngOnDestroy() {
+  if(this.subscription1)
+    this.subscription1.unsubscribe();
+  if(this.subscription2)
+    this.subscription2.unsubscribe();
 }
 
 formatLabel(str, maxwidth){

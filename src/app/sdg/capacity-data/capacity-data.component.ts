@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Observable';
+import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.capacity;
@@ -12,9 +13,11 @@ var COMP = environment.component.capacity;
   templateUrl: './capacity-data.component.html',
   styleUrls: ['./capacity-data.component.css']
 })
-export class CapacityDataComponent implements OnInit {
+export class CapacityDataComponent implements OnInit, OnDestroy {
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<ResultData[]>;
+  subscription1:Subscription;
+  subscription2:Subscription;
   qctypes : Array<any>=[];
   qtypes : Array<any>=[];
   rows: Array<Object>=[];
@@ -34,7 +37,7 @@ export class CapacityDataComponent implements OnInit {
     this.results$ = this.resultService.getResultData(COMP);
     // 1 for capacity component
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
-    this.sdgcomponent$
+    this.subscription1 = this.sdgcomponent$
     .subscribe(
        data => {
 
@@ -111,7 +114,7 @@ export class CapacityDataComponent implements OnInit {
             }
           }
           this.rowsobj = rows;
-         this.results$
+         this.subscription2 = this.results$
            .subscribe(
              data => {
 
@@ -218,6 +221,14 @@ export class CapacityDataComponent implements OnInit {
            this.alertService.error(error);
        });
   }
+
+  ngOnDestroy() {
+  if(this.subscription1)
+    this.subscription1.unsubscribe();
+  if(this.subscription2)
+    this.subscription2.unsubscribe();
+}
+
   capacityBtnClick(){
       this.router.navigateByUrl('/sdg/capacity-resource')
   }

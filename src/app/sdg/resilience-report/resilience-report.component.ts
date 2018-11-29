@@ -1,10 +1,11 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
 import { error } from 'util';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Observable';
+import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
 import * as GlobalVariables from '../globals/globals';
 import * as jsPDF from 'jspdf';
@@ -17,7 +18,7 @@ var cc = GlobalVariables.ChartConfig;
   templateUrl: './resilience-report.component.html',
   styleUrls: ['./resilience-report.component.css']
 })
-export class ResilienceReportComponent implements OnInit {
+export class ResilienceReportComponent implements OnInit, OnDestroy {
   chart = []; // This will hold our chart info
   chart1 = [];
   chart2 = [];
@@ -26,6 +27,8 @@ export class ResilienceReportComponent implements OnInit {
   loading = true;
   subcategories: String[] = [];
   subcat_index : Array<number>=[];
+  subscription1:Subscription;
+  subscription2:Subscription;
 
   constructor(private router: Router,
     private sdgComponentService: SDGComponentService,
@@ -35,7 +38,7 @@ export class ResilienceReportComponent implements OnInit {
     ) { }
 
   ngOnInit() {
-    this.sdgComponentService.getAll(COMP)
+    this.subscription1 = this.sdgComponentService.getAll(COMP)
     .subscribe(data => {
       let count=0;
       for (var i=0; i<data.category.length; i++)
@@ -255,9 +258,17 @@ export class ResilienceReportComponent implements OnInit {
             },error =>{
               this.alertService.error(error);
             });
-},error => {
+},
+error => {
   this.alertService.error(error);
 });
+}
+
+ngOnDestroy() {
+  if(this.subscription1)
+    this.subscription1.unsubscribe();
+  if(this.subscription2)
+    this.subscription2.unsubscribe();
 }
 
 formatLabel(str, maxwidth){

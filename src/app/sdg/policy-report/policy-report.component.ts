@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
 import 'chartjs-plugin-datalabels';
@@ -6,6 +6,7 @@ import { ResultService, AlertService } from '../../_services/index';
 import { environment } from '../../../environments/environment';
 import * as GlobalVariables from '../globals/globals';
 import * as jsPDF from 'jspdf';
+import { Subscription } from 'rxjs/Subscription';
 
 var COMP = environment.component.policy;
 var cc = GlobalVariables.ChartConfig;
@@ -15,7 +16,8 @@ var cc = GlobalVariables.ChartConfig;
   templateUrl: './policy-report.component.html',
   styleUrls: ['./policy-report.component.css']
 })
-export class PolicyReportComponent implements OnInit {
+
+export class PolicyReportComponent implements OnInit, OnDestroy {
 
   chart1 = [];
   chart2 = [];
@@ -25,6 +27,8 @@ export class PolicyReportComponent implements OnInit {
   chart6 = [];
   chart7 = [];
   loading = true;
+  subscription1:Subscription;
+  subscription2:Subscription;
 
   constructor(private router: Router,
     private alertService: AlertService,
@@ -511,6 +515,14 @@ export class PolicyReportComponent implements OnInit {
         this.alertService.error(error);
       });
   }
+
+ngOnDestroy() {
+  if(this.subscription1)
+    this.subscription1.unsubscribe();
+  if(this.subscription2)
+    this.subscription2.unsubscribe();
+}
+
 
   resourcesBtnClick(){
       this.router.navigateByUrl('/sdg/policy')

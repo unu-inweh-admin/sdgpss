@@ -1,13 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result, ResultData } from '../../_models/index';
 import { Observable } from 'rxjs/Observable';
+import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.gender;
 var testmode = environment.testmode;
-testmode= false;
 
 interface ValWt {
   value?: string;
@@ -20,7 +20,8 @@ interface ValWt {
   templateUrl: './gender-quest.component.html',
   styleUrls: ['./gender-quest.component.css']
 })
-export class GenderQuestComponent implements OnInit {
+
+export class GenderQuestComponent implements OnInit, OnDestroy {
   testmode = environment.testmode;
   admin_url = environment.url_django;
   loading = false;
@@ -43,6 +44,8 @@ export class GenderQuestComponent implements OnInit {
   team : number;
   is_partial : any = "false";
   results$ : Observable<any>;
+  subscription1:Subscription;
+  subscription2:Subscription;
   team_pool_questions: number;
 
   constructor(
@@ -55,7 +58,7 @@ export class GenderQuestComponent implements OnInit {
   ngOnInit() {
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
-    this.sdgcomponent$
+    this.subscription1 = this.sdgcomponent$
     .subscribe(data => {
         //get my user's team
         let user: any ;
@@ -103,6 +106,11 @@ export class GenderQuestComponent implements OnInit {
               var oq = [];
               for(var l = 0; l < q.length; l++){
                 oq[q[l].order-1] = q[l];
+              }
+              for(var l = 0; l < oq.length; l++){
+                if(!oq[l]){
+                  oq.splice(l,1);
+                }
               }
               ordered_categories[i].sub_category[j].question_category[k].question = oq;
             }
@@ -240,7 +248,7 @@ export class GenderQuestComponent implements OnInit {
             }
           }
         }
-        this.results$
+        this.subscription2 = this.results$
         .subscribe(
           data1 => {
             if (data1[0].is_partial){
@@ -262,6 +270,13 @@ export class GenderQuestComponent implements OnInit {
         this.alertService.error(error);
       });
 }
+
+  ngOnDestroy() {
+  if(this.subscription1)
+    this.subscription1.unsubscribe();
+  if(this.subscription2)
+    this.subscription2.unsubscribe();
+  }
 
 submitForm(valid){
   this.submit_attempted = true;
@@ -298,6 +313,7 @@ submitForm(valid){
       this.alertService.error(error);
     });
 }
+
 genderBtnClick(){
   this.router.navigateByUrl('/sdg/gender')
 }

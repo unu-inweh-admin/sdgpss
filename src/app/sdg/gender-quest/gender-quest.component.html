@@ -111,7 +111,10 @@
                   <div class="row" *ngIf="ques.grp">
                     <div class="col-md-6 pr">
                       <div class="questions">
-                        <p>{{ques.question_text}}</p>
+                        <p>
+                          <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode">{{ques.id}}</a>
+                          {{ques.question_text}}
+                        </p>
                       </div>
                     </div>
                     <div class="col-md-6 pl answers-section3eq">
@@ -170,7 +173,10 @@
 
                     <div class="col-md-6 pr">
                       <div class="questions">
-                        <p>{{ques.question_text}}</p>
+                        <p>
+                          <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode">{{ques.id}}</a>
+                          {{ques.question_text}}
+                        </p>
                       </div>
                     </div>
 
@@ -410,7 +416,10 @@
               <div class="row" *ngIf="ques.grp">
                 <div class="col-md-6 pr">
                   <div class="questions">
-                    <p>{{ques.question_text}}</p>
+                    <p>
+                      <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode">{{ques.id}}</a>
+                      {{ques.question_text}}
+                    </p>
                   </div>
                 </div>
                 <div class="col-md-6 pl">
@@ -424,7 +433,10 @@
               <div class="row">
                 <div class="col-md-6 pr">
                   <div class="questions">
-                    <p>{{ques.question_text}}</p>
+                    <p>
+                      <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode">{{ques.id}}</a>
+                      {{ques.question_text}}
+                    </p>
                   </div>
                 </div>
                 <div *ngIf="quecat.question_type=='Radetail1'" class="col-md-6 pl">
@@ -496,6 +508,7 @@
         <div class="row" *ngIf="team_pool_questions>0">
           <div class="col-md-6 pr">
             <div class="questions-section">
+              <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode">{{quecat.id}}</a>
               {{quecat.name}}
             </div>
           </div>
@@ -512,7 +525,10 @@
           <div class="row" *ngIf="ques.team==team">
             <div class="col-md-6 pr">
               <div class="questions single_que">
-                <p>{{ques.question_text}}</p>
+                <p>
+                  <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode">{{ques.id}}</a>
+                  {{ques.question_text}}
+                </p>
               </div>
             </div>
             <div class="col-md-6 pl">

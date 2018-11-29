@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result, ResultData } from '../../_models/index';
 import { Observable } from 'rxjs/Observable';
+import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.finance;
@@ -18,8 +19,10 @@ interface ValWt {
   templateUrl: './finance-quest.component.html',
   styleUrls: ['./finance-quest.component.css']
 })
-export class FinanceQuestComponent implements OnInit {
 
+export class FinanceQuestComponent implements OnInit, OnDestroy {
+  testmode = environment.testmode;
+  admin_url = environment.url_django;
   sdgcomponent$ : Observable<SDGComponent>;
   finance_comp : any;
   loading = false;
@@ -34,12 +37,13 @@ export class FinanceQuestComponent implements OnInit {
   option : Array<Array<ValWt>> = [[]];
   sel: Object = {};
   grp : number = 0;
-  // global group number is used for all questions
   quesid_grp : Array<Array<Number>>=[[]];
   team : number;
   team_pool_questions: number;
   is_partial : any = "false";
   results$ : Observable<any>;
+  subscription1:Subscription;
+  subscription2:Subscription;
 
   constructor(
     private route: ActivatedRoute,
@@ -51,7 +55,7 @@ export class FinanceQuestComponent implements OnInit {
   ngOnInit() {
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
-    this.sdgcomponent$
+    this.subscription1 = this.sdgcomponent$
     .subscribe(data => {
         //get my user's team
         let user: any ;
@@ -98,6 +102,11 @@ export class FinanceQuestComponent implements OnInit {
               var oq = [];
               for(var l = 0; l < q.length; l++){
                 oq[q[l].order-1] = q[l];
+              }
+              for(var l = 0; l < oq.length; l++){
+                if(!oq[l]){
+                  oq.splice(l,1);
+                }
               }
               ordered_categories[i].sub_category[j].question_category[k].question = oq;
             }
@@ -203,7 +212,7 @@ export class FinanceQuestComponent implements OnInit {
             }
           }
         }
-        this.results$
+        this.subscription2 = this.results$
         .subscribe(
           data1 => {
             if (data1[0].is_partial){
@@ -225,6 +234,13 @@ export class FinanceQuestComponent implements OnInit {
         this.alertService.error(error);
       });
 }
+
+  ngOnDestroy() {
+  if(this.subscription1)
+    this.subscription1.unsubscribe();
+  if(this.subscription2)
+    this.subscription2.unsubscribe();
+  }
 
   submitForm(valid){
   this.submit_attempted = true;
@@ -260,8 +276,8 @@ export class FinanceQuestComponent implements OnInit {
           this.alertService.error(error);
           this.loading = false;
         });
-
     }
+
     financeBtnClick(){
       this.router.navigateByUrl('/sdg/finance')
     }

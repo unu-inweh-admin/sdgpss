@@ -1,12 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result } from '../../_models/index';
 import { Observable } from 'rxjs/Observable';
+import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.status;
-var testmode = environment.testmode;
 
 interface ValWt {
   value?: any;
@@ -21,8 +21,9 @@ interface ValWt {
   styleUrls: ['./status-quest.component.css']
 })
 
-export class StatusQuestComponent implements OnInit {
-
+export class StatusQuestComponent implements OnInit, OnDestroy {
+  testmode = environment.testmode;
+  admin_url = environment.url_django;
   sdgcomponent$ : Observable<SDGComponent>;
   status_comp : any;
   values : Array<ValWt> = [];
@@ -34,6 +35,8 @@ export class StatusQuestComponent implements OnInit {
   grp : number = 0;
   quesid_grp : Array<Array<Number>>=[[]];
   results$ : Observable<any>;
+  subscription1:Subscription;
+  subscription2:Subscription;
 
   constructor(
     private route: ActivatedRoute,
@@ -46,7 +49,7 @@ export class StatusQuestComponent implements OnInit {
 
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
-    this.sdgcomponent$
+    this.subscription1 = this.sdgcomponent$
     .subscribe(data => {
       var categories = data.category;
       var ordered_categories = [];
@@ -149,7 +152,7 @@ export class StatusQuestComponent implements OnInit {
                     is_pattern = false;
 
                 var value=question.default_value;
-                if(testmode){
+                if(this.testmode){
                   if(question.question_type_name=="Baseline")
                     if(question.percentage)
                       value=getRndInteger(1,20);
@@ -180,7 +183,7 @@ export class StatusQuestComponent implements OnInit {
           }
         }
 
-        this.results$
+        this.subscription2 = this.results$
         .subscribe(
           data1 => {
             if (data1[0].is_partial){
@@ -197,6 +200,13 @@ export class StatusQuestComponent implements OnInit {
         error => {
           this.alertService.error(error);
         });
+  }
+
+  ngOnDestroy() {
+  if(this.subscription1)
+    this.subscription1.unsubscribe();
+  if(this.subscription2)
+    this.subscription2.unsubscribe();
   }
 
   submitForm(valid){
@@ -236,8 +246,8 @@ export class StatusQuestComponent implements OnInit {
           this.alertService.error(error);
           this.loading = false;
         });
-
     }
+
     resourcesBtnClick(){
         this.router.navigateByUrl('/sdg/status');
     }

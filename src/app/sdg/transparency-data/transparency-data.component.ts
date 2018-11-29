@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { Observable } from 'rxjs/Observable';
+import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.transparency;
@@ -12,9 +13,11 @@ var COMP = environment.component.transparency;
   templateUrl: './transparency-data.component.html',
   styleUrls: ['./transparency-data.component.css']
 })
-export class TransparencyDataComponent implements OnInit {
+export class TransparencyDataComponent implements OnInit, OnDestroy {
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<ResultData[]>;
+  subscription1:Subscription;
+  subscription2:Subscription;
   qcgroups : Array<QuestionCategoryGroup>=[];
   qctypes : Array<QuestionCategoryType>=[];
   qtypes : Array<any>=[];
@@ -34,7 +37,7 @@ export class TransparencyDataComponent implements OnInit {
 
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
-    this.sdgcomponent$
+    this.subscription1 = this.sdgcomponent$
     .subscribe(
        data => {
 
@@ -132,7 +135,7 @@ export class TransparencyDataComponent implements OnInit {
           }
         }
         this.rowsobj = rows;
-         this.results$
+          this.subscription2 = this.results$
            .subscribe(
              data => {
                for(var i=0;i<data.length;i++){
@@ -186,6 +189,14 @@ export class TransparencyDataComponent implements OnInit {
            this.alertService.error(error);
        });
   }
+
+ngOnDestroy() {
+  if(this.subscription1)
+    this.subscription1.unsubscribe();
+  if(this.subscription2)
+    this.subscription2.unsubscribe();
+}
+
   resourcesBtnClick(){
       this.router.navigateByUrl('/sdg/transparency')
   }

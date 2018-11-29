@@ -9,7 +9,7 @@
             <h2 class="intro-text" i18n>Questionnaire - DRR / Resilience</h2>
           </div>
           <div class="col-sm-4">
-            <a (click) = "capacityBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
+            <a (click) = "resourcesBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
               <span i18n>Back to<br/>Resources</span>
             </a>
           </div>
@@ -111,7 +111,6 @@
                     </div>
                   </div>
                 </div>
-
               </div>
             </div>
           </div>
@@ -123,7 +122,10 @@
 
                 <div class="col-md-6 pr">
                   <div class="questions">
-                    <p>{{ques.question_text}}</p>
+                    <p>
+                      <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode">{{ques.id}}</a>
+                      {{ques.question_text}}
+                    </p>
                   </div>
                 </div>
 
@@ -151,7 +153,6 @@
               </div>
             </div>
           </div>
-
     </div>
 
       <!-- If a pool question -->
@@ -160,6 +161,7 @@
         <div class="row" *ngIf="team_pool_questions>0">
           <div class="col-md-6 pr">
             <div class="questions-section">
+              <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode">{{quecat.id}}</a>
               {{quecat.name}}
             </div>
           </div>
@@ -177,7 +179,10 @@
           <div class="row" *ngIf="ques.team==team">
             <div class="col-md-6 pr">
               <div class="questions single_que">
-                <p>{{ques.question_text}}</p>
+                <p>
+                  <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode">{{ques.id}}</a>
+                  {{ques.question_text}}
+                </p>
               </div>
             </div>
             <div class="col-md-6 pl">

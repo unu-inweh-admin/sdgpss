@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result, ResultData } from '../../_models/index';
 import { Observable } from 'rxjs/Observable';
+import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
 
 var COMP = environment.component.resilience;
@@ -18,12 +19,16 @@ interface ValWt {
   templateUrl: './resilience-quest.component.html',
   styleUrls: ['./resilience-quest.component.css']
 })
-export class ResilienceQuestComponent implements OnInit {
+
+export class ResilienceQuestComponent implements OnInit, OnDestroy {
   testmode = environment.testmode;
   admin_url = environment.url_django;
   loading = false;
   submit_attempted = false;
   sdgcomponent$ : Observable<SDGComponent>;
+  results$ : Observable<any>;
+  subscription1:Subscription;
+  subscription2:Subscription;
   resilient_comp : any;
   values : Array<ValWt> = [];
   option1 : Array<ValWt> = [];
@@ -39,7 +44,6 @@ export class ResilienceQuestComponent implements OnInit {
   quesid_grp : Array<Array<Number>>=[[]];
   team : number;
   is_partial : any = "false";
-  results$ : Observable<any>;
   team_pool_questions: number;
 
   constructor(
@@ -52,7 +56,7 @@ export class ResilienceQuestComponent implements OnInit {
   ngOnInit() {
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
-    this.sdgcomponent$
+    this.subscription1 = this.sdgcomponent$
     .subscribe(data => {
       let user: any ;
       if (localStorage.getItem('currentUserId')) {
@@ -100,6 +104,12 @@ export class ResilienceQuestComponent implements OnInit {
               var oq = [];
               for(var l = 0; l < q.length; l++){
                 oq[q[l].order-1] = q[l];
+              }
+              //delete null element from question array caused because a question was deleted
+              for(var l = 0; l < oq.length; l++){
+                if(!oq[l]){
+                  oq.splice(l,1);
+                }
               }
               ordered_categories[i].sub_category[j].question_category[k].question = oq;
             }
@@ -192,7 +202,7 @@ export class ResilienceQuestComponent implements OnInit {
             }
           }
         }
-      this.results$
+      this.subscription2 = this.results$
       .subscribe(
         data1 => {
           if (data1[0].is_partial){
@@ -215,10 +225,12 @@ export class ResilienceQuestComponent implements OnInit {
     });
 }
 
-  ngOnDestroy() {
-    this.sdgcomponent$.unsubscribe();
-    this.results$.unsubscribe();
-  }
+ngOnDestroy() {
+  if(this.subscription1)
+    this.subscription1.unsubscribe();
+  if(this.subscription2)
+    this.subscription2.unsubscribe();
+}
 
 submitForm(valid){
   this.submit_attempted = true;
@@ -258,7 +270,7 @@ submitForm(valid){
         });
     }
 
-    capacityBtnClick(){
+    resourcesBtnClick(){
       this.router.navigateByUrl('/sdg/resilience')
     }
   }
