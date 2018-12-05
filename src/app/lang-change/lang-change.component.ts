@@ -15,9 +15,10 @@ export class LangChangeComponent implements OnInit {
         .subscribe(event => {
           this.url = event.url;
         });
-    }
-
-    ngOnInit() {
-      this.url = this.router.url;
   }
+
+  ngOnInit() {
+    this.url = this.router.url;
+  }
+
 }

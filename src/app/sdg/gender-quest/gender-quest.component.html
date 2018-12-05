@@ -36,8 +36,8 @@
       <div class="row">
         <div class="col-md-12">
           <div class="table-h1 text-center">
-            <a href="{{admin_url}}admin/pss_app/category/{{cat.id}}/change/" *ngIf="testmode">{{cat.id}}</a>
-            {{cat.name}}
+            <a href="{{admin_url}}admin/pss_app/category/{{cat.id}}/change/" *ngIf="testmode" class="edit-link">edit</a>
+            {lang, plural, =2 {{{cat.name_fr}}} =3 {{{cat.name_es}}} other {{{cat.name}}} }
           </div>
         </div>
       </div>
@@ -46,8 +46,8 @@
         <div class="row">
           <div class="col-md-12">
             <div class="table-h2 text-center">
-              <a href="{{admin_url}}admin/pss_app/subcategory/{{subcat.id}}/change/" *ngIf="testmode">{{subcat.id}}</a>
-              {{subcat.name}}
+              <a href="{{admin_url}}admin/pss_app/subcategory/{{subcat.id}}/change/" *ngIf="testmode" class="edit-link">edit</a>
+              {lang, plural, =2 {{{subcat.name_fr}}} =3 {{{subcat.name_es}}} other {{{subcat.name}}} }
             </div>
           </div>
         </div>
@@ -59,8 +59,8 @@
             <div class="row" *ngIf="!quecat.itself_question">
               <div class="col-md-6 pr">
                 <div class="questions-section">
-                  <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode">{{quecat.id}}</a>
-                  {{quecat.name}}
+                  <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link">edit</a>
+                  {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} other {{{quecat.name}}} }
                 </div>
               </div>
 
@@ -68,39 +68,39 @@
                 <div class="answers-section" *ngIf="quecat.question_type=='TextField' || quecat.question_type=='NumberField'">
                 </div>
                 <div class="answers-section3eq" *ngIf="quecat.question_type=='Tabular'">
-                  <div class="column">{{quecat.option1}}</div>
-                  <div class="column">{{quecat.option2}}</div>
-                  <div class="column" *ngIf="quecat.option3">{{quecat.option3}}</div>
+                  <div class="column">{{option_translation(quecat.option1, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option2, lang)}}</div>
+                  <div class="column" *ngIf="quecat.option3">{{option_translation(quecat.option3, lang)}}</div>
                 </div>
                 <div class="answers-section" *ngIf="quecat.question_type=='Radetail1'">
-                  <div class="column">{{quecat.option1}}</div>
-                  <div class="column">{{quecat.option2}}</div>
-                  <div class="column">Detail</div>
+                  <div class="column">{{option_translation(quecat.option1, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option2, lang)}}</div>
+                  <div class="column">{{option_translation('Detail', lang)}}</div>
                 </div>
                 <div class="answers-section" *ngIf="quecat.question_type=='Radetail2'">
-                  <div class="column">{{quecat.option1}}</div>
-                  <div class="column">{{quecat.option2}}</div>
-                  <div class="column">{{quecat.option3}}</div>
-                  <div class="column">Detail</div>
+                  <div class="column">{{option_translation(quecat.option1, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option2, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option3, lang)}}</div>
+                  <div class="column">{{option_translation('Detail', lang)}}</div>
                 </div>
                 <div class="answers-section" *ngIf="quecat.question_type=='RadioButtons'">
-                  <div class="column">{{quecat.option1}}</div>
-                  <div class="column">{{quecat.option2}}</div>
-                  <div class="column">{{quecat.option3}}</div>
-                  <div class="column">{{quecat.option4}}</div>
+                  <div class="column">{{option_translation(quecat.option1, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option2, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option3, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option4, lang)}}</div>
                 </div>
                 <div class="answers-section3eq" *ngIf="quecat.question_type=='RadioButtons3'">
-                  <div class="column">{{quecat.option1}}</div>
-                  <div class="column">{{quecat.option2}}</div>
-                  <div class="column">{{quecat.option3}}</div>
+                  <div class="column">{{option_translation(quecat.option1, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option2, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option3, lang)}}</div>
                 </div>
                 <div class="answers-section6" *ngIf="quecat.question_type=='Radother'">
-                  <div class="column">{{quecat.option1}}</div>
-                  <div class="column">{{quecat.option2}}</div>
-                  <div class="column">{{quecat.option3}}</div>
-                  <div class="column">{{quecat.option4}}</div>
-                  <div class="column">{{quecat.option5}}</div>
-                  <div class="column">{{quecat.option6}}</div>
+                  <div class="column">{{option_translation(quecat.option1, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option2, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option3, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option4, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option5, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option6, lang)}}</div>
                 </div>
               </div>
             </div>
@@ -112,8 +112,8 @@
                     <div class="col-md-6 pr">
                       <div class="questions">
                         <p>
-                          <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode">{{ques.id}}</a>
-                          {{ques.question_text}}
+                          <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link">edit</a>
+                          {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other {{{ques.question_text}}} }
                         </p>
                       </div>
                     </div>
@@ -174,8 +174,8 @@
                     <div class="col-md-6 pr">
                       <div class="questions">
                         <p>
-                          <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode">{{ques.id}}</a>
-                          {{ques.question_text}}
+                          <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link">edit</a>
+                          {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other {{{ques.question_text}}} }
                         </p>
                       </div>
                     </div>
@@ -246,47 +246,47 @@
             <div class="row" *ngIf="quecat.itself_question">
              <div class="col-md-6 pr">
               <div class="questions-section single_que">
-               <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode">{{quecat.id}}</a>
-               {{quecat.name}}
+               <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link">edit</a>
+               {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} other {{{quecat.name}}} }
              </div>
            </div>
            <div class="col-md-6 pl">
             <div class="answers-section" *ngIf="quecat.question_type=='TextField' || quecat.question_type=='NumberField'">
             </div>
             <div class="answers-section" *ngIf="quecat.question_type=='Tabular'">
-              <div class="column">{{quecat.option1}}</div>
-              <div class="column">{{quecat.option2}}</div>
-              <div class="column" *ngIf="quecat.option3">{{quecat.option3}}</div>
+              <div class="column">{{option_translation(quecat.option1, lang)}}</div>
+              <div class="column">{{option_translation(quecat.option2, lang)}}</div>
+              <div class="column" *ngIf="quecat.option3">{{option_translation(quecat.option3, lang)}}</div>
             </div>
             <div class="answers-section" *ngIf="quecat.question_type=='Radetail1'">
-              <div class="column">{{quecat.option1}}</div>
-              <div class="column">{{quecat.option2}}</div>
-              <div class="column">Detail</div>
+              <div class="column">{{option_translation(quecat.option1, lang)}}</div>
+              <div class="column">{{option_translation(quecat.option2, lang)}}</div>
+              <div class="column">{{option_translation('Detail', lang)}}</div>
             </div>
             <div class="answers-section" *ngIf="quecat.question_type=='Radetail2'">
-              <div class="column">{{quecat.option1}}</div>
-              <div class="column">{{quecat.option2}}</div>
-              <div class="column">{{quecat.option3}}</div>
-              <div class="column">Detail</div>
+              <div class="column">{{option_translation(quecat.option1, lang)}}</div>
+              <div class="column">{{option_translation(quecat.option2, lang)}}</div>
+              <div class="column">{{option_translation(quecat.option3, lang)}}</div>
+              <div class="column">{{option_translation('Detail', lang)}}</div>
             </div>
             <div class="answers-section" *ngIf="quecat.question_type=='RadioButtons'">
-              <div class="column">{{quecat.option1}}</div>
-              <div class="column">{{quecat.option2}}</div>
-              <div class="column">{{quecat.option3}}</div>
-              <div class="column">{{quecat.option4}}</div>
+              <div class="column">{{option_translation(quecat.option1, lang)}}</div>
+              <div class="column">{{option_translation(quecat.option2, lang)}}</div>
+              <div class="column">{{option_translation(quecat.option3, lang)}}</div>
+              <div class="column">{{option_translation(quecat.option4, lang)}}</div>
             </div>
             <div class="answers-section3eq" *ngIf="quecat.question_type=='RadioButtons3'">
-              <div class="column">{{quecat.option1}}</div>
-              <div class="column">{{quecat.option2}}</div>
-              <div class="column">{{quecat.option3}}</div>
+              <div class="column">{{option_translation(quecat.option1, lang)}}</div>
+              <div class="column">{{option_translation(quecat.option2, lang)}}</div>
+              <div class="column">{{option_translation(quecat.option3, lang)}}</div>
             </div>
             <div class="answers-section6" *ngIf="quecat.question_type=='Radother'">
-              <div class="column">{{quecat.option1}}</div>
-              <div class="column">{{quecat.option2}}</div>
-              <div class="column">{{quecat.option3}}</div>
-              <div class="column">{{quecat.option4}}</div>
-              <div class="column">{{quecat.option5}}</div>
-              <div class="column">{{quecat.option6}}</div>
+              <div class="column">{{option_translation(quecat.option1, lang)}}</div>
+              <div class="column">{{option_translation(quecat.option2, lang)}}</div>
+              <div class="column">{{option_translation(quecat.option3, lang)}}</div>
+              <div class="column">{{option_translation(quecat.option4, lang)}}</div>
+              <div class="column">{{option_translation(quecat.option5, lang)}}</div>
+              <div class="column">{{option_translation(quecat.option6, lang)}}</div>
             </div>
           </div>
           <div *ngFor="let ques of quecat.question; let l = index">
@@ -417,8 +417,8 @@
                 <div class="col-md-6 pr">
                   <div class="questions">
                     <p>
-                      <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode">{{ques.id}}</a>
-                      {{ques.question_text}}
+                      <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link">edit</a>
+                      {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other {{{ques.question_text}}} }
                     </p>
                   </div>
                 </div>
@@ -434,8 +434,8 @@
                 <div class="col-md-6 pr">
                   <div class="questions">
                     <p>
-                      <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode">{{ques.id}}</a>
-                      {{ques.question_text}}
+                      <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link">edit</a>
+                      {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other {{{ques.question_text}}} }
                     </p>
                   </div>
                 </div>
@@ -508,16 +508,16 @@
         <div class="row" *ngIf="team_pool_questions>0">
           <div class="col-md-6 pr">
             <div class="questions-section">
-              <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode">{{quecat.id}}</a>
-              {{quecat.name}}
+              <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link">edit</a>
+              {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} other {{{quecat.name}}} }
             </div>
           </div>
           <div class="col-md-6 pl">
             <div class="answers-section">
-              <div class="column">{{quecat.option1}}</div>
-              <div class="column">{{quecat.option2}}</div>
-              <div class="column">{{quecat.option3}}</div>
-              <div class="column">{{quecat.option4}}</div>
+              <div class="column">{{option_translation(quecat.option1, lang)}}</div>
+              <div class="column">{{option_translation(quecat.option2, lang)}}</div>
+              <div class="column">{{option_translation(quecat.option3, lang)}}</div>
+              <div class="column">{{option_translation(quecat.option4, lang)}}</div>
             </div>
           </div>
         </div>
@@ -526,17 +526,17 @@
             <div class="col-md-6 pr">
               <div class="questions single_que">
                 <p>
-                  <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode">{{ques.id}}</a>
-                  {{ques.question_text}}
+                  <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link">edit</a>
+                  {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other {{{ques.question_text}}} }
                 </p>
               </div>
             </div>
             <div class="col-md-6 pl">
               <div class="answers-section">
-                <div class="column">{{ques.option1}}</div>
-                <div class="column">{{ques.option2}}</div>
-                <div class="column">{{ques.option3}}</div>
-                <div class="column">{{ques.option4}}</div>
+                <div class="column">{{option_translation(ques.option1, lang)}}</div>
+                <div class="column">{{option_translation(ques.option2, lang)}}</div>
+                <div class="column">{{option_translation(ques.option3, lang)}}</div>
+                <div class="column">{{option_translation(ques.option4, lang)}}</div>
               </div>
             </div>
             <div *ngIf="ques.question_options!='1'" class="col-md-6 pl">

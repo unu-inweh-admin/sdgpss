@@ -5,6 +5,7 @@ import { SDGComponent, Result, ResultData } from '../../_models/index';
 import { Observable } from 'rxjs/Observable';
 import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
+import * as GlobalVariables from '../globals/globals';
 
 var COMP = environment.component.transparency;
 
@@ -176,6 +177,15 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
       error => {
         this.alertService.error(error);
       });
+  }
+
+  option_translation(option_text, lang){
+    if (lang == 1)
+      return option_text;
+    let option_key = option_text.trim().toLowerCase();
+    if (option_key in GlobalVariables.option_translations[lang])
+      return GlobalVariables.option_translations[lang][option_key];
+    return option_text;
   }
 
   ngOnDestroy() {

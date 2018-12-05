@@ -5,6 +5,7 @@ import { SDGComponent, Result, ResultData } from '../../_models/index';
 import { Observable } from 'rxjs/Observable';
 import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
+import * as GlobalVariables from '../globals/globals';
 
 var COMP = environment.component.capacity;
 
@@ -19,6 +20,7 @@ interface ValWt {
   styleUrls: ['./capacity-quest.component.css']
 })
 export class CapacityQuestComponent implements OnInit, OnDestroy {
+  lang = 1;
   testmode = environment.testmode;
   admin_url = environment.url_django;
   sdgcomponent$ : Observable<SDGComponent>;
@@ -38,14 +40,24 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
   team : number;
   team_pool_questions: number;
 
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private sdgComponentService: SDGComponentService,
     private alertService: AlertService,
-    private resultService: ResultService) { }
+    private resultService: ResultService){}
 
   ngOnInit() {
+
+//    if (this.router.url.indexOf("?fr") > -1){
+    if (this.router.url.indexOf("/fr/") > -1)
+      this.lang=2;
+    else if (this.router.url.indexOf("/es/") > -1)
+      this.lang=3;
+    else
+      this.lang=1;
+
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
@@ -173,6 +185,15 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
         error => {
           this.alertService.error(error);
         });
+  }
+
+  option_translation(option_text, lang){
+    if (lang == 1)
+      return option_text;
+    let option_key = option_text.trim().toLowerCase();
+    if (option_key in GlobalVariables.option_translations[lang])
+      return GlobalVariables.option_translations[lang][option_key];
+    return option_text;
   }
 
   ngOnDestroy() {

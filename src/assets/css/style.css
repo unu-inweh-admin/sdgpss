@@ -20,11 +20,11 @@ p {
     line-height: 1.5;
 }
 .mat-header-row {
-    background: #1f497d; 
-    color: #fff; 
+    background: #1f497d;
+    color: #fff;
 }
 .mat-header-cell {
-    color: #fff; 
+    color: #fff;
 }
 @media (min-width: 768px) {
     p {
@@ -431,7 +431,7 @@ table#summaryTable tbody td
     display: grid;
     grid-template-columns: 16.6% 16.6% 16.6% 16.6% 16.6% 16.6%;
     padding-left: 12px;
-    padding-right: 12px; 
+    padding-right: 12px;
     text-align: center;
 }
 .mat-radio-label {
@@ -620,4 +620,7 @@ body {
 .disabledanchor {
    pointer-events: none;
    color: #e1e1e1;
+}
+.edit-link {
+  color:#888888;
 }

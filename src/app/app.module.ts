@@ -20,7 +20,7 @@ import { StatusService } from './_services/status.service'
 import { HomeComponent } from './home/home.component';
 import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import { IntroductionComponent } from './introduction/introduction.component';
 import { IntroHomeComponent } from './introduction/intro-home/intro-home.component';
 import { OverviewComponent } from './introduction/overview/overview.component';
@@ -72,7 +72,6 @@ import { LangChangeComponent } from './lang-change/lang-change.component';
 //import { IntegrityDataComponent } from './sdg/integrity-data/integrity-data.component';
 //import { IntegrityReportComponent } from './sdg/integrity-report/integrity-report.component';
 //import { IntegrityComponent } from './sdg/integrity/integrity.component';
-
 @NgModule({
     imports: [
         BrowserModule,
