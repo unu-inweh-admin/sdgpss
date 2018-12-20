@@ -828,12 +828,22 @@
           <context context-type="linenumber">34</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="dc5868854b4908e5d86181e9f77860fd2b06dc59" datatype="html">
-        <source>The SDG PSS developed as a part of the Water in the World We Want project, which is managed in partnership by the United Nations University Institute for Water, Environment and Health (UNU-INWEH), the Korean Environment Corporation (KECO) and the Ministry of Environment, The Republic of Korea.</source>
-        <target>El Sistema de soporte a las políticas ODS (SSP-ODS) fue desarrollado durante 2016-2018 como parte del proyecto “El Agua en el Mundo que Queremos”, gestionado conjuntamente por el Instituto para el Agua, Medio Ambiente y Salud de la Universidad de las Naciones Unidas (UNU-INWEH), la Corporación Ambiental de Corea (K-eco) y el Ministerio de Medio Ambiente de Corea.</target>
+      <trans-unit id="a041da878f0c1710ebdcd4b3268e13067e48e41b" datatype="html">
+        <source>The SDG-PSS was developed as a part of the Water in the World We Want project, which is managed in partnership by the United Nations University Institute for Water, Environment and Health (UNU-INWEH), the  Korea Environment Corporation (K-eco), the Ministry of Environment in korea and the United Nations Office for Sustainable Development (UNOSD).</source>
+        <target>El Sistema de soporte a las políticas ODS (SSP-ODS) fue desarrollado durante 2016-2018 como parte del proyecto “El Agua en el Mundo que Queremos”, gestionado conjuntamente por el Instituto para el Agua, Medio Ambiente y Salud de la Universidad de las Naciones Unidas (UNU-INWEH), la Corporación Ambiental de Corea (Korean Environment Corporation, K-eco), el Ministerio de Medio Ambiente de Corea y el United Nations Office for Sustainable Development (UNOSD).  
+        </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="e6c5ba1c6332a4568929ccf0d31e5acb4cb67789" datatype="html">
+        <source> The SDG-PSS is online, free and securely available for Government actors and their partners in any country to use. This welcome sheet outline some details on how to use the SDG-PSS; however for more details please refer to the The SDG-PSS: User Guidelines.</source>
+        <target>El SSP-ODS podrá ser consultado online en 2018, en forma gratuita y segura, por los actores gubernamentales y otras partes interesadas en cualquier país donde se desea aplicar. Esta página inicial orienta sobre cómo utilizar el SSP-ODS. Para más detalles sobre el SSP, se refiere a la Guía de Usuarios.
+        </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
+          <context context-type="linenumber">7</context>
         </context-group>
       </trans-unit>
       <trans-unit id="026e14630b0f1944eb8c38bfe0a1d3c95a8e7721" datatype="html">

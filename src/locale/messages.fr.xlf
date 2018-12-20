@@ -48,7 +48,7 @@
       </trans-unit>
       <trans-unit id="0ba5245a92ee8bdfe8436a0f33ec6b4d3dfc6e3c" datatype="html">
         <source>The Policy Support System (PSS) was developed as a part of the Water in the World We Want project, which is managed by the United Nations University Institute for Water, Environment and Health (UNU-INWEH) in partnership with the Korean Environment Corporation (K-eco), the Ministry of Environment - Republic of Korea and the United Nations Office for Sustainable Development (UNOSD).</source>
-        <target>Le Cadre d’application des Preuves a été développé en tant que partie de la phase 2016 -2018 du Projet « L'eau dans le Monde que Nous Voulons », qui est géré en association avec L’Institut de l’eau, de l’environnement et de la santé de l’Université des Nations Unies (UNU-INWEH), la société Coréenne de l’Environnement, Korean Environment Corporation (K eco), Ministère Coréen de l'Environnement et le United Nations Office for Sustainable Development (UNOSD).</target>
+        <target>Le SAD-ODD a été développé en tant que partie du projet « L'eau dans le monde que nous voulons », qui est géré en association avec l’Institut de l’eau, de l’environnement et de la santé de l’université des Nations Unies (UNU-INWEH), la Société coréenne de l’environnement (Korean Environment Corporation, K-eco), le Ministère coréen de l'environnement et le United Nations Office for Sustainable Development (UNOSD).</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">28</context>
@@ -836,12 +836,12 @@
           <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="026e14630b0f1944eb8c38bfe0a1d3c95a8e7721" datatype="html">
-        <source> The SDG PSS is here in excel as a package or a series of worksheets. In 2018 it will be placed online and be freely and securely available for Government actors and their partners in any country to use. This welcome sheet outlines some details on how to use the SDG PSS; however for more details please go to the SDG PSS: User Guidelines here.</source>
-        <target>Le SAD ODD est présenté ici sous format Excel comme un ensemble ou une série de feuilles de calcul. En 2018, le cadre sera mis en ligne, gratuitement et en toute sécurité, pour les acteurs gouvernementaux et leurs partenaires dans tous les pays utilisateurs. Cette feuille d’accueil présente quelques détails sur la façon d'utiliser le Cadre d’application des preuves. Pour plus de détails veuillez consulter le SAD ODD: Manuel de l’utilisateur ici.</target>
+      <trans-unit id="e6c5ba1c6332a4568929ccf0d31e5acb4cb67789" datatype="html">
+        <source> The SDG-PSS is online, free and securely available for Government actors and their partners in any country to use. This welcome sheet outline some details on how to use the SDG-PSS; however for more details please refer to the The SDG-PSS: User Guidelines.</source>
+        <target>Le SAD-ODD est disponible en ligne, gratuit et en toute sécurité, pour les acteurs gouvernementaux et leurs partenaires dans tous les pays utilisateurs. Cette feuille d’accueil présente quelques détails sur la façon d'utiliser le Cadre d’application des preuves. Pour plus de détails veuillez consulter le SAD-ODD: Manuel de l’utilisateur.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">7</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9dce8d85f899396356134662f7d2bdb1d1c3a763" datatype="html">
