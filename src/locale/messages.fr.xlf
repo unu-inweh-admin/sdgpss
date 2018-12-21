@@ -828,12 +828,12 @@
           <context context-type="linenumber">34</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="dc5868854b4908e5d86181e9f77860fd2b06dc59" datatype="html">
-        <source>The SDG PSS developed as a part of the Water in the World We Want project, which is managed in partnership by the United Nations University Institute for Water, Environment and Health (UNU-INWEH), the Korean Environment Corporation (KECO) and the Ministry of Environment, The Republic of Korea.</source>
+      <trans-unit id="a041da878f0c1710ebdcd4b3268e13067e48e41b" datatype="html">
+        <source>The SDG-PSS was developed as a part of the Water in the World We Want project, which is managed in partnership by the United Nations University Institute for Water, Environment and Health (UNU-INWEH), the  Korea Environment Corporation (K-eco), the Ministry of Environment in korea and the United Nations Office for Sustainable Development (UNOSD).</source>
         <target>Le SAD ODD a été développé en tant que partie du projet « L'eau dans le monde que nous voulons », qui est géré en association avec l’Institut de l’eau, de l’environnement et de la santé de l’université des Nations Unies (UNU-INWEH), la Société coréenne de l’environnement, KECO (Korean Environment Corporation) et le Ministère coréen de l'environnement.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">6</context>
         </context-group>
       </trans-unit>
       <trans-unit id="e6c5ba1c6332a4568929ccf0d31e5acb4cb67789" datatype="html">
