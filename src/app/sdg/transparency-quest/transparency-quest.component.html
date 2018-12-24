@@ -37,7 +37,7 @@
       <div class="row">
         <div class="col-md-12">
           <div class="table-h1 text-center">
-            <a href="{{admin_url}}admin/pss_app/category/{{cat.id}}/change/" *ngIf="testmode" class="edit-link">edit</a>
+            <a href="{{admin_url}}admin/pss_app/category/{{cat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
            {lang, plural, =2 {{{cat.name_fr}}} =3 {{{cat.name_es}}} other {{{cat.name}}} }
            <!-- Access, Target 6.1: By 2030, achieve universal and equitable access to safe and affordable drinking water for all -->
          </div>
@@ -47,7 +47,7 @@
        <div class="row">
         <div class="col-md-12">
          <div class="table-h2 text-center">
-          <a href="{{admin_url}}admin/pss_app/subcategory/{{subcat.id}}/change/" *ngIf="testmode" class="edit-link">edit</a>
+          <a href="{{admin_url}}admin/pss_app/subcategory/{{subcat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
           {lang, plural, =2 {{{subcat.name_fr}}} =3 {{{subcat.name_es}}} other {{{subcat.name}}} }
           <!-- Indicator 6.1.1 Proportion of population using safely managed drinking water services. -->
         </div>
@@ -59,7 +59,7 @@
         <div class="row" *ngIf="quecat.itself_question">
          <div class="col-md-6 pr">
           <div class="questions-section single_que">
-              <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link">edit</a>
+              <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
            {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} other {{{quecat.name}}} }
          </div>
        </div>
@@ -97,7 +97,7 @@
             <div class="col-md-6 pr">
               <div class="questions">
                 <p>
-                  <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link">edit</a>
+                  <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
                   {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other {{{ques.question_text}}} }
                 </p>
               </div>
@@ -123,7 +123,7 @@
         <div class="row" *ngIf="!quecat.itself_question">
          <div class="col-md-6 pr">
           <div class="questions-section">
-              <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link">edit</a>
+              <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
            {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} other {{{quecat.name}}} }
          </div>
        </div>
@@ -142,7 +142,7 @@
        <div class="col-md-6 pr">
          <div class="questions">
             <p>
-              <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link">edit</a>
+              <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
               {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other {{{ques.question_text}}} }
             </p>
         </div>
@@ -171,7 +171,7 @@
         <div class="row" *ngIf="team_pool_questions>0">
           <div class="col-md-6 pr">
             <div class="questions-section">
-              <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link">edit</a>
+              <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
               {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} other {{{quecat.name}}} }
             </div>
           </div>
@@ -190,7 +190,7 @@
             <div class="col-md-6 pr">
               <div class="questions single_que">
                 <p>
-                  <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link">edit</a>
+                  <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
                   {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other {{{ques.question_text}}} }
                 </p>
               </div>

@@ -34,13 +34,17 @@ export class LoginComponent implements OnInit {
             .subscribe(
                 data => {
                 if (this.model.username == 'admin'){
+                    localStorage.setItem('editmode', '1');
                     this.router.navigateByUrl('/admin');
                 }
                 if (this.model.username == 'translator'){
-                    environment.testmode = true;
+                    console.log(localStorage.getItem('editmode'));
+                    localStorage.setItem('editmode', '1');
+                    console.log(localStorage.getItem('editmode'));
                     this.router.navigate([this.returnUrl]);
                 }
                 else{
+                    localStorage.setItem('editmode', '0');
                     this.router.navigate([this.returnUrl]);
                 }
 

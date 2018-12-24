@@ -23,7 +23,7 @@ interface ValWt {
 
 export class ResilienceQuestComponent implements OnInit, OnDestroy {
   lang = 1;
-  testmode = environment.testmode;
+  testmode = (environment.testmode || localStorage.getItem('editmode')=='1');
   admin_url = environment.url_django;
   loading = false;
   submit_attempted = false;
@@ -56,9 +56,9 @@ export class ResilienceQuestComponent implements OnInit, OnDestroy {
     private resultService: ResultService){}
 
   ngOnInit() {
-    if (this.router.url.indexOf("/fr/") > -1)
+    if (window.location.href.indexOf("/fr/") > -1)
       this.lang=2;
-    else if (this.router.url.indexOf("/es/") > -1)
+    else if (window.location.href.indexOf("/es/") > -1)
       this.lang=3;
     else
       this.lang=1;
@@ -235,7 +235,7 @@ export class ResilienceQuestComponent implements OnInit, OnDestroy {
 }
 
   option_translation(option_text, lang){
-    if (lang == 1)
+    if (lang == 1 || option_text == null)
       return option_text;
     let option_key = option_text.trim().toLowerCase();
     if (option_key in GlobalVariables.option_translations[lang])
