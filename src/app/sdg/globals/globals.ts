@@ -197,8 +197,8 @@ export const ChartConfig = {
     }
 };
 var en_to_es = {
-'baseline (2016)':'Base de referencia (2016)',
-'current (2017)':'Valor Actual (2017)',
+'baseline':'Base de referencia',
+'current':'Valor Actual',
 'aspiration (2030)':'Valor Aspiracional (2030)',
 'not critical':'No es crítica',
 'somewhat critical':'Algo crítica',
@@ -246,8 +246,8 @@ var en_to_es = {
 }
 
 var en_to_fr = {
-'baseline (2016)':'Base (2016)',
-'current (2017)':'Actuel (2017)',
+'baseline':'Base',
+'current':'Actuel',
 'aspiration (2030)':'Horizon (2030)',
 'not critical':'Non important',
 'somewhat critical':'Un peu important',
@@ -295,8 +295,8 @@ var en_to_fr = {
 }
 
 var en_to_en = {
-'baseline (2016)':'Baseline (2016)',
-'current (2017)':'Current (2017)',
+'baseline':'Baseline',
+'current':'Current',
 'aspiration (2030)':'Aspiration (2030)',
 'not critical':'Not critical',
 'somewhat critical':'Somewhat critical',
