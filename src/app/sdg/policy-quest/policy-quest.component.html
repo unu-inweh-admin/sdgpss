@@ -201,7 +201,7 @@
                   <div class="col-md-6 pl answers-section3eq">
                     <div class="column">
                      <div *ngFor="let q1 of [questions[quesid_grp[ques.question_grp][0]]]">
-                        <input name="name{{q1.id}}" class="form-control" [(ngModel)]="values[quesid_grp[ques.question_grp][0]].value" type="number"
+                        <input name="name{{q1.id}}" class="form-control" [(ngModel)]="values[quesid_grp[ques.question_grp][0]].value" type="text"
                                #institution1="ngModel" [required]="q1.question_type_required=='True'" [pattern]="q1.pattern" tabindex="l">
                         <div *ngIf="institution1.invalid && (institution1.dirty || institution1.touched || submit_attempted)" class="alert alert-danger">
                           <div *ngIf="institution1.errors.required && q1.question_type_required=='True'">
@@ -216,7 +216,7 @@
                     <div class="column">
                      <div *ngIf="quesid_grp[ques.question_grp][1]">
                      <div *ngFor="let q1 of [questions[quesid_grp[ques.question_grp][1]]]">
-                        <input name="name{{q1.id}}" class="form-control" [(ngModel)]="values[quesid_grp[ques.question_grp][1]].value" type="number"
+                        <input name="name{{q1.id}}" class="form-control" [(ngModel)]="values[quesid_grp[ques.question_grp][1]].value" type="text"
                                #institution2="ngModel" [required]="q1.question_type_required=='True'" [pattern]="q1.pattern" tabindex="l+1">
                         <div *ngIf="institution2.invalid && (institution2.dirty || institution2.touched || submit_attempted)" class="alert alert-danger">
                           <div *ngIf="institution2.errors.required && q1.question_type_required=='True'">
@@ -232,7 +232,7 @@
                     <div class="column">
                     <div *ngIf="quesid_grp[ques.question_grp][2]">
                      <div *ngFor="let q1 of [questions[quesid_grp[ques.question_grp][2]]]">
-                        <input name="name{{q1.id}}" class="form-control" [(ngModel)]="values[quesid_grp[ques.question_grp][2]].value" type="number"
+                        <input name="name{{q1.id}}" class="form-control" [(ngModel)]="values[quesid_grp[ques.question_grp][2]].value" type="text"
                                #institution3="ngModel" [required]="q1.question_type_required=='True'" [pattern]="q1.pattern" tabindex="l+2">
                         <div *ngIf="institution3.invalid && (institution3.dirty || institution3.touched || submit_attempted)" class="alert alert-danger">
                           <div *ngIf="institution3.errors.required && q1.question_type_required=='True'">
