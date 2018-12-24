@@ -15,8 +15,8 @@ var COMP = environment.component.transparency;
   styleUrls: ['./transparency-data.component.css']
 })
 export class TransparencyDataComponent implements OnInit, OnDestroy {
-  lang = 1
-  testmode = environment.testmode;
+  lang = 1;
+  testmode = (environment.testmode || localStorage.getItem('editmode')=='1');
   admin_url = environment.url_django;
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<ResultData[]>;
@@ -38,9 +38,9 @@ export class TransparencyDataComponent implements OnInit, OnDestroy {
     private resultService: ResultService){}
 
   ngOnInit() {
-    if (this.router.url.indexOf("/fr/") > -1)
+    if (window.location.href.indexOf("/fr/") > -1)
       this.lang=2;
-    else if (this.router.url.indexOf("/es/") > -1)
+    else if (window.location.href.indexOf("/es/") > -1)
       this.lang=3;
     else
       this.lang=1;

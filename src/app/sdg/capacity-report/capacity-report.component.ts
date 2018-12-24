@@ -81,12 +81,14 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
               chart5_count = 1;
             }
             chart1_quest_type = res[i]['question_type']
-            chart1_quest_type_array.push(chart1_quest_type)
-            chart1_sum_type = parseFloat((((chart1_sum_type/chart1_count)/4) * 100).toFixed(0));
-            chart1_sum_type_array.push(chart1_sum_type)
-            chart1_sum_type = 0
-            chart1_sum_type = res[i]['value_weight']
-            chart1_count = 1;
+            if(chart1_quest_type != 'Details'){
+              chart1_quest_type_array.push(chart1_quest_type)
+              chart1_sum_type = parseFloat((((chart1_sum_type/chart1_count)/4) * 100).toFixed(0));
+              chart1_sum_type_array.push(chart1_sum_type)
+              chart1_sum_type = 0
+              chart1_sum_type = res[i]['value_weight']
+              chart1_count = 1;
+            }
           }
 
           else if(res[i]['question_category_type'] == 'c1' && res[i]['question_type'] == chart1_quest_type){
@@ -121,20 +123,26 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
               chart5_label = res[i]['value'];
               chart5_count = 1;
             }
-            chart1_count = chart1_count + 1;
-            chart1_sum_type = chart1_sum_type + res[i]['value_weight'];
+            if(res[i]['question_type'] != 'Details'){
+              chart1_count = chart1_count + 1;
+              chart1_sum_type = chart1_sum_type + res[i]['value_weight'];
+            }
           }
           else if(res[i]['question_category_type'] == 'c3' && res[i]['question_type'] != chart2_quest_type){
             chart2_quest_type = res[i]['question_type']
-            chart2_quest_type_array.push(chart2_quest_type)
-            chart2_sum_type = parseFloat((((chart2_sum_type/chart2_count)/4) * 100).toFixed(0));
-            chart2_sum_type_array.push(chart2_sum_type)
-            chart2_sum_type = 0
-            chart2_sum_type = res[i]['value_weight']
-            chart2_count = 1;
+            if(chart2_quest_type != 'Details'){
+              chart2_quest_type_array.push(chart2_quest_type)
+              chart2_sum_type = parseFloat((((chart2_sum_type/chart2_count)/4) * 100).toFixed(0));
+              chart2_sum_type_array.push(chart2_sum_type)
+              chart2_sum_type = 0
+              chart2_sum_type = res[i]['value_weight']
+              chart2_count = 1;
+            }
           }else if(res[i]['question_category_type'] == 'c3' && res[i]['question_type'] == chart2_quest_type){
-            chart2_count = chart2_count + 1;
-            chart2_sum_type = chart2_sum_type + res[i]['value_weight'];
+            if(res[i]['question_type'] != 'Details'){
+              chart2_count = chart2_count + 1;
+              chart2_sum_type = chart2_sum_type + res[i]['value_weight'];
+            }
           }
         }
 
@@ -171,7 +179,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         var chart4_title = Object.assign({}, cc.chart_title);
         var chart5_title = Object.assign({}, cc.chart_title);
         chart1_title.text = ['In which categories is it most critical to build capaciy', 'in lead Ministries/Agencies for SDG 6?'];
-        chart2_title.text = ['Which mechanisms have been adopted to build capacity at national level', 'and/or adjust it to new challenges under SDG 6?'];
+        chart2_title.text = ['Importance of mechanisms adopted to build capacity at national level', 'and/or adjust it to new challenges under SDG6'];
         chart3_title.text = ['How critical an issue is human capacity for the implementation of SDG 6?'];
         chart4_title.text = ['How critical an issue is the capacity to manage', 'knowledge for the implementation of SDG 6?'];
         chart5_title.text = ['How critical an issue is the capacity to make','policy for the implementation of SDG 6?'];

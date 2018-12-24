@@ -21,7 +21,8 @@ interface ValWt {
 })
 
 export class TransparencyQuestComponent implements OnInit, OnDestroy {
-  testmode = environment.testmode;
+  lang = 1;
+  testmode = (environment.testmode || localStorage.getItem('editmode')=='1');
   admin_url = environment.url_django;
   sdgcomponent$ : Observable<SDGComponent>;
   ordered_component: Object={};
@@ -180,7 +181,7 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
   }
 
   option_translation(option_text, lang){
-    if (lang == 1)
+    if (lang == 1 || option_text == null)
       return option_text;
     let option_key = option_text.trim().toLowerCase();
     if (option_key in GlobalVariables.option_translations[lang])

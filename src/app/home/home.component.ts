@@ -39,6 +39,7 @@ export class HomeComponent implements OnInit {
     }
 
     logoutClick(){
+        localStorage.setItem('editmode', '0');
         this.router.navigateByUrl('/login')
     }
     adminClick(){
