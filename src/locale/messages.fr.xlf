@@ -178,12 +178,12 @@
           <context context-type="linenumber">16</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="4a04c7b2f6abaede92acb8e335827a311bdd070c" datatype="html">
+      <trans-unit id="18280fd7c30c26d3cc033e13de819b0c80fc602a" datatype="html">
         <source>select a role</source>
         <target>sélectionner un rôle</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
-          <context context-type="linenumber">18</context>
+          <context context-type="linenumber">19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="84d64470a1b405bdd7edeab8bf38d4d39b96069f" datatype="html">
@@ -202,12 +202,12 @@
           <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="541916ab84939aa29e2a74c69cfafcb01797b882" datatype="html">
+      <trans-unit id="0d06e94bc2e6a3bfbe619c7bd3b4947e2f931607" datatype="html">
         <source>select a team</source>
         <target>sélectionner un groupe</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
-          <context context-type="linenumber">26</context>
+          <context context-type="linenumber">27</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a503879e7d583f71001dff7753bb11a00d4377c6" datatype="html">
@@ -1184,6 +1184,46 @@
           <context context-type="linenumber">3</context>
         </context-group>
       </trans-unit>
+            <trans-unit id="29a11c2f4074b794598913fd2262924b97b22baa" datatype="html">
+        <source>
+              Although the questions are simple, the answers will allow the SDG Policy Support System to
+present an overarching perspective of the key priorities, needs and gaps with regard to
+water-related SDG financing and resourcing across the National Government system. The key
+to this questionnaire is high-level discussion and agreement on the answers given. Different
+agencies, Departments and Ministries will need to be involved in answering different questions.
+Some questions may be answered easily, and some make take years to answer fully.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Answers will automatically update the SDG Policy Support System. Questionnaires should be
+answered annually to keep building an improving evidence base to 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+This questionnaire should only be addressed after the first and second questionnaires titled
+&quot;Status&quot; and &quot;Capacity&quot; are completed. This is because benchmark, aspirational and current
+information as well as knowledge about capacity needs, gaps and strengths are all needed in
+order to fill in this questionnaire. You must refer to the information in the &quot;status&quot; and &quot;capacity&quot;
+parts of the SDG PSS in order to fill in this questionnaire.
+            </source>
+              <target>
+Bien que les questions soient simples, les réponses permettront le système en appui à la
+décision des ODDs de présenter une perspective globale des principales priorités, des besoins
+et des lacunes en ce qui concerne le capacité des ODD relatifs à l'eau du système
+gouvernemental national. La clé de ce questionnaire est la discussion de haut niveau et l'accord
+sur les réponses données. Différentes agences, départements et ministères devront êtreimpliqués dans la réponse des questions différentes. Certaines questions peuvent être
+facilement répondu, et certains font prendre des années pour répondre pleinement.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Ce questionnaire se nourrit automatiquement dans le système en appui à la décision. Les
+questionnaires doivent être remplis chaque année pour créer une base de données factuelles
+croissante, à l'horizon 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Ce questionnaire ne devrait être adressé qu'après le premier questionnaire intitulé «État». Cela
+est dû au fait que des informations de référence, des données ambitieuses et actuelles sont
+nécessaires pour remplir ce questionnaire. Vous devez vous référer aux informations contenues
+dans les parties «état» du système en appui à la décision pour remplir ce questionnaire.
+              </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="06c663bf1474713f57551123a46b34318543b67d" datatype="html">
         <source>Reset</source>
         <target>Réinitialiser</target>
@@ -1312,6 +1352,47 @@
           <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
+            <trans-unit id="fd22736f3b8d8ac623ac1fad9c0911a6fca3d890" datatype="html">
+        <source>Although the questions are simple, the answers will allow the SDG Policy Support System to
+present an overarching perspective of the key priorities, needs and gaps with regard to
+water-related SDG financing and resourcing across the National Government system. The key
+to this questionnaire is high-level discussion and agreement on the answers given. Different
+agencies, Departments and Ministries will need to be involved in answering different questions.
+Some questions may be answered easily, and some make take years to answer fully.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Answers will automatically update the SDG Policy Support System. Questionnaires should be
+answered annually to keep building an improving evidence base to 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+This questionnaire should only be addressed after the first and second questionnaires titled
+&quot;Status&quot; and &quot;Capacity&quot; are completed. This is because benchmark, aspirational and current
+information as well as knowledge about capacity needs, gaps and strengths are all needed in
+order to fill in this questionnaire. You must refer to the information in the &quot;status&quot; and &quot;capacity&quot;
+parts of the SDG PSS in order to fill in this questionnaire.</source>
+              <target>
+                Bien que les questions soient simples, les réponses permettront le système en appui à la
+décision de présenter une perspective globale des principales priorités, des besoins et des
+lacunes en ce qui concerne le financement et le ressourcement des ODD relatifs à l'eau dans
+l'ensemble du système gouvernemental national. La clé de ce questionnaire est la discussion
+de haut niveau et l'accord sur les réponses données. Différentes agences, départements etministères devront être impliqués dans la réponse à différentes questions. Certaines questions
+peuvent être facilement répondu, et certains font prendre des années pour répondre
+pleinement.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Ce questionnaire se nourrit automatiquement dans le système en appui à la décision des
+ODDs. Les questionnaires doivent être remplis chaque année pour créer une base de données
+factuelles croissante, à l'horizon 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Ce questionnaire ne devrait être adressé qu'après l'achèvement des premier et deuxième
+questionnaires intitulés «État» et «Capacité». Cela est dû au fait que des informations de
+référence, des données ambitieuses et actuelles ainsi que des connaissances sur les besoins
+en capacités, les lacunes et les forces sont nécessaires pour remplir ce questionnaire. Vous
+devez vous référer aux informations contenues dans les parties «état» et «capacité» du
+système en appui à la décision pour remplir ce questionnaire.
+              </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-quest/finance-quest.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="ee87d605f65d0c66f1fc147ab93dbe516cae69b0" datatype="html">
         <source>Data - Finance</source>
         <target>Afficher les données - Finance</target>
@@ -1334,6 +1415,40 @@
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.ts</context>
           <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+<trans-unit id="d68a309eea56acdd4fe72d820eb9258f5f1446b8" datatype="html">
+        <source>The answers to this questionnaire will allow the SDG Policy Support System to present an
+overarching perspective of the key priorities, needs and gaps with regard to water-related SDG
+policy and institutional strengths across the National Government system. The key to this
+questionnaire is high-level discussion and agreement on the answers given. Different agencies,
+Departments and Ministries will need to be involved in answering different questions. Some
+questions may be answered easily, and some make take years to answer fully.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Answers will automatically update the SDG Policy Support System. Questionnaires should be
+answered annually to keep building an improving evidence base to 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+You may have to refer to the information in the &quot;status&quot; and &quot;capacity&quot; parts of the SDG PSS in
+order to fill in this questionnaire.</source>
+  <target>
+Les réponses à ce questionnaire permettront le système en appui à la décision présenter une
+perspective globale des principales priorités, besoins et lacunes en ce qui concerne la politique
+et les forces institutionnelles des ODD relatifs à l'eau dans l'ensemble du système
+gouvernemental national. La clé de ce questionnaire est la discussion de haut niveau et l'accord
+sur les réponses données. Différentes agences, départements et ministères devront être
+impliqués dans la réponse à questions différentes. Certaines questions peuvent être facilement
+répondu, et certains font prendre des années pour répondre pleinement.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+    Ce questionnaire se nourrit automatiquement dans le système en appui à la décision. Les
+questionnaires doivent être remplis chaque année pour créer une base de données factuelles
+croissante, à l'horizon 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Il est possible que vous deviez vous reporter aux informations contenues dans les parties
+«état» et «capacité» du système en appui à la décision pour remplir ce questionnaire
+  </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.ts</context>
+          <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="64e36eed7d41d99225de47bc4e65d3e145df90ce" datatype="html">
@@ -1360,6 +1475,46 @@
           <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="4f28fdfda80da118cecfe896399e4016e8e794f8" datatype="html">
+        <source>The answers to this questionnaire will allow the SDG Policy Support System to present an
+overarching perspective of the key priorities, needs and gaps with regard to mainstreaming
+gender issues into policy and planning for water-related SDGs across the National Government
+system. The key to this questionnaire is high-level discussion and agreement on the answers
+given. Different agencies, Departments and Ministries will need to be involved in answering
+different questions. Some questions may be answered easily, and some make take years to
+answer fully.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Answers will automatically update the SDG Policy Support System. Questionnaires should be
+answered annually to keep building an improving evidence base to 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+You may have to refer to information provided in previous components of the SDG Policy
+Support System - for example, &quot;status&quot; or &quot;capacity&quot; - in order to fill in this questionnaire.</source>
+<target>
+  Les réponses à ce questionnaire permettront au système en appui à la décision de présenter
+une perspective globale des principales priorités, besoins et lacunes en ce qui concerne
+l'intégration des questions de genre dans les politiques et la planification des ODD relatifs à
+l'eau dans l'ensemble du système gouvernemental national. La clé de ce questionnaire est la
+discussion de haut niveau et l'accord sur les réponses données. Différentes agences,
+départements et ministères devront être impliqués dans la réponse à différentes questions.Certaines questions peuvent être facilement répondu, et certains font prendre des années pour
+répondre pleinement.
+  <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Ce questionnaire se nourrit automatiquement dans le système en appui à la décision des
+ODDs. Les questionnaires doivent être remplis chaque année pour créer une base de données
+factuelles croissante, à l'horizon 2030.
+  <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Il est possible que vous deviez vous reporter aux informations contenues dans les parties du
+système en appui à la décision des ODDs, par exemple, «état» ou «capacité» pour remplir ce
+questionnaire.
+</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-quest/gender-quest.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-quest/transparency-quest.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="f01aab0fc5cfe80b988eaa67cbc0f993ec703a81" datatype="html">
         <source>Reporting - Gender</source>
         <target>Afficher le rapport - Genre</target>
@@ -1384,12 +1539,48 @@
           <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="97746aa7348dc725c667f09905cc6758f77af2b0" datatype="html">
+            <trans-unit id="d0eac8d369d9988277dbfc7d37254da6fd31c019" datatype="html">
+        <source>The answers to this questionnaire will allow the SDG Policy Support System to present an
+overarching perspective of the key priorities, needs and gaps with regard to mainstreaming
+disaster risk reduction and resilience for SDGs across the National Government system. The
+key to this questionnaire is high-level discussion and agreement on the answers given. Different
+agencies, Departments and Ministries will need to be involved in answering different questions.
+Some questions may be answered easily, and some make take years to answer fully.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Answers will automatically update the SDG Policy Support System. Questionnaires should be
+answered annually to keep building an improving evidence base to 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+You may have to refer to information provided in previous components of the SDG Policy
+Support System - for example, &quot;status&quot; or &quot;capacity&quot; - in order to fill in this questionnaire.</source>
+              <target>
+                Les réponses à ce questionnaire permettront au système en appui à la décision de présenter
+une perspective globale des principales priorités, besoins et lacunes en ce qui concerne
+l'intégration des questions de la réduction des risques de catastrophe et résilience pour des
+ODD relatifs à l'eau dans l'ensemble du système gouvernemental national. La clé de ce
+questionnaire est la discussion de haut niveau et l'accord sur les réponses données. Différentes
+agences, départements et ministères devront être impliqués dans la réponse à différentes
+questions. Certaines questions peuvent être facilement répondu, et certains font prendre des
+années pour répondre pleinement.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Ce questionnaire se nourrit automatiquement dans le système en appui à la décision des
+ODDs. Les questionnaires doivent être remplis chaque année pour créer une base de données
+factuelles croissante, à l'horizon 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Il est possible que vous deviez vous reporter aux informations contenues dans les parties du
+système en appui à la décision, par exemple «état» ou «capacité» pour remplir ce
+questionnaire.
+              </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-quest/resilience-quest.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="b3f37bf9c22085f4245d88d3ee76a6d1a93bc36c" datatype="html">
         <source>Reporting - DRR / Resilient</source>
         <target>Afficher le rapport - RRC / Résilience</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/resilience-report/resilience-report.component.ts</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">9</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fbe01166b54d0165513efa2ea65edf92d16e8bb6" datatype="html">
@@ -1454,6 +1645,70 @@
         <context-group purpose="location">
           <context context-type="sourcefile">app/view-summary/view-summary.component.ts</context>
           <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="b229d4a875788fe5862b0a525fb08fd8e92a360c" datatype="html">
+        <source>
+Questionnaires should be answered annually to create an increasing evidence base to 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+This questionnaire is for collecting all the information that will allow effective reporting against
+Sustainable Development Goal 6 in 2030. Some questions may be answered easily, and some
+make take years to answer fully.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+This questionnaire feeds automatically into the SDG Policy Support System. The Framework
+puts all targets, indicators and practical measures together in one place. The Framework can be
+used by decision makers across all Government Departments. The Framework should be used
+to display SDG data every year, so it can track changes and show progress up to 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+This questionnaire will require significant amounts of knowledge to fill in, so collaboration,
+discussion and agreement between different agencies, Ministries and Departments is critical.
+There is a guidance note for the whole process, including detailed information on this
+questionnaire here.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+At an international level, the WHO/UNICEF Joint Monitoring Programme for Water Supply and
+Sanitation (JMP) and the new Integrated Monitoring initiative (GEMI) will coordinate monitoring
+of SDG 6 - see http://www.unwater.org/sdgs/indicators-and-monitoring/en/. To understand theindicators listed here, it will be necessary to refer to the document &apos;Metadata on Suggested
+Indicators for Global Monitoring of the Sustainable Development Goal 6 on Water and
+Sanitation&apos; at: http://www.unwater.org/publications/publications-detail/es/c/296330/
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+However, all international efforts depend on national level information and decision-making. The
+SDG Policy Support System can be used to create better policy and plan more effectively for
+this to 2030.
+            </source>
+        <target>
+          Les questionnaires doivent être remplis chaque année pour créer une base de données
+factuelles croissante, à l'horizon 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Ce questionnaire recueille toutes les informations qui permettront des rapports efficaces face à
+l'objectif de développement durable 6 en 2030. Il sera facile de répondre à certaines questions;
+en revanche, on mettra des années pour répondre complètement à d’autres.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Ce questionnaire se nourrit automatiquement dans le Système en Appui à la Décision des
+ODDs. Le SAD réunit toutes les cibles, les indicateurs et les mesures dans un seul endroit. Le
+cadre peut être utilisé par les preneurs de décisions dans tous les Ministères. Le cadre doit être
+utilisé chaque année pour afficher les données par rapport aux ODD et faciliter l’observation
+des progrès vers les valeurs ambitieuses de l'horizon 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Pour être complété, ce questionnaire requiert un niveau important de connaissances, par
+conséquent, la collaboration, discussion et l’accord entre les différents organismes, ministères
+et départements sont essentiels. La note explicative décrit l'ensemble du processus, y compris
+des informations détaillées sur ce questionnaire.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Au niveau international, le Programme conjoint OMS / UNICEF de suivi pour
+l'approvisionnement en eau et l'assainissement (JMP) et la nouvelle initiative de surveillance
+intégrée (GEMI) coordonnera la surveillance des ODD 6 -
+voirhttp://www.unwater.org/publication_categories/gemi/. Pour comprendre les indicateurs
+énumérés ici, il sera nécessaire de se référer au document «métadonnées des indicateurs
+suggérés pour la surveillance mondiale des Objectifs de Développement Durable sur l'eau et
+l'assainissement»: http://www.unwater.org/publications/integrated-monitoring-guide-sdg-6/
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Cependant, tous les efforts internationaux dépendent de l'information au niveau national et de la
+prise de décision. Le Cadre d’application des preuves peut être utilisé pour créer de meilleures
+politiques et planifier plus efficacement d’ici à l’horizon 2030.
+        </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="54da20d3b2edef57b1458a11d3bf30e8e8002167" datatype="html">

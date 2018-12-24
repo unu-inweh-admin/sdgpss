@@ -48,7 +48,7 @@
       </trans-unit>
       <trans-unit id="0ba5245a92ee8bdfe8436a0f33ec6b4d3dfc6e3c" datatype="html">
         <source>The Policy Support System (PSS) was developed as a part of the Water in the World We Want project, which is managed by the United Nations University Institute for Water, Environment and Health (UNU-INWEH) in partnership with the Korean Environment Corporation (K-eco), the Ministry of Environment - Republic of Korea and the United Nations Office for Sustainable Development (UNOSD).</source>
-        <target>El Sistema de soporte a las políticas fue desarrollado durante 2016-2018 como parte del proyecto “El Agua en el Mundo que Queremos” gestionado conjuntamente por el Instituto para el Agua, Medio Ambiente y Salud de la Universidad de las Naciones Unidas (UNU-INWEH), la Corporación Ambiental de Corea (K-eco), el Ministerio de Medio Ambiente de Corea y el United Nations Office for Sustainable Development (UNOSD).</target> 
+        <target>El Sistema de soporte a las políticas fue desarrollado durante 2016-2018 como parte del proyecto “El Agua en el Mundo que Queremos” gestionado conjuntamente por el Instituto para el Agua, Medio Ambiente y Salud de la Universidad de las Naciones Unidas (UNU-INWEH), la Corporación Ambiental de Corea (K-eco), el Ministerio de Medio Ambiente de Corea y el United Nations Office for Sustainable Development (UNOSD).</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">28</context>
@@ -122,22 +122,6 @@
           <context context-type="linenumber">18</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="cfc2f436ec2beffb042e7511a73c89c372e86a6c" datatype="html">
-        <source>Register</source>
-        <target>Registrarse</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/register/register.component.ts</context>
-          <context context-type="linenumber">3</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/register/register.component.ts</context>
-          <context context-type="linenumber">47</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/admin/admin.component.ts</context>
-          <context context-type="linenumber">36</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="244aae9346da82b0922506c2d2581373a15641cc" datatype="html">
         <source>Email</source>
         <target>Email</target>
@@ -178,12 +162,12 @@
           <context context-type="linenumber">16</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="4a04c7b2f6abaede92acb8e335827a311bdd070c" datatype="html">
+      <trans-unit id="18280fd7c30c26d3cc033e13de819b0c80fc602a" datatype="html">
         <source>select a role</source>
         <target>seleccionar un rol</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
-          <context context-type="linenumber">18</context>
+          <context context-type="linenumber">19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="84d64470a1b405bdd7edeab8bf38d4d39b96069f" datatype="html">
@@ -202,12 +186,12 @@
           <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="541916ab84939aa29e2a74c69cfafcb01797b882" datatype="html">
+      <trans-unit id="0d06e94bc2e6a3bfbe619c7bd3b4947e2f931607" datatype="html">
         <source>select a team</source>
         <target>selecciona un grupo</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
-          <context context-type="linenumber">26</context>
+          <context context-type="linenumber">27</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a503879e7d583f71001dff7753bb11a00d4377c6" datatype="html">
@@ -256,6 +240,18 @@
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="cfc2f436ec2beffb042e7511a73c89c372e86a6c" datatype="html">
+        <source>Register</source>
+        <target>Registrarse</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/admin/admin.component.ts</context>
+          <context context-type="linenumber">10</context>
         </context-group>
       </trans-unit>
       <trans-unit id="d7b35c384aecd25a516200d6921836374613dfe7" datatype="html">
@@ -761,7 +757,7 @@
       <trans-unit id="cec7665ab042a972ceda6bc1b8910a9d6dfbfdba" datatype="html">
         <source>These charts can be cut and pasted into other software, for example documents in Word, for easy use.
             If a user wished to add a chart or graph to the reporting element, they can either request a password and add the chart themselves; or they can request <x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/> UNU-INWEH <x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> to add the graph for them.</source>
-        <target>Se puede cortar y pegar las tablas en otros programas, como Word, para facilitar su uso.  
+        <target>Se puede cortar y pegar las tablas en otros programas, como Word, para facilitar su uso. 
             Si un usuario desea adicionar una tabla o un gráfico al elemento 'Informes', puede solicitar una contraseña para añadir los gráficos; o sino puede pedir a<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/> UNU-INWEH <x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> de hacerlo.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/reporting/reporting.component.ts</context>
@@ -830,7 +826,7 @@
       </trans-unit>
       <trans-unit id="a041da878f0c1710ebdcd4b3268e13067e48e41b" datatype="html">
         <source>The SDG-PSS was developed as a part of the Water in the World We Want project, which is managed in partnership by the United Nations University Institute for Water, Environment and Health (UNU-INWEH), the  Korea Environment Corporation (K-eco), the Ministry of Environment in korea and the United Nations Office for Sustainable Development (UNOSD).</source>
-        <target>El Sistema de soporte a las políticas ODS (SSP-ODS) fue desarrollado durante 2016-2018 como parte del proyecto “El Agua en el Mundo que Queremos”, gestionado conjuntamente por el Instituto para el Agua, Medio Ambiente y Salud de la Universidad de las Naciones Unidas (UNU-INWEH), la Corporación Ambiental de Corea (Korean Environment Corporation, K-eco), el Ministerio de Medio Ambiente de Corea y el United Nations Office for Sustainable Development (UNOSD).  
+        <target>El Sistema de soporte a las políticas ODS (SSP-ODS) fue desarrollado durante 2016-2018 como parte del proyecto “El Agua en el Mundo que Queremos”, gestionado conjuntamente por el Instituto para el Agua, Medio Ambiente y Salud de la Universidad de las Naciones Unidas (UNU-INWEH), la Corporación Ambiental de Corea (Korean Environment Corporation, K-eco), el Ministerio de Medio Ambiente de Corea y el United Nations Office for Sustainable Development (UNOSD).
         </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
@@ -1186,6 +1182,50 @@
           <context context-type="linenumber">39</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="29a11c2f4074b794598913fd2262924b97b22baa" datatype="html">
+        <source>
+              Although the questions are simple, the answers will allow the SDG Policy Support System to
+present an overarching perspective of the key priorities, needs and gaps with regard to
+water-related SDG financing and resourcing across the National Government system. The key
+to this questionnaire is high-level discussion and agreement on the answers given. Different
+agencies, Departments and Ministries will need to be involved in answering different questions.
+Some questions may be answered easily, and some make take years to answer fully.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              Answers will automatically update the SDG Policy Support System. Questionnaires should be
+answered annually to keep building an improving evidence base to 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+This questionnaire should only be addressed after the first and second questionnaires titled
+&quot;Status&quot; and &quot;Capacity&quot; are completed. This is because benchmark, aspirational and current
+information as well as knowledge about capacity needs, gaps and strengths are all needed in
+order to fill in this questionnaire. You must refer to the information in the &quot;status&quot; and &quot;capacity&quot;
+parts of the SDG PSS in order to fill in this questionnaire.
+            </source>
+        <target>
+Aunque las preguntas son simples, las respuestas permitirán al Sistema de soporte a las
+políticas ODS presentar una perspectiva general de las prioridades, necesidades y lagunas
+clave con respecto al financiamiento y recursos de SDG relacionados con el agua en todo el
+sistema del Gobierno Nacional. La clave de este cuestionario es la discusión de alto nivel y el
+acuerdo sobre las respuestas dadas. Diferentes organismos, departamentos y ministerios
+tendrán que participar en la respuesta a diferentes preguntas. Algunas preguntas pueden ser
+respondidas con facilidad, mientras otras pueden tardar muchos años por la falta de
+información (parcial).
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Este cuestionario alimenta automáticamente el Sistema de soporte a las políticas ODS. Los
+cuestionarios deben ser realizados cada año para crear una base empírica hacia 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Este cuestionario sólo debe ser abordado después de que se completen el primero cuestionario
+titulado "Estado". Esto se debe a que la información de base de referencia, de aspiración y
+actual, así como el conocimiento sobre las necesidades de capacidad, las lagunas y los puntos
+fuertes son necesarios para llenar este cuestionario.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Debe referirse a la información de la sección "Estado" del SSP ODS para llenar este
+cuestionario.
+        </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="34557152cff7bc7db72a2a8706794d7fba4bac86" datatype="html">
         <source>Reset Password</source>
         <target>Restablecer la contraseña</target>
@@ -1322,6 +1362,47 @@
           <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="fd22736f3b8d8ac623ac1fad9c0911a6fca3d890" datatype="html">
+        <source>Although the questions are simple, the answers will allow the SDG Policy Support System to
+present an overarching perspective of the key priorities, needs and gaps with regard to
+water-related SDG financing and resourcing across the National Government system. The key
+to this questionnaire is high-level discussion and agreement on the answers given. Different
+agencies, Departments and Ministries will need to be involved in answering different questions.
+Some questions may be answered easily, and some make take years to answer fully.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Answers will automatically update the SDG Policy Support System. Questionnaires should be
+answered annually to keep building an improving evidence base to 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+This questionnaire should only be addressed after the first and second questionnaires titled
+&quot;Status&quot; and &quot;Capacity&quot; are completed. This is because benchmark, aspirational and current
+information as well as knowledge about capacity needs, gaps and strengths are all needed in
+order to fill in this questionnaire. You must refer to the information in the &quot;status&quot; and &quot;capacity&quot;
+parts of the SDG PSS in order to fill in this questionnaire.</source>
+        <target>
+Aunque las preguntas son simples, las respuestas permitirán al Sistema de soporte a las
+políticas ODS presentar una perspectiva general de las prioridades, necesidades y lagunas
+clave con respecto al financiamiento y recursos de SDG relacionados con el agua en todo el
+sistema del Gobierno Nacional. La clave de este cuestionario es la discusión de alto nivel y el
+acuerdo sobre las respuestas dadas. Diferentes organismos, departamentos y ministerios
+tendrán que participar en la respuesta a diferentes preguntas. Algunas preguntas pueden ser
+respondidas con facilidad, mientras otras pueden tardar muchos años por la falta de
+información (parcial).
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Este cuestionario alimenta automáticamente el Sistema de soporte a las políticas ODS. Los
+cuestionarios deben ser realizados cada año para crear una base empírica hacia 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Este cuestionario sólo debe ser abordado después de que se completen los cuestionarios
+primero y segundo titulados "Estado" y "Capacidad". Esto se debe a que la información de base
+de referencia, de aspiración y actual, así como el conocimiento sobre las necesidades de
+capacidad, las lagunas y los puntos fuertes son necesarios para llenar este cuestionario.
+Debe referirse a la información de las secciones "Estado" y "Capacidad" del SSP ODS para
+llenar este cuestionario.
+        </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-quest/finance-quest.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="ee87d605f65d0c66f1fc147ab93dbe516cae69b0" datatype="html">
         <source>Data - Finance</source>
         <target>Datos - Financiación</target>
@@ -1344,6 +1425,45 @@
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.ts</context>
           <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="d68a309eea56acdd4fe72d820eb9258f5f1446b8" datatype="html">
+        <source>The answers to this questionnaire will allow the SDG Policy Support System to present an
+overarching perspective of the key priorities, needs and gaps with regard to water-related SDG
+policy and institutional strengths across the National Government system. The key to this
+questionnaire is high-level discussion and agreement on the answers given. Different agencies,
+Departments and Ministries will need to be involved in answering different questions. Some
+questions may be answered easily, and some make take years to answer fully.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Answers will automatically update the SDG Policy Support System. Questionnaires should be
+answered annually to keep building an improving evidence base to 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+You may have to refer to the information in the &quot;status&quot; and &quot;capacity&quot; parts of the SDG PSS in
+order to fill in this questionnaire.</source>
+        <target>
+          Aunque las preguntas son simples, las respuestas permitirán al Sistema de soporte a las
+políticas ODS presentar una perspectiva general de las prioridades, necesidades y lagunas
+clave con respecto al financiamiento y recursos de SDG relacionados con el agua en todo el
+sistema del Gobierno Nacional. La clave de este cuestionario es la discusión de alto nivel y el
+acuerdo sobre las respuestas dadas. Diferentes organismos, departamentos y ministerios
+tendrán que participar en la respuesta a diferentes preguntas. Algunas preguntas pueden ser
+respondidas con facilidad, mientras otras pueden tardar muchos años por la falta de
+información (parcial).
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Este cuestionario alimenta automáticamente el Sistema de soporte a las políticas ODS. Los
+cuestionarios deben ser realizados cada año para crear una base empírica hacia 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Este cuestionario sólo debe ser abordado después de que se completen los cuestionarios
+primero y segundo titulados "Estado" y "Capacidad". Esto se debe a que la información de base
+de referencia, de aspiración y actual, así como el conocimiento sobre las necesidades de
+capacidad, las lagunas y los puntos fuertes son necesarios para llenar este cuestionario.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Debe referirse a la información de las secciones "Estado" y "Capacidad" del SSP ODS para
+llenar este cuestionario.
+        </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.ts</context>
+          <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="64e36eed7d41d99225de47bc4e65d3e145df90ce" datatype="html">
@@ -1370,6 +1490,45 @@
           <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="4f28fdfda80da118cecfe896399e4016e8e794f8" datatype="html">
+        <source>The answers to this questionnaire will allow the SDG Policy Support System to present an
+overarching perspective of the key priorities, needs and gaps with regard to mainstreaming
+gender issues into policy and planning for water-related SDGs across the National Government
+system. The key to this questionnaire is high-level discussion and agreement on the answers
+given. Different agencies, Departments and Ministries will need to be involved in answering
+different questions. Some questions may be answered easily, and some make take years to
+answer fully.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Answers will automatically update the SDG Policy Support System. Questionnaires should be
+answered annually to keep building an improving evidence base to 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+You may have to refer to information provided in previous components of the SDG Policy
+Support System - for example, &quot;status&quot; or &quot;capacity&quot; - in order to fill in this questionnaire.</source>
+        <target>
+Aunque las preguntas son simples, las respuestas permitirán al Sistema de soporte a las
+políticas ODS presentar una perspectiva general de las prioridades, necesidades y lagunas
+clave con respecto al financiamiento y recursos de SDG relacionados con el agua en todo el
+sistema del Gobierno Nacional. La clave de este cuestionario es la discusión de alto nivel y el
+acuerdo sobre las respuestas dadas. Diferentes organismos, departamentos y ministerios
+tendrán que participar en la respuesta a diferentes preguntas. Algunas preguntas pueden ser
+respondidas con facilidad, mientras otras pueden tardar muchos años por la falta de
+información (parcial).
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Este cuestionario alimenta automáticamente el Sistema de soporte a las políticas ODS. Los
+cuestionarios deben ser realizados cada año para crear una base empírica hacia 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Debe referirse, como necesario, a la información de las secciones anteriores del Sistema de
+soporte a las políticas ODS (por ejemplo, "Estado" o "Capacidad") para llenar este cuestionario.
+        </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-quest/gender-quest.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-quest/transparency-quest.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="f01aab0fc5cfe80b988eaa67cbc0f993ec703a81" datatype="html">
         <source>Reporting - Gender</source>
         <target>Informes - Género</target>
@@ -1394,12 +1553,47 @@
           <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="97746aa7348dc725c667f09905cc6758f77af2b0" datatype="html">
+      <trans-unit id="d0eac8d369d9988277dbfc7d37254da6fd31c019" datatype="html">
+        <source>The answers to this questionnaire will allow the SDG Policy Support System to present an
+overarching perspective of the key priorities, needs and gaps with regard to mainstreaming
+disaster risk reduction and resilience for SDGs across the National Government system. The
+key to this questionnaire is high-level discussion and agreement on the answers given. Different
+agencies, Departments and Ministries will need to be involved in answering different questions.
+Some questions may be answered easily, and some make take years to answer fully.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Answers will automatically update the SDG Policy Support System. Questionnaires should be
+answered annually to keep building an improving evidence base to 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+You may have to refer to information provided in previous components of the SDG Policy
+Support System - for example, &quot;status&quot; or &quot;capacity&quot; - in order to fill in this questionnaire.</source>
+        <target>
+Aunque las preguntas son simples, las respuestas permitirán al Sistema de soporte a las
+políticas ODS (SSP-ODS) presentar una perspectiva general de las prioridades, necesidades y
+lagunas clave con respecto al financiamiento y recursos de los ODS relacionados con el agua
+en todo el sistema del Gobierno Nacional. La clave de este cuestionario es la discusión de alto
+nivel y el acuerdo sobre las respuestas dadas. Diferentes organismos, departamentos y
+ministerios tendrán que participar en la respuesta a diferentes preguntas. Algunas preguntas
+pueden ser respondidas con facilidad, mientras otras pueden tardar muchos años por la falta de
+información (parcial).
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Este cuestionario alimenta automáticamente el SSP-ODS. Los cuestionarios deben ser
+realizados cada año para crear una base empírica hacia 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Debe referirse, como necesario, a la información de las secciones anteriores del SSP-ODS (por
+ejemplo, "Estado" o "Capacidad") para llenar este cuestionario. En este cuestionario, RRD
+significa Reducción del Riesgo de Desastres.
+        </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-quest/resilience-quest.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="b3f37bf9c22085f4245d88d3ee76a6d1a93bc36c" datatype="html">
         <source>Reporting - DRR / Resilient</source>
         <target>Informes - RDD / Resiliencia</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/resilience-report/resilience-report.component.ts</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">9</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fbe01166b54d0165513efa2ea65edf92d16e8bb6" datatype="html">
@@ -1464,6 +1658,59 @@
         <context-group purpose="location">
           <context context-type="sourcefile">app/view-summary/view-summary.component.ts</context>
           <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="b229d4a875788fe5862b0a525fb08fd8e92a360c" datatype="html">
+        <source>
+Questionnaires should be answered annually to create an increasing evidence base to 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+This questionnaire is for collecting all the information that will allow effective reporting against
+Sustainable Development Goal 6 in 2030. Some questions may be answered easily, and some
+make take years to answer fully.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+This questionnaire feeds automatically into the SDG Policy Support System. The Framework
+puts all targets, indicators and practical measures together in one place. The Framework can be
+used by decision makers across all Government Departments. The Framework should be used
+to display SDG data every year, so it can track changes and show progress up to 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+This questionnaire will require significant amounts of knowledge to fill in, so collaboration,
+discussion and agreement between different agencies, Ministries and Departments is critical.
+There is a guidance note for the whole process, including detailed information on this
+questionnaire here.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+At an international level, the WHO/UNICEF Joint Monitoring Programme for Water Supply and
+Sanitation (JMP) and the new Integrated Monitoring initiative (GEMI) will coordinate monitoring
+of SDG 6 - see http://www.unwater.org/sdgs/indicators-and-monitoring/en/. To understand theindicators listed here, it will be necessary to refer to the document &apos;Metadata on Suggested
+Indicators for Global Monitoring of the Sustainable Development Goal 6 on Water and
+Sanitation&apos; at: http://www.unwater.org/publications/publications-detail/es/c/296330/
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+However, all international efforts depend on national level information and decision-making. The
+SDG Policy Support System can be used to create better policy and plan more effectively for
+this to 2030.
+            </source>
+        <target>
+          Aunque las preguntas son simples, las respuestas permitirán al Sistema de soporte a las
+políticas ODS presentar una perspectiva general de las prioridades, necesidades y lagunas
+clave con respecto al financiamiento y recursos de SDG relacionados con el agua en todo elsistema del Gobierno Nacional. La clave de este cuestionario es la discusión de alto nivel y el
+acuerdo sobre las respuestas dadas. Diferentes organismos, departamentos y ministerios
+tendrán que participar en la respuesta a diferentes preguntas. Algunas preguntas pueden ser
+respondidas con facilidad, mientras otras pueden tardar muchos años por la falta de
+información (parcial).
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Este cuestionario alimenta automáticamente el Sistema de soporte a las políticas ODS. Los
+cuestionarios deben ser realizados cada año para crear una base empírica hacia 2030.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Este cuestionario sólo debe ser abordado después de que se completen los cuestionarios
+primero y segundo titulados "Estado" y "Capacidad". Esto se debe a que la información de base
+de referencia, de aspiración y actual, así como el conocimiento sobre las necesidades de
+capacidad, las lagunas y los puntos fuertes son necesarios para llenar este cuestionario.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Debe referirse a la información de las secciones "Estado" y "Capacidad" del SSP ODS para
+llenar este cuestionario.
+        </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="54da20d3b2edef57b1458a11d3bf30e8e8002167" datatype="html">

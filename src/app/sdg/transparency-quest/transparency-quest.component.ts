@@ -50,6 +50,15 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
     private resultService: ResultService) { }
 
   ngOnInit() {
+  console.log(window.location.href);
+//      if (window.location.href.indexOf("?fr") > -1){
+    if (window.location.href.indexOf("/fr/") > -1)
+      this.lang=2;
+    else if (window.location.href.indexOf("/es/") > -1)
+      this.lang=3;
+    else
+      this.lang=1;
+
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
