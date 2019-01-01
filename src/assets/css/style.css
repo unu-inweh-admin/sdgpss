@@ -156,7 +156,7 @@ a:hover, a:focus {
     min-height: 520px;
 }
 .intro .intro-body {
-    padding-top: 130px;
+    padding-top: 20px;
 }
 .intro .intro-body .brand-heading {
     font-size: 50px;
@@ -605,7 +605,7 @@ body {
 }
 
 .brand-heading-text{
-    padding: 0px 15px 0px 15px;
+    padding: 0px 15px 95px 15px;
 }
 .single_que {
     min-height: 80px;
