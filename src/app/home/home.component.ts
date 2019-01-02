@@ -45,4 +45,10 @@ export class HomeComponent implements OnInit {
     adminClick(){
         this.router.navigateByUrl('/admin')
     }
+    register1Click(){
+        this.router.navigateByUrl('/register')
+    }
+    loginClickHome(){
+        this.router.navigateByUrl('/login')   
+    }
 }

@@ -40,11 +40,21 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   subscription8:Subscription;
 
   summaryData : Object = {
-    "Water-related SDG Targets": {
+    "Targets": {
       "name": "Water-related SDG Targets",
       "span": 2,
       "subComponents": {"id":{},"targets":{}}
     },
+    "Indicator": {
+      "name": "Indicator",
+      "span": 1,
+      "subComponents": {
+        "Aspiration": {
+          "6.1.1": {}, "6.2.1": {}, "6.3.1": {}, "6.3.2": {}, "6.4.1": {},
+          "6.4.2": {}, "6.5.1": {}, "6.5.2": {}, "6.6.1": {}
+        }
+      }
+    },    
     "National Aspiration": {
       "name": "National Aspiration",
       "span": 1,
@@ -98,6 +108,32 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         this.calculateStatus();
       });
   }
+
+  homeBtnClick(){
+      this.router.navigateByUrl('/sdg/sdg-home')
+  }
+  capacityBtnClick(){
+      this.router.navigateByUrl('/sdg/capacity-resource')
+  }
+  statusBtnClick(){
+      this.router.navigateByUrl('/sdg/status')
+  }
+  financeBtnClick(){
+      this.router.navigateByUrl('/sdg/finance')
+  }
+  integrityBtnClick(){
+      this.router.navigateByUrl('/sdg/transparency')
+  }
+  genderBtnClick(){
+      this.router.navigateByUrl('/sdg/gender')
+  }
+  policyBtnClick(){
+      this.router.navigateByUrl('/sdg/policy')
+  }
+  resilienceBtnClick(){
+      this.router.navigateByUrl('/sdg/resilience')
+  }
+
   extractColumns(data) {
     let tsch = data[2].tsch;
     for (let colm of tsch){
