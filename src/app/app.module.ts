@@ -27,10 +27,6 @@ import { OverviewComponent } from './introduction/overview/overview.component';
 import { SummaryComponent } from './introduction/summary/summary.component';
 import { HeaderComponent } from './header/header.component';
 import { FourElementComponent } from './introduction/four-element/four-element.component';
-import { ResourceElementComponent } from './introduction/four-element/resource-element/resource-element.component';
-import { QuestionnaireElementComponent } from './introduction/four-element/questionnaire-element/questionnaire-element.component';
-import { DataElementComponent } from './introduction/four-element/data-element/data-element.component';
-import { ReportingComponent } from './introduction/four-element/reporting/reporting.component';
 import { AdminComponent } from './admin/admin.component';
 import { SdgComponent } from './sdg/sdg.component';
 import { SdgHomeComponent } from './sdg/sdg-home/sdg-home.component';
@@ -93,10 +89,6 @@ import { LangChangeComponent } from './lang-change/lang-change.component';
         OverviewComponent,
         SummaryComponent,
         HeaderComponent,
-        ResourceElementComponent,
-        QuestionnaireElementComponent,
-        DataElementComponent,
-        ReportingComponent,
         IntroHomeComponent,
         FourElementComponent,
         SdgHomeComponent,
