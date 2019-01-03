@@ -54,7 +54,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
           "6.4.2": {}, "6.5.1": {}, "6.5.2": {}, "6.6.1": {}
         }
       }
-    },    
+    },
     "National Aspiration": {
       "name": "National Aspiration",
       "span": 1,
@@ -170,7 +170,11 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   }
   extractRows(data){
     let tsrh = data[3].tsrh;
-    this.rowHeadings = tsrh;
+    let tsrh_ordered = [0,0,0,0,0,0];
+    for(var i = 0; i< tsrh.length; i++){
+      tsrh_ordered[tsrh[i].order-1] = tsrh[i];
+    }
+    this.rowHeadings = tsrh_ordered;
   }
   generateResult(avg_value){
     let result_obj = {
