@@ -32,7 +32,11 @@ export class SdgHeaderComponent implements OnInit {
         this.hide_drr_text = true
         this.hide_integrity_text = true
    }
-
+    logoutClick(){
+        localStorage.setItem('editmode', '0');
+        this.router.navigateByUrl('/login')
+    }
+    
     homeBtnClick(){
         this.router.navigateByUrl('/sdg/sdg-home')
         this.hide_all();
