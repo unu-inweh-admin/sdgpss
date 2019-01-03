@@ -588,6 +588,9 @@ table#summaryTable tbody td
 }
 .btn-primary {
     background-color: #49a8c4;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
 }
 .pr {
     padding-right: 0;
