@@ -10,10 +10,7 @@
               <h2 class="intro-text" i18n>Resources - Finance</h2>
             </div>
             <div class="col-sm-6">
-<!--               <a (click) = "addQuestion()"  class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center " style="margin-bottom: 15px;"> 
-                <span i18n>Add<br/>Question</span>
-              </a> -->
-              <a *ngIf="userRole" (click) = "questBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center " style="margin-bottom: 15px;"> 
+              <a *ngIf="userRole" (click) = "questBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center " style="margin-bottom: 15px;">
                 <span i18n>Enter<br/>Data</span>
               </a>
               <a (click) = "dataBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center" style="margin-bottom: 15px;">
@@ -22,7 +19,7 @@
               <a (click) = "reportBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center" style="margin-bottom: 15px;">
                 <span i18n>See<br/>Reporting</span>
               </a>
-              <a (click) = "homeBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center single-row" style="margin-bottom: 15px;"> 
+              <a (click) = "homeBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center single-row" style="margin-bottom: 15px;">
                 <span i18n>Home</span>
               </a>
             </div>
@@ -34,42 +31,41 @@
 </header>
 <section class="content-section">
     <mat-table #table [dataSource]="dataSource" matSort>
-        
             <ng-container matColumnDef="column1">
               <mat-header-cell *matHeaderCellDef mat-sort-header> Theme/Source. </mat-header-cell>
               <mat-cell *matCellDef="let element">  {{element.column1}} </mat-cell>
             </ng-container>
-        
+
             <ng-container matColumnDef="column2">
               <mat-header-cell *matHeaderCellDef> Link to tools or support </mat-header-cell>
               <mat-cell *matCellDef="let element">  {{element.column2}} </mat-cell>
             </ng-container>
-        
+
             <ng-container matColumnDef="column3">
               <mat-header-cell *matHeaderCellDef mat-sort-header> International data sources  </mat-header-cell>
               <mat-cell *matCellDef="let element">  {{element.column3}}</mat-cell>
             </ng-container>
-        
+
             <ng-container matColumnDef="column4">
               <mat-header-cell *matHeaderCellDef> Link to international level data </mat-header-cell>
               <mat-cell *matCellDef="let element"> {{element.column4}} </mat-cell>
             </ng-container>
-        
+
             <ng-container matColumnDef="column5">
               <mat-header-cell *matHeaderCellDef mat-sort-header> Indicator number </mat-header-cell>
               <mat-cell *matCellDef="let element">  {{element.column5}} </mat-cell>
             </ng-container>
-        
+
             <ng-container matColumnDef="column6">
               <mat-header-cell *matHeaderCellDef mat-sort-header> Used in generic PSS?</mat-header-cell>
               <mat-cell *matCellDef="let element">  {{element.column6}} </mat-cell>
             </ng-container>
-        
+
             <ng-container matColumnDef="column7">
               <mat-header-cell *matHeaderCellDef>Suggested Indicator</mat-header-cell>
               <mat-cell *matCellDef="let element">  {{element.column7}}</mat-cell>
             </ng-container>
-        
+
             <ng-container matColumnDef="column8">
               <mat-header-cell *matHeaderCellDef> Measure/Question/Sub-indicator</mat-header-cell>
               <mat-cell *matCellDef="let element"> {{element.column8}} </mat-cell>
@@ -79,7 +75,7 @@
                 <mat-header-cell *matHeaderCellDef> Calculation and Data Description</mat-header-cell>
                 <mat-cell *matCellDef="let element"> {{element.column9}} </mat-cell>
               </ng-container>
-        
+
             <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
             <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
           </mat-table>

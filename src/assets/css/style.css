@@ -228,7 +228,13 @@ a:hover, a:focus {
 .sdg-status .intro-body .intro-text {
     font-weight: 600;
 }
-}.btn-circle {
+}
+.pressed {
+    outline: 0!important;
+    color: #fff!important;
+    background: #1f487c!important;
+}
+.btn-circle {
     width: 140px;
     height: 140px;
     margin-top: 50px;

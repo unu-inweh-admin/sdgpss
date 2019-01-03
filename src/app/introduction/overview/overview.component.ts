@@ -12,11 +12,4 @@ export class OverviewComponent implements OnInit {
 
   ngOnInit() {
   }
-
-  nextBtnClick(){
-    this.router.navigateByUrl('/introduction/summary')
-  }
-  backButtonClick(){
-  	this.router.navigateByUrl('/introduction/intro-home')
-  }
 }
