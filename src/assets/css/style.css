@@ -663,3 +663,8 @@ body {
 .edit-link {
   color:#888888;
 }
+.header_active{
+    color: #5ab0c9 !important;
+    background: #1f4676;
+    text-decoration: underline;
+}
