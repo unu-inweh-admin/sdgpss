@@ -139,6 +139,10 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   resilienceBtnClick(){
       this.router.navigateByUrl('/sdg/resilience')
   }
+  logoutClick(){
+    localStorage.setItem('editmode', '0');
+    this.router.navigateByUrl('/login')
+  }
 
   extractColumns(data) {
     let tsch = data[2].tsch;

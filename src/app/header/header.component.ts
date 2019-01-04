@@ -26,4 +26,8 @@ export class HeaderComponent implements OnInit {
   homeButtonClick(){
   	this.router.navigateByUrl('/sdg/sdg-home')
   }
+  logoutClick(){
+    localStorage.setItem('editmode', '0');
+    this.router.navigateByUrl('/login')
+  }
 }

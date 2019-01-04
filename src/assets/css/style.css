@@ -588,9 +588,6 @@ table#summaryTable tbody td
 }
 .btn-primary {
     background-color: #49a8c4;
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
 }
 .pr {
     padding-right: 0;
@@ -662,4 +659,44 @@ body {
 }
 .edit-link {
   color:#888888;
+}
+.header_active{
+    color: #5ab0c9 !important;
+    background: #1f4676;
+    text-decoration: underline;
+}
+.dropdown {
+  position: relative;
+  display: inline-block;
+  float: right;
+  color: white;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f9f9f9;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  padding: 12px 16px;
+  z-index: 1;
+  margin-left: -137px;
+  width: 98px;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown-content a{
+    color: #1f497d;
+}
+.profile_image{
+    height: 22px;
+}
+
+.save_button{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
 }

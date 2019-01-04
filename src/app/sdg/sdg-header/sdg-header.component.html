@@ -1,4 +1,10 @@
 <nav class="navbar navbar-custom" role="navigation">
+  <div class="dropdown">
+    <span> <img class="profile_image" src = "../../assets/img/user.png"></span>
+    <div class="dropdown-content">
+      <a class="page-scroll" (click)= "logoutClick()" style="cursor: pointer;" i18n>Logout</a>
+    </div>
+  </div>
   <lang-change></lang-change>
   <div class="container-fluid">
     <div class="navbar-header">
@@ -14,28 +20,28 @@
           <a href="#page-top"></a>
         </li>
         <li>
-          <a class="page-scroll" (click) = "homeBtnClick()" style="cursor: pointer;" i18n>Home</a>
+          <a class="page-scroll" (click) = "homeBtnClick()" [class.header_active]="!hide_home_text" style="cursor: pointer;" i18n>Home</a>
         </li>
         <li>
-          <a class="page-scroll" (click) = "statusBtnClick()" style="cursor: pointer;" i18n>Status</a>
+          <a class="page-scroll" (click) = "statusBtnClick()" [class.header_active]="!hide_status_text" style="cursor: pointer;" i18n>Status</a>
         </li>
         <li>
-          <a class="page-scroll" (click) = "capacityBtnClick()" style="cursor: pointer;" i18n>Capacity</a>
+          <a class="page-scroll" (click) = "capacityBtnClick()" [class.header_active]="!hide_capacity_text" style="cursor: pointer;" i18n>Capacity</a>
         </li>
         <li>
-          <a class="page-scroll" (click) = "financeBtnClick()" style="cursor: pointer;" i18n>Finance</a>
+          <a class="page-scroll" (click) = "financeBtnClick()" [class.header_active]="!hide_finance_text" style="cursor: pointer;" i18n>Finance</a>
         </li>
         <li>
-          <a class="page-scroll" (click) = "policyBtnClick()" style="cursor: pointer;" i18n="@@Policy Header">Policy & Institutional</a>
+          <a class="page-scroll" (click) = "policyBtnClick()" [class.header_active]="!hide_policy_text" style="cursor: pointer;" i18n="@@Policy Header">Policy & Institutional</a>
         </li>
         <li>
-          <a class="page-scroll" (click) = "genderBtnClick()" style="cursor: pointer;" i18n>Gender</a>
+          <a class="page-scroll" (click) = "genderBtnClick()" [class.header_active]="!hide_gender_text" style="cursor: pointer;" i18n>Gender</a>
         </li>
         <li>
-          <a class="page-scroll" (click) = "resilienceBtnClick()" style="cursor: pointer;" i18n>DRR/Resilience</a>
+          <a class="page-scroll" (click) = "resilienceBtnClick()" [class.header_active]="!hide_drr_text" style="cursor: pointer;" i18n>DRR/Resilience</a>
         </li>
         <li>
-          <a class="page-scroll" (click) = "integrityBtnClick()" style="cursor: pointer;" i18n>Integrity</a>
+          <a class="page-scroll" (click) = "integrityBtnClick()" [class.header_active]="!hide_integrity_text" style="cursor: pointer;" i18n>Integrity</a>
         </li>
       </ul>
     </div>
