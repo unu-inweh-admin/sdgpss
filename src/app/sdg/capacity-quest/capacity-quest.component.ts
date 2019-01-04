@@ -39,6 +39,7 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
   subscription2:Subscription;
   team : number;
   team_pool_questions: number;
+  last_saved: string;
 
 
   constructor(
@@ -171,6 +172,9 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
                if (data1[0].is_partial){
                 for(var idx=0;idx<data1.length;idx++){
                   var res = data1[idx];
+                  if (!this.last_saved){
+                    this.last_saved = res.last_saved;
+                  }
                   if (this.option[0][res.question]){
                     this.values[res.question] = this.option[res.value_weight-1][res.question];
                   }else {
@@ -229,6 +233,7 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
         if (this.is_partial == "false"){
           this.router.navigateByUrl('/sdg/capacity-resource');
         } else {
+          console.log(data);
           this.alertService.success("Form Saved Successfully");
           window.scroll(0,0);
         }

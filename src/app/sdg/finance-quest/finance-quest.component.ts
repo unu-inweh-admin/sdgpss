@@ -46,6 +46,7 @@ export class FinanceQuestComponent implements OnInit, OnDestroy {
   results$ : Observable<any>;
   subscription1:Subscription;
   subscription2:Subscription;
+  last_saved: string;
 
   constructor(
     private route: ActivatedRoute,
@@ -227,6 +228,9 @@ export class FinanceQuestComponent implements OnInit, OnDestroy {
             if (data1[0].is_partial){
               for(var idx=0;idx<data1.length;idx++){
                 var res = data1[idx];
+                if (!this.last_saved){
+                    this.last_saved = res.last_saved;
+                  }
                 if (this.option[0][res.question]){
                   this.values[res.question] = this.option[res.value_weight-1][res.question];
                 }else {

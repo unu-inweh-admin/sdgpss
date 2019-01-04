@@ -39,6 +39,7 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
   results$ : Observable<any>;
   subscription1:Subscription;
   subscription2:Subscription;
+  last_saved: string;
 
   constructor(
     private route: ActivatedRoute,
@@ -197,6 +198,9 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
             if (data1[0].is_partial){
               for(var idx=0;idx<data1.length;idx++){
                 var res = data1[idx];
+                if (!this.last_saved){
+                  this.last_saved = res.last_saved;
+                }
                 this.values[res.question] = <ValWt>{'value':res.value, 'wt':1, 'detail_value':'', 'display_value':''};
               }
             }
