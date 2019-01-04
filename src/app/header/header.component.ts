@@ -30,4 +30,7 @@ export class HeaderComponent implements OnInit {
     localStorage.setItem('editmode', '0');
     this.router.navigateByUrl('/login')
   }
+  profileClick(){
+    this.router.navigateByUrl('/profile')
+  }
 }

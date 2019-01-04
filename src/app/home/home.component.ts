@@ -51,4 +51,8 @@ export class HomeComponent implements OnInit {
     loginClickHome(){
         this.router.navigateByUrl('/login')   
     }
+    profileClick(){
+        this.router.navigateByUrl('/profile')
+    }
+
 }

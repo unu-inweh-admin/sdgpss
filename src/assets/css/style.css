@@ -690,6 +690,9 @@ body {
 
 .dropdown-content a{
     color: #1f497d;
+    display: block;
+    text-transform: none;
+    font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 .profile_image{
     height: 22px;

@@ -36,7 +36,11 @@ export class SdgHeaderComponent implements OnInit {
         localStorage.setItem('editmode', '0');
         this.router.navigateByUrl('/login')
     }
-    
+
+    profileClick(){
+        this.router.navigateByUrl('/profile')
+    }    
+
     homeBtnClick(){
         this.router.navigateByUrl('/sdg/sdg-home')
         this.hide_all();

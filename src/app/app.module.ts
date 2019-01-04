@@ -64,6 +64,7 @@ import { StatusQuestComponent } from './sdg/status-quest/status-quest.component'
 import { ViewSummaryComponent } from './view-summary/view-summary.component';
 import { AddQuestionComponent } from './sdg/add-question/add-question.component';
 import { LangChangeComponent } from './lang-change/lang-change.component';
+import { ProfileComponent } from './profile/profile.component';
 //import { IntegrityQuestComponent } from './sdg/integrity-quest/integrity-quest.component';
 //import { IntegrityDataComponent } from './sdg/integrity-data/integrity-data.component';
 //import { IntegrityReportComponent } from './sdg/integrity-report/integrity-report.component';
@@ -127,7 +128,8 @@ import { LangChangeComponent } from './lang-change/lang-change.component';
         StatusQuestComponent,
         ViewSummaryComponent,
         AddQuestionComponent,
-        LangChangeComponent
+        LangChangeComponent,
+        ProfileComponent
 //        IntegrityQuestComponent,
 //        IntegrityDataComponent,
 //        IntegrityReportComponent,
