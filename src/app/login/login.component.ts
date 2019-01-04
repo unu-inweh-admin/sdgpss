@@ -33,6 +33,7 @@ export class LoginComponent implements OnInit {
         this.authenticationService.login(this.model.username, this.model.password)
             .subscribe(
                 data => {
+                    console.log(this.model.id)
                 if (this.model.username == 'admin'){
                     localStorage.setItem('editmode', '1');
                     this.router.navigateByUrl('/admin');
@@ -56,7 +57,7 @@ export class LoginComponent implements OnInit {
         this.authenticationService.loginGetId(this.model.username, this.model.password)
             .subscribe(
                 data => {
-
+                    console.log(data)
                 },
                 error => {
                     this.alertService.error(error);
