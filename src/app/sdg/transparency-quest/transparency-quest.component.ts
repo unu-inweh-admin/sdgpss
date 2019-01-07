@@ -41,6 +41,7 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
   subscription1:Subscription;
   subscription2:Subscription;
   team_pool_questions: number;
+  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -50,6 +51,7 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
     private resultService: ResultService) { }
 
   ngOnInit() {
+
   console.log(window.location.href);
 //      if (window.location.href.indexOf("?fr") > -1){
     if (window.location.href.indexOf("/fr/") > -1)
@@ -58,7 +60,7 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
       this.lang=3;
     else
       this.lang=1;
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
@@ -242,4 +244,14 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
   transparencyBtnClick(){
       this.router.navigateByUrl('/sdg/transparency')
   }
+
+  quesBtnClick(){
+      this.router.navigateByUrl('/sdg/transparency-quest')
+  }
+  dataBtnClick(){
+      this.router.navigateByUrl('/sdg/transparency-data')
+  }
+  reportBtnClick(){
+      this.router.navigateByUrl('/sdg/transparency-report')
+  }  
 }

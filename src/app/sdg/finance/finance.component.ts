@@ -1239,7 +1239,7 @@ dataSource: MatTableDataSource<Element>;
     homeBtnClick(){
         this.router.navigateByUrl('/sdg/sdg-home')
     }
-    questBtnClick(){
+    quesBtnClick(){
         this.router.navigateByUrl('/sdg/finance-quest')
     }
     dataBtnClick(){

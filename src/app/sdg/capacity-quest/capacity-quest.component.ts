@@ -39,7 +39,7 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
   subscription2:Subscription;
   team : number;
   team_pool_questions: number;
-
+  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -58,7 +58,7 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
       this.lang=3;
     else
       this.lang=1;
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
@@ -243,4 +243,13 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
     capacityBtnClick(){
         this.router.navigateByUrl('/sdg/capacity-resource')
     }
+    quesBtnClick(){
+        this.router.navigateByUrl('/sdg/capacity-quest')
+    }
+    dataBtnClick(){
+        this.router.navigateByUrl('/sdg/capacity-data')
+    }
+    reportBtnClick(){
+        this.router.navigateByUrl('/sdg/capacity-report')
+    }      
 }

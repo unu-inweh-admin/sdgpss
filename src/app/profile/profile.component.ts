@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { User } from '../_models/index';
-import { UserService } from '../_services/index';
+import { AlertService, UserService } from '../_services/index';
 import { Router } from '@angular/router';
 
 @Component({
@@ -11,29 +11,49 @@ import { Router } from '@angular/router';
 export class ProfileComponent implements OnInit {
 	model: any = {};
     currentUser: User;
+    rolelist: Array<Object>=[];
     users: User[] = [];
+    loading = false;
 
-	constructor(private userService: UserService, private router: Router) {
-	    this.currentUser = JSON.parse(localStorage.getItem('currentUser'));
+	constructor(private userService: UserService, private router: Router, private alertService: AlertService) {
+		this.userService.getById(JSON.parse(localStorage.getItem('currentUserId')).id)
+	    .subscribe(
+	        data => {
+	            console.log(data)
+	            this.model.username = data["username"]
+	            this.model.first_name = data["first_name"]
+	            this.model.last_name = data["last_name"]
+	            this.model.email = data["email"]
+	            this.model.organization = data["organization"]
+	            this.model.role = data["role"]
+	            this.model.id = data["id"]
+	            this.model.password = data["password"]
+	            
+	        },
+	        error => {
+/*	            this.alertService.error(error);
+	            this.loading = false;*/
+	    });		
+		console.log(localStorage.getItem('currentUserId'))
 	}
 	ngOnInit() {
+		this.rolelist = [{id:3,name:'Data Entry Operator'},{id:2,name:'Data Viewer'}];
 	}
 
     update() {
-    	console.log(this.users)
-        console.log(this.model)
-/*        this.userService.create(this.model)
+    	this.loading = true;
+        this.userService.update(this.model)
             .subscribe(
                 data => {
                     console.log(this.model);
-                    this.alertService.success('Registration successful', true);
-                    this.router.navigate(['/login']);
+                    this.alertService.success('Successfully Updated User', true);
+                    this.router.navigate(['/home']);
                 },
                 error => {
                     this.alertService.error(JSON.stringify(error.error));
                     this.loading = false;
                 });
-*/
+
     }
 
 
