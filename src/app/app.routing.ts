@@ -51,6 +51,7 @@ import { StatusQuestComponent } from './sdg/status-quest/status-quest.component'
 import { ViewSummaryComponent } from './view-summary/view-summary.component';
 import { AddQuestionComponent } from './sdg/add-question/add-question.component';
 import { ProfileComponent } from './profile/profile.component';
+import { FeedbackComponent } from './feedback/feedback.component';
 
 const appRoutes: Routes = [
     { path: 'admin', component: AdminComponent },
@@ -208,8 +209,10 @@ const appRoutes: Routes = [
     ]
     },
     { path: 'view-summary', component: ViewSummaryComponent },
-    // otherwise redirect to home
     { path: 'profile', component: ProfileComponent },
+    { path: 'feedback', component: FeedbackComponent },
+    // otherwise redirect to home
+    
     { path: '**', redirectTo: '' }
 ];
 

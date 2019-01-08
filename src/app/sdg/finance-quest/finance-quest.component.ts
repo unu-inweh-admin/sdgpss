@@ -1,4 +1,4 @@
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result, ResultData } from '../../_models/index';
@@ -313,5 +313,5 @@ export class FinanceQuestComponent implements OnInit, OnDestroy {
     }
     reportBtnClick(){
         this.router.navigateByUrl('/sdg/finance-report')
-    }    
+    }
   }

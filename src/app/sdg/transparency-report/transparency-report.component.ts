@@ -1,4 +1,4 @@
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
 import 'chartjs-plugin-datalabels';

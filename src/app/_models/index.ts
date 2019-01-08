@@ -6,3 +6,4 @@ export * from './q-cat-group';
 export * from './q-cat-type';
 export * from './q-type';
 export * from './row';
+export * from './feedback';
