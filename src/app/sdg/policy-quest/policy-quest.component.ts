@@ -47,7 +47,7 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
   results$ : Observable<any>;
   subscription1:Subscription;
   subscription2:Subscription;
-  last_saved: string;
+  last_saved: any;
   userRole: boolean;
 
   constructor(
@@ -255,7 +255,7 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
                 for(var idx=0;idx<data1.length;idx++){
                   var res = data1[idx];
                   if (!this.last_saved){
-                    this.last_saved = res.last_saved;
+                    this.last_saved = new Date(res.last_saved);
                   }
                   if (this.option[0][res.question]){
                     this.values[res.question] = this.option[res.value_weight-1][res.question];
@@ -319,6 +319,7 @@ submitForm(valid){
           this.router.navigateByUrl('/sdg/policy');
         } else {
           this.alertService.success("Form Saved Successfully");
+          this.last_saved = new Date();
           window.scroll(0,0);
         }
         this.loading = false;
