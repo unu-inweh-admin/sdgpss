@@ -29,6 +29,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
   subcat_index : Array<number>=[];
   subscription1:Subscription;
   subscription2:Subscription;
+  userRole: boolean;
 
   constructor(private router: Router,
     private sdgComponentService: SDGComponentService,
@@ -38,6 +39,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
     ) { }
 
   ngOnInit() {
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);    
     this.subscription1 = this.sdgComponentService.getAll(COMP)
     .subscribe(data => {
       let count=0;
@@ -311,9 +313,18 @@ formatLabel(str, maxwidth){
   return sections;
 }
 
-resourcesBtnClick(){
-  this.router.navigateByUrl('/sdg/resilience')
-}
+  resourcesBtnClick(){
+    this.router.navigateByUrl('/sdg/resilience')
+  }
+  quesBtnClick(){
+    this.router.navigateByUrl('/sdg/resilience-quest')
+  }
+  dataBtnClick(){
+    this.router.navigateByUrl('/sdg/resilience-data')
+  }
+  reportBtnClick(){
+    this.router.navigateByUrl('/sdg/resilience-report')
+  }  
 
 exportBtnClick(){
 

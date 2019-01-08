@@ -60,6 +60,8 @@ export class StatusReportComponent implements OnInit, OnDestroy {
   chart4 = [];
   chart5 = [];
   loading = true;
+  userRole: boolean;
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -70,7 +72,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
     ) { }
 
   ngOnInit() {
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getAll(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
@@ -928,6 +930,16 @@ ngOnDestroy() {
     this.router.navigateByUrl('/sdg/status')
   }
 
+  quesBtnClick(){
+    this.router.navigateByUrl('/sdg/status-quest')
+  }
+  dataBtnClick(){
+    this.router.navigateByUrl('/sdg/status-data')
+  }
+  reportBtnClick(){
+    this.router.navigateByUrl('/sdg/status-report')
+  }    
+  
   exportBtnClick(){
 
         let doc = new jsPDF('landscape');

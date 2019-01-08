@@ -28,6 +28,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
   loading = true;
   subscription1:Subscription;
   subscription2:Subscription;
+  userRole: boolean;
 
   constructor(private router: Router,
   private alertService: AlertService,
@@ -36,7 +37,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
   ) { }
 
   ngOnInit() {
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.result.getAll(COMP)
       .subscribe(res => {
         var chart_quest_type = '';
@@ -347,6 +348,16 @@ export class GenderReportComponent implements OnInit, OnDestroy {
 }
     genderBtnClick(){
         this.router.navigateByUrl('/sdg/gender')
+    }
+
+    quesBtnClick(){
+        this.router.navigateByUrl('/sdg/gender-quest')
+    }
+    dataBtnClick(){
+        this.router.navigateByUrl('/sdg/gender-data')
+    }
+    reportBtnClick(){
+        this.router.navigateByUrl('/sdg/gender-report')
     }
 
     formatLabel(str, maxwidth){

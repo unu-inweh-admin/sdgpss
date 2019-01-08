@@ -49,6 +49,8 @@ export class GenderQuestComponent implements OnInit, OnDestroy {
   subscription1:Subscription;
   subscription2:Subscription;
   team_pool_questions: number;
+  last_saved: any;
+  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -64,7 +66,7 @@ export class GenderQuestComponent implements OnInit, OnDestroy {
       this.lang=3;
     else
       this.lang=1;
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
@@ -263,6 +265,9 @@ export class GenderQuestComponent implements OnInit, OnDestroy {
             if (data1[0].is_partial){
               for(var idx=0;idx<data1.length;idx++){
                 var res = data1[idx];
+                if (!this.last_saved){
+                    this.last_saved = new Date(res.last_saved);
+                  }
                 if (this.option[res.value_weight-1] && this.option[res.value_weight-1][res.question]){
                   this.values[res.question] = this.option[res.value_weight-1][res.question];
                 }else {
@@ -323,6 +328,7 @@ submitForm(valid){
         this.router.navigateByUrl('/sdg/gender');
       } else {
         this.alertService.success("Form Saved Successfully");
+        this.last_saved = new Date();
         window.scroll(0,0);
       }
     },
@@ -332,9 +338,19 @@ submitForm(valid){
     });
 }
 
-genderBtnClick(){
-  this.router.navigateByUrl('/sdg/gender')
-}
+    genderBtnClick(){
+      this.router.navigateByUrl('/sdg/gender')
+    }
+    quesBtnClick(){
+        this.router.navigateByUrl('/sdg/gender-quest')
+    }
+    dataBtnClick(){
+        this.router.navigateByUrl('/sdg/gender-data')
+    }
+    reportBtnClick(){
+        this.router.navigateByUrl('/sdg/gender-report')
+    }
+
 }
 function getRndInteger(min, max) {
     return Math.floor(Math.random() * (max - min) ) + min;

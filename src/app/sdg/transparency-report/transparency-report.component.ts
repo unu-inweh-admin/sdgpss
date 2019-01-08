@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
 import 'chartjs-plugin-datalabels';
@@ -28,6 +28,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
   subcat_index : Array<number>=[];
   subscription1:Subscription;
   subscription2:Subscription;
+  userRole: boolean;
 
   constructor(private router: Router,
     private sdgComponentService: SDGComponentService,
@@ -37,7 +38,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
     ) { }
 
   ngOnInit() {
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.subscription1 = this.sdgComponentService.getAll(COMP)
     .subscribe(data => {
       let count=0;
@@ -305,9 +306,18 @@ formatLabel(str, maxwidth){
   return sections;
 }
 
-transparencyBtnClick(){
-  this.router.navigateByUrl('/sdg/transparency')
-}
+  transparencyBtnClick(){
+    this.router.navigateByUrl('/sdg/transparency')
+  }
+  quesBtnClick(){
+      this.router.navigateByUrl('/sdg/transparency-quest')
+  }
+  dataBtnClick(){
+      this.router.navigateByUrl('/sdg/transparency-data')
+  }
+  reportBtnClick(){
+      this.router.navigateByUrl('/sdg/transparency-report')
+  }
 
 exportBtnClick(){
 

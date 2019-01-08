@@ -41,6 +41,8 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
   subscription1:Subscription;
   subscription2:Subscription;
   team_pool_questions: number;
+  last_saved: any;
+  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -50,6 +52,7 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
     private resultService: ResultService) { }
 
   ngOnInit() {
+
   console.log(window.location.href);
 //      if (window.location.href.indexOf("?fr") > -1){
     if (window.location.href.indexOf("/fr/") > -1)
@@ -58,7 +61,7 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
       this.lang=3;
     else
       this.lang=1;
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
@@ -172,6 +175,9 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
                if (data1[0].is_partial){
                 for(var idx=0;idx<data1.length;idx++){
                   var res = data1[idx];
+                  if (!this.last_saved && res.last_saved){
+                    this.last_saved = new Date(res.last_saved);
+                  }
                   if (this.option[0][res.question]){
                     this.values[res.question] = this.option[res.value_weight-1][res.question];
                   }else {
@@ -229,6 +235,7 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
           this.router.navigateByUrl('/sdg/transparency');
         } else {
           this.alertService.success("Form Saved Successfully");
+          this.last_saved = new Date();
           window.scroll(0,0);
         }
         this.loading = false;
@@ -242,4 +249,14 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
   transparencyBtnClick(){
       this.router.navigateByUrl('/sdg/transparency')
   }
+
+  quesBtnClick(){
+      this.router.navigateByUrl('/sdg/transparency-quest')
+  }
+  dataBtnClick(){
+      this.router.navigateByUrl('/sdg/transparency-data')
+  }
+  reportBtnClick(){
+      this.router.navigateByUrl('/sdg/transparency-report')
+  }  
 }

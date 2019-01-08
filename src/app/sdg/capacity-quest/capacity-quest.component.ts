@@ -39,7 +39,8 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
   subscription2:Subscription;
   team : number;
   team_pool_questions: number;
-
+  last_saved: any;
+  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -58,7 +59,7 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
       this.lang=3;
     else
       this.lang=1;
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
@@ -171,6 +172,9 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
                if (data1[0].is_partial){
                 for(var idx=0;idx<data1.length;idx++){
                   var res = data1[idx];
+                  if (!this.last_saved){
+                    this.last_saved = new Date(res.last_saved);
+                  }
                   if (this.option[0][res.question]){
                     this.values[res.question] = this.option[res.value_weight-1][res.question];
                   }else {
@@ -229,7 +233,9 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
         if (this.is_partial == "false"){
           this.router.navigateByUrl('/sdg/capacity-resource');
         } else {
+          console.log(data);
           this.alertService.success("Form Saved Successfully");
+          this.last_saved = new Date();
           window.scroll(0,0);
         }
         this.loading = false;
@@ -243,4 +249,13 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
     capacityBtnClick(){
         this.router.navigateByUrl('/sdg/capacity-resource')
     }
+    quesBtnClick(){
+        this.router.navigateByUrl('/sdg/capacity-quest')
+    }
+    dataBtnClick(){
+        this.router.navigateByUrl('/sdg/capacity-data')
+    }
+    reportBtnClick(){
+        this.router.navigateByUrl('/sdg/capacity-report')
+    }      
 }

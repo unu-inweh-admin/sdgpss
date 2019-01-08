@@ -25,7 +25,8 @@ export class FinanceDataComponent implements OnInit, OnDestroy {
   rowsobj: Object;
   qtindexobj: Object;
   qtindexrevarr: Array<Object>;
-
+  userRole: boolean;
+  
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -34,7 +35,7 @@ export class FinanceDataComponent implements OnInit, OnDestroy {
     private resultService: ResultService) { }
 
   ngOnInit() {
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);    
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
@@ -303,5 +304,14 @@ ngOnDestroy() {
 
   financeBtnClick(){
     this.router.navigateByUrl('/sdg/finance')
+  }
+  quesBtnClick(){
+      this.router.navigateByUrl('/sdg/finance-quest')
+  }
+  dataBtnClick(){
+      this.router.navigateByUrl('/sdg/finance-data')
+  }
+  reportBtnClick(){
+      this.router.navigateByUrl('/sdg/finance-report')
   }
 }

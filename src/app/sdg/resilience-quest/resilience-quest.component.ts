@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result, ResultData } from '../../_models/index';
@@ -47,7 +47,9 @@ export class ResilienceQuestComponent implements OnInit, OnDestroy {
   team : number;
   is_partial : any = "false";
   team_pool_questions: number;
-
+  last_saved: any;
+  userRole: boolean;
+  
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -62,7 +64,7 @@ export class ResilienceQuestComponent implements OnInit, OnDestroy {
       this.lang=3;
     else
       this.lang=1;
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
@@ -217,6 +219,9 @@ export class ResilienceQuestComponent implements OnInit, OnDestroy {
           if (data1[0].is_partial){
             for(var idx=0;idx<data1.length;idx++){
               var res = data1[idx];
+              if (!this.last_saved){
+                  this.last_saved = new Date(res.last_saved);
+                }
               if (this.option[0][res.question]){
                 this.values[res.question] = this.option[res.value_weight-1][res.question];
               }else {
@@ -279,6 +284,7 @@ submitForm(valid){
             this.router.navigateByUrl('/sdg/resilience');
           } else {
             this.alertService.success("Form Saved Successfully");
+            this.last_saved = new Date();
             window.scroll(0,0);
           }
         },
@@ -291,4 +297,13 @@ submitForm(valid){
     resourcesBtnClick(){
       this.router.navigateByUrl('/sdg/resilience')
     }
+    quesBtnClick(){
+      this.router.navigateByUrl('/sdg/resilience-quest')
+    }
+    dataBtnClick(){
+      this.router.navigateByUrl('/sdg/resilience-data')
+    }
+    reportBtnClick(){
+      this.router.navigateByUrl('/sdg/resilience-report')
+    }      
   }

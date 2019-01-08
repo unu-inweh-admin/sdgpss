@@ -4,14 +4,23 @@
     <div class="container">
       <div class="col-md-12">
         <div class="row">
-          <div class="col-sm-8 title">
+          <div class="col-sm-6 title">
             <h4 class="page-heading">Water-Related Sustainable Development Goals</h4>
             <h2 class="intro-text" i18n>Questionnaire - Status</h2>
           </div>
-          <div class="col-sm-4">
-            <a (click) = "resourcesBtnClick()" class="btn btn-circle-sm text-center pull-right" style="margin-bottom: 15px;">
-              <span i18n>Back to<br/>Resources</span>
+          <div class="col-sm-6">
+            <a  (click) = "resourcesBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center " style="margin-bottom: 15px;">
+              <span i18n>Resources</span>
             </a>
+            <a *ngIf="userRole" (click) = "quesBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center " style="margin-bottom: 15px; background: #1f487c;">
+              <span i18n>Questionnaire</span>
+            </a>
+            <a (click) = "dataBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center" style="margin-bottom: 15px;">
+              <span i18n>Data</span>
+            </a>
+            <a (click) = "reportBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center" style="margin-bottom: 15px;">
+              <span i18n>Reporting</span>
+            </a>            
           </div>
           <div class="content-section">
             <p i18n>
@@ -186,7 +195,7 @@ this to 2030.
 
 <div class="container">
   <div class="form-group col-md-6 col-md-offset-6" style="margin-top: 15px;">
-    <div class="pull-right">
+    <div class="pull-right"><span *ngIf="this.last_saved">Last Saved On: {{this.last_saved | date:'medium'}}</span>
       <button (click)="this.is_partial='false'" [disabled]="loading" class="btn btn-floating btn-default">Submit Form
         <img *ngIf="loading && is_partial=='false'" src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA==" />
       </button>

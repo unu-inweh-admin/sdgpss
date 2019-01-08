@@ -39,6 +39,8 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
   results$ : Observable<any>;
   subscription1:Subscription;
   subscription2:Subscription;
+  last_saved: any;
+  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -54,7 +56,7 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
       this.lang=3;
     else
       this.lang=1;
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
@@ -197,6 +199,9 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
             if (data1[0].is_partial){
               for(var idx=0;idx<data1.length;idx++){
                 var res = data1[idx];
+                if (!this.last_saved){
+                  this.last_saved = new Date(res.last_saved);
+                }
                 this.values[res.question] = <ValWt>{'value':res.value, 'wt':1, 'detail_value':'', 'display_value':''};
               }
             }
@@ -255,6 +260,7 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
             this.router.navigateByUrl('/sdg/status');
           else{
             this.alertService.success("Form Saved Successfully");
+            this.last_saved = new Date();
             window.scroll(0,0);
           }
           this.loading = false;
@@ -268,6 +274,15 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
     resourcesBtnClick(){
         this.router.navigateByUrl('/sdg/status');
     }
+    quesBtnClick(){
+      this.router.navigateByUrl('/sdg/status-quest')
+    }
+    dataBtnClick(){
+      this.router.navigateByUrl('/sdg/status-data')
+    }
+    reportBtnClick(){
+      this.router.navigateByUrl('/sdg/status-report')
+    }    
 }
 
 function getRndInteger(min, max) {
