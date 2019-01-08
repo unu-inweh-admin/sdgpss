@@ -24,6 +24,7 @@ export class GenderDataComponent implements OnInit, OnDestroy {
   rowsobj: Object;
   qtindexobj: Object;
   qtindexrevarr: Array<Object>;
+  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -33,7 +34,7 @@ export class GenderDataComponent implements OnInit, OnDestroy {
     private resultService: ResultService) { }
 
   ngOnInit() {
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(environment.component.gender);
     this.sdgcomponent$ = this.sdgComponentService.getAll(environment.component.gender);
     this.subscription1 = this.sdgcomponent$
@@ -421,4 +422,13 @@ export class GenderDataComponent implements OnInit, OnDestroy {
   genderBtnClick(){
     this.router.navigateByUrl('/sdg/gender')
   }
+  quesBtnClick(){
+      this.router.navigateByUrl('/sdg/gender-quest')
+  }
+  dataBtnClick(){
+      this.router.navigateByUrl('/sdg/gender-data')
+  }
+  reportBtnClick(){
+      this.router.navigateByUrl('/sdg/gender-report')
+  }  
 }

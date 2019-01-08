@@ -47,14 +47,19 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     },
     "Indicator": {
       "name": "Indicator",
-      "span": 1,
-      "subComponents": {
-        "Aspiration": {
-          "6.1.1": {}, "6.2.1": {}, "6.3.1": {}, "6.3.2": {}, "6.4.1": {},
-          "6.4.2": {}, "6.5.1": {}, "6.5.2": {}, "6.6.1": {}
-        }
-      }
+      "span": 2,
+      "subComponents": {"id":{}, "indicators":{}}
     },
+//    "Indicator": {
+//      "name": "Indicator",
+//      "span": 2,
+//      "subComponents": {
+//        "Aspiration": {
+//          "6.1.1": {}, "6.2.1": {}, "6.3.1": {}, "6.3.2": {}, "6.4.1": {},
+//          "6.4.2": {}, "6.5.1": {}, "6.5.2": {}, "6.6.1": {}
+//        }
+//      }
+//    },
     "National Aspiration": {
       "name": "National Aspiration",
       "span": 1,
@@ -106,6 +111,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         this.calculateGender();
         this.calculateCapacity();
         this.calculateStatus();
+        debugger;
       });
   }
 
@@ -136,6 +142,10 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   logoutClick(){
     localStorage.setItem('editmode', '0');
     this.router.navigateByUrl('/login')
+  }
+
+  profileClick(){
+    this.router.navigateByUrl('/profile')
   }
 
   extractColumns(data) {
@@ -172,14 +182,16 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     }
     this.columnHeading = Object.keys(this.summaryData);
   }
+
   extractRows(data){
-    let tsrh = data[3].tsrh;
-    let tsrh_ordered = [0,0,0,0,0,0];
-    for(var i = 0; i< tsrh.length; i++){
-      tsrh_ordered[tsrh[i].order-1] = tsrh[i];
+    let targets = data[4].targets;
+    let targets_ordered = [0,0,0,0,0,0];
+    for(var i = 0; i< targets.length; i++){
+      targets_ordered[targets[i].order-1] = targets[i];
     }
-    this.rowHeadings = tsrh_ordered;
+    this.rowHeadings = targets_ordered;
   }
+
   generateResult(avg_value){
     let result_obj = {
       "class":"",
@@ -392,6 +404,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
             }
           }
         }
+        console.log(this.summaryData);
       });
   }
   // ==========================Finance==============================

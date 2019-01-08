@@ -20,6 +20,7 @@ export class AuthenticationService {
         })
         .map(user => {
             localStorage.setItem('currentUserId', JSON.stringify(user));
+            return user
         });
     }
     login(username: string, password: string) {

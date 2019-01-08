@@ -26,6 +26,7 @@ export class ResilienceDataComponent implements OnInit, OnDestroy {
   rowsobj: Object;
   qtindexobj: Object;
   qtindexrevarr: Array<Object>;
+  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -35,7 +36,7 @@ export class ResilienceDataComponent implements OnInit, OnDestroy {
     private resultService: ResultService) { }
 
   ngOnInit() {
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMPONENT);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMPONENT);
     this.subscription1 = this.sdgcomponent$
@@ -247,4 +248,13 @@ ngOnDestroy() {
   resilientBtnClick(){
     this.router.navigateByUrl('/sdg/resilience')
   }
+  quesBtnClick(){
+    this.router.navigateByUrl('/sdg/resilience-quest')
+  }
+  dataBtnClick(){
+    this.router.navigateByUrl('/sdg/resilience-data')
+  }
+  reportBtnClick(){
+    this.router.navigateByUrl('/sdg/resilience-report')
+  }  
 }

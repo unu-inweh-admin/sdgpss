@@ -22,7 +22,7 @@ export class RegisterComponent {
         private alertService: AlertService) { }
 
     ngOnInit() {
-      this.rolelist = [{id:1,name:'Functional'},{id:2,name:'Viewer'},{id:3,name:'Technical'}];
+      this.rolelist = [{id:3,name:'Data Entry Operator'},{id:2,name:'Data Viewer'}];
       this.teams$ = this.userService.getTeams();
       this.teams$
       .subscribe(

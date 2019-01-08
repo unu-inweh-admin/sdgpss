@@ -15,13 +15,14 @@ export class UserService {
         return this.http.get<Object[]>(URL+'pss_app/teams/');
     }
     getById(id: number) {
-        return this.http.get('/api/users/' + id);
+        console.log(URL+'pss_app/users/' + id)
+        return this.http.get(URL+'pss_app/users/' + id);
     }
     create(user: User) {
         return this.http.post(URL+'auth/users/create/', user);
     }
     update(user: User) {
-        return this.http.put('/api/users/' + user.id, user);
+        return this.http.put(URL+'pss_app/users/' + user.id, user);
     }
     delete(id: number) {
         return this.http.delete('/api/users/' + id);

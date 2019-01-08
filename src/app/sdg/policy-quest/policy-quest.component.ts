@@ -48,6 +48,7 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
   subscription1:Subscription;
   subscription2:Subscription;
   last_saved: string;
+  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -63,7 +64,7 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
       this.lang=3;
     else
       this.lang=1;
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
@@ -328,7 +329,16 @@ submitForm(valid){
       });
   }
 
-    capacityBtnClick(){
+    policyBtnClick(){
         this.router.navigateByUrl('/sdg/policy')
     }
+    quesBtnClick(){
+      this.router.navigateByUrl('/sdg/policy-quest')
+    }
+    dataBtnClick(){
+      this.router.navigateByUrl('/sdg/policy-data')
+    }
+    reportBtnClick(){
+      this.router.navigateByUrl('/sdg/policy-report')
+    }     
 }

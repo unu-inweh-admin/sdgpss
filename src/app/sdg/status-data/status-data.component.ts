@@ -45,6 +45,7 @@ export class StatusDataComponent implements OnInit, OnDestroy {
   rows_final: Array<Row>=[];
   subscription1:Subscription;
   subscription2:Subscription;
+  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -53,6 +54,7 @@ export class StatusDataComponent implements OnInit, OnDestroy {
     private statusService: StatusService) { }
 
   ngOnInit() {
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.subscription1 = this.statusService.prepareForStatusResult()
     .subscribe((data)=>{
       this.statusService.calculateStatusResult(data)
@@ -69,7 +71,16 @@ ngOnDestroy() {
     this.subscription2.unsubscribe();
 }
 
-policyBtnClick(){
-  this.router.navigateByUrl('/sdg/status')
-}
+  policyBtnClick(){
+    this.router.navigateByUrl('/sdg/status')
+  }
+  quesBtnClick(){
+    this.router.navigateByUrl('/sdg/status-quest')
+  }
+  dataBtnClick(){
+    this.router.navigateByUrl('/sdg/status-data')
+  }
+  reportBtnClick(){
+    this.router.navigateByUrl('/sdg/status-report')
+  }
 }

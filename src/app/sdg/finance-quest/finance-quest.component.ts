@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result, ResultData } from '../../_models/index';
@@ -47,6 +47,7 @@ export class FinanceQuestComponent implements OnInit, OnDestroy {
   subscription1:Subscription;
   subscription2:Subscription;
   last_saved: string;
+  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -62,7 +63,7 @@ export class FinanceQuestComponent implements OnInit, OnDestroy {
       this.lang=3;
     else
       this.lang=1;
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
@@ -303,4 +304,13 @@ export class FinanceQuestComponent implements OnInit, OnDestroy {
     financeBtnClick(){
       this.router.navigateByUrl('/sdg/finance')
     }
+    quesBtnClick(){
+        this.router.navigateByUrl('/sdg/finance-quest')
+    }
+    dataBtnClick(){
+        this.router.navigateByUrl('/sdg/finance-data')
+    }
+    reportBtnClick(){
+        this.router.navigateByUrl('/sdg/finance-report')
+    }    
   }

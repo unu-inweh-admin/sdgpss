@@ -50,6 +50,7 @@ export class GenderQuestComponent implements OnInit, OnDestroy {
   subscription2:Subscription;
   team_pool_questions: number;
   last_saved: string;
+  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -65,7 +66,7 @@ export class GenderQuestComponent implements OnInit, OnDestroy {
       this.lang=3;
     else
       this.lang=1;
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
@@ -336,9 +337,19 @@ submitForm(valid){
     });
 }
 
-genderBtnClick(){
-  this.router.navigateByUrl('/sdg/gender')
-}
+    genderBtnClick(){
+      this.router.navigateByUrl('/sdg/gender')
+    }
+    quesBtnClick(){
+        this.router.navigateByUrl('/sdg/gender-quest')
+    }
+    dataBtnClick(){
+        this.router.navigateByUrl('/sdg/gender-data')
+    }
+    reportBtnClick(){
+        this.router.navigateByUrl('/sdg/gender-report')
+    }
+
 }
 function getRndInteger(min, max) {
     return Math.floor(Math.random() * (max - min) ) + min;

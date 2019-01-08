@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result, ResultData } from '../../_models/index';
@@ -48,7 +48,8 @@ export class ResilienceQuestComponent implements OnInit, OnDestroy {
   is_partial : any = "false";
   team_pool_questions: number;
   last_saved: string;
-
+  userRole: boolean;
+  
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -63,7 +64,7 @@ export class ResilienceQuestComponent implements OnInit, OnDestroy {
       this.lang=3;
     else
       this.lang=1;
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
@@ -295,4 +296,13 @@ submitForm(valid){
     resourcesBtnClick(){
       this.router.navigateByUrl('/sdg/resilience')
     }
+    quesBtnClick(){
+      this.router.navigateByUrl('/sdg/resilience-quest')
+    }
+    dataBtnClick(){
+      this.router.navigateByUrl('/sdg/resilience-data')
+    }
+    reportBtnClick(){
+      this.router.navigateByUrl('/sdg/resilience-report')
+    }      
   }

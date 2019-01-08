@@ -6,6 +6,7 @@
   <div class="dropdown">
     <span> <img class="profile_image" src = "../assets/img/user.png"></span>
     <div class="dropdown-content">
+      <a class="page-scroll" (click)= "profileClick()" style="cursor: pointer;" i18n>Profile</a>
       <a class="page-scroll" (click)= "logoutClick()" style="cursor: pointer;" i18n>Logout</a>
     </div>
   </div>  
@@ -79,26 +80,28 @@
             <ng-container *ngFor="let subComponent of objectKeys(summaryData[component].subComponents)">
               <td class="border-none">
                 <span *ngIf="i >= 2">{{subComponent}}</span>
+                <!--<span *ngIf="i >= 3">{{subComponent}}</span>-->
               </td>
             </ng-container>
           </ng-container>
         </tr>
-        <ng-container *ngFor="let category of rowHeadings">
-          <ng-container *ngFor="let sub_category of category.sub_category; let i = index">
+        <ng-container *ngFor="let target of rowHeadings">
+          <ng-container *ngFor="let indicator of target.indicator; let i = index">
             <!-- Results -->
             <tr>
               <!-- Water-related SDG Targets -->
               <td class="border-none"></td>
-              <td class="blue" *ngIf="i == 0" [attr.rowspan]="category.sub_category.length">{{category.label_id}}</td>
-              <td *ngIf="i == 0" [attr.rowspan]="category.sub_category.length" style="min-width: 300px;">{{category.name}}</td>
-              <!--<td [attr.rowspan]="1" style="min-width: 300px;">{{sub_category.name}}</td>-->
+              <td class="blue" *ngIf="i == 0" [attr.rowspan]="target.indicator.length">{{target.label_id}}</td>
+              <td *ngIf="i == 0" [attr.rowspan]="target.indicator.length" style="min-width: 300px;">{{target.name}}</td>
+              <td class="blue" >{{indicator.label_id}}</td>
+              <td style="min-width: 300px;">{{indicator.name}}</td>
               <!-- Dynamic results -->
               <ng-container *ngFor="let component of columnHeading; let i = index">
-                <ng-container *ngIf="i >= 1">
+                <ng-container *ngIf="i >= 2">
                   <td class="border-none" *ngIf="i !== 1" ></td>
                   <ng-container *ngFor="let subComponent of objectKeys(summaryData[component].subComponents)">
-                    <td class="{{summaryData[component].subComponents[subComponent][sub_category.label_id].class}}" style="min-width: 130px;">
-                      {{summaryData[component].subComponents[subComponent][sub_category.label_id].result}}
+                    <td class="{{summaryData[component].subComponents[subComponent][indicator.label_id].class}}" style="min-width: 130px;">
+                      {{summaryData[component].subComponents[subComponent][indicator.label_id].result}}
                     </td>
                   </ng-container>
                 </ng-container>

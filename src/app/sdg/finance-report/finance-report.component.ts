@@ -30,6 +30,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
   subcat_index : Array<number>=[];
   subscription1:Subscription;
   subscription2:Subscription;
+  userRole: boolean;
 
   constructor(private router: Router,
     private sdgComponentService: SDGComponentService,
@@ -40,7 +41,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
 
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.subscription1 = this.sdgComponentService.getAll(COMP)
     .subscribe(data => {
 
@@ -425,6 +426,15 @@ ngOnDestroy() {
   financeBtnClick(){
       this.router.navigateByUrl('/sdg/finance')
   }
+  quesBtnClick(){
+      this.router.navigateByUrl('/sdg/finance-quest')
+  }
+  dataBtnClick(){
+      this.router.navigateByUrl('/sdg/finance-data')
+  }
+  reportBtnClick(){
+      this.router.navigateByUrl('/sdg/finance-report')
+  }  
 
   exportBtnClick(){
 

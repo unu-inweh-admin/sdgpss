@@ -25,6 +25,7 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
   rowsobj: Object;
   qtindexobj: Object;
   qtindexrevarr: Array<Object>;
+  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -34,7 +35,7 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
     private resultService: ResultService) { }
 
   ngOnInit() {
-
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
@@ -269,4 +270,13 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
   policyBtnClick(){
     this.router.navigateByUrl('/sdg/policy')
   }
+  quesBtnClick(){
+    this.router.navigateByUrl('/sdg/policy-quest')
+  }
+  dataBtnClick(){
+    this.router.navigateByUrl('/sdg/policy-data')
+  }
+  reportBtnClick(){
+    this.router.navigateByUrl('/sdg/policy-report')
+  } 
 }
