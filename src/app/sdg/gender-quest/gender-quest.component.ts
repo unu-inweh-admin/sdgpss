@@ -49,6 +49,7 @@ export class GenderQuestComponent implements OnInit, OnDestroy {
   subscription1:Subscription;
   subscription2:Subscription;
   team_pool_questions: number;
+  last_saved: any;
   userRole: boolean;
 
   constructor(
@@ -264,6 +265,9 @@ export class GenderQuestComponent implements OnInit, OnDestroy {
             if (data1[0].is_partial){
               for(var idx=0;idx<data1.length;idx++){
                 var res = data1[idx];
+                if (!this.last_saved){
+                    this.last_saved = new Date(res.last_saved);
+                  }
                 if (this.option[res.value_weight-1] && this.option[res.value_weight-1][res.question]){
                   this.values[res.question] = this.option[res.value_weight-1][res.question];
                 }else {
@@ -324,6 +328,7 @@ submitForm(valid){
         this.router.navigateByUrl('/sdg/gender');
       } else {
         this.alertService.success("Form Saved Successfully");
+        this.last_saved = new Date();
         window.scroll(0,0);
       }
     },
