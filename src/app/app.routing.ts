@@ -52,6 +52,7 @@ import { ViewSummaryComponent } from './view-summary/view-summary.component';
 import { AddQuestionComponent } from './sdg/add-question/add-question.component';
 import { ProfileComponent } from './profile/profile.component';
 import { FeedbackComponent } from './feedback/feedback.component';
+import { UserApprovalComponent } from './user-approval/user-approval.component';
 
 const appRoutes: Routes = [
     { path: 'admin', component: AdminComponent },
@@ -60,6 +61,7 @@ const appRoutes: Routes = [
     { path: 'register', component: RegisterComponent },
     { path: 'forgot-pass', component: ForgotPasswordComponent },
     { path: 'password/reset/confirm/:uid/:token', component: ConfirmPasswordComponent },
+    { path: 'user-approval/confirm/:uid', component: UserApprovalComponent, canActivate: [AuthGuard]},
     { path: 'introduction', component: IntroductionComponent, canActivate: [AuthGuard],
     children: [
         { path: 'intro-home', component: IntroHomeComponent , canActivate: [AuthGuard] },

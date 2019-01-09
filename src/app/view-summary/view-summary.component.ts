@@ -147,6 +147,9 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   profileClick(){
     this.router.navigateByUrl('/profile')
   }
+  feedbackClick(){
+      this.router.navigateByUrl('/feedback')
+  }    
 
   extractColumns(data) {
     let tsch = data[2].tsch;

@@ -54,5 +54,8 @@ export class HomeComponent implements OnInit {
     profileClick(){
         this.router.navigateByUrl('/profile')
     }
+    feedbackClick(){
+        this.router.navigateByUrl('/feedback')
+    }    
 
 }

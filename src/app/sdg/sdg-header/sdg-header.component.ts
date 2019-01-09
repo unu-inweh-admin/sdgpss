@@ -39,6 +39,10 @@ export class SdgHeaderComponent implements OnInit {
 
     profileClick(){
         this.router.navigateByUrl('/profile')
+    }
+        
+    feedbackClick(){
+        this.router.navigateByUrl('/feedback')
     }    
 
     homeBtnClick(){
