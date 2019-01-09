@@ -54,6 +54,7 @@ export class LoginComponent implements OnInit {
                     this.alertService.error(JSON.stringify(error.error));
                     this.loading = false;
                 });
+
         this.authenticationService.loginGetId(this.model.username, this.model.password)
             .subscribe(
                 data => {

@@ -2,8 +2,12 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule }    from '@angular/forms';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+//import { HttpModule, XSRFStrategy, CookieXSRFStrategy } from '@angular/common/http';
+//import { CookieXSRFStrategy } from '@angular/common/http';
+//import { HttpClientXsrfModule } from '@angular/common/http';
+//import { HttpXsrfTokenExtractor } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
-
+//import { CommonModule }   from '@angular/common';
 import { MaterialAppModule } from './ngmaterial.module';
 
 // used to create fake backend
@@ -74,12 +78,17 @@ import { FeedbackComponent } from './feedback/feedback.component';
     imports: [
         BrowserModule,
         FormsModule,
+//        HttpModule,
         HttpClientModule,
         routing,
         BrowserAnimationsModule,
         MaterialAppModule,
         ReactiveFormsModule,
-        FormsModule
+        FormsModule,
+//        HttpClientXsrfModule.withOptions({
+//          cookieName: 'csrftoken',
+//          headerName: 'X-CSRFToken',
+//        })
     ],
     declarations: [
         AppComponent,
@@ -149,6 +158,10 @@ import { FeedbackComponent } from './feedback/feedback.component';
         AddQuestionService,
         StatusService,
         FeedbackService,
+//        {
+//            provide: XSRFStrategy,
+//            useValue: new CookieXSRFStrategy('csrftoken', 'X-CSRFToken')
+//        }
 /*        {
             provide: HTTP_INTERCEPTORS,
             //useClass: JwtInterceptor,

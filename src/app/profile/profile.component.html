@@ -1,6 +1,6 @@
 <lang-change></lang-change>
 <div class="container login-container">
-    <div class="card card-container"> 
+    <div class="card card-container">
         <p id="profile-name" class="profile-name-card"> User Profile </p>
     <form name="form" (ngSubmit)="f.form.valid && update()" #f="ngForm" novalidate>
 
@@ -27,21 +27,21 @@
             <input type="text" class="form-control" name="email" [(ngModel)]="model.email" #email="ngModel" required id="email"/>
             <div *ngIf="f.submitted && !email.valid" class="help-block" i18n>Email is required</div>
         </div>
-<!-- 
+<!--
         <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !country.valid }">
             <label for="country" i18n>Country</label>
             <input type="text" class="form-control" name="country" [(ngModel)]="model.country" #country="ngModel" required id="country"/>
             <div *ngIf="f.submitted && !country.valid" class="help-block" i18n>Country is required</div>
         </div> -->
 
-        <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !userteam.valid }" *ngIf="teams$ | async as teams">
+<!--        <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !userteam.valid }" *ngIf="teams$ | async as teams">
             <label for="userteam" i18n>Country</label>
             <select [(ngModel)]="model.team" class="form-control" id="userteam" name="first" #userteam="ngModel">
                 <option [ngValue]="undefined" selected="true" i18n>Select a team</option>
                 <option *ngFor="let team of teamlist" [value]="team.id">{{team.name}}</option>
             </select>
             <div *ngIf="f.submitted && !userteam.valid" class="help-block" i18n>Please select a team</div>
-        </div>
+        </div>-->
 
         <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !organization.valid }">
             <label for="organization" i18n>Organization</label>
