@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { User } from '../_models/index';
 import { AlertService, UserService } from '../_services/index';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-user-approval',
@@ -14,9 +14,11 @@ export class UserApprovalComponent implements OnInit {
     rolelist: Array<Object>=[];
     users: User[] = [];
     loading = false;
-
-	constructor(private userService: UserService, private router: Router, private alertService: AlertService) {
-		this.userService.getById(JSON.parse(localStorage.getItem('currentUserId')).id)
+  	uid : number;
+    
+	constructor(private userService: UserService, private route: ActivatedRoute, private router: Router, private alertService: AlertService) {
+		this.route.params.subscribe( params => { this.uid=params.uid;  console.log(this.uid)} );
+		this.userService.getById(this.uid)
 	    .subscribe(
 	        data => {
 	            console.log(data)
@@ -28,19 +30,19 @@ export class UserApprovalComponent implements OnInit {
 	            this.model.role = data["role"]
 	            this.model.id = data["id"]
 	            this.model.password = data["password"]
+	            this.model.is_active = true
 	            
 	        },
 	        error => {
 /*	            this.alertService.error(error);
 	            this.loading = false;*/
-	    });		
-		console.log(localStorage.getItem('currentUserId'))
+	    });
 	}
 	ngOnInit() {
 		this.rolelist = [{id:3,name:'Data Entry Operator'},{id:2,name:'Data Viewer'}];
 	}
 
-    update() {
+    approve() {
     	this.loading = true;
         this.userService.update(this.model)
             .subscribe(

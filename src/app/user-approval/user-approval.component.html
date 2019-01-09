@@ -1,8 +1,8 @@
 <lang-change></lang-change>
 <div class="container login-container">
     <div class="card card-container"> 
-        <p id="profile-name" class="profile-name-card"> User Profile </p>
-    <form name="form" (ngSubmit)="f.form.valid && update()" #f="ngForm" novalidate>
+        <p id="profile-name" class="profile-name-card"> Account Approval Page </p>
+    <form name="form" (ngSubmit)="f.form.valid && approve()" #f="ngForm" novalidate>
 
         <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !username.valid }">
             <label for="username" i18n>Username</label>
