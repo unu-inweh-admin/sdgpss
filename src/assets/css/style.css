@@ -81,6 +81,7 @@ a:hover, a:focus {
     color: #fff;
 }
 .navbar-custom .nav li a {
+    cursor: pointer;
     font-weight: bold;
     -webkit-transition: background .3s ease-in-out;
     -moz-transition: background .3s ease-in-out;
@@ -277,8 +278,8 @@ a:hover, a:focus {
     -moz-animation-timing-function: linear;
 }
 .btn-circle-sm {
-    width: 92px;
-    height: 92px;
+    width: 120px;
+    height: 120px;
     margin-top: 2px;
     margin-right: 15px;
     padding: 0;
@@ -737,4 +738,8 @@ p.circle-arrow{font-size: 60px; padding: 15px 50px 0; color: #1f487c; display: i
 @media screen and (max-width: 320px){
     ul.four-steps li{width: 100%}
     p.circle-arrow{width: 100%; margin: 0; padding: 0}
+}
+
+.home-sdg-page{
+    text-align: center;
 }
