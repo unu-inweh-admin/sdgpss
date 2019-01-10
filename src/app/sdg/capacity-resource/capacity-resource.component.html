@@ -33,37 +33,37 @@
   <mat-table #table [dataSource]="dataSource" matSort>
 
     <ng-container matColumnDef="column1">
-      <mat-header-cell *matHeaderCellDef mat-sort-header> Theme/Source. </mat-header-cell>
+      <mat-header-cell *matHeaderCellDef mat-sort-header> Tool/Resource </mat-header-cell>
       <mat-cell *matCellDef="let element">  {{element.column1}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="column2">
-      <mat-header-cell *matHeaderCellDef> Link to tools or support </mat-header-cell>
+      <mat-header-cell *matHeaderCellDef> Link to tool/resource </mat-header-cell>
       <mat-cell *matCellDef="let element">  {{element.column2}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="column3">
-      <mat-header-cell *matHeaderCellDef mat-sort-header> International data sources  </mat-header-cell>
+      <mat-header-cell *matHeaderCellDef mat-sort-header> Data source  </mat-header-cell>
       <mat-cell *matCellDef="let element">  {{element.column3}}</mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="column4">
-      <mat-header-cell *matHeaderCellDef> Link to international level data </mat-header-cell>
+      <mat-header-cell *matHeaderCellDef> Link to data source </mat-header-cell>
       <mat-cell *matCellDef="let element"> {{element.column4}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="column5">
-      <mat-header-cell *matHeaderCellDef mat-sort-header> Indicator number </mat-header-cell>
+      <mat-header-cell *matHeaderCellDef mat-sort-header> Indicator number in tool/resource </mat-header-cell>
       <mat-cell *matCellDef="let element">  {{element.column5}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="column6">
-      <mat-header-cell *matHeaderCellDef mat-sort-header> Used in generic PSS?</mat-header-cell>
+      <mat-header-cell *matHeaderCellDef mat-sort-header> Used in SDG-PSS </mat-header-cell>
       <mat-cell *matCellDef="let element">  {{element.column6}} </mat-cell>
     </ng-container>
 
     <ng-container matColumnDef="column7">
-      <mat-header-cell *matHeaderCellDef>Suggested Indicator</mat-header-cell>
+      <mat-header-cell *matHeaderCellDef> Indicator title </mat-header-cell>
       <mat-cell *matCellDef="let element">  {{element.column7}}</mat-cell>
     </ng-container>
 
