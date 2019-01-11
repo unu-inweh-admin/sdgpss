@@ -23,19 +23,19 @@
                     <a href="#page-top"></a>
                 </li>
                 <li>
-                    <a class="page-scroll"  routerLink="/introduction/intro-home" routerLinkActive="active" i18n="@@intro header Introduction">Introduction</a>
+                    <a class="page-scroll intro-home" (click) = "homeButtonClick()" i18n="@@intro header Home">Home</a>
+                </li>                
+                <li>
+                    <a class="page-scroll intro-intro header_active" (click) = "introButtonClick()" i18n="@@intro header Introduction">Introduction</a>
                 </li>
                 <li>
-                    <a class="page-scroll"  routerLink="/introduction/overview" routerLinkActive="active" i18n="@@intro header Overview">Overview</a>
+                    <a class="page-scroll intro-overview" (click) = "overviewButtonClick()" i18n="@@intro header Overview">Overview</a>
                 </li>
                  <li>
-                    <a class="page-scroll"  routerLink="/introduction/four-element" routerLinkActive="active" i18n="@@intro header Four Elements">Four Elements</a>
+                    <a class="page-scroll intro-four" (click) = "fourElementButtonClick()" i18n="@@intro header Four Elements">Four Elements</a>
                 </li>
                 <li>
-                    <a class="page-scroll"  routerLink="/introduction/summary" routerLinkActive="active" i18n="@@Summary View short">Summary View</a>
-                </li>
-                <li>
-                    <a class="page-scroll"  routerLink="/sdg/sdg-home" routerLinkActive="active" i18n="@@intro header Home">Home</a>
+                    <a class="page-scroll intro-summary" (click) = "summaryButtonClick()" i18n="@@Summary View short">Summary View</a>
                 </li>
             </ul>
         </div>

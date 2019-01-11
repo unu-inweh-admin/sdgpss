@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import * as $ from 'jquery';
 
 @Component({
   selector: 'app-header',
@@ -12,18 +13,28 @@ export class HeaderComponent implements OnInit {
   ngOnInit() {
   }
   introButtonClick(){
-  	this.router.navigateByUrl('/introduction')
+  	this.router.navigateByUrl('/introduction/intro-home')
+    $(".header_active").removeClass("header_active")
+    $(".intro-intro").addClass("header_active")    
   }
   overviewButtonClick(){
-  	this.router.navigateByUrl('/overview')
+    $(".header_active").removeClass("header_active")
+    $(".intro-overview").addClass("header_active")    
+  	this.router.navigateByUrl('/introduction/overview')
   }
   summaryButtonClick(){
-  	this.router.navigateByUrl('/summary')
+    $(".header_active").removeClass("header_active")
+    $(".intro-summary").addClass("header_active")        
+  	this.router.navigateByUrl('/introduction/summary')
   }
   fourElementButtonClick(){
-  	this.router.navigateByUrl('/')
+    $(".header_active").removeClass("header_active")
+    $(".intro-four").addClass("header_active")        
+  	this.router.navigateByUrl('/introduction/four-element')
   }    
   homeButtonClick(){
+    $(".header_active").removeClass("header_active")
+    $(".intro-home").addClass("header_active")        
   	this.router.navigateByUrl('/sdg/sdg-home')
   }
   logoutClick(){
