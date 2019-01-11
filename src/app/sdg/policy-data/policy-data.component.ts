@@ -45,6 +45,8 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
           var qtindexobj = {};
           var qtindexrevarr = [];
           var qct : any = data['question_category_type'];
+          var extra_width = 0;
+
           this.qctypes = Array.apply(null, Array(qct.length)).map(function () {});
 
           //create an array of question category types using order as array index
@@ -58,10 +60,20 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
               span += 1;
             if(qct[i].positive_response_percent)
               span += 1;
+
+//            if(["p2","p4","p10","p11","p12","p13","p14"].indexOf(qct[i].name)>-1)
+//              extra_width = 1;
+            var min_col_width = 0, qctl=0;
+            if(qct[i].display_text){
+              qctl = qct[i].display_text.length;
+              if(qctl>50)
+                min_col_width = qctl*4;
+            }
+
             this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"question_type":qct[i].question_type,
               "category_group":qct[i].category_group, "order":qct[i].order, "display_text": qct[i].display_text,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent,
-              "aggregate_title": qct[i].aggregate_title }
+              "aggregate_title": qct[i].aggregate_title, "min_col_width": min_col_width}
           }
           //slice the last element is for Pool
           this.qctypes.splice(-1,1);
@@ -117,7 +129,16 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
                qtindexrevarr[qtindex] = "Response";
                qtindex++;
              }
-
+          }
+          debugger;
+          for (var l=0; l < this.qtypes.length; l++){
+            var qtl=0, min_col_width=0;
+            if(this.qtypes[l].display_text){
+              qtl = this.qtypes[l].display_text.length;
+              if (qtl>10)
+                min_col_width = qtl*4;
+            }
+            this.qtypes[l].min_col_width = min_col_width;
           }
           this.qtindexobj = qtindexobj;
           this.qtindexrevarr = qtindexrevarr;
@@ -278,5 +299,5 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
   }
   reportBtnClick(){
     this.router.navigateByUrl('/sdg/policy-report')
-  } 
+  }
 }

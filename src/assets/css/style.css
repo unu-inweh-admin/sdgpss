@@ -711,40 +711,50 @@ body {
 }
 
 ul.four-steps{display: inline-block; width: 100%; list-style: none; margin: 50px 0 100px; padding: 0}
-ul.four-steps li{display: inline-block; width: 155px; text-align: center; float: left;min-height: 170px}
-.btn-circle{float: none; margin: 0; padding: 0; line-height: 100px;}
-p.circle-arrow{font-size: 60px; padding: 15px 50px 0; color: #1f487c; display: inline-block;}
-
-
+ul.four-steps li{display: inline-block; width: 155px; text-align: center; float: left; min-height: 190px}
+.btn-circle{float: none; margin: 0; padding: 0; line-height: 100px; width:170px; height:170px; font-size:18px}
+p.circle-arrow{font-size: 80px; padding: 15px 50px 0; color: #1f487c; display: inline-block; line-height: 140px}
 
 @media screen and (max-width: 768px){
     ul.four-steps li{width: 23%; min-height: 170px}
-    p.circle-arrow{width: 100%; margin: 0; padding: 20px 0 0; text-align: center;}
+    p.circle-arrow{width: 100%; margin: 0; padding: 20px 0 0; text-align: center; line-height: 130px}
 
 }
 
 @media screen and (max-width: 575px){
-    ul.four-steps li{width: 25%;}
-    p.circle-arrow{width: 100%; margin: 0; padding: 0 0 0; line-height: 130px}
+    ul.four-steps li{width: 25%; min-height: 180px}
+    p.circle-arrow{width: 100%; margin: 0; padding: 0 25px 0 0; line-height: 170px; text-align: right; font-size: 65px}
 
 }
 
 @media screen and (max-width: 460px){
-    ul.four-steps li{width: 30%; min-height: 170px}
-    p.circle-arrow{width: 100%; margin: 0; padding: 0}
-    .btn-circle{margin: 15px 0 0 0}
+    ul.four-steps li{width: 30%; min-height: 130px}
+    p.circle-arrow{width: 100%; margin: 0; padding: 0; text-align: center;}
+    .btn-circle{margin: 0 0 0 0; width:150px; height:150px; font-size:18px}
 }
 
 @media screen and (max-width: 414px){
-    ul.four-steps li{width: 100%}
+    ul.four-steps li{width: 100%; min-height: 130px}
     p.circle-arrow{width: 100%; margin: 0; padding: 0}
 }
 
 @media screen and (max-width: 320px){
-    ul.four-steps li{width: 100%}
+    ul.four-steps li{width: 100%; min-height: 130px}
     p.circle-arrow{width: 100%; margin: 0; padding: 0}
+    .btn-circle{margin: 0 0 0 0; width:150px; height:150px; font-size:18px}
 }
 
 .home-sdg-page{
     text-align: center;
+}
+
+.extra-width{
+    min-width: 300px!important;
+}
+.policy-table {
+margin-bottom: 0px!important;
+}
+
+.policy-table>thead>tr>th, .policy-table>tbody>tr>th, .policy-table>tbody>tr>td {
+padding: 6px!important;
 }
