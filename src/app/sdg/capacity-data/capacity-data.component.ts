@@ -41,7 +41,9 @@ export class CapacityDataComponent implements OnInit, OnDestroy {
     this.subscription1 = this.sdgcomponent$
     .subscribe(
        data => {
-
+console.log('components data');
+console.log(data);
+debugger;
           var qtindex = 0;
           var qtindexobj = {};
           var qtindexrevarr = [];
@@ -118,7 +120,9 @@ export class CapacityDataComponent implements OnInit, OnDestroy {
          this.subscription2 = this.results$
            .subscribe(
              data => {
-
+debugger;
+console.log('results data');
+console.log(data);
                for(var i=0;i<data.length;i++){
                  var res = data[i];
                  var colidx = this.qtindexobj[res.question_type];
@@ -241,5 +245,5 @@ export class CapacityDataComponent implements OnInit, OnDestroy {
   }
   reportBtnClick(){
       this.router.navigateByUrl('/sdg/capacity-report')
-  }  
+  }
 }

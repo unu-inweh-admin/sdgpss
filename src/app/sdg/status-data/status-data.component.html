@@ -60,14 +60,9 @@
         <td *ngIf="r.qcspan" [attr.rowspan]="r.qcspan" class="{{r.scat_class}}">{{r.qcat}}</td>
         <td *ngIf="r.nasivspan" [attr.rowspan]="r.nasivspan" class="{{r.scat_class}}">{{r.nasiv | percent:'1.0-2'}}</td>
         <td *ngIf="r.ssimspan" [attr.rowspan]="r.ssimspan" class="{{r.scat_class}}">{{r.ssim}}</td>
-        <td *ngIf="r.unit1span" [attr.rowspan]="r.unit1span" class="{{r.scat_class}}">{{r.unit1}}</td>
+        <td *ngIf="r.unit1span" [attr.rowspan]="r.unit1span" class="{{r.scat_class}}" [innerHTML]="r.unit1"></td>
         <td>{{r.measure}}</td>
-        <td>
-          <div *ngIf="r.unit2.indexOf('E1') !== -1">{{r.unit2 | slice:0:2}}<sup>{{r.unit2 | slice:2:3}}</sup>{{r.unit2 | slice:3:5}}<sup>{{r.unit2 | slice:5:6}}</sup></div>
-          <div *ngIf="r.unit2.indexOf('E2') !== -1">{{r.unit2 | slice:0:2}}<sup>{{r.unit2 | slice:2:3}}</sup></div>
-          <div *ngIf="r.unit2.indexOf('E3') !== -1">{{r.unit2 | slice:0:9}}<sup>{{r.unit2 | slice:9:10}}</sup></div>
-          <div *ngIf="r.unit2.indexOf('E') === -1">{{r.unit2}}</div>
-        </td>
+        <td [innerHTML]="r.unit2"></td>
         <td>{{r.baseline}}</td>
         <td>{{r.current}}</td>
         <td>{{r.aspiration}}</td>
