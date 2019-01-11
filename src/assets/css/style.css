@@ -283,10 +283,10 @@ a:hover, a:focus {
     -moz-animation-timing-function: linear;
 }
 .btn-circle-sm {
-    width: 120px;
-    height: 120px;
+    width: 106px;
+    height: 106px;
     margin-top: 2px;
-    margin-right: 15px;
+    margin-right: 2px;
     padding: 0;
     display: table;
     border: 2px solid white;

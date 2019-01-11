@@ -27,7 +27,6 @@ export class FeedbackComponent implements OnInit {
 	    this.feedbackService.create(this.model)
 	        .subscribe(
 	            data => {
-	                console.log(this.model);
 	                this.alertService.success('Feedback Submitted', true);
 	                this.router.navigate(['/home']);
 	            },
