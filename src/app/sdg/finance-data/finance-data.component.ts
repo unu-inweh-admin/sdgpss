@@ -26,7 +26,7 @@ export class FinanceDataComponent implements OnInit, OnDestroy {
   qtindexobj: Object;
   qtindexrevarr: Array<Object>;
   userRole: boolean;
-  
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -35,7 +35,7 @@ export class FinanceDataComponent implements OnInit, OnDestroy {
     private resultService: ResultService) { }
 
   ngOnInit() {
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);    
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
@@ -60,10 +60,10 @@ export class FinanceDataComponent implements OnInit, OnDestroy {
               "category_group":qct[i].category_group, "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
             if (qct[i].name == "f3"){
-              af_qct = {"name":"af","display_text":"Gap in funding - 2016 ('000,000 USD)","span":span,"question_type":"",
+              af_qct = {"name":"af","display_text":"Gap in funding in the current year (000,000 USD)","span":span,"question_type":"",
               "category_group":'Adequacy of financial flows to meet target in 2016', "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
-              nf_qct = {"name":"nf","display_text":"Total available funds as % of funds needed in 2016","span":span,"question_type":"",
+              nf_qct = {"name":"nf","display_text":"Total available funds as % of funds needed in the current year","span":span,"question_type":"",
               "category_group":'Adequacy of financial flows to meet target in 2016', "order":qct[i].order,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
               af_qct_pos = qct[i].order;
