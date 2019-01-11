@@ -15,7 +15,7 @@ export class UserApprovalComponent implements OnInit {
     users: User[] = [];
     loading = false;
   	uid : number;
-    
+
 	constructor(private userService: UserService, private route: ActivatedRoute, private router: Router, private alertService: AlertService) {
 		this.route.params.subscribe( params => { this.uid=params.uid;  console.log(this.uid)} );
 		this.userService.getById(this.uid)
@@ -30,8 +30,8 @@ export class UserApprovalComponent implements OnInit {
 	            this.model.role = data["role"]
 	            this.model.id = data["id"]
 	            this.model.password = data["password"]
-	            this.model.is_active = true
-	            
+	            this.model.is_active = 1
+
 	        },
 	        error => {
 /*	            this.alertService.error(error);

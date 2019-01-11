@@ -149,7 +149,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   }
   feedbackClick(){
       this.router.navigateByUrl('/feedback')
-  }    
+  }
 
   extractColumns(data) {
     let tsch = data[2].tsch;
@@ -190,6 +190,14 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     let targets = data[4].targets;
     let targets_ordered = [0,0,0,0,0,0];
     for(var i = 0; i< targets.length; i++){
+//      let indicators = targets[i].indicator;
+//      let indicators_ordered = [0];
+//      if(indicators.length == 2)
+//        indicators_ordered = [0,0];
+//      for(var i = 0; i < indicators.length; i++){
+//        indicators_ordered[indicators[i].order-1] = indicators[i];
+//      }
+//      targets[i].indicator = indicators_ordered;
       targets_ordered[targets[i].order-1] = targets[i];
     }
     this.rowHeadings = targets_ordered;

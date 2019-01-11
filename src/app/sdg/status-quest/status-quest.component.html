@@ -20,7 +20,7 @@
             </a>
             <a (click) = "reportBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center" style="margin-bottom: 15px;">
               <span i18n>Reporting</span>
-            </a>            
+            </a>
           </div>
           <div class="content-section">
             <p i18n>
@@ -74,7 +74,9 @@ this to 2030.
         <div class="col-md-12">
           <div class="questions-section">
             <a href="{{admin_url}}admin/pss_app/category/{{cat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-            {lang, plural, =2 {{{cat.description_fr}}} =3 {{{cat.description_es}}} other {{{cat.description}}} }
+              <p *ngIf="lang==1" [innerHTML]="cat.description"></p>
+              <p *ngIf="lang==2" [innerHTML]="cat.description_fr"></p>
+              <p *ngIf="lang==3" [innerHTML]="cat.description_es"></p>
           </div>
         </div>
       </div>
@@ -94,7 +96,9 @@ this to 2030.
         <div class="col-md-12">
           <div class="questions-section">
             <a href="{{admin_url}}admin/pss_app/subcategory/{{subcat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-            {lang, plural, =2 {{{subcat.description_fr}}} =3 {{{subcat.description_es}}} other {{{subcat.description}}} }
+              <p *ngIf="lang==1" [innerHTML]="subcat.description"></p>
+              <p *ngIf="lang==2" [innerHTML]="subcat.description_fr"></p>
+              <p *ngIf="lang==3" [innerHTML]="subcat.description_es"></p>
           </div>
         </div>
       </div>
@@ -124,10 +128,10 @@ this to 2030.
             <div class="row" *ngIf="ques.grp">
               <div class="col-md-8">
                  <div class="questions">
-                    <p>
-                      <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-                      {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other {{{ques.question_text}}} }
-                    </p>
+                   <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
+                    <p *ngIf="lang==1" [innerHTML]="ques.question_text"></p>
+                    <p *ngIf="lang==2" [innerHTML]="ques.question_text_fr"></p>
+                    <p *ngIf="lang==3" [innerHTML]="ques.question_text_es"></p>
                 </div>
               </div>
               <div class="col-md-4">

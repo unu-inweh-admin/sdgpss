@@ -44,12 +44,12 @@
         <th class="rowspan" rowspan="2">Measure</th>
         <th class="rowspan" rowspan="2">Unit</th>
         <th class="rowspan" rowspan="1" colspan="3">Status</th>
-        <th class="rowspan" rowspan="2">Change between 2017 & 2016 baseline</th>
-        <th class="rowspan" rowspan="2">Percentage of 2030 National aspiration [column D] achieved in 2017</th>
+        <th class="rowspan" rowspan="2">Change between baseline and current year</th>
+        <th class="rowspan" rowspan="2">Percentage of 2030 National aspiration achieved in the current year</th>
       </tr>
       <tr>
-        <th class="blue2" rowspan="1">Baseline (2016)</th>
-        <th class="blue2" rowspan="1">Current (2017)</th>
+        <th class="blue2" rowspan="1">Baseline</th>
+        <th class="blue2" rowspan="1">Current</th>
         <th class="blue2" rowspan="1">Aspiration (2030)</th>
       </tr>
       </thead>
@@ -71,8 +71,8 @@
         <td>{{r.baseline}}</td>
         <td>{{r.current}}</td>
         <td>{{r.aspiration}}</td>
-        <td *ngIf="r.changespan" [attr.rowspan]="r.changespan">{{r.change_16_17 | percent:'1.0-2'}}</td>
-        <td *ngIf="r.percentspan" [attr.rowspan]="r.percentspan">{{r.percent_of_2030 | percent:'1.0-2'}}</td>
+        <td *ngIf="r.changespan" [attr.rowspan]="r.changespan">{{r.change_16_17 | percent:'1.1-1'}}</td>
+        <td *ngIf="r.percentspan" [attr.rowspan]="r.percentspan">{{r.percent_of_2030 | percent:'1.1-1'}}</td>
       </tr>
       </tbody>
     </table>
