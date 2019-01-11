@@ -29,7 +29,8 @@ export class UserApprovalComponent implements OnInit {
 	            this.model.organization = data["organization"]
 	            this.model.role = data["role"]
 	            this.model.id = data["id"]
-	            this.model.password = data["password"]
+	            this.model.team = data["team"]
+	            /*this.model.password = data["password"]*/
 	            this.model.is_active = 1
 
 	        },
