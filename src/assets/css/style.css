@@ -712,7 +712,8 @@ body {
 
 ul.four-steps{display: inline-block; width: 100%; list-style: none; margin: 50px 0 100px; padding: 0}
 ul.four-steps li{display: inline-block; width: 155px; text-align: center; float: left; min-height: 190px}
-.btn-circle{float: none; margin: 0; padding: 0; line-height: 100px; width:170px; height:170px; font-size:18px}
+.btn-circle-4{float: none; margin: 0; padding: 0; line-height: 100px; width:170px; height:170px; font-size:18px; padding:33;}
+.btn-circle{float: none;}
 p.circle-arrow{font-size: 80px; padding: 15px 50px 0; color: #1f487c; display: inline-block; line-height: 140px}
 
 @media screen and (max-width: 768px){
@@ -730,7 +731,7 @@ p.circle-arrow{font-size: 80px; padding: 15px 50px 0; color: #1f487c; display: i
 @media screen and (max-width: 460px){
     ul.four-steps li{width: 30%; min-height: 130px}
     p.circle-arrow{width: 100%; margin: 0; padding: 0; text-align: center;}
-    .btn-circle{margin: 0 0 0 0; width:150px; height:150px; font-size:18px}
+    .btn-circle-4{margin: 0 0 0 0; width:150px; height:150px; font-size:18px}
 }
 
 @media screen and (max-width: 414px){
@@ -741,7 +742,7 @@ p.circle-arrow{font-size: 80px; padding: 15px 50px 0; color: #1f487c; display: i
 @media screen and (max-width: 320px){
     ul.four-steps li{width: 100%; min-height: 130px}
     p.circle-arrow{width: 100%; margin: 0; padding: 0}
-    .btn-circle{margin: 0 0 0 0; width:150px; height:150px; font-size:18px}
+    .btn-circle-4{margin: 0 0 0 0; width:150px; height:150px; font-size:18px}
 }
 
 .home-sdg-page{

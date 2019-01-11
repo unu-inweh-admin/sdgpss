@@ -67,7 +67,7 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
             if(qct[i].display_text){
               qctl = qct[i].display_text.length;
               if(qctl>50)
-                min_col_width = qctl*4;
+                min_col_width = qctl*3;
             }
 
             this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"question_type":qct[i].question_type,
