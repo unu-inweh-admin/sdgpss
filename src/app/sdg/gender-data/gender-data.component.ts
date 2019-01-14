@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, Compiler } from '@angular/core';
 import { Router , ActivatedRoute} from '@angular/router';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
@@ -32,9 +32,11 @@ export class GenderDataComponent implements OnInit, OnDestroy {
     private router: Router,
     private sdgComponentService: SDGComponentService,
     private alertService: AlertService,
-    private resultService: ResultService) { }
+    private resultService: ResultService,
+    private _compiler: Compiler) { }
 
   ngOnInit() {
+    this._compiler.clearCache();    
     $(".header_active").removeClass("header_active")
     $(".gender-click").addClass("header_active")
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
