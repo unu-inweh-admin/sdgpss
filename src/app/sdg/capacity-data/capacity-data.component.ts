@@ -97,9 +97,19 @@ debugger;
           }
          this.qtindexobj = qtindexobj;
          this.qtindexrevarr = qtindexrevarr;
-          var ctar = data['category'];
+         debugger;
+          var ctar_wo_order = data['category'];
+          var ctar = [null,null,null,null,null,null];
+          for (var k=0; k < ctar_wo_order.length; k++){
+            ctar[ctar_wo_order[k].order-1] = ctar_wo_order[k];
+          }
+         console.log('ctar_wo_order');
+         console.log(ctar_wo_order)
+         console.log('ctar');
+         console.log(ctar);
           var rows = {};
           var row = {};
+          var row_order = 0;
           for (var c = 0; c < ctar.length; c++){
             var ct = ctar[c];
             row["catname"] = ct.name;
@@ -107,7 +117,8 @@ debugger;
             row["rowspan"] = scl;
             var catrow1 = true;
             for (var sc = 0; sc < scl; sc++){
-              var newrow = {catname:row["catname"], rowspan:row["rowspan"]};
+              var newrow = {catname:row["catname"], rowspan:row["rowspan"], roworder:row_order};
+              row_order++;
               var sct = ct.sub_category[sc];
               newrow["subcatname"] = sct.name;
               newrow["catrow"] = catrow1;
@@ -126,6 +137,7 @@ debugger;
 debugger;
 console.log('results data');
 console.log(data);
+               var rows_temp = [];
                for(var i=0;i<data.length;i++){
                  var res = data[i];
                  var colidx = this.qtindexobj[res.question_type];
@@ -218,8 +230,15 @@ console.log(data);
                      data_valid = false;
                  }
                  if(data_valid)
-                  this.rows.push(this.rowsobj[ri]);
+                  rows_temp.push(this.rowsobj[ri]);
                }
+               debugger;
+               var rows_ordered = Array.apply(null, Array(rows_temp.length)).map(function () {});
+               for (var r=0; r<rows_temp.length; r++)
+               rows_ordered[rows_temp[r].roworder] = rows_temp[r];
+               this.rows = rows_ordered;
+               console.log('this.rows');
+               console.log(this.rows);
             },
              error => {
                this.alertService.error(error);
