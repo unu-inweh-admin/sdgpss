@@ -710,37 +710,48 @@ body {
     right: 20px;
 }
 
-ul.four-steps{display: inline-block; width: 100%; list-style: none; margin: 50px 0 100px; padding: 0}
-ul.four-steps li{display: inline-block; width: 155px; text-align: center; float: left; min-height: 190px}
-.btn-circle-4{float: none; margin: 0; padding: 0; line-height: 100px; width:170px; height:170px; font-size:18px; padding-top:33px;}
 .btn-circle{float: none;}
-p.circle-arrow{font-size: 80px; padding: 15px 50px 0; color: #1f487c; display: inline-block; line-height: 140px}
+
+ul.four-steps{display: inline-block; width: 100%; list-style: none; margin: 50px 0 100px; padding: 0}
+ul.four-steps li{display: inline-block; /*width: 155px;*/ text-align: center; float: left; min-height: 210px}
+.btn-circle-4{float: none; margin: 0; padding: 0; line-height: 190px; width:200px; height:200px; font-size:20px; display: inline-block;}
+p.circle-arrow{font-size: 80px; padding: 15px 0 0; color: #1f487c; display: inline-block; line-height: 160px; text-align: center; width: 100%}
+ul.four-steps li:nth-child(odd){width:220px}
+ul.four-steps li:nth-child(even){width:80px}
+
+
+@media screen and (max-width: 991px){
+    ul.four-steps li{min-height: 210px}
+    p.circle-arrow{width: 100%; margin: 0; padding: 20px 0 0; text-align: center; line-height: 150px}
+
+}
 
 @media screen and (max-width: 768px){
-    ul.four-steps li{width: 23%; min-height: 170px}
-    p.circle-arrow{width: 100%; margin: 0; padding: 20px 0 0; text-align: center; line-height: 130px}
+    ul.four-steps li{width: 23%; min-height: 220px}
+    p.circle-arrow{width: 100%; margin: 0; padding: 20px 0 0; text-align: center; line-height: 150px}
 
 }
 
 @media screen and (max-width: 575px){
-    ul.four-steps li{width: 25%; min-height: 180px}
-    p.circle-arrow{width: 100%; margin: 0; padding: 0 25px 0 0; line-height: 170px; text-align: right; font-size: 65px}
+    ul.four-steps li{width: 25% !important; min-height: 170px}
+    p.circle-arrow{width: 100%; margin: 0; padding: 0 10px 0 0; line-height: 150px; text-align: right; font-size: 60px}
+    .btn-circle-4{margin: 0 0 0 0; width:150px; height:150px; font-size:18px; line-height: 150px}
 
 }
 
 @media screen and (max-width: 460px){
-    ul.four-steps li{width: 30%; min-height: 130px}
+    ul.four-steps li{width: 30% !important; min-height: 170px}
     p.circle-arrow{width: 100%; margin: 0; padding: 0; text-align: center;}
-    .btn-circle-4{margin: 0 0 0 0; width:150px; height:150px; font-size:18px; padding-top: 22px;}
+    .btn-circle-4{margin: 0 0 0 0; width:150px; height:150px; font-size:18px}
 }
 
 @media screen and (max-width: 414px){
-    ul.four-steps li{width: 100%; min-height: 130px}
+    ul.four-steps li{width: 100% !important; min-height: 130px}
     p.circle-arrow{width: 100%; margin: 0; padding: 0}
 }
 
 @media screen and (max-width: 320px){
-    ul.four-steps li{width: 100%; min-height: 130px}
+    ul.four-steps li{width: 100% !important; min-height: 130px}
     p.circle-arrow{width: 100%; margin: 0; padding: 0}
     .btn-circle-4{margin: 0 0 0 0; width:150px; height:150px; font-size:18px}
 }

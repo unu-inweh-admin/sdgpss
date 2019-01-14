@@ -29,7 +29,7 @@ export class StatusService {
             ordered_categories[categories[i].order-1] = categories[i];
         }
         //reordering sub_categories based on order field in each sub_categrory
-        debugger;
+
         for(var i = 0; i< cl; i++){
             var oc_sc = ordered_categories[i].sub_category;
             var oc_osc = [];
