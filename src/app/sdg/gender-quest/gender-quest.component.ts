@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, Compiler } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result, ResultData } from '../../_models/index';
@@ -58,9 +58,11 @@ export class GenderQuestComponent implements OnInit, OnDestroy {
     private router: Router,
     private sdgComponentService: SDGComponentService,
     private alertService: AlertService,
-    private resultService: ResultService){}
+    private resultService: ResultService, 
+    private _compiler: Compiler){}
 
   ngOnInit() {
+    this._compiler.clearCache();    
     $(".header_active").removeClass("header_active")
     $(".gender-click").addClass("header_active")    
     if (window.location.href.indexOf("/fr/") > -1)

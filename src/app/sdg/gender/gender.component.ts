@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, Compiler } from '@angular/core';
 import { Router } from '@angular/router';
 import { environment } from '../../../environments/environment';
 import {MatTableDataSource, MatPaginator, MatSort,} from '@angular/material';
@@ -539,11 +539,12 @@ export class GenderComponent implements OnInit {
   displayedColumns = ['column1', 'column2', 'column3', 'column4', 'column5', 'column6', 'column7', 'column8'];
   dataSource: MatTableDataSource<Element>;
 
-  constructor(private router: Router) {
+  constructor(private router: Router, private _compiler: Compiler) {
     this.dataSource = new MatTableDataSource(ELEMENT_DATA);
    }
 
   ngOnInit() {
+    this._compiler.clearCache();
     $(".header_active").removeClass("header_active")
     $(".gender-click").addClass("header_active")    
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);

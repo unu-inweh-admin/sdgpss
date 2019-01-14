@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef, Compiler } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
 import 'chartjs-plugin-datalabels';
@@ -34,10 +34,12 @@ export class GenderReportComponent implements OnInit, OnDestroy {
   constructor(private router: Router,
   private alertService: AlertService,
   private result: ResultService,
-  private chRef: ChangeDetectorRef
+  private chRef: ChangeDetectorRef, 
+  private _compiler: Compiler
   ) { }
 
   ngOnInit() {
+    this._compiler.clearCache();    
     $(".header_active").removeClass("header_active")
     $(".gender-click").addClass("header_active")    
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
