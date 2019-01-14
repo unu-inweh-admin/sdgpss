@@ -36,7 +36,7 @@ export class GenderDataComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")
-    $(".gender-click").addClass("header_active")    
+    $(".gender-click").addClass("header_active")
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(environment.component.gender);
     this.sdgcomponent$ = this.sdgComponentService.getAll(environment.component.gender);
@@ -65,19 +65,27 @@ export class GenderDataComponent implements OnInit, OnDestroy {
               span += 1;
             if(qct[i].positive_response_percent)
               span += 1;
+
+            var min_col_width = 0, qctl=0;
+            if(qct[i].display_text){
+              qctl = qct[i].display_text.length;
+              if(qctl>50)
+                min_col_width = qctl*2;
+            }
+
             this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"question_type":qct[i].question_type,
               "category_group":qct[i].category_group, "order":qct[i].order, "display_text": qct[i].display_text,
-              "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
+              "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent, "min_col_width": min_col_width }
             if (qct[i].name == "g3"){
               empty_qct_pos = qct[i].order;
               empty_qct = {"name":"","span":3,"question_type":"",
               "category_group":qct[i].category_group, "order":qct[i].order,
-              "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
+              "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent, "min_col_width": min_col_width }
             }if (qct[i].name == "g11"){
               empty_qct_pos = qct[i].order;
               empty_qct = {"name":" ","span":1,"question_type":"",
               "category_group":qct[i].category_group, "order":qct[i].order,
-              "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent }
+              "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent, "min_col_width": min_col_width }
             }
           }
           //Add additional empty question category type
@@ -174,6 +182,15 @@ export class GenderDataComponent implements OnInit, OnDestroy {
               qtindexrevarr[qtindex] = "Response";
               qtindex++;
             }
+          }
+          for (var l=0; l < this.qtypes.length; l++){
+            var qtl=0, min_col_width=0;
+            if(this.qtypes[l].display_text){
+              qtl = this.qtypes[l].display_text.length;
+              if (qtl>10)
+                min_col_width = qtl*2;
+            }
+            this.qtypes[l].min_col_width = min_col_width;
           }
           this.qtindexobj = qtindexobj;
           this.qtindexrevarr = qtindexrevarr;
@@ -433,5 +450,5 @@ export class GenderDataComponent implements OnInit, OnDestroy {
   }
   reportBtnClick(){
       this.router.navigateByUrl('/sdg/gender-report')
-  }  
+  }
 }

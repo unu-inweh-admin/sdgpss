@@ -64,13 +64,11 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
             if(qct[i].positive_response_percent)
               span += 1;
 
-//            if(["p2","p4","p10","p11","p12","p13","p14"].indexOf(qct[i].name)>-1)
-//              extra_width = 1;
             var min_col_width = 0, qctl=0;
             if(qct[i].display_text){
               qctl = qct[i].display_text.length;
               if(qctl>50)
-                min_col_width = qctl*3;
+                min_col_width = qctl*2;
             }
 
             this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"question_type":qct[i].question_type,
@@ -139,7 +137,7 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
             if(this.qtypes[l].display_text){
               qtl = this.qtypes[l].display_text.length;
               if (qtl>10)
-                min_col_width = qtl*4;
+                min_col_width = qtl*2;
             }
             this.qtypes[l].min_col_width = min_col_width;
           }
@@ -149,12 +147,14 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
           var ctar = data['category'];
           var rows = {};
           var row = {};
+          var roworder = 0;
           for (var c = 0; c < ctar.length; c++){
             var ct = ctar[c];
             row["catname"] = ct.name;
             var scl = ct.sub_category.length;
             for (var sc = 0; sc < scl; sc++){
-              var newrow = {catname:row["catname"], rowspan:row["rowspan"]};
+              var newrow = {catname:row["catname"], rowspan:row["rowspan"], roworder:roworder};
+              roworder++;
               var sct = ct.sub_category[sc];
               newrow["subcatname"] = sct.name;
 
@@ -176,6 +176,7 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
           this.subscription2 = this.results$
             .subscribe(
               data => {
+              var rows_temp = [];
                 for(var i=0;i<data.length;i++){
                   var res = data[i];
                   if(res.question_category_type_name=='2. What proportion of lead Government Ministries/institutions are considering structural or other changes in order to better achieve this indicator?')
@@ -275,10 +276,14 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
                       data_valid = false;
                   }
                   if(data_valid)
-                    this.rows.push(this.rowsobj[ri]);
+                    rows_temp.push(this.rowsobj[ri]);
                 }
-                console.log('this.rows');
-                console.log(this.rows);
+               var rows_ordered = Array.apply(null, Array(rows_temp.length)).map(function () {});
+               for (var r=0; r<rows_temp.length; r++)
+               rows_ordered[rows_temp[r].roworder] = rows_temp[r];
+               this.rows = rows_ordered;
+               console.log('this.rows');
+               console.log(this.rows);
               },
               error => {
                 this.alertService.error(error);

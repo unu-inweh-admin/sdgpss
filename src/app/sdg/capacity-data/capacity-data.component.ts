@@ -109,7 +109,7 @@ console.log(data);
          console.log(ctar);
           var rows = {};
           var row = {};
-          var row_order = 0;
+          var roworder = 0;
           for (var c = 0; c < ctar.length; c++){
             var ct = ctar[c];
             row["catname"] = ct.name;
@@ -117,8 +117,8 @@ console.log(data);
             row["rowspan"] = scl;
             var catrow1 = true;
             for (var sc = 0; sc < scl; sc++){
-              var newrow = {catname:row["catname"], rowspan:row["rowspan"], roworder:row_order};
-              row_order++;
+              var newrow = {catname:row["catname"], rowspan:row["rowspan"], roworder:roworder};
+              roworder++;
               var sct = ct.sub_category[sc];
               newrow["subcatname"] = sct.name;
               newrow["catrow"] = catrow1;

@@ -32,11 +32,11 @@
 
 <div  *ngIf="sdgcomponent$ | async as sdgcomponent" style="width: 100% ;overflow-y: auto;">
   <section class="content-section">
-    <table class="table table-striped capacity-table table-bordered policy-table" border="0">
+    <table class="table table-striped capacity-table table-bordered data-page-table" border="0">
       <thead>
         <tr>
-          <th class="rowspan" rowspan="3" style="min-width:350px;">Target</th>
-          <th class="rowspan" rowspan="3" style="min-width:250px;">Indicator</th>
+          <th class="rowspan target_column" rowspan="3" style="min-width:350px;">Target</th>
+          <th class="rowspan indicator_column" rowspan="3" style="min-width:250px;">Indicator</th>
           <th [attr.colspan]="qcg.span" class="text-center first-row" *ngFor="let qcg of qcgroups;">{{qcg.name}}</th>
         </tr>
         <tr>

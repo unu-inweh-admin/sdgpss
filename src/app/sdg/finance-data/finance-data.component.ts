@@ -37,7 +37,7 @@ export class FinanceDataComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")
-    $(".finance-click").addClass("header_active")    
+    $(".finance-click").addClass("header_active")
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
@@ -132,10 +132,10 @@ export class FinanceDataComponent implements OnInit, OnDestroy {
               qtindex++;
             }
             if (qctypeobj.name == "f3"){
-              this.qtypes.push({id:0,"name":"Gap in funding - 2016 ('000,000 USD)",order:this.qtypes[this.qtypes.length-1].order, display_text: "Gap in funding - 2016 (000,000 USD)"});
+              this.qtypes.push({id:0,"name":"Gap in funding - 2016 ('000,000 USD)",order:this.qtypes[this.qtypes.length-1].order, display_text: "Gap in funding in the current year (000,000 USD)"});
               qtindexrevarr[qtindex] = "Gap in funding - 2016 ('000,000 USD)";
               qtindex++;
-              this.qtypes.push({id:0,"name":"Total available funds as % of funds needed in 2016",order:this.qtypes[this.qtypes.length-1].order, display_text: "Total available funds as % of funds needed in 2016"});
+              this.qtypes.push({id:0,"name":"Total available funds as % of funds needed in 2016",order:this.qtypes[this.qtypes.length-1].order, display_text: "Total available funds as % of funds needed in the current year"});
               qtindexrevarr[qtindex] = "Total available funds as % of funds needed in 2016";
               qtindex++;
             } else if (qctypeobj.name == "f11"){
