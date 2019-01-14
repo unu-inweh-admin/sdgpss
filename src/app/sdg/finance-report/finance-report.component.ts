@@ -10,6 +10,7 @@ import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
 import * as GlobalVariables from '../globals/globals';
 import * as jsPDF from 'jspdf';
+import * as $ from 'jquery';
 
 var COMP = environment.component.finance;
 var cc = GlobalVariables.ChartConfig;
@@ -40,7 +41,8 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
     ) { }
 
   ngOnInit() {
-
+    $(".header_active").removeClass("header_active")
+    $(".finance-click").addClass("header_active")
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.subscription1 = this.sdgComponentService.getAll(COMP)
     .subscribe(data => {

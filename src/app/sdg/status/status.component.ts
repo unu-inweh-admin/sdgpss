@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import {MatTableDataSource, MatPaginator, MatSort,} from '@angular/material';
-
+import * as $ from 'jquery';
 
 export interface Element {
   column1: string;
@@ -348,6 +348,8 @@ export class StatusComponent implements OnInit {
 
   ngOnInit() {
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
+    $(".header_active").removeClass("header_active")
+    $(".status-click").addClass("header_active")
   }
   ngAfterViewInit() {
     //this.dataSource.paginator = this.paginator;

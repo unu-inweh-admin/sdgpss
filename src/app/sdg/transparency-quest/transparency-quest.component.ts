@@ -6,6 +6,7 @@ import { Observable } from 'rxjs/Observable';
 import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
 import * as GlobalVariables from '../globals/globals';
+import * as $ from 'jquery';
 
 var COMP = environment.component.transparency;
 
@@ -52,8 +53,9 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
     private resultService: ResultService) { }
 
   ngOnInit() {
+    $(".header_active").removeClass("header_active")
+    $(".integrity-click").addClass("header_active")
 
-  console.log(window.location.href);
 //      if (window.location.href.indexOf("?fr") > -1){
     if (window.location.href.indexOf("/fr/") > -1)
       this.lang=2;

@@ -2,6 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { environment } from '../../../environments/environment';
 import {MatTableDataSource, MatPaginator, MatSort,} from '@angular/material';
+import * as $ from 'jquery';
 
 var COMP = environment.component.finance;
 
@@ -1225,6 +1226,8 @@ dataSource: MatTableDataSource<Element>;
    }
 
   ngOnInit() {
+    $(".header_active").removeClass("header_active")
+    $(".finance-click").addClass("header_active")    
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
   }
 

@@ -7,6 +7,7 @@ import { environment } from '../../../environments/environment';
 import * as GlobalVariables from '../globals/globals';
 import * as jsPDF from 'jspdf';
 import { Subscription } from 'rxjs/Subscription';
+import * as $ from 'jquery';
 
 var COMP = environment.component.policy;
 var cc = GlobalVariables.ChartConfig;
@@ -38,6 +39,8 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
     ) { }
 
   ngOnInit() {
+    $(".header_active").removeClass("header_active")
+    $(".policy-click").addClass("header_active")    
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.result.getAll(COMP)
       .subscribe(results => {

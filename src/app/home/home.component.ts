@@ -2,6 +2,7 @@
 import { User } from '../_models/index';
 import { UserService } from '../_services/index';
 import { Router } from '@angular/router';
+import * as $ from 'jquery';
 
 @Component({
     moduleId: module.id.toString(),
@@ -33,6 +34,8 @@ export class HomeComponent implements OnInit {
     }
     compBtnClick(){
         this.router.navigateByUrl('/sdg/sdg-home')
+        $(".header_active").removeClass("header_active")
+        $(".home-click").addClass("header_active")
     }
     viewSummaryBtnClick(){
         this.router.navigateByUrl('/view-summary')

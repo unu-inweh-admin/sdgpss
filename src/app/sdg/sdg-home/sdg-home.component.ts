@@ -14,6 +14,8 @@ export class SdgHomeComponent implements OnInit {
   constructor(private router: Router, private sdgHeader: SdgHeaderComponent) { }
 
   ngOnInit() {
+        $(".header_active").removeClass("header_active")
+        $(".home-click").addClass("header_active")
   }
     frontBtnClick(){
         this.router.navigateByUrl('/')

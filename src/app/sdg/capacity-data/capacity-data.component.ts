@@ -5,6 +5,7 @@ import { AlertService, SDGComponentService, ResultService } from '../../_service
 import { Observable } from 'rxjs/Observable';
 import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
+import * as $ from 'jquery';
 
 var COMP = environment.component.capacity;
 
@@ -34,6 +35,8 @@ export class CapacityDataComponent implements OnInit, OnDestroy {
     private resultService: ResultService) { }
 
   ngOnInit() {
+    $(".header_active").removeClass("header_active")
+    $(".capacity-click").addClass("header_active")            
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMP);
     // 1 for capacity component

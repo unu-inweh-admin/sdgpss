@@ -9,6 +9,7 @@ import * as GlobalVariables from '../globals/globals';
 import { Chart } from 'chart.js';
 import 'chartjs-plugin-datalabels';
 import * as jsPDF from 'jspdf';
+import * as $ from 'jquery';
 
 var COMP = environment.component.status;
 var cc = GlobalVariables.ChartConfig;
@@ -72,6 +73,8 @@ export class StatusReportComponent implements OnInit, OnDestroy {
     ) { }
 
   ngOnInit() {
+    $(".header_active").removeClass("header_active")
+    $(".status-click").addClass("header_active")    
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getAll(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);

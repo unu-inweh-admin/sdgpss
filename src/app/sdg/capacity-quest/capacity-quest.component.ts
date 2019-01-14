@@ -6,6 +6,7 @@ import { Observable } from 'rxjs/Observable';
 import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
 import * as GlobalVariables from '../globals/globals';
+import * as $ from 'jquery';
 
 var COMP = environment.component.capacity;
 
@@ -50,7 +51,8 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
     private resultService: ResultService){}
 
   ngOnInit() {
-
+    $(".header_active").removeClass("header_active")
+    $(".capacity-click").addClass("header_active")        
 //    if (window.location.href.indexOf("?fr") > -1){
     console.log(window.location.href);
     if (window.location.href.indexOf("/fr/") > -1)

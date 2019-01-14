@@ -4,6 +4,7 @@ import { AlertService } from '../../_services/index';
 import { StatusService } from '../../_services/status.service'
 import { environment } from '../../../environments/environment';
 import { Subscription } from 'rxjs/Subscription';
+import * as $ from 'jquery';
 
 var COMP = environment.component.status;
 
@@ -54,6 +55,8 @@ export class StatusDataComponent implements OnInit, OnDestroy {
     private statusService: StatusService) { }
 
   ngOnInit() {
+    $(".header_active").removeClass("header_active")
+    $(".status-click").addClass("header_active")
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.subscription1 = this.statusService.prepareForStatusResult()
     .subscribe((data)=>{
