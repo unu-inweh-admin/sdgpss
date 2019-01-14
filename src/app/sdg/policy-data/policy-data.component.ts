@@ -37,7 +37,7 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")
-    $(".policy-click").addClass("header_active")    
+    $(".policy-click").addClass("header_active")
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
@@ -133,7 +133,7 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
                qtindex++;
              }
           }
-          debugger;
+
           for (var l=0; l < this.qtypes.length; l++){
             var qtl=0, min_col_width=0;
             if(this.qtypes[l].display_text){
@@ -153,16 +153,20 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
             var ct = ctar[c];
             row["catname"] = ct.name;
             var scl = ct.sub_category.length;
-            row["rowspan"] = scl;
-            var catrow1 = true;
             for (var sc = 0; sc < scl; sc++){
               var newrow = {catname:row["catname"], rowspan:row["rowspan"]};
               var sct = ct.sub_category[sc];
               newrow["subcatname"] = sct.name;
-              newrow["catrow"] = catrow1;
-              if(!catrow1)
+
+              if(sc==0){
+                newrow["rowspan"] = scl;
+                newrow["catrow"] = true;
+              }
+              else{
                 newrow["rowspan"] = 0;
-              catrow1 = false;
+                newrow["catrow"] = false;
+              }
+
               var resultsarr = Array.apply(null, Array(qtindex)).map(function () {});
               newrow["resultsarr"] = resultsarr;
               rows[sct.id] = newrow;
@@ -273,6 +277,8 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
                   if(data_valid)
                     this.rows.push(this.rowsobj[ri]);
                 }
+                console.log('this.rows');
+                console.log(this.rows);
               },
               error => {
                 this.alertService.error(error);

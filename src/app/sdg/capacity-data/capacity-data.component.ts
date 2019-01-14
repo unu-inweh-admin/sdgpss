@@ -36,7 +36,7 @@ export class CapacityDataComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")
-    $(".capacity-click").addClass("header_active")            
+    $(".capacity-click").addClass("header_active")
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMP);
     // 1 for capacity component
@@ -46,7 +46,7 @@ export class CapacityDataComponent implements OnInit, OnDestroy {
        data => {
 console.log('components data');
 console.log(data);
-debugger;
+
           var qtindex = 0;
           var qtindexobj = {};
           var qtindexrevarr = [];
@@ -97,7 +97,7 @@ debugger;
           }
          this.qtindexobj = qtindexobj;
          this.qtindexrevarr = qtindexrevarr;
-         debugger;
+
           var ctar_wo_order = data['category'];
           var ctar = [null,null,null,null,null,null];
           for (var k=0; k < ctar_wo_order.length; k++){
@@ -134,7 +134,7 @@ debugger;
          this.subscription2 = this.results$
            .subscribe(
              data => {
-debugger;
+
 console.log('results data');
 console.log(data);
                var rows_temp = [];
@@ -232,7 +232,7 @@ console.log(data);
                  if(data_valid)
                   rows_temp.push(this.rowsobj[ri]);
                }
-               debugger;
+
                var rows_ordered = Array.apply(null, Array(rows_temp.length)).map(function () {});
                for (var r=0; r<rows_temp.length; r++)
                rows_ordered[rows_temp[r].roworder] = rows_temp[r];

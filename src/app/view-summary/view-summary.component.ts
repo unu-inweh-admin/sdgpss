@@ -111,7 +111,9 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         this.calculateGender();
         this.calculateCapacity();
         this.calculateStatus();
-        debugger;
+        console.log('this.summaryData');
+        console.log(this.summaryData);
+
       });
   }
 
@@ -187,19 +189,21 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   }
 
   extractRows(data){
+
     let targets = data[4].targets;
     let targets_ordered = [0,0,0,0,0,0];
     for(var i = 0; i< targets.length; i++){
-//      let indicators = targets[i].indicator;
-//      let indicators_ordered = [0];
-//      if(indicators.length == 2)
-//        indicators_ordered = [0,0];
-//      for(var i = 0; i < indicators.length; i++){
-//        indicators_ordered[indicators[i].order-1] = indicators[i];
-//      }
-//      targets[i].indicator = indicators_ordered;
+      let indicators = targets[i].indicator;
+      let indicators_ordered = [0];
+      if(indicators.length == 2)
+        indicators_ordered = [0,0];
+      for(var j = 0; j < indicators.length; j++){
+        indicators_ordered[indicators[j].order-1] = indicators[j];
+      }
+      targets[i].indicator = indicators_ordered;
       targets_ordered[targets[i].order-1] = targets[i];
     }
+
     this.rowHeadings = targets_ordered;
   }
 
