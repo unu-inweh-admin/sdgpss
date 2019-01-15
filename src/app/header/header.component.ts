@@ -33,9 +33,7 @@ export class HeaderComponent implements OnInit {
   	this.router.navigateByUrl('/introduction/four-element')
   }    
   homeButtonClick(){
-    $(".header_active").removeClass("header_active")
-    $(".intro-home").addClass("header_active")        
-  	this.router.navigateByUrl('/sdg/sdg-home')
+  	this.router.navigateByUrl('/')
   }
   logoutClick(){
     localStorage.setItem('editmode', '0');
