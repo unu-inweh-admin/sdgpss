@@ -29,9 +29,17 @@ export class GenderQuestComponent implements OnInit, OnDestroy {
   admin_url = environment.url_django;
   loading = false;
   submit_attempted = false;
+  team : number;
+  is_partial : any = "false";
+  team_pool_questions: number;
+  last_saved: any;
+  userRole: boolean;
   sdgcomponent$ : Observable<SDGComponent>;
-  gender_comp : any;
-  values : Array<ValWt> = [];
+  results$ : Observable<any>;
+  subscription1:Subscription;
+  subscription2:Subscription;
+  gender_comp : any;//uit
+  values : Array<ValWt> = [];//uit
   option1 : Array<ValWt> = [];
   option2 : Array<ValWt> = [];
   option3 : Array<ValWt> = [];
@@ -40,31 +48,24 @@ export class GenderQuestComponent implements OnInit, OnDestroy {
   option6 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
   answers: Object = {};
-  questions: Object = {};
+  questions: Object = {};//uit
   grp : number = 0;
   // global group number is used for all questions
-  quesid_grp : Array<Array<Number>>=[[]];
-  team : number;
-  is_partial : any = "false";
-  results$ : Observable<any>;
-  subscription1:Subscription;
-  subscription2:Subscription;
-  team_pool_questions: number;
-  last_saved: any;
-  userRole: boolean;
+  quesid_grp : Array<Array<Number>>=[[]];//uit
+
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private sdgComponentService: SDGComponentService,
     private alertService: AlertService,
-    private resultService: ResultService, 
+    private resultService: ResultService,
     private _compiler: Compiler){}
 
   ngOnInit() {
-    this._compiler.clearCache();    
+    this._compiler.clearCache();
     $(".header_active").removeClass("header_active")
-    $(".gender-click").addClass("header_active")    
+    $(".gender-click").addClass("header_active")
     if (window.location.href.indexOf("/fr/") > -1)
       this.lang=2;
     else if (window.location.href.indexOf("/es/") > -1)

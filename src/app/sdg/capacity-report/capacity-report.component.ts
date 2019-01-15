@@ -37,7 +37,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")
-    $(".capacity-click").addClass("header_active")            
+    $(".capacity-click").addClass("header_active")
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.result.getAll(COMP)
       .subscribe(res => {
@@ -182,7 +182,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         var chart3_title = Object.assign({}, cc.chart_title);
         var chart4_title = Object.assign({}, cc.chart_title);
         var chart5_title = Object.assign({}, cc.chart_title);
-        chart1_title.text = ['In which categories is it most critical to build capaciy', 'in lead Ministries/Agencies for SDG 6?'];
+        chart1_title.text = ['In which categories is it most critical to build capacity', 'in lead Ministries/Agencies for SDG 6?'];
         chart2_title.text = ['Importance of mechanisms adopted to build capacity at national level', 'and/or adjust it to new challenges under SDG6'];
         chart3_title.text = ['How critical an issue is human capacity for the implementation of SDG 6?'];
         chart4_title.text = ['How critical an issue is the capacity to manage', 'knowledge for the implementation of SDG 6?'];
@@ -316,7 +316,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
   }
   reportBtnClick(){
       this.router.navigateByUrl('/sdg/capacity-report')
-  }    
+  }
 
   exportBtnClick(){
 

@@ -34,14 +34,14 @@ export class GenderReportComponent implements OnInit, OnDestroy {
   constructor(private router: Router,
   private alertService: AlertService,
   private result: ResultService,
-  private chRef: ChangeDetectorRef, 
+  private chRef: ChangeDetectorRef,
   private _compiler: Compiler
   ) { }
 
   ngOnInit() {
-    this._compiler.clearCache();    
+    this._compiler.clearCache();
     $(".header_active").removeClass("header_active")
-    $(".gender-click").addClass("header_active")    
+    $(".gender-click").addClass("header_active")
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.result.getAll(COMP)
       .subscribe(res => {
@@ -218,7 +218,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         var chart3_title = Object.assign({}, cc.chart_title);
         var chart4_title = Object.assign({}, cc.chart_title);
         var chart5_title = Object.assign({}, cc.chart_title);
-        chart1_title.text = ['Organizational Gender Mainstreaming in lead Minsitries/Agencies - ',
+        chart1_title.text = ['Organizational Gender Mainstreaming in lead Minisitries/Agencies - ',
                              'Comparative Progress for SDG 6 Targets'];
         chart2_title.text = ['Perception: Do national level stakeholders regularly incorporate gender',
                              'considerations in reviews or research commissioned for SDG 6 overall?'];

@@ -36,7 +36,7 @@ export class GenderDataComponent implements OnInit, OnDestroy {
     private _compiler: Compiler) { }
 
   ngOnInit() {
-    this._compiler.clearCache();    
+    this._compiler.clearCache();
     $(".header_active").removeClass("header_active")
     $(".gender-click").addClass("header_active")
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
@@ -424,17 +424,37 @@ export class GenderDataComponent implements OnInit, OnDestroy {
                   }
                   return 0;
                 })
+
+                this.empty_objects([this.rowsobj, this.qtindexobj]);
+                data=null;//results$ : Observable<ResultData[]>;
+                this.qtindexrevarr=null;//qtindexrevarr: Array<Object>;
               },
               error => {
                 this.alertService.error(error);
               });
+          data = null;//sdgcomponent$ : Observable<SDGComponent>;
         },
         error => {
           this.alertService.error(error);
         });
   }
 
+  empty_objects(objects_arrays){
+    for (var j=0; j<objects_arrays.length; j++){
+      var props = Object.getOwnPropertyNames(objects_arrays[j]);
+      for (var i = 0; i < props.length; i++) {
+        delete objects_arrays[j][props[i]];
+      }
+    }
+  }
+
   ngOnDestroy() {
+  //  used in template
+  this.qcgroups = null;      //  qcgroups : Array<QuestionCategoryGroup>=[];
+  this.qctypes = null;      //  qctypes : Array<any>=[];
+  this.qtypes = null;      //  qtypes : Array<QuestionType>=[];
+  this.rows = null;      //  rows: any=[];
+
   if(this.subscription1)
     this.subscription1.unsubscribe();
   if(this.subscription2)
