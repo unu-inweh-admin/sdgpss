@@ -3,9 +3,10 @@
   <div class="dropdown">
     <span> <img class="profile_image" src = "../assets/img/user.png"></span>
     <div class="dropdown-content">
+<!--       <a class="page-scroll" (click)= "register1Click()" style="cursor: pointer;" i18n>Register</a> -->
       <a class="page-scroll" (click)= "profileClick()" style="cursor: pointer;" i18n>Profile</a>
+      <a class="page-scroll" (click)= "feedbackClick()" style="cursor: pointer;" i18n>Feedback</a>
       <a class="page-scroll" (click)= "logoutClick()" style="cursor: pointer;" i18n>Logout</a>
-      <a class="page-scroll" (click)= "feedbackClick()" style="cursor: pointer;" i18n>Support and Feedback</a>
     </div>
   </div>
 <lang-change></lang-change>
@@ -22,12 +23,9 @@
                 <div class="col-md-8">
                 </div>
                 <div class="col-md-4 login-buttons">
-                    <div class="col-xs-12 col-sm-6 col-md-8 btn btn-default pull-right btn-radius" style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px; " (click)="register1Click()" i18n>Registration</div>
-                    <div class="col-xs-12 col-sm-6 col-md-8 btn btn-default pull-right btn-radius" style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px; " (click)= "loginClickHome()" i18n>Login</div>
                     <div class="col-xs-12 col-sm-6 col-md-8 btn btn-default pull-right btn-radius" style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px; " (click)= "introBtnClick()" i18n>Introduction</div>
-                    <div class="col-xs-12 col-sm-6 col-md-8 btn btn-default pull-right btn-radius" style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px;"  (click)= "compBtnClick()" i18n>Home (Components)</div>
+                    <div class="col-xs-12 col-sm-6 col-md-8 btn btn-default pull-right btn-radius" style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px;"  (click)= "compBtnClick()" i18n>Components</div>
                     <div class="col-xs-12 col-sm-6 col-md-8 btn btn-default pull-right btn-radius" style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px;" (click)="viewSummaryBtnClick()" i18n>Summary View</div>
-                    <div class="col-xs-12 col-sm-6 col-md-8 btn btn-default pull-right btn-radius" style="margin-bottom: 15px; padding-top:12px; padding-bottom: 12px; " (click)= "logoutClick()" i18n>Logout</div>
                 </div>
             </div>
         </div>

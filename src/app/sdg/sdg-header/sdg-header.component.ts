@@ -21,13 +21,14 @@ export class SdgHeaderComponent implements OnInit {
     profileClick(){
         this.router.navigateByUrl('/profile')
     }        
+    register1Click(){
+        this.router.navigateByUrl('/register')
+    }    
     feedbackClick(){
         this.router.navigateByUrl('/feedback')
     }    
     homeBtnClick(){
-        $(".header_active").removeClass("header_active")
-        $(".home-click").addClass("header_active")
-        this.router.navigateByUrl('/sdg/sdg-home')
+        this.router.navigateByUrl('/')
     }
     capacityBtnClick(){
         $(".header_active").removeClass("header_active")
