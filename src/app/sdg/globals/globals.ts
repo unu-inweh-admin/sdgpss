@@ -93,14 +93,19 @@ export const ChartConfig = {
         anchor : 'end',
         borderRadius: 4,
         color: '#001f3f',
+        padding: {
+            top: 1,
+            bottom: 0
+        },
         font: {
+            size: 10,
             weight: 'bold'
         },
         backgroundColor: function(context) {
             return context.dataset.backgroundColor;
         },
         formatter: function(value, context) {
-            return value + '%';
+            return value + ' %';
         }
     },
     simple_datalabels : {
