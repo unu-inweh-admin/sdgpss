@@ -118,7 +118,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   }
 
   homeBtnClick(){
-      this.router.navigateByUrl('/sdg/sdg-home')
+      this.router.navigateByUrl('/')
   }
   capacityBtnClick(){
       this.router.navigateByUrl('/sdg/capacity-resource')
