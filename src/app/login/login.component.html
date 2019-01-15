@@ -22,6 +22,7 @@
 
      <div class="container login-container">
         <div class="card card-container"> 
+            <a class="page-scroll" (click)= "register()" style="cursor: pointer;" i18n>Register</a>
             <p id="profile-name" class="profile-name-card"> Login</p>
             <form name="form" (ngSubmit)="f.form.valid && login()" #f="ngForm" novalidate>
                <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !username.valid }">

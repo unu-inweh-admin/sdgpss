@@ -138,6 +138,9 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   policyBtnClick(){
       this.router.navigateByUrl('/sdg/policy')
   }
+  register1Click(){
+      this.router.navigateByUrl('/register')
+  }  
   resilienceBtnClick(){
       this.router.navigateByUrl('/sdg/resilience')
   }

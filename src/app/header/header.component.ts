@@ -44,6 +44,9 @@ export class HeaderComponent implements OnInit {
   profileClick(){
     this.router.navigateByUrl('/profile')
   }
+  register1Click(){
+      this.router.navigateByUrl('/register')
+  }  
   feedbackClick(){
       this.router.navigateByUrl('/feedback')
   }      

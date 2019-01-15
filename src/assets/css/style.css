@@ -155,9 +155,9 @@ a:hover, a:focus {
 @media (min-width: 768px) {
     .intro {
     height: 100%;
-    max-height: 700px;
+    max-height: 500px;
     padding: 0;
-    min-height: 700px;
+    min-height: 500px;
 }
 .intro .intro-body {
     padding-top: 20px;
@@ -550,8 +550,8 @@ table#summaryTable tbody td
     }
     .logo{
         display: inline;
-        height: 200px;
-        padding: 0px 50px;
+        height: 125px;
+        padding: 0px 100px;
     }
     .login-buttons{
         padding-right: 38px;
