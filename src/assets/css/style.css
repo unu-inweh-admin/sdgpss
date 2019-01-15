@@ -584,7 +584,7 @@ table#summaryTable tbody td
     transition: all .3s ease-in-out;
     border-radius: 0;
 }
-.btn{font-family:"Lato", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size:16px;}
+.btn{font-family:"Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;}
 .btn-default {
     border: 1px solid #1f497d;
     color: #1f497d;
@@ -598,6 +598,8 @@ table#summaryTable tbody td
 }
 .btn.btn-radius{
     border-radius: 50px;
+    font-family:"Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size:16px;
 }
 .btn-primary {
     background-color: #49a8c4;
