@@ -16,7 +16,7 @@ export class UserService {
     }
     getById(id: number) {
         console.log(URL+'pss_app/users/' + id)
-        return this.http.get(URL+'pss_app/users/' + id);
+        return this.http.get(URL+'pss_app/users/' + id+'/');
     }
     create(user: User) {
         return this.http.post(URL+'auth/users/create/', user);
