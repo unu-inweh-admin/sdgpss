@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import * as $ from 'jquery';
 
 @Component({
   selector: 'app-four-element',
@@ -15,6 +16,8 @@ export class FourElementComponent implements OnInit {
   constructor() { }
 
   ngOnInit() {
+    $(".header_active").removeClass("header_active")
+    $(".intro-four").addClass("header_active")  
   }
 
   hide_all() {
