@@ -251,7 +251,11 @@ a:hover, a:focus {
     padding: 7px 16px;
     border: 2px solid white;
     border-radius: 100%!important;
+<<<<<<< HEAD
     font-size: 50px!important;
+=======
+    font-size: 50px !important;
+>>>>>>> cbb593c3cc0704e87b09466bc0769ceea7ce655d
     color: #fff;
     background: rgba(73, 168, 196, .5);
     -webkit-transition: background .3s ease-in-out;
@@ -728,7 +732,7 @@ body {
 
 ul.four-steps{display: inline-block; width: 100%; list-style: none; margin: 50px 0 100px; padding: 0}
 ul.four-steps li{display: inline-block; /*width: 155px;*/ text-align: center; float: left; min-height: 210px}
-.btn-circle-4{float: none; margin: 0; padding: 0; line-height: 190px; width:200px; height:200px; font-size:20px; display: inline-block;}
+.btn-circle-4{float: none; margin: 0; padding: 0; line-height: 190px; width:200px; height:200px; font-size:26px !important; display: inline-block;}
 p.circle-arrow{font-size: 80px; padding: 15px 0 0; color: #1f487c; display: inline-block; line-height: 160px; text-align: center; width: 100%}
 ul.four-steps li:nth-child(odd){width:220px}
 ul.four-steps li:nth-child(even){width:80px}
@@ -749,7 +753,7 @@ ul.four-steps li:nth-child(even){width:80px}
 @media screen and (max-width: 575px){
     ul.four-steps li{width: 25% !important; min-height: 170px}
     p.circle-arrow{width: 100%; margin: 0; padding: 0 10px 0 0; line-height: 150px; text-align: right; font-size: 60px}
-    .btn-circle-4{margin: 0 0 0 0; width:150px; height:150px; font-size:18px; line-height: 150px}
+    .btn-circle-4{margin: 0 0 0 0; width:150px; height:150px; font-size:18px !important; line-height: 150px}
 
 }
 
@@ -795,3 +799,13 @@ padding: 6px!important;
 .homemenu a{
   color:#fff
 } /* This is for home page top right Language Links color.*/
+
+.content-section .mat-header-row .mat-header-cell{
+    padding:0 4px
+}
+.content-section .questions{
+    background:#a2c8f7
+}
+.questions-section.single_que{
+    background: #d7e9ff
+}

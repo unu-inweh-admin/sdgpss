@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import * as $ from 'jquery';
 
 @Component({
   selector: 'app-summary',
@@ -11,6 +12,8 @@ export class SummaryComponent implements OnInit {
   constructor(private router: Router) { }
 
   ngOnInit() {
+    $(".header_active").removeClass("header_active")
+    $(".intro-summary").addClass("header_active")
   }
 
   nextBtnClick(){
