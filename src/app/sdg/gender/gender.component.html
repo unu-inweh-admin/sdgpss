@@ -39,7 +39,7 @@
 
             <ng-container matColumnDef="column2">
               <mat-header-cell *matHeaderCellDef> Link to tool/resource </mat-header-cell>
-              <mat-cell *matCellDef="let element">  {{element.column2}} </mat-cell>
+              <mat-cell *matCellDef="let element"> <a href= {{element.column2}}>Link</a> </mat-cell>
             </ng-container>
 
             <ng-container matColumnDef="column3">
