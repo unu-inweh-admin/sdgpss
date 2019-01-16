@@ -66,8 +66,8 @@
         <td>{{r.baseline}}</td>
         <td>{{r.current}}</td>
         <td>{{r.aspiration}}</td>
-        <td *ngIf="r.changespan" [attr.rowspan]="r.changespan">{{r.change_16_17 | percent:'1.1-1'}}</td>
-        <td *ngIf="r.percentspan" [attr.rowspan]="r.percentspan">{{r.percent_of_2030 | percent:'1.1-1'}}</td>
+        <td *ngIf="r.changespan" [attr.rowspan]="r.changespan">{{get_percent_text(r.change_16_17)}}</td>
+        <td *ngIf="r.percentspan" [attr.rowspan]="r.percentspan">{{get_percent_text(r.percent_of_2030)}}</td>
       </tr>
       </tbody>
     </table>

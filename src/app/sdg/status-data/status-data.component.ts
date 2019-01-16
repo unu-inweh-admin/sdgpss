@@ -98,4 +98,12 @@ ngOnDestroy() {
   reportBtnClick(){
     this.router.navigateByUrl('/sdg/status-report')
   }
+  get_percent_text(p){
+    if(p==null)
+      return p;
+    if(p == '-Infinity' || Number.isNaN(parseFloat(p)))
+      return 'Infinite Value';
+    else
+      return parseFloat(p).toFixed(2).toString() + ' %';
+  }
 }

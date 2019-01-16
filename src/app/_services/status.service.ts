@@ -614,12 +614,12 @@ calculateStatusResult(rows): Observable<any>{
             if(rows1[r].nasiv!=null)
             if(rows1[r].nasiv % 1 != 0)
                 rows1[r].nasiv = rows1[r].nasiv.toFixed(2);
-            if(rows1[r].change_16_17!=null)
-            if(rows1[r].change_16_17 % 1 != 0)
-                rows1[r].change_16_17 = rows1[r].change_16_17.toFixed(2);
-            if(rows1[r].percent_of_2030!=null)
-            if(rows1[r].percent_of_2030 % 1 != 0)
-                rows1[r].percent_of_2030 = rows1[r].percent_of_2030.toFixed(2);
+//            if(rows1[r].change_16_17!=null)
+//            if(rows1[r].change_16_17 % 1 != 0)
+//                rows1[r].change_16_17 = rows1[r].change_16_17.toFixed(2);
+//            if(rows1[r].percent_of_2030!=null)
+//            if(rows1[r].percent_of_2030 % 1 != 0)
+//                rows1[r].percent_of_2030 = rows1[r].percent_of_2030.toFixed(2);
         }
 
         rows1.splice(0,1);
