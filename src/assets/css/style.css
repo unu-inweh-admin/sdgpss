@@ -602,7 +602,7 @@ table#summaryTable tbody td
     border-radius:50px;
 }
 .home-button{font-family:"Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
-font-size:16px; border-radius:90px !important; width:150px; height:150px; line-height:125px; margin-right:70px
+font-size:16px; border-radius:90px !important; width:150px; height:150px; line-height:125px; margin-right:70px; background:#ccc;
 } /* This is for home page (3) buttons now convert in circle, this will update.*/
 
 

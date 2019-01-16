@@ -49,6 +49,9 @@ interface Row {
   styleUrls: ['./status-report.component.css']
 })
 export class StatusReportComponent implements OnInit, OnDestroy {
+
+  loading = true;
+  userRole: boolean;
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<Result[]>;
   subscription1:Subscription;
@@ -60,8 +63,6 @@ export class StatusReportComponent implements OnInit, OnDestroy {
   chart3 = [];
   chart4 = [];
   chart5 = [];
-  loading = true;
-  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -912,31 +913,42 @@ export class StatusReportComponent implements OnInit, OnDestroy {
           this.loading = false;
           this.chRef.markForCheck();
         }, 2000);
+        data = null;
       },
       error => {
         this.alertService.error(error);
       });
+      data = null;
     },
     error => {
       this.alertService.error(error);
     });
   }
 
-empty_objects(objects_arrays){
-  for (var j=0; j<objects_arrays.length; j++){
-    var props = Object.getOwnPropertyNames(objects_arrays[j]);
-    for (var i = 0; i < props.length; i++) {
-      delete objects_arrays[j][props[i]];
+  empty_objects(objects_arrays){
+    for (var j=0; j<objects_arrays.length; j++){
+      var props = Object.getOwnPropertyNames(objects_arrays[j]);
+      for (var i = 0; i < props.length; i++) {
+        delete objects_arrays[j][props[i]];
+      }
     }
   }
-}
 
-ngOnDestroy() {
-  if(this.subscription1)
-    this.subscription1.unsubscribe();
-  if(this.subscription2)
-    this.subscription2.unsubscribe();
-}
+  ngOnDestroy() {
+
+    this.chart1 = null;
+    this.chart2 = null;
+    this.chart3 = null;
+    this.chart4 = null;
+    this.chart5 = null;
+    this.rows = null;
+    this.rows_final = null;
+
+    if(this.subscription1)
+      this.subscription1.unsubscribe();
+    if(this.subscription2)
+      this.subscription2.unsubscribe();
+  }
 
   resourcesBtnClick(){
     this.router.navigateByUrl('/sdg/status')

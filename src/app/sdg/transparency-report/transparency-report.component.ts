@@ -21,15 +21,15 @@ var cc = GlobalVariables.ChartConfig;
 })
 export class TransparencyReportComponent implements OnInit, OnDestroy {
 
+  userRole: boolean;
+  loading = true;
+  subscription1:Subscription;
+  subscription2:Subscription;
   chart1 = [];
   chart2 = [];
   chart3 = [];
-  loading = true;
   subcategories: String[] = [];
   subcat_index : Array<number>=[];
-  subscription1:Subscription;
-  subscription2:Subscription;
-  userRole: boolean;
 
   constructor(private router: Router,
     private sdgComponentService: SDGComponentService,
@@ -252,10 +252,11 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
             this.loading = false;
             this.chRef.markForCheck();
           }, 2000);
-
+        res = null;
         },error =>{
           this.alertService.error(error);
         });
+        data = null;
 },error => {
   this.alertService.error(error);
 });
@@ -270,7 +271,20 @@ empty_objects(objects_arrays){
   }
 }
 
+empty_array_of_arrays(arr_of_arr){
+  for (var j=0; j<arr_of_arr.length; j++){
+  arr_of_arr[j] = null;
+  }
+  arr_of_arr = null;
+}
+
 ngOnDestroy() {
+  this.empty_array_of_arrays(this.subcategories);
+  this.chart1 = null;
+  this.chart2 = null;
+  this.chart3 = null;
+  this.subcat_index = null;
+
   if(this.subscription1)
     this.subscription1.unsubscribe();
   if(this.subscription2)

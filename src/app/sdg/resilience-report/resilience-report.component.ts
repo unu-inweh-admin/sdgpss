@@ -20,17 +20,17 @@ var cc = GlobalVariables.ChartConfig;
   styleUrls: ['./resilience-report.component.css']
 })
 export class ResilienceReportComponent implements OnInit, OnDestroy {
-  chart = []; // This will hold our chart info
+
+  loading = true;
+  userRole: boolean;
+  subscription1:Subscription;
+  subscription2:Subscription;
+  subcategories: String[] = [];
+  subcat_index : Array<number>=[];
   chart1 = [];
   chart2 = [];
   chart3 = [];
   chart4 = [];
-  loading = true;
-  subcategories: String[] = [];
-  subcat_index : Array<number>=[];
-  subscription1:Subscription;
-  subscription2:Subscription;
-  userRole: boolean;
 
   constructor(private router: Router,
     private sdgComponentService: SDGComponentService,
@@ -259,10 +259,11 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                 this.loading = false;
                 this.chRef.markForCheck();
               }, 2000);
-
+            res = null;
             },error =>{
               this.alertService.error(error);
             });
+            data = null;
 },
 error => {
   this.alertService.error(error);
@@ -278,7 +279,22 @@ empty_objects(objects_arrays){
   }
 }
 
+empty_array_of_arrays(arr_of_arr){
+  for (var j=0; j<arr_of_arr.length; j++){
+  arr_of_arr[j] = null;
+  }
+  arr_of_arr = null;
+}
+
 ngOnDestroy() {
+
+  this.empty_array_of_arrays(this.subcategories);
+  this.chart1 = null;
+  this.chart2 = null;
+  this.chart3 = null;
+  this.chart4 = null;
+  this.subcat_index = null;
+
   if(this.subscription1)
     this.subscription1.unsubscribe();
   if(this.subscription2)
