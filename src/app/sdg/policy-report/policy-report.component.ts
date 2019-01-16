@@ -514,6 +514,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
           this.loading = false;
           this.chRef.markForCheck();
         }, 2000);
+        results = null;
       },
       error => {
         this.alertService.error(error);
@@ -530,6 +531,14 @@ empty_objects(objects_arrays){
 }
 
 ngOnDestroy() {
+  this.chart1 = null;
+  this.chart2 = null;
+  this.chart3 = null;
+  this.chart4 = null;
+  this.chart5 = null;
+  this.chart6 = null;
+  this.chart7 = null;
+
   if(this.subscription1)
     this.subscription1.unsubscribe();
   if(this.subscription2)

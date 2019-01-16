@@ -602,7 +602,7 @@ table#summaryTable tbody td
     border-radius:50px;
 }
 .home-button{font-family:"Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
-font-size:16px; border-radius:90px !important; width:150px; height:150px; line-height:125px; margin-right:70px
+font-size:16px; border-radius:90px !important; width:150px; height:150px; line-height:125px; margin-right:70px; background:#ccc;
 } /* This is for home page (3) buttons now convert in circle, this will update.*/
 
 
@@ -797,15 +797,15 @@ padding: 6px!important;
 }
 
 .homemenu a{
-  color:#fff
+  color:#fff;
 } /* This is for home page top right Language Links color.*/
 
 .content-section .mat-header-row .mat-header-cell{
-    padding:0 4px
+    padding:0 4px;
 }
 .content-section .questions{
-    background:#a2c8f7
+    background:#a2c8f7;
 }
 .questions-section.single_que{
-    background: #d7e9ff
+    background: #d7e9ff;
 }
