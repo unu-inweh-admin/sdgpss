@@ -19,7 +19,7 @@ export interface Element {
 const ELEMENT_DATA: Element[]=[
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "A1",
@@ -29,7 +29,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "A2",
@@ -39,7 +39,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "A3",
@@ -49,7 +49,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "B1",
@@ -59,7 +59,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "B2",
@@ -69,7 +69,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "B3",
@@ -79,7 +79,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "B4",
@@ -89,7 +89,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "B5",
@@ -99,7 +99,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "B6",
@@ -109,7 +109,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "B7",
@@ -119,7 +119,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "C1",
@@ -129,7 +129,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "C2",
@@ -139,7 +139,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "C3",
@@ -149,7 +149,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "C4",
@@ -159,7 +159,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "C5",
@@ -169,7 +169,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "C6",
@@ -179,7 +179,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "C7",
@@ -189,7 +189,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "C8",
@@ -199,7 +199,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "C9",
@@ -209,7 +209,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "C10",
@@ -219,7 +219,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "C11",
@@ -229,7 +229,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "C12",
@@ -239,7 +239,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "D1",
@@ -249,7 +249,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "D2",
@@ -259,7 +259,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "D3",
@@ -269,7 +269,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "D4",
@@ -279,7 +279,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "D5",
@@ -289,7 +289,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "D6",
@@ -299,7 +299,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "D7",
@@ -309,7 +309,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "D8",
@@ -319,7 +319,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "D9",
@@ -329,7 +329,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "D10",
@@ -339,7 +339,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "D11",
@@ -349,7 +349,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "D12",
@@ -359,7 +359,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "D13",
@@ -369,7 +369,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "D14",
@@ -379,7 +379,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "D15",
@@ -389,7 +389,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "E1",
@@ -399,7 +399,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "E2",
@@ -409,7 +409,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "E3",
@@ -419,7 +419,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "E4",
@@ -429,7 +429,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "E5",
@@ -439,7 +439,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "E6",
@@ -449,7 +449,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "E7",
@@ -459,7 +459,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "E8",
@@ -469,7 +469,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "E9",
@@ -479,7 +479,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "E10",
@@ -489,7 +489,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "E11",
@@ -499,7 +499,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "E12",
@@ -509,7 +509,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "E13",
@@ -519,7 +519,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "E14",
@@ -529,7 +529,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F1",
@@ -539,7 +539,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F2",
@@ -549,7 +549,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F3",
@@ -559,7 +559,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F4",
@@ -569,7 +569,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F5",
@@ -579,7 +579,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F6",
@@ -589,7 +589,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F7",
@@ -599,7 +599,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F8",
@@ -609,7 +609,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F9",
@@ -619,7 +619,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F10",
@@ -629,7 +629,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F11",
@@ -639,7 +639,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F12",
@@ -649,7 +649,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F13",
@@ -659,7 +659,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F14",
@@ -669,7 +669,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F15",
@@ -679,7 +679,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F16",
@@ -689,7 +689,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F17",
@@ -699,7 +699,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F18",
@@ -709,7 +709,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F19",
@@ -719,7 +719,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "F20",
@@ -729,7 +729,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "G1",
@@ -739,7 +739,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "G2",
@@ -749,7 +749,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "G3",
@@ -759,7 +759,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "G4",
@@ -769,7 +769,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "G5",
@@ -779,7 +779,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "G6",
@@ -789,7 +789,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "G7",
@@ -799,7 +799,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "G8",
@@ -809,7 +809,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "G9",
@@ -819,7 +819,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "G10",
@@ -829,7 +829,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "G11",
@@ -839,7 +839,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "G12",
@@ -849,7 +849,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "G13",
@@ -859,7 +859,7 @@ const ELEMENT_DATA: Element[]=[
   },
   {
      column1: "Sendai Framework for Disaster Risk Reduction",
-     column2: "www.preventionweb.net/drr-framework/sendai-framework/",
+     column2: "http://www.preventionweb.net/drr-framework/sendai-framework/",
      column3: "None found",
      column4: "None",
      column5: "G14",
