@@ -449,17 +449,17 @@ export class GenderDataComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-  //  used in template
-  this.qcgroups = null;      //  qcgroups : Array<QuestionCategoryGroup>=[];
-  this.qctypes = null;      //  qctypes : Array<any>=[];
-  this.qtypes = null;      //  qtypes : Array<QuestionType>=[];
-  this.rows = null;      //  rows: any=[];
+    //  used in template
+    this.qcgroups = null;
+    this.qctypes = null;
+    this.qtypes = null;
+    this.rows = null;
 
-  if(this.subscription1)
-    this.subscription1.unsubscribe();
-  if(this.subscription2)
-    this.subscription2.unsubscribe();
-}
+    if(this.subscription1)
+      this.subscription1.unsubscribe();
+    if(this.subscription2)
+      this.subscription2.unsubscribe();
+  }
 
   genderBtnClick(){
     this.router.navigateByUrl('/sdg/gender')

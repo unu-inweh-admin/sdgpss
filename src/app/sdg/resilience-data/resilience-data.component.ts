@@ -38,7 +38,7 @@ export class ResilienceDataComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")
-    $(".resilience-click").addClass("header_active")     
+    $(".resilience-click").addClass("header_active")
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMPONENT);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMPONENT);
@@ -241,7 +241,22 @@ export class ResilienceDataComponent implements OnInit, OnDestroy {
         });
   }
 
+empty_objects(objects_arrays){
+  for (var j=0; j<objects_arrays.length; j++){
+    var props = Object.getOwnPropertyNames(objects_arrays[j]);
+    for (var i = 0; i < props.length; i++) {
+      delete objects_arrays[j][props[i]];
+    }
+  }
+}
+
 ngOnDestroy() {
+  //  used in template
+  this.qcgroups = null;
+  this.qctypes = null;
+  this.qtypes = null;
+  this.rows = null;
+
   if(this.subscription1)
     this.subscription1.unsubscribe();
   if(this.subscription2)
@@ -259,5 +274,5 @@ ngOnDestroy() {
   }
   reportBtnClick(){
     this.router.navigateByUrl('/sdg/resilience-report')
-  }  
+  }
 }

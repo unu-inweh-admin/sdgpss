@@ -26,8 +26,17 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
   testmode = (environment.testmode || localStorage.getItem('editmode')=='1');
   admin_url = environment.url_django;
   sdgcomponent$ : Observable<SDGComponent>;
-  ordered_component: Object={};
+  results$ : Observable<any>;
+  subscription1:Subscription;
+  subscription2:Subscription;
   loading = false;
+  team_pool_questions: number;
+  last_saved: any;
+  team : number;
+  is_partial : any = "false";
+  userRole: boolean;
+  ordered_component: Object={};
+  answers: Object = {};
   values : Array<ValWt> = [];
   option1 : Array<ValWt> = [];
   option2 : Array<ValWt> = [];
@@ -35,15 +44,6 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
   option4 : Array<ValWt> = [];
   option5 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
-  answers: Object = {};
-  team : number;
-  is_partial : any = "false";
-  results$ : Observable<any>;
-  subscription1:Subscription;
-  subscription2:Subscription;
-  team_pool_questions: number;
-  last_saved: any;
-  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -206,7 +206,32 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
     return option_text;
   }
 
-  ngOnDestroy() {
+empty_objects(objects_arrays){
+  for (var j=0; j<objects_arrays.length; j++){
+    var props = Object.getOwnPropertyNames(objects_arrays[j]);
+    for (var i = 0; i < props.length; i++) {
+      delete objects_arrays[j][props[i]];
+    }
+  }
+}
+
+empty_array_of_arrays(arr_of_arr){
+  for (var j=0; j<arr_of_arr.length; j++){
+  arr_of_arr[j] = null;
+  }
+  arr_of_arr = null;
+}
+
+ngOnDestroy() {
+  this.empty_objects([this.ordered_component,this.answers]);
+  this.empty_array_of_arrays(this.option);
+  this.values = null;
+  this.option1 = null;
+  this.option2 = null;
+  this.option3 = null;
+  this.option4 = null;
+  this.option5 = null;
+
   if(this.subscription1)
     this.subscription1.unsubscribe();
   if(this.subscription2)
@@ -260,5 +285,5 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
   }
   reportBtnClick(){
       this.router.navigateByUrl('/sdg/transparency-report')
-  }  
+  }
 }

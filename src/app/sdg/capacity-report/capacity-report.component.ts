@@ -298,7 +298,17 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
       });
   }
 
-  ngOnDestroy() {
+empty_objects(objects_arrays){
+  for (var j=0; j<objects_arrays.length; j++){
+    var props = Object.getOwnPropertyNames(objects_arrays[j]);
+    for (var i = 0; i < props.length; i++) {
+      delete objects_arrays[j][props[i]];
+    }
+  }
+}
+
+ngOnDestroy() {
+
   if(this.subscription1)
     this.subscription1.unsubscribe();
   if(this.subscription2)

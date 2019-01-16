@@ -74,7 +74,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")
-    $(".status-click").addClass("header_active")    
+    $(".status-click").addClass("header_active")
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getAll(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
@@ -922,6 +922,15 @@ export class StatusReportComponent implements OnInit, OnDestroy {
     });
   }
 
+empty_objects(objects_arrays){
+  for (var j=0; j<objects_arrays.length; j++){
+    var props = Object.getOwnPropertyNames(objects_arrays[j]);
+    for (var i = 0; i < props.length; i++) {
+      delete objects_arrays[j][props[i]];
+    }
+  }
+}
+
 ngOnDestroy() {
   if(this.subscription1)
     this.subscription1.unsubscribe();
@@ -941,8 +950,8 @@ ngOnDestroy() {
   }
   reportBtnClick(){
     this.router.navigateByUrl('/sdg/status-report')
-  }    
-  
+  }
+
   exportBtnClick(){
 
         let doc = new jsPDF('landscape');

@@ -249,7 +249,21 @@ console.log(data);
        });
   }
 
-  ngOnDestroy() {
+empty_objects(objects_arrays){
+  for (var j=0; j<objects_arrays.length; j++){
+    var props = Object.getOwnPropertyNames(objects_arrays[j]);
+    for (var i = 0; i < props.length; i++) {
+      delete objects_arrays[j][props[i]];
+    }
+  }
+}
+
+ngOnDestroy() {
+  //  used in template
+  this.qctypes = null;
+  this.qtypes = null;
+  this.rows = null;
+
   if(this.subscription1)
     this.subscription1.unsubscribe();
   if(this.subscription2)

@@ -43,10 +43,11 @@ interface Row {
   styleUrls: ['./status-data.component.css']
 })
 export class StatusDataComponent implements OnInit, OnDestroy {
-  rows_final: Array<Row>=[];
+
   subscription1:Subscription;
   subscription2:Subscription;
   userRole: boolean;
+  rows_final: Array<Row>=[];
 
   constructor(
     private route: ActivatedRoute,
@@ -67,7 +68,18 @@ export class StatusDataComponent implements OnInit, OnDestroy {
     });
   }
 
+empty_objects(objects_arrays){
+  for (var j=0; j<objects_arrays.length; j++){
+    var props = Object.getOwnPropertyNames(objects_arrays[j]);
+    for (var i = 0; i < props.length; i++) {
+      delete objects_arrays[j][props[i]];
+    }
+  }
+}
+
 ngOnDestroy() {
+  this.rows_final = null;
+
   if(this.subscription1)
     this.subscription1.unsubscribe();
   if(this.subscription2)

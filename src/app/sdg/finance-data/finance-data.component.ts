@@ -288,17 +288,36 @@ export class FinanceDataComponent implements OnInit, OnDestroy {
                    this.rows.push(this.rowsobj[ri]);
                  }
                }
+              this.empty_objects([this.rowsobj,this.qtindexobj]);
+              this.qtindexrevarr = null;
+              data = null;
              },
              error => {
                this.alertService.error(error);
              });
+             data = null;
        },
        error => {
            this.alertService.error(error);
        });
   }
 
+empty_objects(objects_arrays){
+  for (var j=0; j<objects_arrays.length; j++){
+    var props = Object.getOwnPropertyNames(objects_arrays[j]);
+    for (var i = 0; i < props.length; i++) {
+      delete objects_arrays[j][props[i]];
+    }
+  }
+}
+
 ngOnDestroy() {
+  //  used in template
+  this.qcgroups = null;
+  this.qctypes = null;
+  this.qtypes = null;
+  this.rows = null;
+
   if(this.subscription1)
     this.subscription1.unsubscribe();
   if(this.subscription2)

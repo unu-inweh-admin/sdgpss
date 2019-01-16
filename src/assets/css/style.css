@@ -165,9 +165,10 @@ a:hover, a:focus {
     padding-top: 20px;
 }
 .intro .intro-body .brand-heading {
-    font-size: 50px;
     text-align: left;
-}
+    font-size:60px
+} /* This is for home page heading font size.*/
+
 .intro .intro-body .intro-text {
     font-size: 26px;
 }
@@ -250,7 +251,7 @@ a:hover, a:focus {
     padding: 7px 16px;
     border: 2px solid white;
     border-radius: 100%!important;
-    font-size: 50px;
+    font-size: 50px!important;
     color: #fff;
     background: rgba(73, 168, 196, .5);
     -webkit-transition: background .3s ease-in-out;
@@ -293,13 +294,14 @@ a:hover, a:focus {
     display: table;
     border: 2px solid white;
     border-radius: 100%!important;
-    font-size: 13px;
+    font-size: 13px!important;
     color: #fff;
     background: rgba(73, 168, 196, .9);
     -webkit-transition: background .3s ease-in-out;
     -moz-transition: background .3s ease-in-out;
     transition: background .3s ease-in-out;
 }
+
 .btn-circle-sm:hover, .btn-circle-sm:focus {
     outline: 0;
     color: #fff;
@@ -596,11 +598,10 @@ table#summaryTable tbody td
     color: #fff;
     background-color: #3b8aab;
 }
-.btn.btn-radius{
-    border-radius: 50px;
-    font-family:"Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size:16px;
-}
+.btn.btn-radius{font-family:"Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size:16px; border-radius:90px; width:150px; height:150px; line-height:125px; margin-right:70px
+} /* This is for home page (3) buttons now convert in circle, this will update.*/
+
 .btn-primary {
     background-color: #49a8c4;
 }
@@ -645,6 +646,9 @@ body {
 .brand-heading-text{
     padding: 0px;
 }
+.brand-heading-text p{
+  font-size:24px;
+} /* This is for home page content font size.*/
 .single_que {
     min-height: 80px;
     /* line-height: 122px;
@@ -788,3 +792,6 @@ padding: 6px!important;
   min-width:250px!important;
 }
 
+.homemenu a{
+  color:#fff
+} /* This is for home page top right Language Links color.*/

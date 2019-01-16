@@ -32,6 +32,7 @@ export class RegisterComponent {
     }
 
     register() {
+    console.log(this.model);
         this.loading = true;
         this.userService.create(this.model)
             .subscribe(

@@ -40,7 +40,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")
-    $(".integrity-click").addClass("header_active")    
+    $(".integrity-click").addClass("header_active")
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.subscription1 = this.sdgComponentService.getAll(COMP)
     .subscribe(data => {
@@ -259,6 +259,15 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
 },error => {
   this.alertService.error(error);
 });
+}
+
+empty_objects(objects_arrays){
+  for (var j=0; j<objects_arrays.length; j++){
+    var props = Object.getOwnPropertyNames(objects_arrays[j]);
+    for (var i = 0; i < props.length; i++) {
+      delete objects_arrays[j][props[i]];
+    }
+  }
 }
 
 ngOnDestroy() {

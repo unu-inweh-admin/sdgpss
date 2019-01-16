@@ -40,7 +40,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")
-    $(".policy-click").addClass("header_active")    
+    $(".policy-click").addClass("header_active")
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.result.getAll(COMP)
       .subscribe(results => {
@@ -520,13 +520,21 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
       });
   }
 
+empty_objects(objects_arrays){
+  for (var j=0; j<objects_arrays.length; j++){
+    var props = Object.getOwnPropertyNames(objects_arrays[j]);
+    for (var i = 0; i < props.length; i++) {
+      delete objects_arrays[j][props[i]];
+    }
+  }
+}
+
 ngOnDestroy() {
   if(this.subscription1)
     this.subscription1.unsubscribe();
   if(this.subscription2)
     this.subscription2.unsubscribe();
 }
-
 
   resourcesBtnClick(){
     this.router.navigateByUrl('/sdg/policy')
@@ -539,7 +547,7 @@ ngOnDestroy() {
   }
   reportBtnClick(){
     this.router.navigateByUrl('/sdg/policy-report')
-  } 
+  }
 
   formatLabel(str, maxwidth){
     var sections = [];

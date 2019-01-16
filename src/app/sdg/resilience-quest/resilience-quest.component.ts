@@ -28,11 +28,18 @@ export class ResilienceQuestComponent implements OnInit, OnDestroy {
   admin_url = environment.url_django;
   loading = false;
   submit_attempted = false;
+  team : number;
+  is_partial : any = "false";
+  team_pool_questions: number;
+  last_saved: any;
+  userRole: boolean;
+  grp : number = 0;
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<any>;
   subscription1:Subscription;
   subscription2:Subscription;
   resilient_comp : any;
+  sel: Object = {};
   values : Array<ValWt> = [];
   option1 : Array<ValWt> = [];
   option2 : Array<ValWt> = [];
@@ -41,15 +48,8 @@ export class ResilienceQuestComponent implements OnInit, OnDestroy {
   option5 : Array<ValWt> = [];
   option6 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
-  sel: Object = {};
-  grp : number = 0;
-  // global group number is used for all questions
   quesid_grp : Array<Array<Number>>=[[]];
-  team : number;
-  is_partial : any = "false";
-  team_pool_questions: number;
-  last_saved: any;
-  userRole: boolean;
+
 
   constructor(
     private route: ActivatedRoute,
@@ -60,7 +60,7 @@ export class ResilienceQuestComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")
-    $(".resilience-click").addClass("header_active")     
+    $(".resilience-click").addClass("header_active")
     if (window.location.href.indexOf("/fr/") > -1)
       this.lang=2;
     else if (window.location.href.indexOf("/es/") > -1)
@@ -251,7 +251,33 @@ export class ResilienceQuestComponent implements OnInit, OnDestroy {
     return option_text;
   }
 
+empty_objects(objects_arrays){
+  for (var j=0; j<objects_arrays.length; j++){
+    var props = Object.getOwnPropertyNames(objects_arrays[j]);
+    for (var i = 0; i < props.length; i++) {
+      delete objects_arrays[j][props[i]];
+    }
+  }
+}
+
+empty_array_of_arrays(arr_of_arr){
+  for (var j=0; j<arr_of_arr.length; j++){
+  arr_of_arr[j] = null;
+  }
+  arr_of_arr = null;
+}
 ngOnDestroy() {
+  this.empty_objects([this.resilient_comp,this.sel]);
+  this.empty_array_of_arrays(this.option);
+  this.empty_array_of_arrays(this.quesid_grp);
+  this.values = null;
+  this.option1 = null;
+  this.option2 = null;
+  this.option3 = null;
+  this.option4 = null;
+  this.option5 = null;
+  this.option6 = null;
+
   if(this.subscription1)
     this.subscription1.unsubscribe();
   if(this.subscription2)

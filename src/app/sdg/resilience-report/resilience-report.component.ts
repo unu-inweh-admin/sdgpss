@@ -41,8 +41,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")
-    $(".resilience-click").addClass("header_active")     
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);    
+    $(".resilience-click").addClass("header_active")
+    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.subscription1 = this.sdgComponentService.getAll(COMP)
     .subscribe(data => {
       let count=0;
@@ -269,6 +269,15 @@ error => {
 });
 }
 
+empty_objects(objects_arrays){
+  for (var j=0; j<objects_arrays.length; j++){
+    var props = Object.getOwnPropertyNames(objects_arrays[j]);
+    for (var i = 0; i < props.length; i++) {
+      delete objects_arrays[j][props[i]];
+    }
+  }
+}
+
 ngOnDestroy() {
   if(this.subscription1)
     this.subscription1.unsubscribe();
@@ -327,7 +336,7 @@ formatLabel(str, maxwidth){
   }
   reportBtnClick(){
     this.router.navigateByUrl('/sdg/resilience-report')
-  }  
+  }
 
 exportBtnClick(){
 

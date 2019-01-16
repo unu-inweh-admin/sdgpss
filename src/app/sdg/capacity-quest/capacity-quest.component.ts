@@ -52,7 +52,7 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")
-    $(".capacity-click").addClass("header_active")        
+    $(".capacity-click").addClass("header_active")
 //    if (window.location.href.indexOf("?fr") > -1){
     console.log(window.location.href);
     if (window.location.href.indexOf("/fr/") > -1)
@@ -203,6 +203,15 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
     return option_text;
   }
 
+empty_objects(objects_arrays){
+  for (var j=0; j<objects_arrays.length; j++){
+    var props = Object.getOwnPropertyNames(objects_arrays[j]);
+    for (var i = 0; i < props.length; i++) {
+      delete objects_arrays[j][props[i]];
+    }
+  }
+}
+
   ngOnDestroy() {
   if(this.subscription1)
     this.subscription1.unsubscribe();
@@ -259,5 +268,5 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
     }
     reportBtnClick(){
         this.router.navigateByUrl('/sdg/capacity-report')
-    }      
+    }
 }
