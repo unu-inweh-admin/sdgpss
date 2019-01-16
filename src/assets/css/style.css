@@ -598,9 +598,13 @@ table#summaryTable tbody td
     color: #fff;
     background-color: #3b8aab;
 }
-.btn.btn-radius{font-family:"Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
-font-size:16px; border-radius:90px; width:150px; height:150px; line-height:125px; margin-right:70px
+.btn.btn-radius{
+    border-radius:50px;
+}
+.home-button{font-family:"Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size:16px; border-radius:90px !important; width:150px; height:150px; line-height:125px; margin-right:70px
 } /* This is for home page (3) buttons now convert in circle, this will update.*/
+
 
 .btn-primary {
     background-color: #49a8c4;
