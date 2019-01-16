@@ -258,23 +258,23 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     if (avg_value === 9999 || avg_value === 999900 || isNaN(avg_value)){
       result_obj.result = "No aspiration"
     } else if(sub_category === "6.1.1"){
-      result_obj.result = avg_value + "% of population using safely managed drinking water services"
+      result_obj.result = Math.round( avg_value ) + "% of population using safely managed drinking water services"
     } else if(sub_category === "6.2.1"){
-      result_obj.result = avg_value + "% of population using safely managed sanitation and hand-washing services"
+      result_obj.result = Math.round( avg_value ) + "% of population using safely managed sanitation and hand-washing services"
     } else if(sub_category === "6.3.1"){
-      result_obj.result = avg_value + "% of wastewater safely treated"
+      result_obj.result = Math.round( avg_value ) + "% of wastewater safely treated"
     } else if(sub_category === "6.3.2"){
-      result_obj.result = avg_value + "% of water bodies with good ambient water quality"
+      result_obj.result = Math.round( avg_value ) + "% of water bodies with good ambient water quality"
     } else if(sub_category === "6.4.1"){
-      result_obj.result = avg_value + "% change in water use efficiency"
+      result_obj.result = Math.round( avg_value ) + "% change in water use efficiency"
     } else if(sub_category === "6.4.2"){
-      result_obj.result = avg_value + "% reduction in freshwater withdrawal compared to available freshwater resources"
+      result_obj.result = Math.round( avg_value ) + "% reduction in freshwater withdrawal compared to available freshwater resources"
     } else if(sub_category === "6.5.1"){
-      result_obj.result = avg_value + "% achievement of IWRM implementation"
+      result_obj.result = Math.round( avg_value ) + "% achievement of IWRM implementation"
     } else if(sub_category === "6.5.2"){
-      result_obj.result = avg_value + "% of transboundary basin area with an operational arrangement for water cooperation"
+      result_obj.result = Math.round( avg_value ) + "% of transboundary basin area with an operational arrangement for water cooperation"
     } else if(sub_category === "6.6.1"){
-      result_obj.result = avg_value + "% change in the extent of water-related ecosystems"
+      result_obj.result = Math.round( avg_value ) + "% change in the extent of water-related ecosystems"
     }
     return result_obj
   }

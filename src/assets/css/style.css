@@ -251,11 +251,7 @@ a:hover, a:focus {
     padding: 7px 16px;
     border: 2px solid white;
     border-radius: 100%!important;
-<<<<<<< HEAD
-    font-size: 50px!important;
-=======
     font-size: 50px !important;
->>>>>>> cbb593c3cc0704e87b09466bc0769ceea7ce655d
     color: #fff;
     background: rgba(73, 168, 196, .5);
     -webkit-transition: background .3s ease-in-out;
