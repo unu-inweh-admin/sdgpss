@@ -140,7 +140,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   }
   register1Click(){
       this.router.navigateByUrl('/register')
-  }  
+  }
   resilienceBtnClick(){
       this.router.navigateByUrl('/sdg/resilience')
   }
@@ -235,8 +235,13 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       "class":"",
       "result":""
     }
-    avg_value *= 100;
-    result_obj.result = avg_value + "%"
+    if(avg_value==null || avg_value == '-Infinity' || Number.isNaN(parseFloat(avg_value)))
+      result_obj.result = "Infinite Value";
+    else{
+      avg_value *= 100;
+      result_obj.result = Math.round(avg_value).toString() + ' %';
+    }
+
     if (avg_value === 9999 || avg_value === 999900 || isNaN(avg_value)){
       result_obj.class = "blue"
       result_obj.result = "No evidence"
@@ -249,6 +254,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     }
     return result_obj
   }
+
   generateNationalAspirationResult(avg_value, sub_category){
     let result_obj = {
       "class":"",
@@ -878,6 +884,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
                 let sub_category = row.qcat.slice(0,5);
                 let result_2030 = this.generateStatusResult(row.percent_of_2030);
                 let result_nasiv = this.generateNationalAspirationResult(row.nasiv, sub_category)
+                console.log(result_2030);
                 this.summaryData["Status"]["subComponents"]["% Goal"][sub_category] = result_2030;
                 this.summaryData["National Aspiration"]["subComponents"]["Aspiration"][sub_category] = result_nasiv;
               }
