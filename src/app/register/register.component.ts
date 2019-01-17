@@ -42,7 +42,12 @@ export class RegisterComponent {
                     this.router.navigate(['/login']);
                 },
                 error => {
-                    this.alertService.error("Something went wrong, please try again.");
+                    if (error.error['username']){
+                        this.alertService.error(error.error['username'][0]);
+                    }
+                    else{
+                        this.alertService.error('Something went wrong, please try again.');
+                    }
                     this.loading = false;
                 });
     }
