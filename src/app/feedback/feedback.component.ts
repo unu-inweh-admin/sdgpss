@@ -31,7 +31,7 @@ export class FeedbackComponent implements OnInit {
 	                this.router.navigate(['/home']);
 	            },
 	            error => {
-	                this.alertService.error(JSON.stringify(error.error));
+	                this.alertService.error("Something went wrong, please try again.");
 	                this.loading = false;
 	            });
 
