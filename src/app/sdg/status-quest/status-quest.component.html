@@ -49,7 +49,7 @@
         </div>
       </div>
 
-      <div class="row" *ngIf="cat.description">
+<!--      <div class="row" *ngIf="cat.description">
         <div class="col-md-12">
           <div class="questions-section">
             <a href="{{admin_url}}admin/pss_app/category/{{cat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
@@ -58,7 +58,7 @@
               <p *ngIf="lang==3" [innerHTML]="cat.description_es"></p>
           </div>
         </div>
-      </div>
+      </div>-->
 
       <div *ngFor="let subcat of cat.sub_category; let j = index">
 
@@ -71,7 +71,7 @@
         </div>
       </div>
 
-      <div class="row" *ngIf="subcat.description">
+<!--      <div class="row" *ngIf="subcat.description">
         <div class="col-md-12">
           <div class="questions-section">
             <a href="{{admin_url}}admin/pss_app/subcategory/{{subcat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
@@ -80,7 +80,7 @@
               <p *ngIf="lang==3" [innerHTML]="subcat.description_es"></p>
           </div>
         </div>
-      </div>
+      </div>-->
 
       <div *ngFor="let quecat of subcat.question_category; let k = index">
         <div class="row" *ngIf="quecat.name=='6.1.1.0' || quecat.name=='6.2.1.0'">
