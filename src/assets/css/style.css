@@ -557,8 +557,8 @@ table#summaryTable tbody td
     }
     .logo{
         display: inline;
-        height: 125px;
-        padding: 0px 100px;
+        height: 50px;
+        padding: 0px 30px;
     }
     .login-buttons{
         padding-right: 38px;
