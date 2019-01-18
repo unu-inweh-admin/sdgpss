@@ -19,8 +19,8 @@
 
         <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !username.valid }">
             <label for="email" i18n>Email</label>
-            <input type="text" class="form-control" name="email" [(ngModel)]="model.email" #email="ngModel" required id="email"/>
-            <div *ngIf="f.submitted && !email.valid" class="help-block" i18n>Email is required</div>
+            <input type="email" pattern="[^ @]*@[^ @]*" class="form-control" name="email" [(ngModel)]="model.email" #email="ngModel" required id="email"/>
+            <div *ngIf="f.submitted && !email.valid" class="help-block" i18n>Please enter a valid Email</div>
         </div>
 
         <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !userteam.valid }" *ngIf="teams$ | async as teams">
