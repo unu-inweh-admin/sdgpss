@@ -52,13 +52,15 @@ export class HomeComponent implements OnInit {
         this.router.navigateByUrl('/register')
     }
     loginClickHome(){
-        this.router.navigateByUrl('/login')   
+        this.router.navigateByUrl('/login')
     }
     profileClick(){
         this.router.navigateByUrl('/profile')
     }
     feedbackClick(){
         this.router.navigateByUrl('/feedback')
-    }    
-
+    }
+    profileIconClick(){
+      $('.dropdown-content').slideToggle(400, 'swing');
+    }
 }

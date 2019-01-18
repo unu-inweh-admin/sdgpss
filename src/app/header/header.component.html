@@ -1,7 +1,7 @@
 <!-- Navigation -->
 <nav class="navbar navbar-custom " role="navigation">
           <div class="dropdown">
-            <span> <img class="profile_image" src = "../assets/img/user.png"></span>
+            <span> <a (click)= "profileIconClick()"><img class="profile_image" src = "../assets/img/user.png"></a></span>
             <div class="dropdown-content">
 <!--               <a class="page-scroll" (click)= "register1Click()" style="cursor: pointer;" i18n>Register</a> -->
               <a class="page-scroll" (click)= "profileClick()" style="cursor: pointer;" i18n>Profile</a>
@@ -25,7 +25,7 @@
                 </li>
                 <li>
                     <a class="page-scroll intro-home" (click) = "homeButtonClick()" i18n="@@intro header Home">Home</a>
-                </li>                
+                </li>
                 <li>
                     <a class="page-scroll intro-intro header_active" (click) = "introButtonClick()" i18n="@@intro header Introduction">Introduction</a>
                 </li>

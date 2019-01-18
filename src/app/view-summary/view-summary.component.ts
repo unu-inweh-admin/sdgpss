@@ -8,6 +8,7 @@ import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../environments/environment';
 import * as html2canvas from 'html2canvas';
 import * as jsPDF from 'jspdf';
+import * as $ from 'jquery';
 
 @Component({
   selector: 'app-view-summary',
@@ -930,5 +931,8 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       doc.addImage(canvas.toDataURL("image/jpeg"), "JPEG",0,y,297,height);
       doc.save('SummaryReport.pdf');
     });
+  }
+    profileIconClick(){
+    $('.dropdown-content').slideToggle(400, 'swing');
   }
 }

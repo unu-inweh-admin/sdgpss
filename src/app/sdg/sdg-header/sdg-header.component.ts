@@ -20,13 +20,13 @@ export class SdgHeaderComponent implements OnInit {
     }
     profileClick(){
         this.router.navigateByUrl('/profile')
-    }        
+    }
     register1Click(){
         this.router.navigateByUrl('/register')
-    }    
+    }
     feedbackClick(){
         this.router.navigateByUrl('/feedback')
-    }    
+    }
     homeBtnClick(){
         this.router.navigateByUrl('/')
     }
@@ -37,32 +37,35 @@ export class SdgHeaderComponent implements OnInit {
     }
     statusBtnClick(){
         $(".header_active").removeClass("header_active")
-        $(".status-click").addClass("header_active")      
+        $(".status-click").addClass("header_active")
         this.router.navigateByUrl('/sdg/status')
     }
     financeBtnClick(){
         $(".header_active").removeClass("header_active")
-        $(".finance-click").addClass("header_active")      
+        $(".finance-click").addClass("header_active")
         this.router.navigateByUrl('/sdg/finance')
     }
     integrityBtnClick(){
         $(".header_active").removeClass("header_active")
-        $(".integrity-click").addClass("header_active")      
+        $(".integrity-click").addClass("header_active")
         this.router.navigateByUrl('/sdg/transparency')
     }
     genderBtnClick(){
         $(".header_active").removeClass("header_active")
-        $(".gender-click").addClass("header_active")      
+        $(".gender-click").addClass("header_active")
         this.router.navigateByUrl('/sdg/gender')
     }
     policyBtnClick(){
         $(".header_active").removeClass("header_active")
-        $(".policy-click").addClass("header_active")      
+        $(".policy-click").addClass("header_active")
         this.router.navigateByUrl('/sdg/policy')
     }
     resilienceBtnClick(){
         $(".header_active").removeClass("header_active")
-        $(".resilience-click").addClass("header_active")      
+        $(".resilience-click").addClass("header_active")
         this.router.navigateByUrl('/sdg/resilience')
     }
+      profileIconClick(){
+    $('.dropdown-content').slideToggle(400, 'swing');
+  }
 }

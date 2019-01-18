@@ -15,23 +15,23 @@ export class HeaderComponent implements OnInit {
   introButtonClick(){
   	this.router.navigateByUrl('/introduction/intro-home')
     $(".header_active").removeClass("header_active")
-    $(".intro-intro").addClass("header_active")    
+    $(".intro-intro").addClass("header_active")
   }
   overviewButtonClick(){
     $(".header_active").removeClass("header_active")
-    $(".intro-overview").addClass("header_active")    
+    $(".intro-overview").addClass("header_active")
   	this.router.navigateByUrl('/introduction/overview')
   }
   summaryButtonClick(){
     $(".header_active").removeClass("header_active")
-    $(".intro-summary").addClass("header_active")        
+    $(".intro-summary").addClass("header_active")
   	this.router.navigateByUrl('/introduction/summary')
   }
   fourElementButtonClick(){
     $(".header_active").removeClass("header_active")
-    $(".intro-four").addClass("header_active")        
+    $(".intro-four").addClass("header_active")
   	this.router.navigateByUrl('/introduction/four-element')
-  }    
+  }
   homeButtonClick(){
   	this.router.navigateByUrl('/')
   }
@@ -42,10 +42,13 @@ export class HeaderComponent implements OnInit {
   profileClick(){
     this.router.navigateByUrl('/profile')
   }
+  profileIconClick(){
+    $('.dropdown-content').slideToggle(400, 'swing');
+  }
   register1Click(){
       this.router.navigateByUrl('/register')
-  }  
+  }
   feedbackClick(){
       this.router.navigateByUrl('/feedback')
-  }      
+  }
 }
