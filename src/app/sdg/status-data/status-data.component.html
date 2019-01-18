@@ -37,15 +37,15 @@
       <tr>
         <th class="rowspan" rowspan="2"> Target </th>
         <th class="rowspan" rowspan="2"> Indicator </th>
-        <th class="rowspan" rowspan="2">National indicator ID</th>
-        <th class="rowspan" rowspan="2">National Aspiration-SDG Indicator Value</th>
-        <th class="rowspan" rowspan="2">SDG Sub-Indicator For Measurement</th>
-        <th class="rowspan" rowspan="2">Unit</th>
+        <!-- <th class="rowspan" rowspan="2">National indicator ID</th> -->
+        <!-- <th class="rowspan" rowspan="2">National Aspiration-SDG Indicator Value</th> -->
+        <!-- <th class="rowspan" rowspan="2">SDG Sub-Indicator For Measurement</th> -->
+        <!-- <th class="rowspan" rowspan="2">Unit</th> -->
         <th class="rowspan" rowspan="2">Measure</th>
         <th class="rowspan" rowspan="2">Unit</th>
         <th class="rowspan" rowspan="1" colspan="3">Status</th>
-        <th class="rowspan" rowspan="2">Change between baseline and current year</th>
-        <th class="rowspan" rowspan="2">Percentage of 2030 National aspiration achieved in the current year</th>
+        <!-- <th class="rowspan" rowspan="2">Change between baseline and current year</th> -->
+        <!-- <th class="rowspan" rowspan="2">Percentage of 2030 National aspiration achieved in the current year</th> -->
       </tr>
       <tr>
         <th class="blue2" rowspan="1">Baseline</th>
@@ -57,17 +57,17 @@
       <tr *ngFor="let r of rows_final;">
         <td *ngIf="r.cspan" [attr.rowspan]="r.cspan" class="{{r.cat_class}}">{{r.cat}}</td>
         <td *ngIf="r.scspan" [attr.rowspan]="r.scspan" class="{{r.scat_class}}">{{r.scat}}</td>
-        <td *ngIf="r.qcspan" [attr.rowspan]="r.qcspan" class="{{r.scat_class}}">{{r.qcat}}</td>
-        <td *ngIf="r.nasivspan" [attr.rowspan]="r.nasivspan" class="{{r.scat_class}}">{{get_percent_text(r.nasiv)}}</td>
-        <td *ngIf="r.ssimspan" [attr.rowspan]="r.ssimspan" class="{{r.scat_class}}">{{r.ssim}}</td>
-        <td *ngIf="r.unit1span" [attr.rowspan]="r.unit1span" class="{{r.scat_class}}" [innerHTML]="r.unit1"></td>
+        <!-- <td *ngIf="r.qcspan" [attr.rowspan]="r.qcspan" class="{{r.scat_class}}">{{r.qcat}}</td> -->
+        <!-- <td *ngIf="r.nasivspan" [attr.rowspan]="r.nasivspan" class="{{r.scat_class}}">{{get_percent_text(r.nasiv)}}</td> -->
+        <!-- <td *ngIf="r.ssimspan" [attr.rowspan]="r.ssimspan" class="{{r.scat_class}}">{{r.ssim}}</td> -->
+        <!-- <td *ngIf="r.unit1span" [attr.rowspan]="r.unit1span" class="{{r.scat_class}}" [innerHTML]="r.unit1"></td> -->
         <td>{{r.measure}}</td>
         <td [innerHTML]="r.unit2"></td>
         <td>{{r.baseline}}</td>
         <td>{{r.current}}</td>
         <td>{{r.aspiration}}</td>
-        <td *ngIf="r.changespan" [attr.rowspan]="r.changespan">{{get_percent_text(r.change_16_17)}}</td>
-        <td *ngIf="r.percentspan" [attr.rowspan]="r.percentspan">{{get_percent_text(r.percent_of_2030)}}</td>
+        <!-- <td *ngIf="r.changespan" [attr.rowspan]="r.changespan">{{get_percent_text(r.change_16_17)}}</td> -->
+        <!-- <td *ngIf="r.percentspan" [attr.rowspan]="r.percentspan">{{get_percent_text(r.percent_of_2030)}}</td> -->
       </tr>
       </tbody>
     </table>
