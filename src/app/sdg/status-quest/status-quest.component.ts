@@ -131,8 +131,9 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
               for(var l = 0; l< ql; l++){
 
                 var question_cat = this.status_comp.category[i].sub_category[j].question_category[k];
-                var qcat_qtype = question_cat.question_type;
                 var question = question_cat.question[l];
+//                if (!question) continue;
+                var qcat_qtype = question_cat.question_type;
                 var question_id = question.id;
                 var q_qgroup = question.question_grp;
                 var question_text = question.question_text;
@@ -144,6 +145,7 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
                     this.quesid_grp[q_qgroup]=[];
                     grp=true;
                 }
+
                 this.status_comp.category[i].sub_category[j].question_category[k].question[l].grp=grp;
 
                 var pattern = /.*/;//anything
@@ -165,6 +167,7 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
                     is_pattern = false;
 
                 var value=question.default_value;
+                if (!value) value = '';
                 if(this.testmode){
                   if(question.question_type_name=="Baseline")
                     if(question.percentage)
@@ -195,6 +198,13 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
             }
           }
         }
+        debugger;
+        console.log('this.status_comp');
+        console.log(this.status_comp);
+        console.log(this.quesid_grp);
+        console.log(this.questions);
+        console.log(this.values);
+
 
         this.subscription2 = this.results$
         .subscribe(
