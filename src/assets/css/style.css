@@ -385,6 +385,12 @@ a:hover, a:focus {
 .content-section table tbody tr td.gray1{
   background-color: rgb(216,216,216);
 }
+.content-section table tbody tr td.white{
+  background-color: rgb(255,255,255);
+}
+.content-section table tbody tr td.yellow{
+  background-color: rgb(255,255,0);
+}
 .content-section {
     padding-top: 20px;
     padding-bottom: 0px;

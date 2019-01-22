@@ -45,6 +45,9 @@ export class ResultService {
             user = JSON.parse(localStorage.getItem('currentUserId'));
         }
         var data = {team: user.team, component: component, data: objResult, is_partial:is_partial};
+        console.log('data');
+        console.log(data);
         return this.http.post(URL+'pss_app/result/', data);
+
     }
 }

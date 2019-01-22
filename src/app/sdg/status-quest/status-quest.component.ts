@@ -64,6 +64,8 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
     .subscribe(data => {
+    debugger;
+    console.log(data);
       var categories = data.category;
       var ordered_categories = [];
       var cl = categories.length;
@@ -132,7 +134,8 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
 
                 var question_cat = this.status_comp.category[i].sub_category[j].question_category[k];
                 var question = question_cat.question[l];
-//                if (!question) continue;
+                if (!question) continue;
+//                  this.status_comp.category[i].sub_category[j].question_category[k].question[l];
                 var qcat_qtype = question_cat.question_type;
                 var question_id = question.id;
                 var q_qgroup = question.question_grp;
@@ -285,7 +288,8 @@ ngOnDestroy() {
           };
         }
       }
-
+console.log('this.answers');
+console.log(this.answers);
       this.resultService.create(this.answers, COMP, this.is_partial)
       .subscribe(
         data => {
