@@ -100,51 +100,15 @@
               </div>-->
 
         <div *ngFor="let quecat of subcat.question_category; let k = index">
-          <div class="row" *ngIf="quecat.name=='6.0.1.0' || quecat.name=='6.1.1.0' || quecat.name=='6.2.1.0'">
-            <div class="col-md-12 pr">
+          <div class="row" *ngIf="quecat.name=='6.0.1.0'">
+            <div class="col-md-12">
               <div class="table-h1 text-center">
                 Supporting Information
               </div>
             </div>
           </div>
-          <!--<div *ngFor="let ques of quecat.question; let l = index">-->
-            <!--<div class="question-section" *ngIf="ques && ques.question_type=='Year'">-->
-              <!--<div class="row">-->
-                <!--<div class="col-md-8">-->
-                  <!--<div class="questions">-->
-                    <!--<a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link"-->
-                       <!--target="_blank">edit</a>-->
-                    <!--<p *ngIf="lang==1" [innerHTML]="ques.question_text"></p>-->
-                    <!--<p *ngIf="lang==2" [innerHTML]="ques.question_text_fr"></p>-->
-                    <!--<p *ngIf="lang==3" [innerHTML]="ques.question_text_es"></p>-->
-                  <!--</div>-->
-                <!--</div>-->
-                <!--<div class="col-md-4">-->
-                  <!--<div class="input-section-status">-->
-
-                    <!--<div class="column">-->
-                      <!--<div *ngFor="let q1 of [questions[quesid_grp[ques.question_grp][0]]]">-->
-                        <!--<input name="name{{q1.id}}" class="form-control"-->
-                               <!--[(ngModel)]="values[quesid_grp[ques.question_grp][0]].value"-->
-                               <!--#baseline="ngModel" [required]="q1.required" [pattern]="q1.pattern" tabindex="l">-->
-                        <!--<div *ngIf="baseline.invalid && (baseline.dirty || baseline.touched || submit_attempted)"-->
-                             <!--class="alert alert-danger">-->
-                          <!--<div *ngIf="baseline.errors.required && q1.required">-->
-                            <!--Required-->
-                          <!--</div>-->
-                          <!--<div *ngIf="baseline.errors.pattern && q1.is_pattern">-->
-                            <!--{{q1.pattern_error}}-->
-                          <!--</div>-->
-                        <!--</div>-->
-                      <!--</div>-->
-                    <!--</div>-->
-                  <!--</div>-->
-                <!--</div>-->
-              <!--</div>-->
-            <!--</div>-->
-          <!--</div>-->
           <div class="table-h1">
-            <div class="row" *ngIf="!(quecat.name=='6.0.1.0' || quecat.name=='6.1.1.0' || quecat.name=='6.2.1.0')">
+            <div class="row" *ngIf="!(quecat.name=='6.0.1.0')">
               <div class="col-md-4 col-md-offset-8">
                 <div class="answers-section3eq input-section" *ngIf="quecat.question_type=='Tabular'">
                   <div class="column">{{option_translation(quecat.option1, lang)}}</div>

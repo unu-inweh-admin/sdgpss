@@ -272,9 +272,9 @@ export class StatusService {
         rows1[34].unit2 = '%';
         rows1[35].unit2 = 'km<sup>2</sup>';
         rows1[36].unit2 = '%';
-        rows1[37].unit2 = '000,000 m<sup>3</sup>';
-        rows1[38].unit2 = '000,000 m<sup>3</sup>';
-        rows1[39].unit2 = '000,000 m<sup>3</sup>';
+        rows1[37].unit2 = '000,000 Mm<sup>3</sup>';
+        rows1[38].unit2 = '000,000 Mm<sup>3</sup>';
+        rows1[39].unit2 = '000,000 Mm<sup>3</sup>';
         rows1[40].unit2 = '%';
 
         observer.next(rows1);
@@ -296,17 +296,19 @@ export class StatusService {
           var qgrp = res.question_grp;
           var dgrp = this.grp_map_qtod[qgrp.toString()];
           if(dgrp){
+          if(res.value!=null && res.value!='')
+            var f = parseFloat(res.value);
             if(res.question_type_order==1)
-              rows[dgrp]['baseline'] = parseInt(res.value);
+              rows[dgrp]['baseline'] = f;
             else if(res.question_type_order==2)
-              rows[dgrp]['current'] = parseInt(res.value);
+              rows[dgrp]['current'] = f;
             else if(res.question_type_order==3)
-              rows[dgrp]['aspiration'] = parseInt(res.value);
+              rows[dgrp]['aspiration'] = f;
           }
           if (qgrp == 1)
-            rows[1]['baseline'] = parseInt(res.value);
+            rows[1]['baseline'] = res.value;
           if (qgrp == 2)
-            rows[1]['current'] = parseInt(res.value);
+            rows[1]['current'] = res.value;
           rows[1]['aspiration'] = 2030;
         }
         var rows1 = rows;
@@ -388,22 +390,22 @@ export class StatusService {
           var val = rows1[dgrp].baseline;
           if(val==null || val == '-Infinity' || Number.isNaN(parseFloat(val)))
             val = "Infinite Value";
-          else
-            val = val.toFixed(2);
+          else if(val % 1 != 0)
+            val = val.toFixed(1);
           rows1[dgrp].baseline = val;
 
           var val = rows1[dgrp].current;
           if(val==null || val == '-Infinity' || Number.isNaN(parseFloat(val)))
             val = "Infinite Value";
-          else
-            val = val.toFixed(2);
+          else if(val % 1 != 0)
+            val = val.toFixed(1);
           rows1[dgrp].current = val;
 
           var val = rows1[dgrp].aspiration;
           if(val==null || val == '-Infinity' || Number.isNaN(parseFloat(val)))
             val = "Infinite Value";
-          else
-            val = val.toFixed(2);
+          else if(val % 1 != 0)
+            val = val.toFixed(1);
           rows1[dgrp].aspiration = val;
         }
 

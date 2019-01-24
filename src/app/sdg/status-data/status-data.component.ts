@@ -104,6 +104,6 @@ ngOnDestroy() {
     if(p == '-Infinity' || Number.isNaN(parseFloat(p)))
       return 'Infinite Value';
     else
-      return parseFloat(p).toFixed(2).toString() + ' %';
+      return parseFloat(p).toFixed(1).toString();
   }
 }

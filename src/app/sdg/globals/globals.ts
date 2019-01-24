@@ -51,6 +51,10 @@ export const ChartConfig = {
         display: true,
         position: 'bottom'
     },
+    barchart_legend_top : {
+        display: true,
+        position: 'top'
+    },
     barchart_tooltips : {
         enabled: true,
         mode: 'single',
@@ -88,6 +92,22 @@ export const ChartConfig = {
         }
     },
     percentage_datalabels : {
+        display: true,
+        align	: 'end',
+        anchor : 'end',
+        borderRadius: 4,
+        color: '#ffffff',
+        font: {
+            weight: 'bold'
+        },
+        backgroundColor: function(context) {
+            return context.dataset.backgroundColor;
+        },
+        formatter: function(value, context) {
+            return value + '%';
+        }
+    },
+    percentage_datalabels_small : {
         display: true,
         align	: 'end',
         anchor : 'end',

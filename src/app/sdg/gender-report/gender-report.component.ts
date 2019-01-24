@@ -237,14 +237,14 @@ export class GenderReportComponent implements OnInit, OnDestroy {
 	                data: chart1_staff_array,
 	                borderWidth: 1,
 	                backgroundColor: 'orange',
-                  datalabels : cc.percentage_datalabels
+                  datalabels : cc.percentage_datalabels_small
             	},
             	{
 	                label: 'What is the proportion of female representation on all national and international scientific or advisory boards that exist for this indicator?',
 	                data: chart1_rep_array,
 	                borderWidth: 1,
 	                backgroundColor: 'yellow',
-                  datalabels : cc.percentage_datalabels
+                  datalabels : cc.percentage_datalabels_small
             	}
             ]
           },

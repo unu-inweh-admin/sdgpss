@@ -567,11 +567,16 @@ table#summaryTable tbody td
     }
     .logo{
         display: inline;
-        height: 50px;
+        height: 130px;
         padding: 0px 30px;
     }
     .login-buttons{
         padding-right: 38px;
+    }
+    .logo1{
+        /*height:50px;*/
+        display:inline;
+        padding:0 30px;
     }
 .topbar-logo{
     text-align: left;
@@ -611,8 +616,15 @@ table#summaryTable tbody td
 .btn.btn-radius{
     border-radius:50px;
 }
-.home-button{font-family:"Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
-font-size:16px; border-radius:90px !important; width:150px; height:150px; line-height:125px; margin-right:70px; background:#ccc;
+.home-button{
+  font-family:"Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size:18px;
+  border-radius:90px !important;
+  width:150px; height:150px;
+  line-height:125px;
+  margin-right:70px;
+  background:#ccc;
+  font-weight:900;
 } /* This is for home page (3) buttons now convert in circle, this will update.*/
 
 

@@ -51,9 +51,9 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       "span": 2,
       "subComponents": {"id":{}, "indicators":{}}
     },
-//    "Indicator": {
-//      "name": "Indicator",
-//      "span": 2,
+//    "National Aspiration": {
+//      "name": "National Aspiration",
+//      "span": 1,
 //      "subComponents": {
 //        "Aspiration": {
 //          "6.1.1": {}, "6.2.1": {}, "6.3.1": {}, "6.3.2": {}, "6.4.1": {},
@@ -61,26 +61,16 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
 //        }
 //      }
 //    },
-    "National Aspiration": {
-      "name": "National Aspiration",
-      "span": 1,
-      "subComponents": {
-        "Aspiration": {
-          "6.1.1": {}, "6.2.1": {}, "6.3.1": {}, "6.3.2": {}, "6.4.1": {},
-          "6.4.2": {}, "6.5.1": {}, "6.5.2": {}, "6.6.1": {}
-        }
-      }
-    },
-    "Status": {
-      "name": "Status",
-      "span": 1,
-      "subComponents": {
-        "% Goal":{
-          "6.1.1": {}, "6.2.1": {}, "6.3.1": {}, "6.3.2": {}, "6.4.1": {},
-          "6.4.2": {}, "6.5.1": {}, "6.5.2": {}, "6.6.1": {}
-        }
-      }
-    },
+//    "Status": {
+//      "name": "Status",
+//      "span": 1,
+//      "subComponents": {
+//        "% Goal":{
+//          "6.1.1": {}, "6.2.1": {}, "6.3.1": {}, "6.3.2": {}, "6.4.1": {},
+//          "6.4.2": {}, "6.5.1": {}, "6.5.2": {}, "6.6.1": {}
+//        }
+//      }
+//    },
     "National Capacity": {},
     "Finance": {},
     "Policy & Institutional": {},
@@ -111,7 +101,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         this.calculatePolicy();
         this.calculateGender();
         this.calculateCapacity();
-        this.calculateStatus();
+//        this.calculateStatus();
         console.log('this.summaryData');
         console.log(this.summaryData);
 

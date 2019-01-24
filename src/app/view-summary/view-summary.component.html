@@ -94,9 +94,9 @@
               <!-- Water-related SDG Targets -->
               <td class="border-none"></td>
               <td class="blue" *ngIf="i == 0" [attr.rowspan]="target.indicator.length">{{target.label_id}}</td>
-              <td *ngIf="i == 0" [attr.rowspan]="target.indicator.length" style="min-width: 300px;">{{target.name}}</td>
+              <td *ngIf="i == 0" [attr.rowspan]="target.indicator.length" style="min-width: 300px;align:left;">{{target.name}}</td>
               <td class="blue" >{{indicator.label_id}}</td>
-              <td style="min-width: 300px;">{{indicator.name}}</td>
+              <td style="min-width: 300px;align:left;">{{indicator.name}}</td>
               <!-- Dynamic results -->
               <ng-container *ngFor="let component of columnHeading; let i = index">
                 <ng-container *ngIf="i >= 2">

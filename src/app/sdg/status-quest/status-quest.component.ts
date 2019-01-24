@@ -62,10 +62,7 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
     this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
-    this.subscription1 = this.sdgcomponent$
-    .subscribe(data => {
-    debugger;
-    console.log(data);
+    this.subscription1 = this.sdgcomponent$.subscribe( data => {
       var categories = data.category;
       var ordered_categories = [];
       var cl = categories.length;
@@ -171,25 +168,25 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
 
                 var value=question.default_value;
                 if (!value) value = '';
-                if(this.testmode){
-                  if(question.question_type_name=="Baseline")
-                    if(question.percentage)
-                      value=getRndInteger(1,20);
-                    else
-                      value=getRndInteger(1,2);
-
-                  if(question.question_type_name=="Current")
-                    if(question.percentage)
-                      value=getRndInteger(21,40);
-                    else
-                      value=getRndInteger(3,5);
-
-                  if(question.question_type_name=="Aspiration")
-                    if(question.percentage)
-                      value=getRndInteger(41,100);
-                    else
-                      value=getRndInteger(6,10);
-                }
+//                if(this.testmode){
+//                  if(question.question_type_name=="Baseline")
+//                    if(question.percentage)
+//                      value=getRndInteger(1,20);
+//                    else
+//                      value=getRndInteger(1,2);
+//
+//                  if(question.question_type_name=="Current")
+//                    if(question.percentage)
+//                      value=getRndInteger(21,40);
+//                    else
+//                      value=getRndInteger(3,5);
+//
+//                  if(question.question_type_name=="Aspiration")
+//                    if(question.percentage)
+//                      value=getRndInteger(41,100);
+//                    else
+//                      value=getRndInteger(6,10);
+//                }
 
                 question.pattern=pattern;
                 question.is_pattern=is_pattern;
@@ -201,17 +198,8 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
             }
           }
         }
-        debugger;
-        console.log('this.status_comp');
-        console.log(this.status_comp);
-        console.log(this.quesid_grp);
-        console.log(this.questions);
-        console.log(this.values);
 
-
-        this.subscription2 = this.results$
-        .subscribe(
-          data1 => {
+        this.subscription2 = this.results$.subscribe( data1 => {
             if (data1[0].is_partial){
               for(var idx=0;idx<data1.length;idx++){
                 var res = data1[idx];
@@ -288,8 +276,6 @@ ngOnDestroy() {
           };
         }
       }
-console.log('this.answers');
-console.log(this.answers);
       this.resultService.create(this.answers, COMP, this.is_partial)
       .subscribe(
         data => {
