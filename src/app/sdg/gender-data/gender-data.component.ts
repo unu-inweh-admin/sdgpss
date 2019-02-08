@@ -21,6 +21,8 @@ export class GenderDataComponent implements OnInit, OnDestroy {
   qcgroups : Array<QuestionCategoryGroup>=[];
   qctypes : Array<any>=[];
   qtypes : Array<QuestionType>=[];
+  qctypes_new : Array<any>=[];
+  qtypes_new : Array<any>=[];
   rows: any=[];
   rowsobj: Object;
   qtindexobj: Object;
@@ -155,11 +157,11 @@ export class GenderDataComponent implements OnInit, OnDestroy {
               this.qtypes.push({id:0, "name":"","display_text":"10. What is the proportion of female representation on all national and international scientific or advisory boards that exist for this indicator?",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "";
               qtindex++;
-            } else if (qctypeobj.name == "g11"){
+            } /*else if (qctypeobj.name == "g11"){
               this.qtypes.push({id:0, "name":"","display_text":"Staff Balance Average %",order:this.qtypes[this.qtypes.length-1].order});
               qtindexrevarr[qtindex] = "Staff Balance Average %";
               qtindex++;
-            }
+            }*/
             //move qtindex forward to add columns for proportions if needed
             if(qctypeobj.name == "g3"){
               this.qtypes.push({id:0, "name":"", "display_text":"Proportion of positive responses for 'Gender-specific commitments in National policies'",order:this.qtypes[this.qtypes.length-1].order});
@@ -423,6 +425,110 @@ export class GenderDataComponent implements OnInit, OnDestroy {
                   }
                   return 0;
                 })
+
+this.qctypes_new = [
+{
+'display_text':'1. Gender-specific objectives and commitments within national policies',
+'rspan':1,'cspan':5,
+'min_col_width':10
+},{
+'display_text':'2. Do national level stakeholders (government, donors, civil society, research agencies) regularly incorporate gender considerations in studies, reviews or research commissioned to progress this indicator?',
+'rspan':2,'cspan':1,
+'min_col_width':10
+},{
+'display_text':'3. The lead Ministry/ Institution in this question have been identified in the Questionnaire - \'Policy & Institutional Assessment\'',
+'rspan':1,'cspan':2,
+'min_col_width':10
+},{
+'display_text':'Proportion of positive responses for \'Gender-specific commitments in National policies\'',
+'rspan':2,'cspan':1,
+'min_col_width':10
+},{
+'display_text':'Proportion of positive responses for \'Gender policies within lead Ministry/Insitution(s)\'',
+'rspan':2,'cspan':1,
+'min_col_width':10
+},{
+'display_text':'Proportion of positive responses for \'National policy\'',
+'rspan':2,'cspan':1,
+'min_col_width':10
+},{
+'display_text':'4. How often are lead gender agencies included in decision making for this target?',
+'rspan':2,'cspan':1,
+'min_col_width':10
+},{
+'display_text':'5. Is there documented institutional  commitment to promote equality in representation between women and men in the water agency; equal compensation for equal work, and equal opportunities for training?',
+'rspan':2,'cspan':1,
+'min_col_width':10
+},{
+'display_text':'6. What is the number of female and male paid staff in the lead Ministry/Institution for this indicator, disaggregated by job category/level and decision-makinh capacity?',
+'rspan':1,'cspan':4,
+'min_col_width':10
+},{
+'display_text':'7. What was the level of male and female participation in at least three national-level meetings of Government and public bodies for this indicator this year?',
+'rspan':1,'cspan':1,
+'min_col_width':10
+},{
+'display_text':'8. Are there concrete mechanisms (for example, performance-based contracts) in place to compel staff to pursue gender mainstreaming objectives and incentives to reward them for doing so?',
+'rspan':2,'cspan':1,
+'min_col_width':10
+},{
+'display_text':'9. How many staff are responsable for gender issues in the lead Ministry/Institution for this indicator?',
+'rspan':2,'cspan':1,
+'min_col_width':10
+},{
+'display_text':'10. What is the proportion of female representation on all national and international scientific or advisory boards that exist for this indicator?',
+'rspan':2,'cspan':1,
+'min_col_width':10
+},{
+'display_text':'11. Presence of gender-sensitive training at least once a year within responsible water ministries/lead agencies',
+'rspan':2,'cspan':1,
+'min_col_width':10
+}];
+
+this.qtypes_new = [
+{
+'display_text':'a',
+'min_col_width':10
+},{
+'display_text':'b',
+'min_col_width':10
+},{
+'display_text':'c',
+'min_col_width':10
+},{
+'display_text':'d',
+'min_col_width':10
+},{
+'display_text':'e',
+'min_col_width':10
+},{
+'display_text':'a',
+'min_col_width':10
+},{
+'display_text':'b',
+'min_col_width':10
+},{
+'display_text':'% Junior female paid positions',
+'min_col_width':10
+},{
+'display_text':'% Senior female paid positions',
+'min_col_width':10
+},{
+'display_text':'% Dir/Exec female paid positions',
+'min_col_width':10
+},{
+'display_text':'Proportion of senior women to all senior staff',
+'min_col_width':10
+},{
+'display_text':'% female contributions',
+'min_col_width':10
+}];
+
+for(var i=0;i<this.qctypes_new.length;i++)
+this.qctypes_new[i].min_col_width = parseInt((this.qctypes_new[i].display_text.length*1.5).toFixed(0));
+
+for(var i=0;i<this.qtypes_new.length;i++)
+this.qtypes_new[i].min_col_width = parseInt((this.qtypes_new[i].display_text.length*1.5).toFixed(0));
 
                 this.empty_objects([this.rowsobj, this.qtindexobj]);
                 data=null;//results$ : Observable<ResultData[]>;

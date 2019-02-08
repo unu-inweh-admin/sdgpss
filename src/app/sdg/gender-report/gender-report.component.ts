@@ -44,108 +44,70 @@ export class GenderReportComponent implements OnInit, OnDestroy {
       .subscribe(res => {
         var chart_quest_type = '';
 
-        var chart1_count_array = [];
-        var chart1_label_array = [];
+        var chart1_count_array = [0,0,0,0];
+        var chart1_label_array = ['Yes', 'No', 'Unknown', 'In developmemt'];
 
-        var chart2_count_array = [];
-        var chart2_label_array = [];
+        var chart2_count_array = [0,0,0,0];
+        var chart2_label_array = ['Yes', 'No', 'Unknown', 'In developmemt'];
 
-        var chart3_count_array = [];
-        var chart3_label_array = [];
+        var chart3_count_array = [0,0,0,0];
+        var chart3_label_array = ['Yes', 'No', 'Unknown', 'In developmemt'];
 
-        var chart4_count = 0;
-        var chart4_count_array = [];
-        var chart4_label: string = '';
-        var chart4_label_array = [];
+        var chart4_count_array = [0,0,0,0];
+        var chart4_label_array = ['Yes', 'No', 'Unknown', 'In developmemt'];
 
         for(var i = 0; i< res.length; i++){
           //For chart1
           if(res[i]['question_category_type'] == 'g2'){
-			      var index = chart1_label_array.indexOf(res[i]['value']);
-	          if(index > -1){
-	              chart1_count_array[index]+=1;
-	          }
-	          else {
-	              chart1_count_array.push(1);
-	              chart1_label_array.push(res[i]['value']);
-	          }
+			  	    var weight_index = res[i]['value_weight']-1;
+              chart1_count_array[weight_index]+=1;
           }
           // For chart2 & chart3
-          if(res[i]['question_category_type'] == 'g1'){
+          else if(res[i]['question_category_type'] == 'g1'){
             if(res[i]['question_type'] == 'g1b'){
-			  	    var index = chart2_label_array.indexOf(res[i]['value']);
-              if(index > -1){
-                  chart2_count_array[index]+=1;
-              }
-              else {
-                  chart2_count_array.push(1);
-                  chart2_label_array.push(res[i]['value']);
-              }
+			  	    var weight_index = res[i]['value_weight']-1;
+              chart2_count_array[weight_index]+=1;
 	          }
 	          else if(res[i]['question_type'] == 'g1e'){
-			  	    var index = chart3_label_array.indexOf(res[i]['value']);
-              if(index > -1){
-                  chart3_count_array[index]+=1;
-              }
-              else {
-                  chart3_count_array.push(1);
-                  chart3_label_array.push(res[i]['value']);
-              }
+			  	    var weight_index = res[i]['value_weight']-1;
+              chart3_count_array[weight_index]+=1;
 	          }
           }
-          // For chart4
-          else if(res[i]['question_category_type'] == 'g8' && res[i]['question_type'] != chart_quest_type){
-            if(res[i]['question_type'] == 'g8'){
-              chart4_label = res[i]['value'];
-              chart4_count = 1;
-            }
-            chart_quest_type = res[i]['question_type']
-          }
-
-          else if(res[i]['question_category_type'] == 'g8' && res[i]['question_type'] == chart_quest_type){
-            if(res[i]['question_type'] == 'g8' && chart4_label == res[i]['value']){
-              chart4_count = chart4_count + 1;
-            }
-            else if(res[i]['question_type'] == 'g8' && chart4_label != res[i]['value']){
-              chart4_label_array.push(chart4_label);
-              chart4_count_array.push(chart4_count);
-              chart4_label = res[i]['value'];
-              chart4_count = 1;
-            }
+          else if(res[i]['question_category_type'] == 'g8'){
+              var weight_index = res[i]['value_weight']-1;
+              chart4_count_array[weight_index]+=1;
           }
         }
-        chart4_label_array.push(chart4_label);
-        chart4_count_array.push(chart4_count);
 
         var chart1_total = 0;
         for (let v of chart1_count_array) chart1_total += v;
-        for (let i in chart1_count_array) chart1_count_array[i] = (chart1_count_array[i]/chart1_total*100).toFixed(0);
+        for (let i in chart1_count_array) chart1_count_array[i] = +(chart1_count_array[i]/chart1_total*100).toFixed(0);
 
         var chart2_total = 0;
         for (let v of chart2_count_array) chart2_total += v;
-        for (let i in chart2_count_array) chart2_count_array[i] = (chart2_count_array[i]/chart2_total*100).toFixed(0);
+        for (let i in chart2_count_array) chart2_count_array[i] = +(chart2_count_array[i]/chart2_total*100).toFixed(0);
 
         var chart3_total = 0;
         for (let v of chart3_count_array) chart3_total += v;
-        for (let i in chart3_count_array) chart3_count_array[i] = (chart3_count_array[i]/chart3_total*100).toFixed(0);
+        for (let i in chart3_count_array) chart3_count_array[i] = +(chart3_count_array[i]/chart3_total*100).toFixed(0);
 
         var chart4_total = 0;
         for (let v of chart4_count_array) chart4_total += v;
-        for (let i in chart4_count_array) chart4_count_array[i] = (chart4_count_array[i]/chart4_total*100).toFixed(0);
+        for (let i in chart4_count_array) chart4_count_array[i] = +(chart4_count_array[i]/chart4_total*100).toFixed(0);
 
         var chart1_title = Object.assign({}, cc.chart_title);
         var chart2_title = Object.assign({}, cc.chart_title);
         var chart3_title = Object.assign({}, cc.chart_title);
         var chart4_title = Object.assign({}, cc.chart_title);
 
-        chart1_title.text = ['Perception: Do national level stakeholders regularly incorporate gender',
-                             'considerations in reviews or research commissioned for SDG 6 overall?'];
-        chart2_title.text = ['Has gender analysis been undertaken to inform national policy',
-                             'responses to gender issues for SDG 6 overall?'];
-        chart3_title.text = ['Do lead Ministry/Institutions allocate resources to implement',
-                             'their gender strategies for SDG 6 overall?'];
-        chart4_title.text = ['Are there concrete mechanisms in place to compel staff to pursue',
-                             'gender mainstreaming and incentives to reward them for doing so?'];
+        chart1_title.text = ['Gender considerations incorporated by national stakeholders',
+                             'in their studies to contribute to SDG 6'];
+        chart2_title.text = ['Gender analysis undertaken to inform national policy',
+                             'responses to gender issues for SDG 6'];
+        chart3_title.text = ['Resources allocation by lead ministry to implement',
+                             'gender strategies for SDG 6'];
+        chart4_title.text = ['Performance-based mechanisms for staff to pursue gender',
+                             'mainstreaming in their work for SDG 6'];
 
         this.chart1 = new Chart('canvas1', {
           type: 'pie',
@@ -154,7 +116,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             datasets: [{
                 datalabels : cc.percentage_datalabels,
                 data: chart1_count_array,
-                backgroundColor: cc.piechart_colors
+                backgroundColor: cc.piechart_colors_blue
             }],
           },
           options: {
@@ -173,7 +135,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             datasets: [{
                 datalabels : cc.percentage_datalabels,
                 data: chart2_count_array,
-                backgroundColor: cc.piechart_colors
+                backgroundColor: cc.piechart_colors_blue
             }],
           },
           options: {
@@ -192,7 +154,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             datasets: [{
                 datalabels : cc.percentage_datalabels,
                 data: chart3_count_array,
-                backgroundColor: cc.piechart_colors
+                backgroundColor: cc.piechart_colors_blue
             }],
           },
           options: {
@@ -211,7 +173,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             datasets: [{
                 datalabels : cc.percentage_datalabels,
                 data: chart4_count_array,
-                backgroundColor: cc.piechart_colors
+                backgroundColor: cc.piechart_colors_blue
             }],
           },
           options: {
