@@ -13,7 +13,7 @@ export class ProfileComponent implements OnInit {
 	model: any = {};
     currentUser: User;
     teams$: Observable<Object[]>;
-    teamlist: Array<Object>=[];    
+    teamlist: Array<Object>=[];
     rolelist: Array<Object>=[];
     users: User[] = [];
     loading = false;
@@ -40,13 +40,13 @@ export class ProfileComponent implements OnInit {
 
 	}
 	ngOnInit() {
-		this.rolelist = [{id:3,name:'Data Entry Operator'},{id:2,name:'Data Viewer'}];
+		this.rolelist = [{id:1,name:'National Team Member'},{id:2,name:'Generic User'}];
     this.teams$ = this.userService.getTeams();
     this.teams$
     .subscribe(
         data => {
         this.teamlist = data;
-        });    
+        });
 	}
 
     update() {

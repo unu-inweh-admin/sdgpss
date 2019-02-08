@@ -338,7 +338,6 @@ export class StatusComponent implements OnInit {
 //@ViewChild(MatPaginator) paginator: MatPaginator;
 @ViewChild(MatSort) sort: MatSort;
 
-  userRole: boolean;
   displayedColumns = ['column1', 'column2', 'column3', 'column4', 'column5', 'column6', 'column7', 'column8', 'column9', 'column10', 'column11', 'column12'];
   dataSource: MatTableDataSource<Element>;
 
@@ -347,7 +346,6 @@ export class StatusComponent implements OnInit {
    }
 
   ngOnInit() {
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
     $(".header_active").removeClass("header_active")
     $(".status-click").addClass("header_active")
   }
@@ -357,6 +355,7 @@ export class StatusComponent implements OnInit {
   }
 
   quesBtnClick(){
+  debugger;
     this.router.navigateByUrl('/sdg/status-quest')
   }
   dataBtnClick(){

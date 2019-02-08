@@ -30,7 +30,6 @@ export class TransparencyDataComponent implements OnInit, OnDestroy {
   rowsobj: Object;
   qtindexobj: Object;
   qtindexrevarr: Array<Object>;
-  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -48,7 +47,7 @@ export class TransparencyDataComponent implements OnInit, OnDestroy {
       this.lang=3;
     else
       this.lang=1;
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
+
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$

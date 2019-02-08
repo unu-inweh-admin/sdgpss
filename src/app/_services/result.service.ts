@@ -16,7 +16,14 @@ export class ResultService {
         }
         let params = new HttpParams();
         params = params.append('component', String(component_id));
-        params = params.append('team', user.team);
+        if(user.role == 1){ // National team member
+          params = params.append('team', user.team);
+          params = params.append('save_by', 'team');
+        }
+        else{
+          params = params.append('user', user.id);
+          params = params.append('save_by', 'user');
+        }
         return this.http.get<Result[]>(URL+'pss_app/result/', {params: params});
     }
     getResultData(component_id: Number) {
@@ -26,7 +33,16 @@ export class ResultService {
         }
         let params = new HttpParams();
         params = params.append('component', String(component_id));
-        params = params.append('team', user.team);
+        if(user.role == 1){ // National team member
+          params = params.append('team', user.team);
+          params = params.append('save_by', 'team');
+        }
+        else{
+          params = params.append('user', user.id);
+          params = params.append('save_by', 'user');
+        }
+        console.log('getResultData: params')
+        console.log(params);
         return this.http.get<ResultData[]>(URL+'pss_app/result1/', {params: params});
     }
     getSummaryResults(component_id: Number) {
@@ -36,7 +52,14 @@ export class ResultService {
         }
         let params = new HttpParams();
         params = params.append('component', String(component_id));
-        params = params.append('team', user.team);
+        if(user.role == 1){ // National team member
+          params = params.append('team', user.team);
+          params = params.append('save_by', 'team');
+        }
+        else{
+          params = params.append('user', user.id);
+          params = params.append('save_by', 'user');
+        }
         return this.http.get<ResultData[]>(URL+'pss_app/team-summary-results/', {params: params});
     }
     create(objResult: any, component: number, is_partial: boolean=false) {
@@ -44,7 +67,15 @@ export class ResultService {
         if (localStorage.getItem('currentUserId')) {
             user = JSON.parse(localStorage.getItem('currentUserId'));
         }
-        var data = {team: user.team, component: component, data: objResult, is_partial:is_partial};
+        var data = {component: component, data: objResult, is_partial:is_partial, team:null,user:null,save_by:null};
+        if(user.role == 1){ // National team member
+          data.team = user.team;
+          data.save_by = 'team'
+          }
+        else{
+          data.user = user.id;
+          data.save_by = 'user'
+          }
         console.log('data');
         console.log(data);
         return this.http.post(URL+'pss_app/result/', data);

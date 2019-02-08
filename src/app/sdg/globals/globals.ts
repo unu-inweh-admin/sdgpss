@@ -21,6 +21,12 @@ export const ChartConfig = {
             bottom: 50
         }
     },
+    piechart_colors_blue : [
+        'rgba(24,57,98, 1)',
+        'rgba(29,68,117, 1)',
+        'rgba(110,123,152, 1)',
+        'rgba(175,180,193, 1)'
+    ],
     piechart_colors : [
         'rgba(255, 99, 132, 1)',
         'rgba(54, 162, 235, 1)',
@@ -49,11 +55,17 @@ export const ChartConfig = {
     },
     barchart_legend_bottom : {
         display: true,
-        position: 'bottom'
+        position: 'bottom',
+        labels:{
+          fontSize: 16
+        }
     },
     barchart_legend_top : {
         display: true,
-        position: 'top'
+        position: 'top',
+        labels:{
+          padding:40
+        }
     },
     barchart_tooltips : {
         enabled: true,
@@ -70,6 +82,15 @@ export const ChartConfig = {
         callbacks: {
             label: function(tooltipItems, data) {
                 return data.datasets[tooltipItems.datasetIndex].label + ':' + data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+            }
+        }
+    },
+    barchart_tooltips_simple : {
+        enabled: true,
+        mode: 'single',
+        callbacks: {
+            label: function(tooltipItems, data) {
+                return data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index];
             }
         }
     },
@@ -133,7 +154,7 @@ export const ChartConfig = {
         align	: 'end',
         anchor : 'end',
         borderRadius: 4,
-        color: '#001f3f',
+        color: '#ffffff',
         font: {
             weight: 'bold'
         },
@@ -142,6 +163,7 @@ export const ChartConfig = {
         }
     },
     percentage_ticks : {
+        fontSize: 18,
         beginAtZero:true,
         stepSize: 20,
         min:0,
@@ -150,16 +172,34 @@ export const ChartConfig = {
             return value + '%';
         }
     },
+    score_ticks : {
+        fontSize: 18,
+        beginAtZero:true,
+        stepSize: 20,
+        min:0,
+        max:100
+    },
+    simple_ticks : {
+        fontSize: 18,
+        beginAtZero:true,
+        stepSize: .1,
+        min:0
+    },
+    data_ticks : {
+        fontSize: 18
+    },
     barchart_scales : {
         xAxes: [{
             display: true,
             ticks: {
+              fontSize: 18,
               autoSkip: false
             }
         }],
         yAxes: [{
             display: true,
             ticks: {
+                fontSize: 18,
                 beginAtZero:true,
                 stepSize: 20,
                 min:0,
@@ -173,16 +213,97 @@ export const ChartConfig = {
             }
         }]
     },
+    barchart_scales_score_y : {
+        xAxes: [{
+            display: true,
+            ticks: {
+              fontSize: 18,
+              autoSkip: false
+            }
+        }],
+        yAxes: [{
+            display: true,
+            ticks: {
+                fontSize: 18,
+                beginAtZero:true,
+                stepSize: 20,
+                min:0,
+                max:100
+            },
+            scaleLabel: {
+                fontSize: 20,
+                display: true,
+                labelString: 'Score (0-100)'
+            },
+            gridLines: {
+                display: true
+            }
+        }]
+    },
+    scales_y_usd_x_sdg6 : {
+        xAxes: [{
+            display: true,
+            ticks: {
+              fontSize: 18,
+              autoSkip: false
+            },
+            scaleLabel: {
+                fontSize: 20,
+                display: true,
+                labelString: 'SDG 6 indicator'
+            },
+        }],
+        yAxes: [{
+            display: true,
+            ticks: {
+                fontSize: 18,
+                beginAtZero:true
+            },
+            scaleLabel: {
+                fontSize: 20,
+                display: true,
+                labelString: '(\'000,000 USD)'
+            }
+        }]
+    },
+    scales_y_score_x_sdg6 : {
+        xAxes: [{
+            display: true,
+            ticks: {
+              fontSize: 18,
+              autoSkip: false
+            },
+            scaleLabel: {
+                fontSize: 20,
+                display: true,
+                labelString: 'SDG 6 indicator'
+            },
+        }],
+        yAxes: [{
+            display: true,
+            ticks: {
+                fontSize: 18,
+                beginAtZero:true
+            },
+            scaleLabel: {
+                fontSize: 20,
+                display: true,
+                labelString: 'Score (0-100)'
+            }
+        }]
+    },
     horizontal_barchart_scales : {
         yAxes: [{
             display: true,
             ticks: {
+              fontSize: 18,
               autoSkip: false
             }
         }],
         xAxes: [{
             display: true,
             ticks: {
+                fontSize: 18,
                 beginAtZero:true,
                 stepSize: 20,
                 min:0,
@@ -200,6 +321,7 @@ export const ChartConfig = {
         xAxes: [{
           display: true,
           ticks: {
+              fontSize: 18,
               beginAtZero:true,
               stepSize: 10,
               min:0
@@ -216,6 +338,7 @@ export const ChartConfig = {
         yAxes: [{
           display: true,
           ticks: {
+              fontSize: 18,
               beginAtZero:true
           }
         }],

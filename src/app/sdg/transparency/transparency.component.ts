@@ -16,7 +16,7 @@ export interface Element {
     column8: string;
     column9: string;
   }
-  
+
   const ELEMENT_DATA: Element[] =[
     {
       column1: "Toolkit for Integrity: OECD",
@@ -986,7 +986,6 @@ export class TransparencyComponent implements OnInit {
 //@ViewChild(MatPaginator) paginator: MatPaginator;
 @ViewChild(MatSort) sort: MatSort;
 
-  userRole: boolean;
   displayedColumns = ['column1', 'column2', 'column3', 'column4', 'column5', 'column6', 'column7', 'column8',  'column9'];
   dataSource: MatTableDataSource<Element>;
 
@@ -996,8 +995,7 @@ export class TransparencyComponent implements OnInit {
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")
-    $(".integrity-click").addClass("header_active")    
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
+    $(".integrity-click").addClass("header_active")
   }
   ngAfterViewInit() {
     //this.dataSource.paginator = this.paginator;
@@ -1014,7 +1012,7 @@ export class TransparencyComponent implements OnInit {
     }
     reportBtnClick(){
         this.router.navigateByUrl('/sdg/transparency-report')
-    }  
+    }
     homeBtnClick(){
         this.router.navigateByUrl('/sdg/sdg-home')
     }

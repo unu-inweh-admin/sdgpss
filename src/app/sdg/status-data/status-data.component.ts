@@ -46,7 +46,6 @@ export class StatusDataComponent implements OnInit, OnDestroy {
 
   subscription1:Subscription;
   subscription2:Subscription;
-  userRole: boolean;
   rows_final: Array<Row>=[];
 
   constructor(
@@ -58,7 +57,7 @@ export class StatusDataComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".status-click").addClass("header_active")
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
+
     this.subscription1 = this.statusService.prepareForStatusResult()
     .subscribe((data)=>{
       this.statusService.calculateStatusResult(data)

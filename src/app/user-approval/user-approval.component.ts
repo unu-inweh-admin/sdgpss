@@ -40,7 +40,7 @@ export class UserApprovalComponent implements OnInit {
 	    });
 	}
 	ngOnInit() {
-		this.rolelist = [{id:3,name:'Data Entry Operator'},{id:2,name:'Data Viewer'}];
+		this.rolelist = [{id:1,name:'National Team Member'},{id:2,name:'Generic User'}];
 	}
 
     approve() {

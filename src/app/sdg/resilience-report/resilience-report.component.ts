@@ -22,7 +22,6 @@ var cc = GlobalVariables.ChartConfig;
 export class ResilienceReportComponent implements OnInit, OnDestroy {
 
   loading = true;
-  userRole: boolean;
   subscription1:Subscription;
   subscription2:Subscription;
   subcategories: String[] = [];
@@ -42,7 +41,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".resilience-click").addClass("header_active")
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
+
     this.subscription1 = this.sdgComponentService.getAll(COMP)
     .subscribe(data => {
       let count=0;

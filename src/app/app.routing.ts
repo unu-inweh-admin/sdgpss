@@ -53,6 +53,7 @@ import { AddQuestionComponent } from './sdg/add-question/add-question.component'
 import { ProfileComponent } from './profile/profile.component';
 import { FeedbackComponent } from './feedback/feedback.component';
 import { UserApprovalComponent } from './user-approval/user-approval.component';
+import { ManageTeamComponent } from './manage-team/manage-team.component';
 
 const appRoutes: Routes = [
     { path: 'admin', component: AdminComponent },
@@ -77,7 +78,7 @@ const appRoutes: Routes = [
         } },
         { path: 'capacity-quest', component: CapacityQuestComponent, canActivate: [RoleGuard],
         data: {
-            authenticatedRole: [1,3]
+            authenticatedRole: [1,2,3]
         }  },
         { path: 'capacity-resource', component: CapacityResourceComponent , canActivate: [RoleGuard],
         data: {
@@ -113,7 +114,7 @@ const appRoutes: Routes = [
         } },
         { path: 'finance-quest', component: FinanceQuestComponent, canActivate: [RoleGuard],
         data: {
-            authenticatedRole: [1,3]
+            authenticatedRole: [1,2,3]
         }  },
         { path: 'finance-data', component: FinanceDataComponent, canActivate: [RoleGuard],
         data: {
@@ -125,7 +126,7 @@ const appRoutes: Routes = [
         } },
         { path: 'policy-quest', component: PolicyQuestComponent, canActivate: [RoleGuard],
         data: {
-            authenticatedRole: [1,3]
+            authenticatedRole: [1,2,3]
         }  },
         { path: 'policy-data', component: PolicyDataComponent, canActivate: [RoleGuard],
         data: {
@@ -137,7 +138,7 @@ const appRoutes: Routes = [
         } },
         { path: 'gender-quest', component: GenderQuestComponent, canActivate: [RoleGuard],
         data: {
-            authenticatedRole: [1,3]
+            authenticatedRole: [1,2,3]
         }  },
         { path: 'gender-data', component: GenderDataComponent, canActivate: [RoleGuard],
         data: {
@@ -149,7 +150,7 @@ const appRoutes: Routes = [
         } },
         { path: 'resilience-quest', component: ResilienceQuestComponent, canActivate: [RoleGuard],
         data: {
-            authenticatedRole: [1,3]
+            authenticatedRole: [1,2,3]
         }  },
         { path: 'resilience-data', component: ResilienceDataComponent, canActivate: [RoleGuard],
         data: {
@@ -165,7 +166,7 @@ const appRoutes: Routes = [
         }  },
         { path: 'transparency-quest', component: TransparencyQuestComponent, canActivate: [RoleGuard],
         data: {
-            authenticatedRole: [1,3]
+            authenticatedRole: [1,2,3]
         } },
         { path: 'transparency-data', component: TransparencyDataComponent, canActivate: [RoleGuard],
         data: {
@@ -181,7 +182,7 @@ const appRoutes: Routes = [
 //        }  },
 //        { path: 'integrity-quest', component: IntegrityQuestComponent, canActivate: [RoleGuard],
 //        data: {
-//            authenticatedRole: [1,3]
+//            authenticatedRole: [1,2,3]
 //        } },
 //        { path: 'integrity-data', component: IntegrityDataComponent, canActivate: [RoleGuard],
 //        data: {
@@ -193,7 +194,7 @@ const appRoutes: Routes = [
 //        } },
         { path: 'status-quest', component: StatusQuestComponent, canActivate: [RoleGuard],
         data: {
-            authenticatedRole: [1,3]
+            authenticatedRole: [1,2,3]
         }  },
         { path: 'status-data', component: StatusDataComponent, canActivate: [RoleGuard],
         data: {
@@ -213,8 +214,9 @@ const appRoutes: Routes = [
     { path: 'view-summary', component: ViewSummaryComponent },
     { path: 'profile', component: ProfileComponent },
     { path: 'feedback', component: FeedbackComponent },
+    { path: 'manage-team', component: ManageTeamComponent},
     // otherwise redirect to home
-    
+
     { path: '**', redirectTo: '' }
 ];
 

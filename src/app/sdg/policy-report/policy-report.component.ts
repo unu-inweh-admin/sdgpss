@@ -30,7 +30,6 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
   loading = true;
   subscription1:Subscription;
   subscription2:Subscription;
-  userRole: boolean;
 
   constructor(private router: Router,
     private alertService: AlertService,
@@ -41,7 +40,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".policy-click").addClass("header_active")
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
+
     this.result.getAll(COMP)
       .subscribe(results => {
         var chart1_bar_ylabels = [];

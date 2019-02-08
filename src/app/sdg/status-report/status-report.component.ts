@@ -51,7 +51,6 @@ interface Row {
 export class StatusReportComponent implements OnInit, OnDestroy {
 
   loading = true;
-  userRole: boolean;
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<Result[]>;
   subscription1:Subscription;
@@ -112,7 +111,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".status-click").addClass("header_active")
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
+
     this.results$ = this.resultService.getAll(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$.subscribe( data => {
@@ -251,23 +250,34 @@ export class StatusReportComponent implements OnInit, OnDestroy {
 
     this.results$.subscribe( data => {
       var rows1 = this.rows;
+
       for(var i=0;i<data.length;i++){
         var res = data[i];
         //map row index (question group) from questionairre sheet ordering to data sheet ordering
         var qgrp = res.question_grp;
         var dgrp = this.grp_map_qtod[qgrp.toString()];
         if(dgrp){
+        var f;
+        if(res.value!=null && res.value!='')
+          f = parseFloat(res.value);
+        else
+          f = res.value;
+
           if(res.question_type_order==1)
-            rows1[dgrp]['baseline'] = parseInt(res.value);
+            rows1[dgrp]['baseline'] = f;
           else if(res.question_type_order==2)
-            rows1[dgrp]['current'] = parseInt(res.value);
+            rows1[dgrp]['current'] = f;
           else if(res.question_type_order==3)
-            rows1[dgrp]['aspiration'] = parseInt(res.value);
+            rows1[dgrp]['aspiration'] = f;
         }
         if (qgrp == 1)
+        if(res.value!=null && res.value!='')
           rows1[1]['baseline'] = parseInt(res.value);
+
         if (qgrp == 2)
+        if(res.value!=null && res.value!='')
           rows1[1]['current'] = parseInt(res.value);
+
         rows1[1]['aspiration'] = 2030;
       }
 
@@ -368,7 +378,6 @@ export class StatusReportComponent implements OnInit, OnDestroy {
       var a=rows1[4].aspiration;
       var chart1_bar_values = [b,c,a];
       var chart1_bar_ytitle = 'Percentage';
-      var chart1_bar_xtitle = '';
 
       var chart2_bar_xlabels = ['Baseline', 'Current', '2030'];
       var b1=rows1[6].baseline;
@@ -382,7 +391,6 @@ export class StatusReportComponent implements OnInit, OnDestroy {
 //      var chart2_bar_values1 = [20,40,60];
 //      var chart2_bar_values2 = [30,50,80];
       var chart2_bar_ytitle = 'Percentage';
-      var chart2_bar_xtitle = '';
 
       var chart3_bar_xlabels = ['Baseline', 'Current', '2030'];
       var b1=rows1[9].baseline;
@@ -402,7 +410,6 @@ export class StatusReportComponent implements OnInit, OnDestroy {
       var chart3_bar_values3 = [b3,c3,a3];
       var chart3_bar_values4 = [b4,c4,a4];
       var chart3_bar_ytitle = 'Percentage';
-      var chart3_bar_xtitle = '';
 
       var chart4_bar_xlabels = ['Baseline', 'Current', '2030'];
       var b=rows1[15].baseline;
@@ -410,16 +417,14 @@ export class StatusReportComponent implements OnInit, OnDestroy {
       var a=rows1[15].aspiration;
       var chart4_bar_values = [b,c,a];
       var chart4_bar_ytitle = 'Percentage';
-      var chart4_bar_xtitle = '';
 
       var chart5_bar_xlabels = ['Baseline', 'Current', '2030'];
       var b=rows1[23].baseline;
       var c=rows1[23].current;
       var a=rows1[23].aspiration;
       var chart5_bar_values = [b,c,a];
-//      var chart5_bar_values = [80,60,26];
-      var chart5_bar_ytitle = 'Percentage';
-      var chart5_bar_xtitle = '';
+      var chart5_bar_ytitle = 'USD/m3';
+
 
       var chart6_bar_xlabels = ['Baseline', 'Current', '2030'];
       var b=rows1[27].baseline;
@@ -428,9 +433,8 @@ export class StatusReportComponent implements OnInit, OnDestroy {
       var chart6_bar_values = [b,c,a];
 //      var chart6_bar_values = [11,66,44];
       var chart6_bar_ytitle = 'Percentage';
-      var chart6_bar_xtitle = '';
 
-      var chart7_bar_xlabels = ['Enabling environment score', 'Institutions and participation score', 'Management instruments score', 'Financing score'];
+      var chart7_bar_xlabels = [['Enabling','environment score'], ['Institutions and','participation score'], ['Management','instruments score'], ['Financing score']];
       var b1=rows1[28].baseline;
       var c1=rows1[28].current;
       var a1=rows1[28].aspiration;
@@ -446,8 +450,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
       var chart7_bar_values1 = [b1,b2,b3,b4];
       var chart7_bar_values2 = [c1,c2,c3,c4];
       var chart7_bar_values3 = [a1,a2,a3,a4];
-      var chart7_bar_ytitle = 'Percentage';
-      var chart7_bar_xtitle = '';
+      var chart7_bar_ytitle = 'Score (0-100)';
 
       var chart8_bar_xlabels = ['Baseline', 'Current', '2030'];
       var b=rows1[34].baseline;
@@ -456,21 +459,43 @@ export class StatusReportComponent implements OnInit, OnDestroy {
       var chart8_bar_values = [b,c,a];
 //      var chart8_bar_values = [10,15,20];
       var chart8_bar_ytitle = 'Percentage';
-      var chart8_bar_xtitle = '';
 
-      var chart9_bar_xlabels = ['Baseline', 'Current', '2030'];
-      var b1=rows1[6].baseline;
-      var c1=rows1[6].current;
-      var a1=rows1[6].aspiration;
-      var b2=rows1[8].baseline;
-      var c2=rows1[8].current;
-      var a2=rows1[8].aspiration;
-      var chart9_bar_values1 = [b1,c1,a1];
-      var chart9_bar_values2 = [b2,c2,a2];
+      var chart9_bar_xlabels = ['Current', '2030'];
+      var c1=rows1[36].current;
+      var a1=rows1[36].aspiration;
+      var c2=rows1[40].current;
+      var a2=rows1[40].aspiration;
+      var chart9_bar_values1 = [c1,a1];
+      var chart9_bar_values2 = [c2,a2];
 //      var chart9_bar_values1 = [20,40,60];
 //      var chart9_bar_values2 = [30,50,80];
       var chart9_bar_ytitle = 'Percentage';
-      var chart9_bar_xtitle = '';
+      var chart9_max = c1;
+      if (a1>chart9_max) chart9_max = a1;
+      if (c2>chart9_max) chart9_max = c2;
+      if (a2>chart9_max) chart9_max = a2;
+      if (chart9_max <= 100){
+        chart9_max = 100;
+      }
+      else{
+      var diff = chart9_max - 100;
+        diff = diff/20;
+        diff = Math.ceil(diff);
+        chart9_max = 100 + diff * 20;
+      }
+      var chart9_min = c1;
+      if (a1<chart9_min) chart9_min = a1;
+      if (c2<chart9_min) chart9_min = c2;
+      if (a2<chart9_min) chart9_min = a2;
+      if (chart9_min >= 0){
+        chart9_min = 0;
+      }
+      else{
+      var diff = chart9_min * -1;
+        diff = diff/20;
+        diff = Math.ceil(diff);
+        chart9_min = 0 - diff * 20;
+      }
 
       var chart1_title = Object.assign({}, cc.chart_title);
       var chart2_title = Object.assign({}, cc.chart_title);
@@ -513,13 +538,15 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               display: true,
               ticks: cc.percentage_ticks,
               scaleLabel: {
+                  fontSize: 20,
                   display: true,
-                  labelString: chart1_bar_xtitle
+                  labelString: chart1_bar_ytitle
               }
             }],
             xAxes: [{
               barPercentage: 0.3,
               display: true,
+              ticks: cc.data_ticks
             }],
           }
         }
@@ -545,7 +572,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
           }]
         },
         options: {
-          legend: cc.barchart_legend_top,
+          legend: cc.barchart_legend_bottom,
           tooltips: cc.barchart_tooltips,
           responsive: false,
           layout: cc.barchart_layout,
@@ -555,14 +582,16 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               display: true,
               ticks: cc.percentage_ticks,
               scaleLabel: {
+                  fontSize: 20,
                   display: true,
-                  labelString: chart2_bar_xtitle
+                  labelString: chart2_bar_ytitle
               }
             }],
             xAxes: [{
               categoryPercentage: 0.5,
               barPercentage: 0.7,
               display: true,
+              ticks: cc.data_ticks
             }],
           }
         }
@@ -602,7 +631,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
           }]
         },
         options: {
-          legend: cc.barchart_legend_top,
+          legend: cc.barchart_legend_bottom,
           tooltips: cc.barchart_tooltips,
           responsive: false,
           layout: cc.barchart_layout,
@@ -612,14 +641,16 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               display: true,
               ticks: cc.percentage_ticks,
               scaleLabel: {
+                  fontSize: 20,
                   display: true,
-                  labelString: chart3_bar_xtitle
+                  labelString: chart3_bar_ytitle
               }
             }],
             xAxes: [{
               categoryPercentage: 0.5,
               barPercentage: 0.7,
               display: true,
+              ticks: cc.data_ticks
             }],
           }
         }
@@ -647,13 +678,15 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               display: true,
               ticks: cc.percentage_ticks,
               scaleLabel: {
+                  fontSize: 20,
                   display: true,
-                  labelString: chart4_bar_xtitle
+                  labelString: chart4_bar_ytitle
               }
             }],
             xAxes: [{
               barPercentage: 0.3,
               display: true,
+              ticks: cc.data_ticks
             }],
           }
         }
@@ -667,7 +700,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               data: chart5_bar_values,
               borderWidth: 1,
               backgroundColor: 'rgb(27,64,110)',
-              datalabels : cc.percentage_datalabels
+              datalabels : cc.simple_datalabels
           }]
         },
         options: {
@@ -679,15 +712,17 @@ export class StatusReportComponent implements OnInit, OnDestroy {
           scales: {
             yAxes: [{
               display: true,
-              ticks: cc.percentage_ticks,
+              ticks: cc.simple_ticks,
               scaleLabel: {
+                  fontSize: 20,
                   display: true,
-                  labelString: chart5_bar_xtitle
+                  labelString: chart5_bar_ytitle
               }
             }],
             xAxes: [{
               barPercentage: 0.3,
               display: true,
+              ticks: cc.data_ticks
             }],
           }
         }
@@ -715,13 +750,15 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               display: true,
               ticks: cc.percentage_ticks,
               scaleLabel: {
+                  fontSize: 20,
                   display: true,
-                  labelString: chart6_bar_xtitle
+                  labelString: chart6_bar_ytitle
               }
             }],
             xAxes: [{
               barPercentage: 0.3,
               display: true,
+              ticks: cc.data_ticks
             }],
           }
         }
@@ -736,25 +773,25 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               data: chart7_bar_values1,
               borderWidth: 1,
               backgroundColor: 'rgb(110,123,152)',
-              datalabels : cc.percentage_datalabels
+              datalabels : cc.simple_datalabels
           },
           {
               label: 'Current',
               data: chart7_bar_values2,
               borderWidth: 1,
               backgroundColor: 'rgb(29,68,117)',
-              datalabels : cc.percentage_datalabels
+              datalabels : cc.simple_datalabels
           },
           {
               label: '2030',
               data: chart7_bar_values3,
               borderWidth: 1,
               backgroundColor: 'rgb(24,57,98)',
-              datalabels : cc.percentage_datalabels
+              datalabels : cc.simple_datalabels
           }]
         },
         options: {
-          legend: cc.barchart_legend_top,
+          legend: cc.barchart_legend_bottom,
           tooltips: cc.barchart_tooltips,
           responsive: false,
           layout: cc.barchart_layout,
@@ -762,16 +799,18 @@ export class StatusReportComponent implements OnInit, OnDestroy {
           scales: {
             yAxes: [{
               display: true,
-              ticks: cc.percentage_ticks,
+              ticks: cc.score_ticks,
               scaleLabel: {
+                  fontSize: 20,
                   display: true,
-                  labelString: chart7_bar_xtitle
+                  labelString: chart7_bar_ytitle
               }
             }],
             xAxes: [{
               categoryPercentage: 0.5,
               barPercentage: 1.0,
               display: true,
+              ticks: cc.data_ticks
             }],
           }
         }
@@ -799,13 +838,69 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               display: true,
               ticks: cc.percentage_ticks,
               scaleLabel: {
+                  fontSize: 20,
                   display: true,
-                  labelString: chart8_bar_xtitle
+                  labelString: chart8_bar_ytitle
               }
             }],
             xAxes: [{
               barPercentage: 0.3,
               display: true,
+              ticks: cc.data_ticks
+            }],
+          }
+        }
+      });
+
+      this.chart9 = new Chart('canvas9', {
+        type: 'bar',
+        data:{
+          labels: chart9_bar_xlabels,
+          datasets: [{
+              label: 'Change in the area extent of water-related ecosystems',
+              data: chart9_bar_values1,
+              borderWidth: 1,
+              backgroundColor: 'rgb(136,145,167)',
+              datalabels : cc.percentage_datalabels
+          },
+          {
+              label: 'Change in quantity of water contained within these ecosystems',
+              data: chart9_bar_values2,
+              borderWidth: 1,
+              backgroundColor: 'rgb(27,64,110)',
+              datalabels : cc.percentage_datalabels
+          }]
+        },
+        options: {
+          legend: cc.barchart_legend_bottom,
+          tooltips: cc.barchart_tooltips,
+          responsive: false,
+          layout: cc.barchart_layout,
+          title : chart9_title,
+          scales: {
+            yAxes: [{
+              display: true,
+              ticks: {
+                  fontSize: 18,
+                  beginAtZero:true,
+                  stepSize: 20,
+                  min:chart9_min,
+                  max:chart9_max,
+                  callback: function(value, index, values) {
+                      return value + '%';
+                  }
+              },
+              scaleLabel: {
+                  fontSize: 20,
+                  display: true,
+                  labelString: chart9_bar_ytitle
+              }
+            }],
+            xAxes: [{
+              categoryPercentage: 0.5,
+              barPercentage: 0.7,
+              display: true,
+              ticks: cc.data_ticks
             }],
           }
         }
@@ -842,7 +937,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
 
     this.chart1 = null;
-    this.chart2 = null;
+    this.chart9 = null;
     this.chart3 = null;
     this.chart4 = null;
     this.chart5 = null;

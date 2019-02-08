@@ -1,0 +1,12 @@
+.manage-team-container {
+    height: 100%;
+    width: 100% !important;
+    background: url(../../assets/img/background.jpg) no-repeat bottom center scroll;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    position: fixed;
+    overflow: auto;
+}
+.manage-team-container tbody{background:#fff}

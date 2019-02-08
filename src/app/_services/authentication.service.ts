@@ -22,6 +22,8 @@ export class AuthenticationService {
             headers: headers
         })
         .map(user => {
+        console.log('loginGetId:user')
+        console.log(user)
             localStorage.setItem('currentUserId', JSON.stringify(user));
             return user
         });

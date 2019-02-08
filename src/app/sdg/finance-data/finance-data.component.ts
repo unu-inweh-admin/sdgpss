@@ -26,7 +26,6 @@ export class FinanceDataComponent implements OnInit, OnDestroy {
   rowsobj: Object;
   qtindexobj: Object;
   qtindexrevarr: Array<Object>;
-  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -38,7 +37,7 @@ export class FinanceDataComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".finance-click").addClass("header_active")
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
+
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$

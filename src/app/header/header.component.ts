@@ -8,9 +8,11 @@ import * as $ from 'jquery';
   styleUrls: ['./header.component.css']
 })
 export class HeaderComponent implements OnInit {
-
+is_country_fp = false;
   constructor(private router: Router) { }
   ngOnInit() {
+      var currentUserId = JSON.parse(localStorage.getItem('currentUserId'));
+      this.is_country_fp = currentUserId.country_focal_point;
   }
   introButtonClick(){
   	this.router.navigateByUrl('/introduction/intro-home')
@@ -50,5 +52,8 @@ export class HeaderComponent implements OnInit {
   }
   feedbackClick(){
       this.router.navigateByUrl('/feedback')
+  }
+  manageTeamClick(){
+    this.router.navigateByUrl('/manage-team')
   }
 }

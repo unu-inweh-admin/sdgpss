@@ -12,12 +12,15 @@ import * as $ from 'jquery';
 export class HomeComponent implements OnInit {
     currentUser: User;
     users: User[] = [];
+    is_country_fp = false;
 
     constructor(private userService: UserService, private router: Router) {
-        this.currentUser = JSON.parse(localStorage.getItem('currentUser'));
     }
 
     ngOnInit() {
+        this.currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        var currentUserId = JSON.parse(localStorage.getItem('currentUserId'));
+        this.is_country_fp = currentUserId.country_focal_point;
         this.loadAllUsers();
     }
 
@@ -56,6 +59,9 @@ export class HomeComponent implements OnInit {
     }
     profileClick(){
         this.router.navigateByUrl('/profile')
+    }
+    manageTeamClick(){
+        this.router.navigateByUrl('/manage-team')
     }
     feedbackClick(){
         this.router.navigateByUrl('/feedback')

@@ -25,7 +25,6 @@ export class GenderDataComponent implements OnInit, OnDestroy {
   rowsobj: Object;
   qtindexobj: Object;
   qtindexrevarr: Array<Object>;
-  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -39,7 +38,7 @@ export class GenderDataComponent implements OnInit, OnDestroy {
     this._compiler.clearCache();
     $(".header_active").removeClass("header_active")
     $(".gender-click").addClass("header_active")
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
+
     this.results$ = this.resultService.getResultData(environment.component.gender);
     this.sdgcomponent$ = this.sdgComponentService.getAll(environment.component.gender);
     this.subscription1 = this.sdgcomponent$

@@ -27,8 +27,6 @@ export class ResilienceDataComponent implements OnInit, OnDestroy {
   rowsobj: Object;
   qtindexobj: Object;
   qtindexrevarr: Array<Object>;
-  userRole: boolean;
-
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -39,7 +37,7 @@ export class ResilienceDataComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".resilience-click").addClass("header_active")
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
+
     this.results$ = this.resultService.getResultData(COMPONENT);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMPONENT);
     this.subscription1 = this.sdgcomponent$

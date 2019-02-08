@@ -17,6 +17,7 @@ import * as $ from 'jquery';
 })
 
 export class ViewSummaryComponent implements OnInit, OnDestroy {
+  is_country_fp = false;
   admin_url = environment.url_django;
   summaryColumns$ : Observable<any>;
   columnHeading: Array<any>;
@@ -89,6 +90,9 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     private statusService: StatusService) { }
 
   ngOnInit() {
+          var currentUserId = JSON.parse(localStorage.getItem('currentUserId'));
+        this.is_country_fp = currentUserId.country_focal_point;
+
     this.objectKeys = Object.keys;
     this.summaryColumns$ = this.summaryService.getAll();
     this.subscription1 = this.summaryColumns$.subscribe(
@@ -146,7 +150,9 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   feedbackClick(){
       this.router.navigateByUrl('/feedback')
   }
-
+    manageTeamClick(){
+        this.router.navigateByUrl('/manage-team')
+    }
   extractColumns(data) {
     let tsch = data[2].tsch;
     for (let colm of tsch){

@@ -33,7 +33,8 @@ export class LoginComponent implements OnInit {
         this.authenticationService.login(this.model.username, this.model.password)
             .subscribe(
                 data => {
-                    console.log(this.model.id)
+                    console.log('this.model')
+                    console.log(this.model)
                 if (this.model.username == 'admin'){
                     localStorage.setItem('editmode', '1');
                     this.router.navigateByUrl('/admin');
@@ -58,6 +59,25 @@ export class LoginComponent implements OnInit {
         this.authenticationService.loginGetId(this.model.username, this.model.password)
             .subscribe(
                 data => {
+/*
+                this.userService.getById(JSON.parse(localStorage.getItem('currentUserId')).id)
+                .subscribe(
+                    data => {
+                        this.model.username = data["username"]
+                        this.model.first_name = data["first_name"]
+                        this.model.last_name = data["last_name"]
+                        this.model.email = data["email"]
+                        this.model.organization = data["organization"]
+                        this.model.team = data["team"]
+                        this.model.role = data["role"]
+                        this.model.id = data["id"]
+                        *//*this.model.password = data["password"]*//*
+
+                    },
+                    error => {
+                        this.alertService.error(error);
+                        this.loading = false;
+                });*/
                     console.log(data)
                 },
                 error => {

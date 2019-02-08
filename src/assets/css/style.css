@@ -161,9 +161,9 @@ a:hover, a:focus {
 @media (min-width: 768px) {
     .intro {
     height: 100%;
-    max-height: 500px;
+    max-height: 600px;
     padding: 0;
-    min-height: 500px;
+    min-height: 600px;
 }
 .intro .intro-body {
     padding-top: 20px;
@@ -846,3 +846,55 @@ padding: 6px!important;
 .questions-section.single_que{
     background: #d7e9ff;
 }
+
+.home-button{
+    border: 2px solid white;
+    outline: 0;
+    color: #fff;
+    background: #3b8aab;
+}
+
+.home-button:hover{
+	border: 2px solid white;
+	background:#1f487c;
+}
+
+.logo2{
+	display: inline;
+    height: 160px;
+    padding: 0px 30px;
+}
+
+@media (min-width: 1440px){
+	.intro{max-height:600px;min-height:600px;}
+	.content-section{position:relative; width:100%; background:#fff; float:left;}
+}
+
+@media (min-width: 2560px){
+	.intro{max-height:1000px;min-height:1000px;}
+	.content-section{position:fixed; width:100%; bottom:0; background:#fff;}
+}
+
+.text-color{
+color:#16b6f1;
+}
+
+.inline-edit{
+  min-width:170px!important;
+}
+
+.alert.alert-success {
+    margin-bottom: 0;
+}
+
+.line{
+ display:inline-block;
+ width:100%;
+ text-align:center;
+ padding:20px 0;
+ font-size:16px;
+ font-weight:700;
+}
+
+.line:before{position:absolute; content:''; border-top:1px solid #333; width:130px; margin:10px 0 0 -150px;}
+.line:after{position:absolute; content:''; border-top:1px solid #333; width:130px; margin:10px 0 0 20px;}

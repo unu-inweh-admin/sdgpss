@@ -6,6 +6,7 @@
     <div class="dropdown-content">
 <!--       <a class="page-scroll" (click)= "register1Click()" style="cursor: pointer;" i18n>Register</a> -->
       <a class="page-scroll" (click)= "profileClick()" style="cursor: pointer;" i18n>Profile</a>
+      <a *ngIf="is_country_fp" class="page-scroll" (click)= "manageTeamClick()" style="cursor: pointer;" i18n>Manage Team</a>
       <a class="page-scroll" (click)= "feedbackClick()" style="cursor: pointer;" i18n>Feedback</a>
       <a class="page-scroll" (click)= "logoutClick()" style="cursor: pointer;" i18n>Logout</a>
     </div>
@@ -19,8 +20,8 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-12 brand-heading-text">
-                    <h5 class="brand-heading" i18n>SDG 6 Policy Support System</h5>
-                  <p i18n>SDG Policy Support System (SDG-PSS) is designed as part of the project <strong>‘​Water in the World We Want​’</strong> to enable government actors and stakeholders to better collaborate to create national-level evidence around SDG 6, its targets and indicators.</p>
+                    <h5 class="brand-heading" i18n>SDG 6 Policy Support System (SDG-PSS)</h5>
+                  <p i18n>SDG-PSS is designed as part of the project <strong>‘​Water in the World We Want​’</strong> to enable government actors and stakeholders to better collaborate to create national-level evidence around SDG 6, its targets and indicators.</p>
                 </div>
                 <div class="col-md-3">
                 </div>
@@ -34,16 +35,18 @@
     </div>
 </header>
 <!-- About Section -->
-<section id="about" class="container content-section">
+<section id="about" class="content-section">
+  <div class="container">
     <div class="row">
         <div class="col-lg-12">
             <div class="topbar-logo">
                 <img src="/assets/img/UNU-INWEH_LOGO.png" class="img-responsive logo">
                 <img src="/assets/img/logo1.gif" class="img-responsive logo1">
                 <img src="/assets/img/logo2.jpg" class="img-responsive logo1">
-                <img src="/assets/img/logo2.png" class="img-responsive logo">
+                <img src="/assets/img/logo2.png" class="img-responsive logo2">
             </div>
         </div>
     </div>
   <div class="row"><div class="col-lg-12"><p style="padding:30px 0 10px 35px; display:block" i18n>© UNU-INWEH and UNOSD 2017</p></div></div>
+    </div>
 </section>

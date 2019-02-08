@@ -17,7 +17,7 @@ export interface Element {
     column8: string;
     column9: string;
   }
-  
+
   const ELEMENT_DATA: Element[] =[
     {
       column1: "Toolkit for Integrity: OECD",
@@ -1220,15 +1220,13 @@ export class FinanceComponent implements OnInit {
 
 displayedColumns = ['column1', 'column2', 'column3', 'column4', 'column5', 'column6', 'column7', 'column8', 'column9'];
 dataSource: MatTableDataSource<Element>;
-  userRole: boolean;
   constructor(private router: Router) {
     this.dataSource = new MatTableDataSource(ELEMENT_DATA);
    }
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")
-    $(".finance-click").addClass("header_active")    
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
+    $(".finance-click").addClass("header_active")
   }
 
   ngAfterViewInit() {

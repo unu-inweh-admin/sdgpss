@@ -8,10 +8,12 @@ import * as $ from 'jquery';
   styleUrls: ['./sdg-header.component.css']
 })
 export class SdgHeaderComponent implements OnInit {
-
+    is_country_fp = false;
     constructor(private router: Router) { }
 
     ngOnInit() {
+            var currentUserId = JSON.parse(localStorage.getItem('currentUserId'));
+        this.is_country_fp = currentUserId.country_focal_point;
     }
 
     logoutClick(){
@@ -26,6 +28,9 @@ export class SdgHeaderComponent implements OnInit {
     }
     feedbackClick(){
         this.router.navigateByUrl('/feedback')
+    }
+    manageTeamClick(){
+        this.router.navigateByUrl('/manage-team')
     }
     homeBtnClick(){
         this.router.navigateByUrl('/')

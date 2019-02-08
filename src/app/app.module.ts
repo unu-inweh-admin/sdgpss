@@ -19,7 +19,7 @@ import { routing }  from './app.routing';
 import { AlertComponent } from './_directives/index';
 import { AuthGuard, RoleGuard } from './_guards/index';
 import { JwtInterceptor } from './_helpers/index';
-import { AlertService, AuthenticationService, UserService, SDGComponentService, ResultService, SummaryService, AddQuestionService, FeedbackService } from './_services/index';
+import { AlertService, AuthenticationService, UserService, SDGComponentService, ResultService, SummaryService, AddQuestionService, FeedbackService, TeamMembersService } from './_services/index';
 import { StatusService } from './_services/status.service'
 import { HomeComponent } from './home/home.component';
 import { LoginComponent } from './login/login.component';
@@ -71,6 +71,7 @@ import { LangChangeComponent } from './lang-change/lang-change.component';
 import { ProfileComponent } from './profile/profile.component';
 import { UserApprovalComponent } from './user-approval/user-approval.component';
 import { FeedbackComponent } from './feedback/feedback.component';
+import { ManageTeamComponent } from './manage-team/manage-team.component';
 //import { IntegrityQuestComponent } from './sdg/integrity-quest/integrity-quest.component';
 //import { IntegrityDataComponent } from './sdg/integrity-data/integrity-data.component';
 //import { IntegrityReportComponent } from './sdg/integrity-report/integrity-report.component';
@@ -142,7 +143,8 @@ import { FeedbackComponent } from './feedback/feedback.component';
         LangChangeComponent,
         ProfileComponent,
         UserApprovalComponent,
-        FeedbackComponent
+        FeedbackComponent,
+        ManageTeamComponent
 //        IntegrityQuestComponent,
 //        IntegrityDataComponent,
 //        IntegrityReportComponent,
@@ -160,6 +162,7 @@ import { FeedbackComponent } from './feedback/feedback.component';
         AddQuestionService,
         StatusService,
         FeedbackService,
+        TeamMembersService,
 //        {
 //            provide: XSRFStrategy,
 //            useValue: new CookieXSRFStrategy('csrftoken', 'X-CSRFToken')

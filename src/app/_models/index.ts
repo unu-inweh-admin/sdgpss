@@ -7,3 +7,4 @@ export * from './q-cat-type';
 export * from './q-type';
 export * from './row';
 export * from './feedback';
+export * from './team-member';

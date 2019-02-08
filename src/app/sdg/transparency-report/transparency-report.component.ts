@@ -21,7 +21,6 @@ var cc = GlobalVariables.ChartConfig;
 })
 export class TransparencyReportComponent implements OnInit, OnDestroy {
 
-  userRole: boolean;
   loading = true;
   subscription1:Subscription;
   subscription2:Subscription;
@@ -41,7 +40,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".integrity-click").addClass("header_active")
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
+
     this.subscription1 = this.sdgComponentService.getAll(COMP)
     .subscribe(data => {
       let count=0;

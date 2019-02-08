@@ -31,7 +31,6 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
   subcat_index : Array<number>=[];
   subscription1:Subscription;
   subscription2:Subscription;
-  userRole: boolean;
 
   constructor(private router: Router,
     private sdgComponentService: SDGComponentService,
@@ -43,20 +42,20 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".finance-click").addClass("header_active")
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
+
     this.subscription1 = this.sdgComponentService.getAll(COMP)
     .subscribe(data => {
 
       let accountability : Number[]=[];
+      let accountability_counts = [{'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0},
+          {'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0}];
       let funding_sources : Number[]=[];
+      let funding_sources_counts = [{'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0},
+          {'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0}];
       let funding_equity : Number[]=[];
-
-        //maintain state of value for each subcategory(9) of Formulation of Policy
-      let count_yes_ac = [0,0,0,0,0,0,0,0,0],count_non_empty_fp=[0,0,0,0,0,0,0,0,0], count_3_5_fp=[0,0,0,0,0,0,0,0,0];
-        //maintain state of value for each subcategory(9) of Formulation of Policy
-      let count_yes_fs = [0,0,0,0,0,0,0,0,0],count_non_empty_fs=[0,0,0,0,0,0,0,0,0], count_3_5_fs=[0,0,0,0,0,0,0,0,0];
-      //maintain state of value for each subcategory(9) of Formulation of Policy
-      let count_yes_fe = [0,0,0,0,0,0,0,0,0],count_non_empty_fe=[0,0,0,0,0,0,0,0,0], count_3_5_fe=[0,0,0,0,0,0,0,0,0];
+      let funding_equity_counts = [{'count1':0,'count3':0,'count5':0},{'count1':0,'count3':0,'count5':0},{'count1':0,'count3':0,'count5':0},
+      {'count1':0,'count3':0,'count5':0}, {'count1':0,'count3':0,'count5':0},{'count1':0,'count3':0,'count5':0},
+      {'count1':0,'count3':0,'count5':0},{'count1':0,'count3':0,'count5':0},{'count1':0,'count3':0,'count5':0}];
 
       let count=0;
       for (var i=0; i<data.category.length; i++)
@@ -67,19 +66,23 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           count++;
           }
 
-      this.subscription2 = this.resultService.getResultData(COMP)
-        .subscribe(res => {
-          let funds_needed : Number[]=[];
-          let financial_flows : Number[]=[];
+      this.subscription2 = this.resultService.getResultData(COMP).subscribe(res => {
+
+          if(res.length==0)
+            return;
+          let funds_needed =[];
+          let financial_flows_percent =[];
+          let financial_flows =[{'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0},
+          {'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0}];
           let qt_f1 : Number[]=[];
           let qt_f2 : Number[]=[];
           let qt_f3 : Number[]=[];
           //count each labels number of occurence in an index position
           let qt_r13_labels_count: number[]=[];
-          let qt_f12_labels_count: number[]=[];
+          let qt_f12_labels_count: number[]=[0,0,0,0];
           //save each labels in an index position
           let qt_r13_labels: string[]=[];
-          let qt_f12_labels: string[]=[];
+          let qt_f12_labels: string[]=['Yes', 'No', 'Unknown', 'In developmemt'];
           //count all labels number of occurence
           let r13_count=0;
           let f12_count=0;
@@ -90,164 +93,129 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
 
           //go through each results elements
           for (i=0; i<res.length; i++){
-            if(res[i].question_type_name == 'f1'){
+            var qtp = res[i].question_type_name;
+            if(qtp == 'f1'){
           		qt_f1[this.subcat_index[res[i].sub_category]]= Number(res[i].value);
           	}
-          	else if(res[i].question_type_name == 'f2'){
+          	else if(qtp == 'f2'){
           		qt_f2[this.subcat_index[res[i].sub_category]]= Number(res[i].value);
           		available_funds = Number(res[i].value);
-          	}else if(res[i].question_type_name == 'f3'){
-          		qt_f3[this.subcat_index[res[i].sub_category]]= Number(res[i].value);
-          		funds_needed[this.subcat_index[res[i].sub_category]] = Number(((available_funds/Number(res[i].value)) * 100).toFixed(0));
           	}
-          	else if(res[i].question_type_name == "f4" || res[i].question_type_name == "f5" || res[i].question_type_name == "f6" ||
-                res[i].question_type_name == "f7" || res[i].question_type_name == "f8" || res[i].question_type_name == "f9" ||
-				        res[i].question_type_name == "f10" || res[i].question_type_name == "f11"){
-          		if (res[i].question_type_name == "f4"){
-          			count_1_flows = 0;
-          			all_3_flows = true;
-          		}
-            	all_3_flows = (res[i].value_weight == 3 && all_3_flows);
-            	if (res[i].value_weight == 1){
-            		count_1_flows++;
-            	}
-                if (res[i].question_type_name == "f11"){
-                	var res_val = 0;
-	                if (!all_3_flows){
-	                	res_val = count_1_flows/8
-	                }
-	                financial_flows[this.subcat_index[res[i].sub_category]] = Number((res_val*100).toFixed(0));
-                }
-            } else if(res[i].question_type_name == "f12"){
-                var index=qt_f12_labels.indexOf(res[i].value);
-                if(index > -1)
-                  {
-                    qt_f12_labels_count[index]+=1;
-                    f12_count++;
-                  }
-                else
-                  {
-                    qt_f12_labels_count.push(1);
-                    qt_f12_labels.push(res[i].value);
-                    f12_count++;
-                  }
+          	else if(qtp == 'f3'){
+          		qt_f3[this.subcat_index[res[i].sub_category]]= Number(res[i].value);
+          		funds_needed[this.subcat_index[res[i].sub_category]] = parseFloat(((available_funds/parseFloat(res[i].value)) * 100).toFixed(0));
+          	}
+          	else if(qtp == "f4" || qtp == "f5" || qtp == "f6" || qtp == "f7" || qtp == "f8" || qtp == "f9" || qtp == "f10" || qtp == "f11"){
+              var sub_cat_index = this.subcat_index[res[i].sub_category];
+              if (res[i].value_weight == 1)
+                financial_flows[sub_cat_index].count1++;
+              else if (res[i].value_weight == 3)
+                financial_flows[sub_cat_index].count3++;
             }
-            if( res[i].question_type_name == "f13a" || res[i].question_type_name == "f13b" ||
-            res[i].question_type_name == "f13c" || res[i].question_type_name == "f13d"){
-              //Count the total column in a group
-              count_non_empty_fp[this.subcat_index[res[i].sub_category]]++;
-              if(res[i] && res[i].value=='Yes'){
-                count_yes_ac[this.subcat_index[res[i].sub_category]]++;
-              }
-              else if (res[i] && (res[i].value=='Unknown' || res[i].value=='Not applicable') ){
-                count_3_5_fp[this.subcat_index[res[i].sub_category]]++;
-              }
+            else if(qtp == "f12"){
+                var weight_index=res[i].value_weight-1;
+                qt_f12_labels_count[weight_index]++;
+                f12_count++;
             }
-            else if(res[i].question_type_name == "f14" || res[i].question_type_name == "f15" || res[i].question_type_name == "f16" ||
-            res[i].question_type_name == "f17" || res[i].question_type_name == "f18"){
-              //Count the total column in a group
-              count_non_empty_fs[this.subcat_index[res[i].sub_category]]++;
-              if(res[i] && res[i].value=='Yes'){
-                count_yes_fs[this.subcat_index[res[i].sub_category]]++;
-              }
-              else if (res[i] && (res[i].value=='Unknown' || res[i].value=='Not applicable') ){
-                count_3_5_fs[this.subcat_index[res[i].sub_category]]++;
-              }
+            if( qtp == "f13a" || qtp == "f13b" || qtp == "f13c" || qtp == "f13d"){
+              var sub_cat_index = this.subcat_index[res[i].sub_category];
+              if (res[i].value_weight == 1)
+                accountability_counts[sub_cat_index].count1++;
+              else if (res[i].value_weight == 3)
+                accountability_counts[sub_cat_index].count3++;
             }
-            else if(res[i].question_type_name == "f19" || res[i].question_type_name == "f20a" || res[i].question_type_name == "f20b" ||
-            res[i].question_type_name == "f20c" || res[i].question_type_name == "f20d" ||res[i].question_type_name == "f20e" ||
-            res[i].question_type_name == "f20f" || res[i].question_type_name == "f20g" ||
-            res[i].question_type_name == "f20h" || res[i].question_type_name == "f20i" ||
-            res[i].question_type_name == "f20j" || res[i].question_type_name == "f20k"){
-              //Count the total column in a group
-              count_non_empty_fe[this.subcat_index[res[i].sub_category]]++;
-              if(res[i] && res[i].value=='Yes'){
-                count_yes_fe[this.subcat_index[res[i].sub_category]]++;
-              }
-              //donot count the f20k column for unknown values
-              else if (res[i] && (res[i].value=='Unknown' && res[i].question_type_name != "f20k") ){
-                count_3_5_fe[this.subcat_index[res[i].sub_category]]++;
-              }
+            else if(qtp == "f14" || qtp == "f15" || qtp == "f16" || qtp == "f17" || qtp == "f18"){
+              var sub_cat_index = this.subcat_index[res[i].sub_category];
+              if (res[i].value_weight == 1)
+                funding_sources_counts[sub_cat_index].count1++;
+              else if (res[i].value_weight == 3)
+                funding_sources_counts[sub_cat_index].count3++;
+            }
+            else if(qtp == "f19" || qtp == "f20a" || qtp == "f20b" || qtp == "f20c" || qtp == "f20d" ||qtp == "f20e" ||
+            qtp == "f20f" || qtp == "f20g" || qtp == "f20h" || qtp == "f20i" || qtp == "f20j" || qtp == "f20k"){
+
+              var sub_cat_index = this.subcat_index[res[i].sub_category];
+              if (res[i].value_weight == 1)
+                funding_equity_counts[sub_cat_index].count1++;
+              else if (res[i].value_weight == 3 && qtp != "f20k")
+                funding_equity_counts[sub_cat_index].count3++;
+              else if (res[i].value_weight == 5)
+                funding_equity_counts[sub_cat_index].count5++;
+
             }
           }
 
-          for (var ind=0; i< this.subcat_index.length; ind++){
-          let i;
-          if(this.subcat_index[ind]){
-            i = this.subcat_index[ind];
+          for (var i=0;i<9;i++){
 
-            let avg_value_fp, avg_value_rp, avg_value_fe;
-            //calculate proportion of response of formulation policy
-            if (count_non_empty_fp[i]==count_3_5_fp[i]){
-              avg_value_fp=0;
-            }
-            else {
-            avg_value_fp = count_yes_ac[i]/(count_non_empty_fp[i]);
-            avg_value_fp*=100;
-            }
-            accountability[i]=avg_value_fp.toFixed(0);
+            if(financial_flows[i].count3==8)
+              financial_flows_percent[i] = 0;
+            else
+              financial_flows_percent[i] = +(((financial_flows[i].count1/8)*100).toFixed(0));
 
-            //calcualte proportion of response of regulatory policy
-            if (count_non_empty_fs[i]==count_3_5_fs[i]){
-              avg_value_rp=0;
-            }
-            else {
-            avg_value_rp = count_yes_fs[i]/(count_non_empty_fs[i]);
-            avg_value_rp*=100;
-            }
-            funding_sources[i]=avg_value_rp.toFixed(0);
 
-            //calcualte proportion of response of regulatory policy
-            //count_non_empty_fe[i]-1 means, we have not count the f20k column
-            if (count_non_empty_fe[i]-1==count_3_5_fe[i]){
-              avg_value_fe=0;
-            }
-            else {
-            avg_value_fe = count_yes_fe[i]/(count_non_empty_fe[i]);
-            avg_value_fe*=100;
-            }
-            funding_equity[i]=avg_value_fe.toFixed(0);
-            }
+            if(accountability_counts[i].count3==4)
+              accountability[i] = 0;
+            else
+              accountability[i] = +(((accountability_counts[i].count1/4)*100).toFixed(0));
+
+            if(funding_sources_counts[i].count3==5)
+              funding_sources[i] = 0;
+            else
+              funding_sources[i] = +(((funding_sources_counts[i].count1/5)*100).toFixed(0));
+
+            if(funding_equity_counts[i].count3==11)
+              funding_equity[i] = 0;
+            else
+              funding_equity[i] = +((((funding_equity_counts[i].count1 + funding_equity_counts[i].count5)/12)*100).toFixed(0));
           }
 
+      let max_funds_needed = Math.max(...funds_needed);
+      let max_financial_flows = Math.max(...financial_flows_percent);
+      let chart1_max = Math.max(max_funds_needed,max_financial_flows);
+      if (chart1_max <= 100){
+        chart1_max = 100;
+      }
+      else{
+        var diff = chart1_max - 100;
+        diff = diff/20;
+        diff = Math.ceil(diff);
+        chart1_max = 100 + diff * 20;
+      }
+          //convert this count array into percentage array to show in pie chart
           for (var i=0; i< qt_f12_labels_count.length; i++)
-            //convert this count array into percentage array to show in pie chart
-            qt_f12_labels_count[i]= +((qt_f12_labels_count[i]/f12_count)*100).toFixed(0);
+            qt_f12_labels_count[i]= +((qt_f12_labels_count[i]/9)*100).toFixed(0);
 
           var subcatlabels = [];
-          var subcatlabels_small = [];
+          var subcatlabels_small = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
           for(let cr of this.subcategories){
               subcatlabels.push(this.formatLabel(cr,80));
-              subcatlabels_small.push(this.formatLabel(cr,16));
           }
-
           var chart1_title = Object.assign({}, cc.chart_title);
           var chart2_title = Object.assign({}, cc.chart_title);
           var chart3_title = Object.assign({}, cc.chart_title);
           var chart4_title = Object.assign({}, cc.chart_title);
           var chart5_title = Object.assign({}, cc.chart_title);
-          chart1_title.text = ['Availability of Financial Flows for SDG 6 Indicators in 2017'];
-          chart2_title.text = ['Total Expense Estimate to Reach SDG 6 Indicators in 2030 (\'000,000 USD)'];
-          chart3_title.text = ['Annual Funding Needed vs Funding Available for SDG 6 Indicators in 2017'];
-          chart4_title.text = ['Progress on Accountability, Attracting Funding Sources and Funding for Equity'];
-          chart5_title.text = ['Are there are formalised mechanisms for including civil society',
-                                'in the financial planning process  as related to this indicator?'];
-
+          chart1_title.text = ['Availability of financial flows for each SDG 6 Indicator'];
+          chart2_title.text = ['Estimated funds to achieve each SDG 6 indicator by 2030'];
+          chart3_title.text = ['Funds needed and available for each SDG 6 indicator in the current year'];
+          chart4_title.text = ['Progress on accountability, attracting funds and funding for equity'];
+          chart5_title.text = ['Mechanisms for including civil society in',
+                                'the financial planning process for SDG 6'];
           this.chart1 = new Chart('canvas1', {
             type: 'bar',
             data:{
               labels: subcatlabels_small,
               datasets: [{
-                  label: 'Total available funds as % of funds needed in 2016',
+                  label: 'Available funds as % of funds needed',
                   data: funds_needed,
                   borderWidth: 1,
-                  backgroundColor: 'orange',
+                  backgroundColor: 'rgba(28,65,111, 1)',
                   datalabels : cc.percentage_datalabels
               },{
-                label: 'Proportion of positive responses for financial flows',
-                data: financial_flows,
+                label: 'Positive responses for financial flows',
+                data: financial_flows_percent,
                 borderWidth: 1,
-                backgroundColor: 'yellow',
+                backgroundColor: 'rgba(146,167,192, 1)',
                 datalabels : cc.percentage_datalabels
             }]
             },
@@ -257,19 +225,39 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               layout: cc.barchart_layout,
               responsive: false,
               title : chart1_title,
-              scales: cc.barchart_scales,
+              scales: {
+                yAxes: [{
+                  display: true,
+                  ticks: {
+                      fontSize: 18,
+                      beginAtZero:true,
+                      stepSize: 20,
+                      min:0,
+                      max:chart1_max,
+                      callback: function(value, index, values) {
+                          return value + '%';
+                      }
+                  }
+                }],
+                xAxes: [{
+                  categoryPercentage: 0.5,
+                  barPercentage: 0.7,
+                  display: true,
+                  ticks: cc.data_ticks
+                }],
+              }
             }
           });
 
           this.chart2 = new Chart('canvas2', {
-            type: 'horizontalBar',
+            type: 'bar',
             data:{
-              labels: subcatlabels,
+              labels: subcatlabels_small,
               datasets: [{
                   label: '\'000,000 USD',
                   data: qt_f1,
                   borderWidth: 1,
-                  backgroundColor: 'orange',
+                  backgroundColor: 'rgba(28,65,111, 1)',
                   datalabels : cc.simple_datalabels
               }]
             },
@@ -279,7 +267,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               responsive: false,
               title : chart2_title,
               legend: cc.barchart_legend,
-              scales: cc.barchart_scales_simple_y
+              scales: cc.scales_y_usd_x_sdg6
             }
           });
 
@@ -288,17 +276,17 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
             data:{
               labels: subcatlabels_small,
               datasets: [{
-                  label: ['Total Available Funds 2016','(000,000 USD)'],
+                  label: ['Funds available (\'000,000 USD)'],
                   data: qt_f2,
                   borderWidth: 1,
-                  backgroundColor: 'orange',
+                  backgroundColor: 'rgba(28,65,111, 1)',
                   datalabels : cc.simple_datalabels
               },
               {
-                  label: ['Funding needed 2016','(000,000 USD)'],
+                  label: ['Funds needed (\'000,000 USD)'],
                   data: qt_f3,
                   borderWidth: 1,
-                  backgroundColor: 'yellow',
+                  backgroundColor: 'rgba(146,167,192, 1)',
                   datalabels : cc.simple_datalabels
               }]
             },
@@ -307,7 +295,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                 responsive: false,
                 title : chart3_title,
                 legend: cc.barchart_legend_bottom,
-                scales: cc.barchart_scales_simple_x
+                scales: cc.scales_y_usd_x_sdg6
             }
           });
 
@@ -316,22 +304,22 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
             data:{
               labels: subcatlabels_small,
               datasets: [{
-                  label: 'Proportion of +ve Response (Accountability)',
+                  label: 'Accountability',
                   data: accountability,
                   borderWidth: 1,
-                  backgroundColor: 'orange',
+                  backgroundColor: 'rgb(110,123,152)',
                   datalabels : cc.simple_datalabels
               },{
-                  label: 'Proportion of +ve Response (Funding Sources)',
+                  label: 'Attracting funds',
                   data: funding_sources,
                   borderWidth: 1,
-                  backgroundColor: 'yellow',
+                  backgroundColor: 'rgb(29,68,117)',
                   datalabels : cc.simple_datalabels
               },{
-                  label: 'Proportion of +ve Response (Funding Equity)',
+                  label: 'Funding for equity',
                   data: funding_equity,
                   borderWidth: 1,
-                  backgroundColor: 'lightgreen',
+                  backgroundColor: 'rgb(24,57,98)',
                   datalabels : cc.simple_datalabels
               }]
             },
@@ -341,7 +329,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               responsive: false,
               title : chart4_title,
               legend: cc.barchart_legend_bottom,
-              scales: cc.barchart_scales
+              scales: cc.scales_y_score_x_sdg6
             }
           });
 
@@ -352,7 +340,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               datasets: [{
                   datalabels : cc.percentage_datalabels,
                   data: qt_f12_labels_count,
-                  backgroundColor: cc.piechart_colors
+                  backgroundColor: cc.piechart_colors_blue
               }],
             },
             options: {

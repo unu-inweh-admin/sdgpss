@@ -25,7 +25,6 @@ export class CapacityDataComponent implements OnInit, OnDestroy {
   rowsobj: Object;
   qtindexobj: Object;
   qtindexrevarr: Array<Object>;
-  userRole: boolean;
 
   constructor(
     private route: ActivatedRoute,
@@ -37,9 +36,8 @@ export class CapacityDataComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".capacity-click").addClass("header_active")
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
+
     this.results$ = this.resultService.getResultData(COMP);
-    // 1 for capacity component
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
     .subscribe(

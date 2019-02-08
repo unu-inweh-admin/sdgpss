@@ -30,11 +30,11 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
   subscription1:Subscription;
   subscription2:Subscription;
   loading = false;
+  submit_attempted = false;
   team_pool_questions: number;
   last_saved: any;
   team : number;
   is_partial : any = "false";
-  userRole: boolean;
   ordered_component: Object={};
   answers: Object = {};
   values : Array<ValWt> = [];
@@ -63,7 +63,7 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
       this.lang=3;
     else
       this.lang=1;
-    this.userRole = [1,3].includes(JSON.parse(localStorage.getItem('currentUserId')).role);
+
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$
@@ -174,7 +174,6 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
         this.subscription2 = this.results$
            .subscribe(
              data1 => {
-               if (data1[0].is_partial){
                 for(var idx=0;idx<data1.length;idx++){
                   var res = data1[idx];
                   if (!this.last_saved && res.last_saved){
@@ -186,7 +185,6 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
                     this.values[res.question] = <ValWt>{'value':res.value, 'wt':1};
                   }
                 }
-               }
              },
              error => {
                this.alertService.error(error);
@@ -238,14 +236,26 @@ ngOnDestroy() {
     this.subscription2.unsubscribe();
   }
 
-  submitForm(){
-    this.loading = true;
+  submitForm(valid){
     let user;
     if (localStorage.getItem('currentUserId')) {
-        // logged in so return true
         user = localStorage.getItem('currentUserId');
         user = JSON.parse(user);
+        if(!user.can_edit){
+          this.alertService.error("Sorry you are not authorized to save/submit. Please contact your country focal point for the rights");
+          window.scroll(0,0);
+          return;
+        }
     }
+    if(this.is_partial=="false")
+      this.submit_attempted = true;
+    if(!valid && this.is_partial=="false") {
+      this.alertService.error("Please fill all required fields to submit the form. Or use save option for incomplete form");
+      window.scroll(0,0);
+      return;
+    }
+    this.loading = true;
+
     for(var i = 0; i< this.values.length; i++){
       if (typeof(this.values[i]) != "undefined"){
         this.answers[i]={

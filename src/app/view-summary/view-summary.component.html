@@ -8,6 +8,7 @@
     <div class="dropdown-content">
 <!--       <a class="page-scroll" (click)= "register1Click()" style="cursor: pointer;" i18n>Register</a> -->
       <a class="page-scroll" (click)= "profileClick()" style="cursor: pointer;" i18n>Profile</a>
+      <a *ngIf="is_country_fp" class="page-scroll" (click)= "manageTeamClick()" style="cursor: pointer;" i18n>Manage Team</a>
       <a class="page-scroll" (click)= "feedbackClick()" style="cursor: pointer;" i18n>Feedback</a>
       <a class="page-scroll" (click)= "logoutClick()" style="cursor: pointer;" i18n>Logout</a>
     </div>
