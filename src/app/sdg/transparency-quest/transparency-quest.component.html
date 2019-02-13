@@ -9,35 +9,41 @@
             <h2 class="intro-text" i18n>Integrity - Questionnaire</h2>
           </div>
           <div class="col-sm-6">
-            <a (click) = "transparencyBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center " style="margin-bottom: 15px;">
+            <a (click)="transparencyBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center "
+               style="margin-bottom: 15px;">
               <span i18n>Resources</span>
             </a>
-            <a (click) = "quesBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center " style="margin-bottom: 15px; background: #1f487c;">
+            <a (click)="quesBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center "
+               style="margin-bottom: 15px; background: #1f487c;">
               <span i18n>Questionnaire</span>
             </a>
-            <a (click) = "dataBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center" style="margin-bottom: 15px;">
+            <a (click)="dataBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center"
+               style="margin-bottom: 15px;">
               <span i18n>Data</span>
             </a>
-            <a (click) = "reportBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center" style="margin-bottom: 15px;">
+            <a (click)="reportBtnClick()" class="col-xs-12 col-sm-6 col-md-8 btn btn-circle-sm text-center"
+               style="margin-bottom: 15px;">
               <span i18n>Reporting</span>
             </a>
 
           </div>
           <div class="content-section">
-                        <p i18n>The answers to this questionnaire will allow the SDG-PSS to present an overarching perspective of the
-critical priorities, needs and gaps concerning water-related policies across national government systems.
-The key to answer this questionnaire is a high-level discussion and agreement on the answers given.
-Moreover, since the SDG 6 targets and indicators cover different water-related aspects, professionals
-from different agencies and institutions may answer these questions differently based on a specific SDG
-6 target or indicator. In other cases, one person tasked with filling in this questionnaire might need to
-collaborate with many water professionals in the country to find and enter the response. The approach
-and process need to be discussed and decided on between all partners interested in using all or some
-components of the SDG-PSS at the national level.<br><br>
-This questionnaire is organised systematically. However, entering data, information, and trends can be
-time-consuming and complex. At the bottom of the page, a button allows the user to save the answers
-already entered in the questionnaire.<br><br>
-For more information and description of this component, please go to the
-              <a href="http://inweh.unu.edu/wp-content/uploads/2018/06/SDG-PSS-user-guide-June2018_EN.docx" target="_blank">User Guide</a>​​.
+            <p i18n>The answers to this questionnaire will allow the SDG-PSS to present an overarching perspective of
+              the
+              critical priorities, needs and gaps concerning water-related policies across national government systems.
+              The key to answer this questionnaire is a high-level discussion and agreement on the answers given.
+              Moreover, since the SDG 6 targets and indicators cover different water-related aspects, professionals
+              from different agencies and institutions may answer these questions differently based on a specific SDG
+              6 target or indicator. In other cases, one person tasked with filling in this questionnaire might need to
+              collaborate with many water professionals in the country to find and enter the response. The approach
+              and process need to be discussed and decided on between all partners interested in using all or some
+              components of the SDG-PSS at the national level.<br><br>
+              This questionnaire is organised systematically. However, entering data, information, and trends can be
+              time-consuming and complex. At the bottom of the page, a button allows the user to save the answers
+              already entered in the questionnaire.<br><br>
+              For more information and description of this component, please go to the
+              <a href="http://inweh.unu.edu/wp-content/uploads/2018/06/SDG-PSS-user-guide-June2018_EN.docx"
+                 target="_blank">User Guide</a>​​.
             </p>
           </div>
         </div>
@@ -47,208 +53,249 @@ For more information and description of this component, please go to the
 </header>
 
 
-<form name="form" (ngSubmit)="submitForm(f.form.valid)" #f="ngForm" novalidate *ngIf="sdgcomponent$ | async as sdgcomponent">
+<form name="form" (ngSubmit)="submitForm(f.form.valid)" #f="ngForm" novalidate
+      *ngIf="sdgcomponent$ | async as sdgcomponent">
   <section class="content-section" *ngFor="let cat of ordered_component.category; let i = index">
     <div class="container">
       <div class="row">
         <div class="col-md-12">
           <div class="table-h1 text-center">
-            <a href="{{admin_url}}admin/pss_app/category/{{cat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-           {lang, plural, =2 {{{cat.name_fr}}} =3 {{{cat.name_es}}} other {{{cat.name}}} }
-           <!-- Access, Target 6.1: By 2030, achieve universal and equitable access to safe and affordable drinking water for all -->
-         </div>
-       </div>
-     </div>
-     <div *ngFor="let subcat of cat.sub_category; let j = index">
-       <div class="row">
-        <div class="col-md-12">
-         <div class="table-h2 text-center">
-          <a href="{{admin_url}}admin/pss_app/subcategory/{{subcat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-          {lang, plural, =2 {{{subcat.name_fr}}} =3 {{{subcat.name_es}}} other {{{subcat.name}}} }
-          <!-- Indicator 6.1.1 Proportion of population using safely managed drinking water services. -->
+            <a href="{{admin_url}}admin/pss_app/category/{{cat.id}}/change/" *ngIf="testmode" class="edit-link"
+               target="_blank">edit</a>
+            {lang, plural, =2 {{{cat.name_fr}}} =3 {{{cat.name_es}}} other {{{cat.name}}} }
+            <!-- Access, Target 6.1: By 2030, achieve universal and equitable access to safe and affordable drinking water for all -->
+          </div>
         </div>
       </div>
-    </div>
-    <div *ngFor="let quecat of subcat.question_category; let k = index">
-      <!-- If not a  pool question -->
-      <div *ngIf="quecat.question_type!='Empty'">
-        <div class="row" *ngIf="quecat.itself_question">
-         <div class="col-md-6 pr">
-          <div class="questions-section single_que">
-              <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-           {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} other {{{quecat.name}}} }
-         </div>
-       </div>
-       <div class="col-md-6 pl">
-         <div class="answers-section5">
-          <div class="column">{{option_translation(quecat.option1, lang)}}</div>
-          <div class="column">{{option_translation(quecat.option2, lang)}}</div>
-          <div class="column">{{option_translation(quecat.option3, lang)}}</div>
-          <div class="column">{{option_translation(quecat.option4, lang)}}</div>
-          <div class="column">{{option_translation(quecat.option5, lang)}}</div>
+      <div *ngFor="let subcat of cat.sub_category; let j = index">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="table-h2 text-center">
+              <a href="{{admin_url}}admin/pss_app/subcategory/{{subcat.id}}/change/" *ngIf="testmode" class="edit-link"
+                 target="_blank">edit</a>
+              {lang, plural, =2 {{{subcat.name_fr}}} =3 {{{subcat.name_es}}} other {{{subcat.name}}} }
+              <!-- Indicator 6.1.1 Proportion of population using safely managed drinking water services. -->
+            </div>
+          </div>
         </div>
-      </div>
-      <div *ngFor="let ques of quecat.question; let l = index">
-        <div class="rows" *ngIf="quecat.itself_question">
-          <div *ngIf="ques.question_type_name!='Details' && ques.question_text=='Default'" class="col-md-6 pl">
-            <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section5">
-              <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-              <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-              <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-              <mat-radio-button [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-              <mat-radio-button [value]="option5[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-            </mat-radio-group>
+        <div *ngFor="let quecat of subcat.question_category; let k = index">
+          <!-- If not a  pool question -->
+          <div *ngIf="quecat.question_type!='Empty'">
+            <div class="row" *ngIf="quecat.itself_question">
+              <div class="col-md-6 pr">
+                <div class="questions-section single_que">
+                  <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode"
+                     class="edit-link" target="_blank">edit</a>
+                  {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} other {{{quecat.name}}} }
+                </div>
+              </div>
+              <div class="col-md-6 pl">
+                <div class="answers-section5">
+                  <div class="column">{{option_translation(quecat.option1, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option2, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option3, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option4, lang)}}</div>
+                  <div class="column" *ngIf="quecat.option5">{{option_translation(quecat.option5, lang)}}</div>
+                </div>
+              </div>
+              <div *ngFor="let ques of quecat.question; let l = index">
+                <div class="rows" *ngIf="quecat.itself_question">
+                  <div *ngIf="ques.question_type_name!='Details' && ques.question_text=='Default'" class="col-md-6 pl">
+                    <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName"
+                                     [ngModelOptions]="{standalone: true}" class="answers answers-section5">
+                      <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input"
+                                        style="margin: 0 auto;"></mat-radio-button>
+                      <mat-radio-button [value]="option2[ques.id]" class="radio-input"
+                                        style="margin: 0 auto;"></mat-radio-button>
+                      <mat-radio-button [value]="option3[ques.id]" class="radio-input"
+                                        style="margin: 0 auto;"></mat-radio-button>
+                      <mat-radio-button [value]="option4[ques.id]" class="radio-input"
+                                        style="margin: 0 auto;"></mat-radio-button>
+                      <mat-radio-button [value]="option5[ques.id]" class="radio-input"
+                                        style="margin: 0 auto;" *ngIf="quecat.option5"></mat-radio-button>
+                    </mat-radio-group>
+                    <!-- <mat-slider name="first" class="answers answers-section" *ngIf="quecat.question_type=='Slider'" min="1" max="4"
+                    step="1" [(ngModel)]="values[ques.id]">
+                  </mat-slider> -->
+                  </div>
+                  <div *ngIf="ques.question_type_name=='Details'" class="col-md-6 pl">
+                    <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text"
+                           class="form-control" maxlength="255"/>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div *ngFor="let ques of quecat.question; let l = index">
+              <div class="row" *ngIf="quecat.itself_question && ques.question_text!='Default'">
+                <div class="col-md-6 pr">
+                  <div class="questions">
+                    <p>
+                      <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode"
+                         class="edit-link" target="_blank">edit</a>
+                      {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other
+                      {{{ques.question_text}}} }
+                    </p>
+                  </div>
+                </div>
+                <div *ngIf="ques.question_type_name!='Details'" class="col-md-6 pl">
+                  <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName"
+                                   [ngModelOptions]="{standalone: true}" class="answers answers-section5">
+                    <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input"
+                                      style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="option2[ques.id]" class="radio-input"
+                                      style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="option3[ques.id]" class="radio-input"
+                                      style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="option4[ques.id]" class="radio-input"
+                                      style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="option5[ques.id]" class="radio-input"
+                                      style="margin: 0 auto;"></mat-radio-button>
+                  </mat-radio-group>
                   <!-- <mat-slider name="first" class="answers answers-section" *ngIf="quecat.question_type=='Slider'" min="1" max="4"
                   step="1" [(ngModel)]="values[ques.id]">
                 </mat-slider> -->
-              </div>
-              <div *ngIf="ques.question_type_name=='Details'" class="col-md-6 pl">
-                <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div *ngFor="let ques of quecat.question; let l = index">
-          <div class="row" *ngIf="quecat.itself_question && ques.question_text!='Default'">
-            <div class="col-md-6 pr">
-              <div class="questions">
-                <p>
-                  <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-                  {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other {{{ques.question_text}}} }
-                </p>
+                </div>
+                <div *ngIf="ques.question_type_name=='Details'" class="col-md-6 pl">
+                  <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text"
+                         class="form-control" maxlength="255"/>
+                </div>
               </div>
             </div>
-            <div *ngIf="ques.question_type_name!='Details'" class="col-md-6 pl">
-              <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section5">
-                <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                <mat-radio-button [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                <mat-radio-button [value]="option5[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-              </mat-radio-group>
-                <!-- <mat-slider name="first" class="answers answers-section" *ngIf="quecat.question_type=='Slider'" min="1" max="4"
-                step="1" [(ngModel)]="values[ques.id]">
-              </mat-slider> -->
-            </div>
-            <div *ngIf="ques.question_type_name=='Details'" class="col-md-6 pl">
-              <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
-            </div>
-          </div>
-        </div>
 
-        <div class="row" *ngIf="!quecat.itself_question">
-         <div class="col-md-6 pr">
-          <div class="questions-section">
-              <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-           {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} other {{{quecat.name}}} }
-         </div>
-       </div>
-       <div class="col-md-6 pl">
-         <div class="answers-section5">
-          <div class="column">{{option_translation(quecat.option1, lang)}}</div>
-          <div class="column">{{option_translation(quecat.option2, lang)}}</div>
-          <div class="column">{{option_translation(quecat.option3, lang)}}</div>
-          <div class="column">{{option_translation(quecat.option4, lang)}}</div>
-          <div class="column">{{option_translation(quecat.option5, lang)}}</div>
-        </div>
-      </div>
-    </div>
-    <div *ngFor="let ques of quecat.question; let l = index">
-      <div class="row" *ngIf="!quecat.itself_question">
-       <div class="col-md-6 pr">
-         <div class="questions">
-            <p>
-              <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-              {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other {{{ques.question_text}}} }
-            </p>
-        </div>
-      </div>
-      <div *ngIf="ques.question_type_name!='Details'" class="col-md-6 pl">
-        <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section5">
-          <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-          <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-          <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-          <mat-radio-button [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-          <mat-radio-button [value]="option5[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-        </mat-radio-group>
-                <!-- <mat-slider name="first" class="answers answers-section" *ngIf="quecat.question_type=='Slider'" min="1" max="4"
-                step="1" [(ngModel)]="values[ques.id]">
-              </mat-slider> -->
-            </div>
-            <div *ngIf="ques.question_type_name=='Details'" class="col-md-6 pl">
-              <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- If a pool question -->
-      <div *ngIf="quecat.question_type=='Empty'">
-
-        <div class="row" *ngIf="team_pool_questions>0">
-          <div class="col-md-6 pr">
-            <div class="questions-section">
-              <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-              {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} other {{{quecat.name}}} }
-            </div>
-          </div>
-          <div class="col-md-6 pl">
-            <div class="answers-section">
-              <div class="column">{{option_translation(quecat.option1, lang)}}</div>
-              <div class="column">{{option_translation(quecat.option2, lang)}}</div>
-              <div class="column">{{option_translation(quecat.option3, lang)}}</div>
-              <div class="column">{{option_translation(quecat.option4, lang)}}</div>
-            </div>
-          </div>
-        </div>
-
-        <div *ngFor="let ques of quecat.question; let l = index">
-          <div class="row" *ngIf="ques.team==team">
-            <div class="col-md-6 pr">
-              <div class="questions single_que">
-                <p>
-                  <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-                  {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other {{{ques.question_text}}} }
-                </p>
+            <div class="row" *ngIf="!quecat.itself_question">
+              <div class="col-md-6 pr">
+                <div class="questions-section">
+                  <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode"
+                     class="edit-link" target="_blank">edit</a>
+                  {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} other {{{quecat.name}}} }
+                </div>
+              </div>
+              <div class="col-md-6 pl">
+                <div class="answers-section5">
+                  <div class="column">{{option_translation(quecat.option1, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option2, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option3, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option4, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option5, lang)}}</div>
+                </div>
               </div>
             </div>
-            <div class="col-md-6 pl">
-              <div class="answers-section">
-                <div class="column">{{option_translation(ques.option1, lang)}}</div>
-                <div class="column">{{option_translation(ques.option2, lang)}}</div>
-                <div class="column">{{option_translation(ques.option3, lang)}}</div>
-                <div class="column">{{option_translation(ques.option4, lang)}}</div>
+            <div *ngFor="let ques of quecat.question; let l = index">
+              <div class="row" *ngIf="!quecat.itself_question">
+                <div class="col-md-6 pr">
+                  <div class="questions">
+                    <p>
+                      <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode"
+                         class="edit-link" target="_blank">edit</a>
+                      {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other
+                      {{{ques.question_text}}} }
+                    </p>
+                  </div>
+                </div>
+                <div *ngIf="ques.question_type_name!='Details'" class="col-md-6 pl">
+                  <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName"
+                                   [ngModelOptions]="{standalone: true}" class="answers answers-section5">
+                    <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input"
+                                      style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="option2[ques.id]" class="radio-input"
+                                      style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="option3[ques.id]" class="radio-input"
+                                      style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="option4[ques.id]" class="radio-input"
+                                      style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="option5[ques.id]" class="radio-input"
+                                      style="margin: 0 auto;"></mat-radio-button>
+                  </mat-radio-group>
+                  <!-- <mat-slider name="first" class="answers answers-section" *ngIf="quecat.question_type=='Slider'" min="1" max="4"
+                  step="1" [(ngModel)]="values[ques.id]">
+                </mat-slider> -->
+                </div>
+                <div *ngIf="ques.question_type_name=='Details'" class="col-md-6 pl">
+                  <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text"
+                         class="form-control" maxlength="255"/>
+                </div>
               </div>
             </div>
-            <div *ngIf="ques.question_options!='1'" class="col-md-6 pl">
-              <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
-                <mat-radio-button *ngIf="ques.option1" #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                <mat-radio-button *ngIf="ques.option2" [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                <mat-radio-button *ngIf="ques.option3" [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                <mat-radio-button *ngIf="ques.option4" [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-              </mat-radio-group>
+          </div>
+          <!-- If a pool question -->
+          <div *ngIf="quecat.question_type=='Empty'">
+
+            <div class="row" *ngIf="team_pool_questions>0">
+              <div class="col-md-6 pr">
+                <div class="questions-section">
+                  <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode"
+                     class="edit-link" target="_blank">edit</a>
+                  {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} other {{{quecat.name}}} }
+                </div>
+              </div>
+              <div class="col-md-6 pl">
+                <div class="answers-section">
+                  <div class="column">{{option_translation(quecat.option1, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option2, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option3, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option4, lang)}}</div>
+                </div>
+              </div>
             </div>
-            <div *ngIf="ques.question_options=='1'" class="col-md-6 pl">
-              <div class="input-answers" style="padding:  0px;">
-                <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
+
+            <div *ngFor="let ques of quecat.question; let l = index">
+              <div class="row" *ngIf="ques.team==team">
+                <div class="col-md-6 pr">
+                  <div class="questions single_que">
+                    <p>
+                      <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode"
+                         class="edit-link" target="_blank">edit</a>
+                      {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other
+                      {{{ques.question_text}}} }
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-6 pl">
+                  <div class="answers-section">
+                    <div class="column">{{option_translation(ques.option1, lang)}}</div>
+                    <div class="column">{{option_translation(ques.option2, lang)}}</div>
+                    <div class="column">{{option_translation(ques.option3, lang)}}</div>
+                    <div class="column">{{option_translation(ques.option4, lang)}}</div>
+                  </div>
+                </div>
+                <div *ngIf="ques.question_options!='1'" class="col-md-6 pl">
+                  <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName"
+                                   [ngModelOptions]="{standalone: true}" class="answers answers-section">
+                    <mat-radio-button *ngIf="ques.option1" #firstName [checked]="true" [value]="option1[ques.id]"
+                                      class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button *ngIf="ques.option2" [value]="option2[ques.id]" class="radio-input"
+                                      style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button *ngIf="ques.option3" [value]="option3[ques.id]" class="radio-input"
+                                      style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button *ngIf="ques.option4" [value]="option4[ques.id]" class="radio-input"
+                                      style="margin: 0 auto;"></mat-radio-button>
+                  </mat-radio-group>
+                </div>
+                <div *ngIf="ques.question_options=='1'" class="col-md-6 pl">
+                  <div class="input-answers" style="padding:  0px;">
+                    <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text"
+                           class="form-control" maxlength="255"/>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</div>
-</section>
-<div class="container">
-  <div class="form-group col-md-6 col-md-offset-6" style="margin-top: 15px;">
-    <div class="pull-right"><span *ngIf="this.last_saved">Last Saved On: {{this.last_saved | date:'medium'}}</span>
-      <button (click)="this.is_partial='false'" [disabled]="loading" class="btn btn-default">Submit Form
-        <img *ngIf="loading && is_partial=='false'" src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA==" />
-      </button>
-      <button (click)="this.is_partial='true'" [disabled]="loading" class="btn btn-primary save_button">Save
-        <img *ngIf="loading && is_partial=='true'" src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA==" />
-      </button>
+  </section>
+  <div class="container">
+    <div class="form-group col-md-6 col-md-offset-6" style="margin-top: 15px;">
+      <div class="pull-right"><span *ngIf="this.last_saved">Last Saved On: {{this.last_saved | date:'medium'}}</span>
+        <button (click)="this.is_partial='false'" [disabled]="loading" class="btn btn-default">Submit Form
+          <img *ngIf="loading && is_partial=='false'"
+               src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA=="/>
+        </button>
+        <button (click)="this.is_partial='true'" [disabled]="loading" class="btn btn-primary save_button">Save
+          <img *ngIf="loading && is_partial=='true'"
+               src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA=="/>
+        </button>
+      </div>
     </div>
   </div>
-</div>
 </form>

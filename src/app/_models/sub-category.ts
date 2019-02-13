@@ -4,4 +4,5 @@ export class SubCategory {
     id:number;
     name: string;
     question_category: QuestionCategory[];
+    order?:number;
 }

@@ -26,6 +26,8 @@ export class TransparencyDataComponent implements OnInit, OnDestroy {
   qcgroups : Array<QuestionCategoryGroup>=[];
   qctypes : Array<QuestionCategoryType>=[];
   qtypes : Array<any>=[];
+  qctypes_new : Array<any>=[];
+  qtypes_new : Array<any>=[];
   rows: Array<Object>=[];
   rowsobj: Object;
   qtindexobj: Object;
@@ -139,7 +141,7 @@ export class TransparencyDataComponent implements OnInit, OnDestroy {
             var sct = ct.sub_category[sc];
             newrow["subcatname"] = sct.name;
             newrow["catrow"] = catrow1;
-            if(!catrow1)
+            if(sct.order == 2)
               newrow["rowspan"] = 0;
             catrow1 = false;
             var resultsarr = Array.apply(null, Array(qtindex)).map(function () {});
@@ -196,6 +198,111 @@ export class TransparencyDataComponent implements OnInit, OnDestroy {
               this.empty_objects([this.rowsobj,this.qtindexobj]);
               this.qtindexrevarr = null;
               data = null;
+this.qctypes_new = [
+{'display_text':'1. Does the lead agency for this indicator have organisational structures of accountability to clients and constituents?',
+'rspan':1,'cspan':2,'min_col_width':10},
+{'display_text':'2. Do all stakeholders have fair and equitable access to the development and implementation of public policies for this indicator?',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'Proportion of positive responses for Formulation of Policies',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'3. Regulatory Policy: If this indicator incorporates a regulatory component, please answer these questions. If it does not, please select \'not applicable\'.',
+'rspan':1,'cspan':4,'min_col_width':10},
+{'display_text':'Proportion of positive responses for \'Regulatory Policy\'',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'4. Development Cooperation: If policy, planning or implementation of this indicator is fully or partly funded by an international donor, please answer these questions. If it does not, please select \'not applicable\'.',
+'rspan':1,'cspan':5,'min_col_width':10},
+{'display_text':'Proportion of positive responses for \'Development Cooperation\'',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'5. Public Sector Integrity',
+'rspan':1,'cspan':8,'min_col_width':10},
+{'display_text':'Proportion of positive responses for \'Public sector integrity\'',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'6. Whistle-blower Protection',
+'rspan':1,'cspan':5,'min_col_width':10},
+{'display_text':'Proportion of positive responses for \'Regulatory Policy\'',
+'rspan':2,'cspan':1,'min_col_width':10},];
+
+this.qtypes_new = [
+{
+'display_text':'',
+'min_col_width':10
+},{
+'display_text':'a',
+'min_col_width':10
+},{
+'display_text':'a',
+'min_col_width':10
+},{
+'display_text':'b',
+'min_col_width':10
+},{
+'display_text':'c',
+'min_col_width':10
+},{
+'display_text':'d',
+'min_col_width':10
+},{
+'display_text':'a',
+'min_col_width':10
+},{
+'display_text':'b',
+'min_col_width':10
+},{
+'display_text':'c',
+'min_col_width':10
+},{
+'display_text':'d',
+'min_col_width':10
+},{
+'display_text':'e',
+'min_col_width':10
+},{
+'display_text':'a',
+'min_col_width':10
+},{
+'display_text':'b',
+'min_col_width':10
+},{
+'display_text':'c',
+'min_col_width':10
+},{
+'display_text':'d',
+'min_col_width':10
+},{
+'display_text':'e',
+'min_col_width':10
+},{
+'display_text':'f',
+'min_col_width':10
+},{
+'display_text':'g',
+'min_col_width':10
+},{
+'display_text':'h',
+'min_col_width':10
+},{
+'display_text':'a',
+'min_col_width':10
+},{
+'display_text':'b',
+'min_col_width':10
+},{
+'display_text':'c',
+'min_col_width':10
+},{
+'display_text':'d',
+'min_col_width':10
+},{
+'display_text':'e',
+'min_col_width':10
+}];
+
+for(var i=0;i<this.qctypes_new.length;i++)
+this.qctypes_new[i].min_col_width = parseInt((this.qctypes_new[i].display_text.length*1.5).toFixed(0));
+
+for(var i=0;i<this.qtypes_new.length;i++)
+this.qtypes_new[i].min_col_width = parseInt((this.qtypes_new[i].display_text.length*1.5).toFixed(0));
+
              },
              error => {
                this.alertService.error(error);

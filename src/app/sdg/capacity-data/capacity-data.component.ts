@@ -25,6 +25,8 @@ export class CapacityDataComponent implements OnInit, OnDestroy {
   rowsobj: Object;
   qtindexobj: Object;
   qtindexrevarr: Array<Object>;
+  qctypes_new : Array<any>=[];
+  qtypes_new : Array<any>=[];
 
   constructor(
     private route: ActivatedRoute,
@@ -39,11 +41,7 @@ export class CapacityDataComponent implements OnInit, OnDestroy {
 
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
-    this.subscription1 = this.sdgcomponent$
-    .subscribe(
-       data => {
-console.log('components data');
-console.log(data);
+    this.subscription1 = this.sdgcomponent$.subscribe( data => {
 
           var qtindex = 0;
           var qtindexobj = {};
@@ -75,11 +73,12 @@ console.log(data);
             //add above qtypes into the lookup table for qtypeid => qtypeindex (column order)
             //and reverse lookup columnorder => qtype
             for (var k=0; k < arr.length; k++){
+            if(arr[k].name!='Details' && arr[k].name!='None'){
               this.qtypes.push(arr[k]);
               qtindexobj[arr[k].id] = qtindex;
               qtindexrevarr[qtindex] = arr[k].name;
               qtindex++;
-            }
+            }}
 
             //move qtindex forward to add columns for avearage and response if needed
             if(qctypeobj.average){
@@ -120,7 +119,7 @@ console.log(data);
               var sct = ct.sub_category[sc];
               newrow["subcatname"] = sct.name;
               newrow["catrow"] = catrow1;
-              if(!catrow1)
+              if(sct.order == 2)
                 newrow["rowspan"] = 0;
               catrow1 = false;
               var resultsarr = Array.apply(null, Array(qtindex)).map(function () {});
@@ -129,12 +128,8 @@ console.log(data);
             }
           }
           this.rowsobj = rows;
-         this.subscription2 = this.results$
-           .subscribe(
-             data => {
+         this.subscription2 = this.results$.subscribe( data => {
 
-console.log('results data');
-console.log(data);
                var rows_temp = [];
                for(var i=0;i<data.length;i++){
                  var res = data[i];
@@ -237,6 +232,126 @@ console.log(data);
                this.rows = rows_ordered;
                console.log('this.rows');
                console.log(this.rows);
+
+this.qctypes_new = [
+{
+'display_text':'1. In which categories is it most critical to build capacity in the relevant national Government agencies, Departments or Ministries in order to reach the agreed 2030 aspiration for indicator?',
+'rspan':1,'cspan':9,
+'min_col_width':10
+},{
+'display_text':'2. What level of national Government capacity is available right now to achieve the agreed 2030 aspiration for this indicator?',
+'rspan':2,'cspan':1,
+'min_col_width':10
+},{
+'display_text':'3. Which mechanisms have been adopted to build capacity at national level and/or adjust it to new challenges under this indicator?',
+'rspan':1,'cspan':11,
+'min_col_width':10
+},{
+'display_text':'4. Is there evidence that the national Government is on track to build critical capacity due to the existence of impartial and fair policy for capacity development and the enforcement of mechanisms that deliver in different categories',
+'rspan':1,'cspan':10,
+'min_col_width':10
+}];
+
+this.qtypes_new = [
+{
+'display_text':'a',
+'min_col_width':10
+},{
+'display_text':'b',
+'min_col_width':10
+},{
+'display_text':'c',
+'min_col_width':10
+},{
+'display_text':'d',
+'min_col_width':10
+},{
+'display_text':'e',
+'min_col_width':10
+},{
+'display_text':'f',
+'min_col_width':10
+},{
+'display_text':'g',
+'min_col_width':10
+},{
+'display_text':'Other',
+'min_col_width':10
+},{
+'display_text':'Average Need Score',
+'min_col_width':10
+},{
+'display_text':'a',
+'min_col_width':10
+},{
+'display_text':'b',
+'min_col_width':10
+},{
+'display_text':'c',
+'min_col_width':10
+},{
+'display_text':'d',
+'min_col_width':10
+},{
+'display_text':'e',
+'min_col_width':10
+},{
+'display_text':'f',
+'min_col_width':10
+},{
+'display_text':'g',
+'min_col_width':10
+},{
+'display_text':'h',
+'min_col_width':10
+},{
+'display_text':'i',
+'min_col_width':10
+},{
+'display_text':'Other',
+'min_col_width':10
+},{
+'display_text':'Proportion of positive responses',
+'min_col_width':10
+},{
+'display_text':'a',
+'min_col_width':10
+},{
+'display_text':'b',
+'min_col_width':10
+},{
+'display_text':'c',
+'min_col_width':10
+},{
+'display_text':'d',
+'min_col_width':10
+},{
+'display_text':'e',
+'min_col_width':10
+},{
+'display_text':'f',
+'min_col_width':10
+},{
+'display_text':'g',
+'min_col_width':10
+},{
+'display_text':'h',
+'min_col_width':10
+},{
+'display_text':'Other',
+'min_col_width':10
+},{
+'display_text':'Average Progress Score',
+'min_col_width':10
+}];
+
+for(var i=0;i<this.qctypes_new.length;i++)
+this.qctypes_new[i].min_col_width = parseInt((this.qctypes_new[i].display_text.length*1.5).toFixed(0));
+
+for(var i=0;i<this.qtypes_new.length;i++)
+this.qtypes_new[i].min_col_width = parseInt((this.qtypes_new[i].display_text.length*1.5).toFixed(0));
+
+
             },
              error => {
                this.alertService.error(error);

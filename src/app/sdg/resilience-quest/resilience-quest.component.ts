@@ -181,15 +181,16 @@ export class ResilienceQuestComponent implements OnInit, OnDestroy {
                     this.resilient_comp.category[i].sub_category[j].question_category[k].question[l].pattern=pattern;
 
                   if (qcat_qtype=='RadioButtons'){
-                    this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
-                    this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
-                    this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
-                    this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
-                    this.option=[this.option1,this.option2,this.option3,this.option4];
                     if(question_type_name == 'r15b')
                       this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};
-                    else
+                    else{
+                      this.option1[question_id] = {'value':op1, 'wt':1, 'detail_value':''};
+                      this.option2[question_id] = {'value':op2, 'wt':2, 'detail_value':''};
+                      this.option3[question_id] = {'value':op3, 'wt':3, 'detail_value':''};
+                      this.option4[question_id] = {'value':op4, 'wt':4, 'detail_value':''};
+                      this.option=[this.option1,this.option2,this.option3,this.option4];
                       this.values[question_id] = this.option[default_option][question_id];
+                    }
                   }
                   else if (qcat_qtype=='TextField' || qcat_qtype=='NumberField'){
                     this.values[question_id] = {'value':default_value, 'wt':0, 'detail_value':''};
@@ -215,9 +216,13 @@ export class ResilienceQuestComponent implements OnInit, OnDestroy {
             }
           }
         }
-      this.subscription2 = this.results$
-      .subscribe(
-        data1 => {
+      this.subscription2 = this.results$.subscribe( data1 => {
+        console.log('data1');
+        console.log(data1);
+        console.log('this.values');
+        console.log(this.values);
+        console.log('this.option');
+        console.log(this.option);
             for(var idx=0;idx<data1.length;idx++){
               var res = data1[idx];
               if (!this.last_saved){

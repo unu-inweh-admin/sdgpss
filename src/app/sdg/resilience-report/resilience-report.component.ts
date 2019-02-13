@@ -42,25 +42,34 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
     $(".header_active").removeClass("header_active")
     $(".resilience-click").addClass("header_active")
 
-    this.subscription1 = this.sdgComponentService.getAll(COMP)
-    .subscribe(data => {
-      let count=0;
-      for (var i=0; i<data.category.length; i++)
-        for(var j=0; j<data.category[i].sub_category.length; j++)
-        {
-          let xlabel= data.category[i].sub_category[j].name;
-          this.subcategories.push(xlabel);
-          this.subcat_index[data.category[i].sub_category[j].id] = count;
-          count++;}
+    this.subscription1 = this.sdgComponentService.getAll(COMP).subscribe(data => {
 
-          this.resultService.getResultData(COMP)
-          .subscribe(res => {
-            let qt_r14 : Number[]=[];
-            let qt_r15b : Number[]=[];
-          //count each labels number of occurence in an index position
-          let qt_r13_labels_count: number[]=[];
-          //save each labels in an index position
-          let qt_r13_labels: string[]=[];
+      for (var i=0; i<data.category.length; i++){
+        let co = data.category[i].order;
+        for(var j=0; j<data.category[i].sub_category.length; j++){
+          let sco= data.category[i].sub_category[j].order;
+          let sci;
+          if (co==1 && sco==1) sci = 0;
+          if (co==2 && sco==1) sci = 1;
+          if (co==3 && sco==1) sci = 2;
+          if (co==3 && sco==2) sci = 3;
+          if (co==4 && sco==1) sci = 4;
+          if (co==4 && sco==2) sci = 5;
+          if (co==5 && sco==1) sci = 6;
+          if (co==5 && sco==2) sci = 7;
+          if (co==6 && sco==1) sci = 8;
+          let xlabel= data.category[i].sub_category[j].name;
+          this.subcategories[sci]=xlabel;
+          this.subcat_index[data.category[i].sub_category[j].id] = sci;
+        }
+      }
+
+        this.resultService.getResultData(COMP).subscribe(res => {
+          let qt_r14 = [];
+          let qt_r15b = [];
+          var qt_r13_labels_count = [0,0,0,0];
+          var qt_r13_labels = ['Yes', 'No', 'Unknown', 'In developmemt'];
+
           //count all labels number of occurence
           let r13_count=0;
           let qt_r11_labels_perc : Number[]=[];
@@ -69,83 +78,79 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
           //go through each results elements
           for (i=0; i<res.length; i++){
             if(res[i].question_type_name=='r14')
-              qt_r14[this.subcat_index[res[i].sub_category]] = Number(res[i].value);
+              qt_r14[this.subcat_index[res[i].sub_category]] = res[i].value;
             else if (res[i].question_type_name=='r15b')
-              qt_r15b[this.subcat_index[res[i].sub_category]] = Number(res[i].value);
+              qt_r15b[this.subcat_index[res[i].sub_category]] = res[i].value;
             else if (res[i].question_type_name=='r11')
               qt_r11_labels_perc[this.subcat_index[res[i].sub_category]] = parseFloat(res[i].value);
             else if (res[i].question_type_name=='r12')
               qt_r12_labels_perc[this.subcat_index[res[i].sub_category]] = parseFloat(res[i].value);
             else if (res[i].question_type_name=='r13')
             {
-              var index=qt_r13_labels.indexOf(res[i].value);
-              if(index > -1)
-              {
-                qt_r13_labels_count[index]+=1;
-                r13_count++;
-              }
-              else
-              {
-                qt_r13_labels_count.push(1);
-                qt_r13_labels.push(res[i].value);
-                r13_count++;
-              }
+            	var weight_index = res[i]['value_weight']-1;
+              qt_r13_labels_count[weight_index]+=1;
             }
           }
 
           for (var i=0; i< qt_r13_labels_count.length; i++)
             //convert this count array into percentage array to show in pie chart
-          qt_r13_labels_count[i]= +((qt_r13_labels_count[i]/r13_count)*100).toFixed(0);
+          qt_r13_labels_count[i]= +((qt_r13_labels_count[i]/9)*100).toFixed(0);
 
-          var step = 1, max:any=10;
-          for(var i=0; i<qt_r14.length; i++)
-            if(qt_r14[i] > max)
-              max = qt_r14[i];
-            for(var i=0; i<qt_r15b.length; i++)
+          var step = 1, max = 0;
+
+            for(var i=0; i<qt_r14.length; i++){
+              qt_r14[i] *= 1000;
+              if(qt_r14[i] > max)
+                max = qt_r14[i];
+            }
+            for(var i=0; i<qt_r15b.length; i++){
+              qt_r15b[i] *= 1000;
               if(qt_r15b[i] > max)
                 max = qt_r15b[i];
-              if(max>10){
-                step = Math.floor((max+10)/10);
-                max = (max+10)-max%10;
-              }
+            }
+
+//          if(max>10){
+//            step = Math.floor((max+10)/10);
+//            max = (max+10)-max%10;
+//          }
 
               var subcatlabels = [];
-              var subcatlabels_small = [];
+              var subcatlabels_small = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
+
               for(let cr of this.subcategories){
                 subcatlabels.push(this.formatLabel(cr,80));
-                subcatlabels_small.push(this.formatLabel(cr,16));
               }
 
               var chart1_title = Object.assign({}, cc.chart_title);
               var chart2_title = Object.assign({}, cc.chart_title);
               var chart3_title = Object.assign({}, cc.chart_title);
               var chart4_title = Object.assign({}, cc.chart_title);
-              chart1_title.text = ['Predicted Disaster Loss Compared to Allocated Funding:',
-              'Infrastructure per SDG 6 Indicator (USD 000,000)'];
-              chart2_title.text = ['Have lead agencies adopted and implemented relevant',
-              'critical infrastructure protection plans for SDG 6 overall?'];
-              chart3_title.text = ['What proportion of state and private critical infrastructure are located',
-              'in high hazard/disaster risk areas for each SDG 6 indicator?'];
-              chart4_title.text = ['Proportion of State and Private Critical Infrastructure',
-              'that Have Hazard, Risk and Vulnerability Analysis Completed'];
+              chart1_title.text = ['Predicted economic loss and funds allocated to address',
+              'infrastructure reconstruction for each indicator'];
+              chart2_title.text = ['Protection plans implemented for critical',
+              'infrastructure for achieving SDG 6'];
+              chart3_title.text = ['Proportion of critical public infrastructure located in',
+              'disaster risk areas related to each SDG 6 indicator'];
+              chart4_title.text = ['Proportion of critical public infrastructure with hazard, risk and',
+              'vulnerability analysis already completed for each SDG 6 indicator'];
 
               this.chart1 = new Chart('canvas1', {
                 type: 'bar',
                 data:{
                   labels: subcatlabels_small,
                   datasets: [{
-                    label: 'What is the predicted economic loss, based on risk assessments completed, due to damage or destruction of critical infrastructure from disaster impact?',
+                    label: 'Predicted economic loss',
                     data: qt_r14,
                     borderWidth: 1,
-                    backgroundColor: 'orange',
-                    datalabels : cc.simple_datalabels
+                    backgroundColor: 'rgba(28,65,111, 1)',
+                    datalabels : cc.usd_datalabels
                   },
                   {
-                    label: 'What amount of funding is allocated towards post-disaster infrastructure reconstruction for this indicator?',
+                    label: 'Funds allocated for post-disaster infrastructure reconstruction',
                     data: qt_r15b,
                     borderWidth: 1,
-                    backgroundColor: 'yellow',
-                    datalabels : cc.simple_datalabels
+                    backgroundColor: 'rgba(146,167,192, 1)',
+                    datalabels : cc.usd_datalabels
                   }]
                 },
                 options: {
@@ -170,14 +175,23 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   legend: cc.barchart_legend_bottom,
                   scales: {
                     xAxes: [{
-                      display: true,
-                      ticks: {
-                        autoSkip: false
-                      }
+                        categoryPercentage: 0.8,
+                        barPercentage: 0.9,
+                        display: true,
+                        ticks: {
+                          fontSize: 18,
+                          autoSkip: false
+                        },
+                        scaleLabel: {
+                            fontSize: 20,
+                            display: true,
+                            labelString: 'SDG 6 indicator'
+                        },
                     }],
                     yAxes: [{
                       display: true,
                       ticks: {
+                        fontSize: 18,
                         beginAtZero:true,
                         callback: function(value, index, values) {
                           return '$' + value;
@@ -185,8 +199,13 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                         min:0,
                         step: step,
                         max:max
+                      },
+                      scaleLabel: {
+                          fontSize: 20,
+                          display: true,
+                          labelString: '(\'000,000 USD)'
                       }
-                    }],
+                    }]
                   },
                 }
               });
@@ -198,7 +217,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   datasets: [{
                     datalabels : cc.percentage_datalabels,
                     data: qt_r13_labels_count,
-                    backgroundColor: cc.piechart_colors
+                    backgroundColor: cc.piechart_colors_blue
                   }],
                 },
                 options: {
@@ -211,14 +230,14 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               });
 
               this.chart3 = new Chart('canvas3', {
-                type: 'horizontalBar',
+                type: 'bar',
                 data:{
-                  labels: subcatlabels,
+                  labels: subcatlabels_small,
                   datasets: [{
                     label: 'Percentage',
                     data: qt_r11_labels_perc,
                     borderWidth: 1,
-                    backgroundColor: 'orange',
+                    backgroundColor: 'rgba(28,65,111, 1)',
                     datalabels : cc.percentage_datalabels
                   }]
                 },
@@ -228,19 +247,19 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   responsive: false,
                   title : chart3_title,
                   legend: cc.barchart_legend,
-                  scales: cc.horizontal_barchart_scales
+                  scales: cc.scales_y_percent_x_sdg6
                 }
               });
 
               this.chart4 = new Chart('canvas4', {
-                type: 'horizontalBar',
+                type: 'bar',
                 data:{
-                  labels: subcatlabels,
+                  labels: subcatlabels_small,
                   datasets: [{
                     label: 'Percentage',
                     data: qt_r12_labels_perc,
                     borderWidth: 1,
-                    backgroundColor: 'orange',
+                    backgroundColor: 'rgba(28,65,111, 1)',
                     datalabels : cc.percentage_datalabels
                   }]
                 },
@@ -250,7 +269,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   responsive: false,
                   title : chart4_title,
                   legend: cc.barchart_legend,
-                  scales: cc.horizontal_barchart_scales
+                  scales: cc.scales_y_percent_x_sdg6
                 }
               });
 

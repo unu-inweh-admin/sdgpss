@@ -22,6 +22,8 @@ export class FinanceDataComponent implements OnInit, OnDestroy {
   qcgroups : Array<QuestionCategoryGroup>=[];
   qctypes : Array<any>=[];
   qtypes : Array<any>=[];
+  qctypes_new : Array<any>=[];
+  qtypes_new : Array<any>=[];
   rows: Array<Object>=[];
   rowsobj: Object;
   qtindexobj: Object;
@@ -40,9 +42,7 @@ export class FinanceDataComponent implements OnInit, OnDestroy {
 
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
-    this.subscription1 = this.sdgcomponent$
-    .subscribe(
-       data => {
+    this.subscription1 = this.sdgcomponent$.subscribe( data => {
           var qtindex = 0;
           var qtindexobj = {};
           var qtindexrevarr = [];
@@ -115,7 +115,11 @@ export class FinanceDataComponent implements OnInit, OnDestroy {
 
             var qctypeobj = this.qctypes[i];
             var qtarr = this.qctypes[i].question_type;
-
+            if (qctypeobj.name == "f13"){
+              for (var m=0; m < qtarr.length; m++)
+                if(qtarr[m].name == "f13d")
+                qtarr.splice(m, 1);
+            }
             //create an array of qtypes in one qctype
             var arr = Array.apply(null, Array(qtarr.length)).map(function () {});
             for (var j=0; j < qtarr.length; j++)
@@ -123,12 +127,14 @@ export class FinanceDataComponent implements OnInit, OnDestroy {
 
             //add above qtypes into the lookup table for qtypeid => qtypeindex (column order)
             //and reverse lookup columnorder => qtype
-
+debugger;
             for (var k=0; k < arr.length; k++){
-              this.qtypes.push(arr[k]);
-              qtindexobj[arr[k].id] = qtindex;
-              qtindexrevarr[qtindex] = arr[k].name;
-              qtindex++;
+//              if(arr[k].name != 'f13d'){
+                this.qtypes.push(arr[k]);
+                qtindexobj[arr[k].id] = qtindex;
+                qtindexrevarr[qtindex] = arr[k].name;
+                qtindex++;
+//              }
             }
             if (qctypeobj.name == "f3"){
               this.qtypes.push({id:0,"name":"Gap in funding - 2016 ('000,000 USD)",order:this.qtypes[this.qtypes.length-1].order, display_text: "Gap in funding in the current year (000,000 USD)"});
@@ -173,7 +179,7 @@ export class FinanceDataComponent implements OnInit, OnDestroy {
               var sct = ct.sub_category[sc];
               newrow["subcatname"] = sct.name;
               newrow["catrow"] = catrow1;
-              if(!catrow1)
+              if(sct.order == 2)
                 newrow["rowspan"] = 0;
               catrow1 = false;
               var resultsarr = Array.apply(null, Array(qtindex)).map(function () {});
@@ -182,11 +188,10 @@ export class FinanceDataComponent implements OnInit, OnDestroy {
             }
           }
           this.rowsobj = rows;
-          this.subscription2 = this.results$
-           .subscribe(
-             data => {
+          this.subscription2 = this.results$.subscribe( data => {
                for(var i=0;i<data.length;i++){
                  var res = data[i];
+                 if(res.question_type_name == "f13d") continue;
                  var colidx = this.qtindexobj[res.question_type];
                  this.rowsobj[res.sub_category].resultsarr[colidx] = res;
                }
@@ -290,6 +295,112 @@ export class FinanceDataComponent implements OnInit, OnDestroy {
               this.empty_objects([this.rowsobj,this.qtindexobj]);
               this.qtindexrevarr = null;
               data = null;
+
+this.qctypes_new = [
+{'display_text':'1. What is the total expense estimate to reach this indicator by 2030 (\'000,000 USD)',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'2. What is the estimated amount available for this indicator in the current year? (\'000,000 USD)',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'3. What is the estimated amount needed for this indicator in the current year? (\'000,000 USD)',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'Gap in funding - current year (\'000,000 USD)',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'Total available funds as % of funds needed in the current year',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'4. Is there a publicly available and easily accessible financing plan/budget for this indicator?',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'5. Are expenditure reports publicly available and easily accessible for this indicator?',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'6. Do expenditure reports allow actual spending on this indicator to be compared with committed funding?',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'7. Is the percent utilization of official donor capital commitments for this indicator known AND above 75%?',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'8. Is the percent utilization of domestic capital commitments for this indicator known AND above 75%?',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'9. Are there adequate guidance documents that ensure budgeting for this indicator is done adequately?',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'10. Does the lead Government Ministry/Institution have bankable projects to achieve this indicator already prepared?',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'11. Is there an ability to have multi-year budget allocation for this target and is there a long term commitment to funds (minimum of 3 years)?',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'Proportion of positive responses for \'financial flows\'',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'12. Are there are formalised mechanisms for including civil society in the financial planning process  as related to this indicator?',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'13. Is the accountability for this indicator ensured through:',
+'rspan':1,'cspan':3,'min_col_width':10},
+{'display_text':'Proportion of positive responses for \'accountability\'',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'14. Are public allocations related to this indicator as a percentage of GDP known?',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'15. Is the percentage of ODA (aid) that supports nationally defined policies, plans and activities for this indicator known?',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'16. Is there a functioning domestic bond market which is involved in finance for this indicator?',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'17. Are there legal and institutional frameworks that allow the whole range of financial transactions to take place?',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'18. Are functional financial mechanisms and instruments being used?',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'Proportion of positive responses for \'funding sources\'',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'19. Do incentives for environmentally sustainable, efficient technologies exist in key financial plans for this indicator?',
+'rspan':2,'cspan':1,'min_col_width':10},
+{'display_text':'20. Are there specific measures in the financing plan to target resources to reduce inequities, as related to the conditions or services linked to this indicator? Consider these following groups:',
+'rspan':1,'cspan':11,'min_col_width':10},
+{'display_text':'Proportion of positive responses for \'funding for equity\'',
+'rspan':2,'cspan':1,'min_col_width':10}];
+
+this.qtypes_new = [
+{
+'display_text':'a',
+'min_col_width':10
+},{
+'display_text':'b',
+'min_col_width':10
+},{
+'display_text':'c',
+'min_col_width':10
+},{
+'display_text':'a',
+'min_col_width':10
+},{
+'display_text':'b',
+'min_col_width':10
+},{
+'display_text':'c',
+'min_col_width':10
+},{
+'display_text':'d',
+'min_col_width':10
+},{
+'display_text':'e',
+'min_col_width':10
+},{
+'display_text':'f',
+'min_col_width':10
+},{
+'display_text':'g',
+'min_col_width':10
+},{
+'display_text':'h',
+'min_col_width':10
+},{
+'display_text':'i',
+'min_col_width':10
+},{
+'display_text':'j',
+'min_col_width':10
+},{
+'display_text':'l',
+'min_col_width':10
+}];
+
+for(var i=0;i<this.qctypes_new.length;i++)
+this.qctypes_new[i].min_col_width = parseInt((this.qctypes_new[i].display_text.length*1.5).toFixed(0));
+
+for(var i=0;i<this.qtypes_new.length;i++)
+this.qtypes_new[i].min_col_width = parseInt((this.qtypes_new[i].display_text.length*1.5).toFixed(0));
+
              },
              error => {
                this.alertService.error(error);

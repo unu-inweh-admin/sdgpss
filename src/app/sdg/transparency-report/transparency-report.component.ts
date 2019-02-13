@@ -41,60 +41,50 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
     $(".header_active").removeClass("header_active")
     $(".integrity-click").addClass("header_active")
 
-    this.subscription1 = this.sdgComponentService.getAll(COMP)
-    .subscribe(data => {
-      let count=0;
-      for (var i=0; i<data.category.length; i++)
+    this.subscription1 = this.sdgComponentService.getAll(COMP).subscribe(data => {
+      for (var i=0; i<data.category.length; i++){
+        let co = data.category[i].order;
         for(var j=0; j<data.category[i].sub_category.length; j++){
+          let sco= data.category[i].sub_category[j].order;
+          let sci;
+          if (co==1 && sco==1) sci = 0;
+          if (co==2 && sco==1) sci = 1;
+          if (co==3 && sco==1) sci = 2;
+          if (co==3 && sco==2) sci = 3;
+          if (co==4 && sco==1) sci = 4;
+          if (co==4 && sco==2) sci = 5;
+          if (co==5 && sco==1) sci = 6;
+          if (co==5 && sco==2) sci = 7;
+          if (co==6 && sco==1) sci = 8;
           let xlabel= data.category[i].sub_category[j].name;
-          this.subcategories.push(xlabel);
-          this.subcat_index[data.category[i].sub_category[j].id] = count;
-          count++;
+          this.subcategories[sci]=xlabel;
+          this.subcat_index[data.category[i].sub_category[j].id] = sci;
         }
+      }
 
-        this.resultService.getResultData(COMP)
-        .subscribe(res => {
+        this.resultService.getResultData(COMP).subscribe(res => {
           let formulation_policy : Number[]=[];
           let regulatory_policy : Number[]=[];
 
-          //count each labels number of occurence in an index position
-          let equitable_access_count: number[]=[];
-          //save each labels in an index position
-          let equity_access_labels: string[]=[];
-          //count all labels number of occurence
-          let equity_access_total_count=0;
-
-          //count each labels number of occurence in an index position
-          let integrity_train_count: number[]=[];
-          //save each labels in an index position
-          let integrity_train_labels: string[]=[];
-          //count all labels number of occurence
-          let integrity_train_total_count=0;
-
+          let equitable_access_count = [0,0,0,0];
+          let equity_access_labels = ['Yes', 'No', 'Unknown', 'In developmemt'];
+          let integrity_train_count = [0,0,0,0,0];
+          let integrity_train_labels = ['Yes', 'No', 'Unknown', 'In developmemt', 'Not applicable'];
 
           //maintain state of value for each subcategory(9) of Formulation of Policy
           let count_yes_fp = [0,0,0,0,0,0,0,0,0],count_non_empty_fp=[0,0,0,0,0,0,0,0,0], count_3_5_fp=[0,0,0,0,0,0,0,0,0];
            //maintain state of value for each subcategory(9) of Formulation of Policy
            let count_yes_rp = [0,0,0,0,0,0,0,0,0],count_non_empty_rp=[0,0,0,0,0,0,0,0,0], count_3_5_rp=[0,0,0,0,0,0,0,0,0];
 
+          var subcatlabels_small = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
+
           //go through each results elements
           for (i=0; i<res.length; i++){
             if(res[i].question_category_group == 'Formulation of Policies'){
               //maintains the array of equitable access
-              if(res[i].question_type_name=='t2a')
-              {
-                var index=equity_access_labels.indexOf(res[i].value);
-                if(index > -1)
-                {
-                  equitable_access_count[index]+=1;
-                  equity_access_total_count++;
-                }
-                else
-                {
-                  equitable_access_count.push(1);
-                  equity_access_labels.push(res[i].value);
-                  equity_access_total_count++;
-                }
+              if(res[i].question_type_name=='t2a'){
+                var weight_index = res[i]['value_weight']-1;
+                equitable_access_count[weight_index]+=1;
               }
               //Count the total column in a group
               count_non_empty_fp[this.subcat_index[res[i].sub_category]]++;
@@ -115,20 +105,9 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               }
             }
             else if(res[i].question_category_group == 'Public Sector Integrity'){
-              if(res[i].question_type_name=='t5a')
-              {
-                var index=integrity_train_labels.indexOf(res[i].value);
-                if(index > -1)
-                {
-                  integrity_train_count[index]+=1;
-                  integrity_train_total_count++;
-                }
-                else
-                {
-                  integrity_train_count.push(1);
-                  integrity_train_labels.push(res[i].value);
-                  integrity_train_total_count++;
-                }
+              if(res[i].question_type_name=='t5a'){
+                var weight_index = res[i]['value_weight']-1;
+                integrity_train_count[weight_index]+=1;
               }
             }
           }
@@ -158,44 +137,40 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
             regulatory_policy[i]=avg_value_rp.toFixed(0);
           }
 
+            //convert this count array into percentage array to show in pie chart
           for (var i=0; i< equitable_access_count.length; i++)
-            //convert this count array into percentage array to show in pie chart
-          equitable_access_count[i]= +((equitable_access_count[i]/equity_access_total_count)*100).toFixed(0);
+            equitable_access_count[i]= +((equitable_access_count[i]/9)*100).toFixed(0);
 
+            //convert this count array into percentage array to show in pie chart
           for (var i=0; i< integrity_train_count.length; i++)
-            //convert this count array into percentage array to show in pie chart
-          integrity_train_count[i]= +((integrity_train_count[i]/integrity_train_total_count)*100).toFixed(0);
-
-          var subcatlabels = [];
-          for(let cr of this.subcategories){
-            subcatlabels.push(this.formatLabel(cr,16));
-          }
+            integrity_train_count[i]= +((integrity_train_count[i]/9)*100).toFixed(0);
 
           var chart1_title = Object.assign({}, cc.chart_title);
           var chart2_title = Object.assign({}, cc.chart_title);
           var chart3_title = Object.assign({}, cc.chart_title);
-          chart1_title.text = ['Summary: Transparency of \'Formulation of Polices\' and \'Regulatory Policy\''];
-          chart2_title.text = ['Do all stakeholders have fair and equitable access to the',
-          'development and implementation of policies for SDG 6?'];
-          chart3_title.text = ['Do the lead agencies for SDG 6 run integrity training',
-          'for staff and contractors at least once a year?'];
+          chart1_title.text = ['Transparency in formulation of new policies and implementation',
+          'of existing regulations/policies for each SDG 6 indicator'];
+          chart2_title.text = ['Fair and equitable access of stakeholders to the',
+          'development and implementation of policies for SDG 6'];
+          chart3_title.text = ['Integrity training promoted at least once a year',
+          'in lead ministry/institution for SDG 6'];
 
           this.chart1 = new Chart('canvas1', {
             type: 'bar',
             data:{
-              labels: subcatlabels,
+              labels: subcatlabels_small,
               datasets: [{
-                label: 'Proportion of Positive Response for Formulation of Policy',
+                label: 'Formulation of new policies',
                 data: formulation_policy.slice(0, 9),
                 borderWidth: 1,
-                backgroundColor: 'orange',
+                backgroundColor: 'rgba(28,65,111, 1)',
                 datalabels : cc.percentage_datalabels
               },
               {
-                label: 'Proportion of Positive Response for Regulatory of Policy',
+                label: 'Implementation of existing regulations',
                 data: regulatory_policy.slice(0, 9),
                 borderWidth: 1,
-                backgroundColor: 'yellow',
+                backgroundColor: 'rgba(146,167,192, 1)',
                 datalabels : cc.percentage_datalabels
               }]
             },
@@ -205,7 +180,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               responsive: false,
               title : chart1_title,
               legend: cc.barchart_legend_bottom,
-              scales: cc.barchart_scales
+              scales: cc.scales_y_score_x_sdg6
             }
           });
 
@@ -215,7 +190,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               labels: equity_access_labels,
               datasets: [{
                 data: equitable_access_count,
-                backgroundColor: cc.piechart_colors,
+                backgroundColor: cc.piechart_colors_blue,
                 datalabels : cc.percentage_datalabels
               }],
             },
@@ -234,7 +209,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               labels: integrity_train_labels,
               datasets: [{
                 data: integrity_train_count,
-                backgroundColor: cc.piechart_colors,
+                backgroundColor: cc.piechart_colors_blue5,
                 datalabels : cc.percentage_datalabels
               }],
             },

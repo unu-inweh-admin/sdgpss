@@ -265,12 +265,11 @@ ngOnDestroy() {
         };
       }
     }
-    this.resultService.create( this.answers,COMP, this.is_partial)
-    .subscribe(
-      data => {
+    this.resultService.create( this.answers,COMP, this.is_partial).subscribe( data => {
         if (this.is_partial == "false"){
           this.router.navigateByUrl('/sdg/transparency');
-        } else {
+        }
+        else {
           this.alertService.success("Form Saved Successfully");
           this.last_saved = new Date();
           window.scroll(0,0);

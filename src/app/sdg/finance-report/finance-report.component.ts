@@ -43,8 +43,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
     $(".header_active").removeClass("header_active")
     $(".finance-click").addClass("header_active")
 
-    this.subscription1 = this.sdgComponentService.getAll(COMP)
-    .subscribe(data => {
+    this.subscription1 = this.sdgComponentService.getAll(COMP).subscribe(data => {
 
       let accountability : Number[]=[];
       let accountability_counts = [{'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0},
@@ -57,26 +56,39 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
       {'count1':0,'count3':0,'count5':0}, {'count1':0,'count3':0,'count5':0},{'count1':0,'count3':0,'count5':0},
       {'count1':0,'count3':0,'count5':0},{'count1':0,'count3':0,'count5':0},{'count1':0,'count3':0,'count5':0}];
 
-      let count=0;
-      for (var i=0; i<data.category.length; i++)
+      for (var i=0; i<data.category.length; i++){
+        let co = data.category[i].order;
         for(var j=0; j<data.category[i].sub_category.length; j++){
+          let sco= data.category[i].sub_category[j].order;
+          let sci;
+          if (co==1 && sco==1) sci = 0;
+          if (co==2 && sco==1) sci = 1;
+          if (co==3 && sco==1) sci = 2;
+          if (co==3 && sco==2) sci = 3;
+          if (co==4 && sco==1) sci = 4;
+          if (co==4 && sco==2) sci = 5;
+          if (co==5 && sco==1) sci = 6;
+          if (co==5 && sco==2) sci = 7;
+          if (co==6 && sco==1) sci = 8;
           let xlabel= data.category[i].sub_category[j].name;
-          this.subcategories.push(xlabel);
-          this.subcat_index[data.category[i].sub_category[j].id] = count;
-          count++;
-          }
-
+          this.subcategories[sci]=xlabel;
+          this.subcat_index[data.category[i].sub_category[j].id] = sci;
+        }
+      }
+      console.log(this.subcategories);
+      console.log(this.subcat_index);
       this.subscription2 = this.resultService.getResultData(COMP).subscribe(res => {
 
           if(res.length==0)
             return;
           let funds_needed =[];
+          let available_funds =[];
+          let available_funds_of_needed =[];
+          let total_expense =[];
+
           let financial_flows_percent =[];
           let financial_flows =[{'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0},
           {'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0},{'count1':0,'count3':0}];
-          let qt_f1 : Number[]=[];
-          let qt_f2 : Number[]=[];
-          let qt_f3 : Number[]=[];
           //count each labels number of occurence in an index position
           let qt_r13_labels_count: number[]=[];
           let qt_f12_labels_count: number[]=[0,0,0,0];
@@ -89,24 +101,23 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           let qt_r11_labels_perc : Number[]=[];
           let qt_r12_labels_perc : Number[]=[];
 
-          let available_funds = 0, all_3_flows = true, count_1_flows = 0;
+          let all_3_flows = true, count_1_flows = 0;
 
           //go through each results elements
           for (i=0; i<res.length; i++){
             var qtp = res[i].question_type_name;
+            var sub_cat_index = this.subcat_index[res[i].sub_category];
+
             if(qtp == 'f1'){
-          		qt_f1[this.subcat_index[res[i].sub_category]]= Number(res[i].value);
+          		total_expense[sub_cat_index]= Number(res[i].value);
           	}
           	else if(qtp == 'f2'){
-          		qt_f2[this.subcat_index[res[i].sub_category]]= Number(res[i].value);
-          		available_funds = Number(res[i].value);
+          		available_funds[sub_cat_index] = Number(res[i].value);
           	}
           	else if(qtp == 'f3'){
-          		qt_f3[this.subcat_index[res[i].sub_category]]= Number(res[i].value);
-          		funds_needed[this.subcat_index[res[i].sub_category]] = parseFloat(((available_funds/parseFloat(res[i].value)) * 100).toFixed(0));
+          		funds_needed[sub_cat_index]= Number(res[i].value);
           	}
           	else if(qtp == "f4" || qtp == "f5" || qtp == "f6" || qtp == "f7" || qtp == "f8" || qtp == "f9" || qtp == "f10" || qtp == "f11"){
-              var sub_cat_index = this.subcat_index[res[i].sub_category];
               if (res[i].value_weight == 1)
                 financial_flows[sub_cat_index].count1++;
               else if (res[i].value_weight == 3)
@@ -117,15 +128,13 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                 qt_f12_labels_count[weight_index]++;
                 f12_count++;
             }
-            if( qtp == "f13a" || qtp == "f13b" || qtp == "f13c" || qtp == "f13d"){
-              var sub_cat_index = this.subcat_index[res[i].sub_category];
+            else if( qtp == "f13a" || qtp == "f13b" || qtp == "f13c" || qtp == "f13d"){
               if (res[i].value_weight == 1)
                 accountability_counts[sub_cat_index].count1++;
               else if (res[i].value_weight == 3)
                 accountability_counts[sub_cat_index].count3++;
             }
             else if(qtp == "f14" || qtp == "f15" || qtp == "f16" || qtp == "f17" || qtp == "f18"){
-              var sub_cat_index = this.subcat_index[res[i].sub_category];
               if (res[i].value_weight == 1)
                 funding_sources_counts[sub_cat_index].count1++;
               else if (res[i].value_weight == 3)
@@ -133,15 +142,12 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
             }
             else if(qtp == "f19" || qtp == "f20a" || qtp == "f20b" || qtp == "f20c" || qtp == "f20d" ||qtp == "f20e" ||
             qtp == "f20f" || qtp == "f20g" || qtp == "f20h" || qtp == "f20i" || qtp == "f20j" || qtp == "f20k"){
-
-              var sub_cat_index = this.subcat_index[res[i].sub_category];
               if (res[i].value_weight == 1)
                 funding_equity_counts[sub_cat_index].count1++;
               else if (res[i].value_weight == 3 && qtp != "f20k")
                 funding_equity_counts[sub_cat_index].count3++;
               else if (res[i].value_weight == 5)
                 funding_equity_counts[sub_cat_index].count5++;
-
             }
           }
 
@@ -151,7 +157,6 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               financial_flows_percent[i] = 0;
             else
               financial_flows_percent[i] = +(((financial_flows[i].count1/8)*100).toFixed(0));
-
 
             if(accountability_counts[i].count3==4)
               accountability[i] = 0;
@@ -167,11 +172,14 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               funding_equity[i] = 0;
             else
               funding_equity[i] = +((((funding_equity_counts[i].count1 + funding_equity_counts[i].count5)/12)*100).toFixed(0));
+
+            available_funds_of_needed[i] = +(((available_funds[i]/funds_needed[i])*100).toFixed(0));
+
           }
 
-      let max_funds_needed = Math.max(...funds_needed);
-      let max_financial_flows = Math.max(...financial_flows_percent);
-      let chart1_max = Math.max(max_funds_needed,max_financial_flows);
+      let max_available_funds_of_needed = Math.max(...available_funds_of_needed);
+      let max_financial_flows_percent = Math.max(...financial_flows_percent);
+      let chart1_max = Math.max(max_available_funds_of_needed,max_financial_flows_percent);
       if (chart1_max <= 100){
         chart1_max = 100;
       }
@@ -207,7 +215,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               labels: subcatlabels_small,
               datasets: [{
                   label: 'Available funds as % of funds needed',
-                  data: funds_needed,
+                  data: available_funds_of_needed,
                   borderWidth: 1,
                   backgroundColor: 'rgba(28,65,111, 1)',
                   datalabels : cc.percentage_datalabels
@@ -255,7 +263,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               labels: subcatlabels_small,
               datasets: [{
                   label: '\'000,000 USD',
-                  data: qt_f1,
+                  data: total_expense,
                   borderWidth: 1,
                   backgroundColor: 'rgba(28,65,111, 1)',
                   datalabels : cc.simple_datalabels
@@ -277,14 +285,14 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               labels: subcatlabels_small,
               datasets: [{
                   label: ['Funds available (\'000,000 USD)'],
-                  data: qt_f2,
+                  data: available_funds,
                   borderWidth: 1,
                   backgroundColor: 'rgba(28,65,111, 1)',
                   datalabels : cc.simple_datalabels
               },
               {
                   label: ['Funds needed (\'000,000 USD)'],
-                  data: qt_f3,
+                  data: funds_needed,
                   borderWidth: 1,
                   backgroundColor: 'rgba(146,167,192, 1)',
                   datalabels : cc.simple_datalabels

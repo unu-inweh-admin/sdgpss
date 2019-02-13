@@ -27,6 +27,8 @@ export class ResilienceDataComponent implements OnInit, OnDestroy {
   rowsobj: Object;
   qtindexobj: Object;
   qtindexrevarr: Array<Object>;
+  qtypes_new : Array<any>=[];
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -40,9 +42,7 @@ export class ResilienceDataComponent implements OnInit, OnDestroy {
 
     this.results$ = this.resultService.getResultData(COMPONENT);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMPONENT);
-    this.subscription1 = this.sdgcomponent$
-      .subscribe(
-        data => {
+    this.subscription1 = this.sdgcomponent$.subscribe( data => {
           var qtindex = 0;
           var qtindexobj = {};
           var qtindexrevarr = [];
@@ -100,13 +100,13 @@ export class ResilienceDataComponent implements OnInit, OnDestroy {
 
             var dt='';
             //move qtindex forward to add columns for avearage and response if needed
-            if(qctypeobj.average){
-            if(qctypeobj.category_group=="Infrastructure")
-              dt = "Average score: Infrastructure hazard level assessed AND infrastructure risk zone level";
-              this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order, display_text: dt});
-              qtindexrevarr[qtindex] = "Average";
-              qtindex++;
-            }
+//            if(qctypeobj.average){
+//            if(qctypeobj.category_group=="Infrastructure")
+//              dt = "Average score: Infrastructure hazard level assessed AND infrastructure risk zone level";
+//              this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order, display_text: dt});
+//              qtindexrevarr[qtindex] = "Average";
+//              qtindex++;
+//            }
             if(qctypeobj.positive_response_percent){
             if(qctypeobj.category_group=="Disaster Risk Reduction Strategies")
               dt = "Proportion of positive responses for 'DRR Strategies'";
@@ -134,7 +134,7 @@ export class ResilienceDataComponent implements OnInit, OnDestroy {
               var sct = ct.sub_category[sc];
               newrow["subcatname"] = sct.name;
               newrow["catrow"] = catrow1;
-              if(!catrow1)
+              if(sct.order == 2)
                 newrow["rowspan"] = 0;
               catrow1 = false;
               var resultsarr = Array.apply(null, Array(qtindex)).map(function () {});
@@ -143,9 +143,7 @@ export class ResilienceDataComponent implements OnInit, OnDestroy {
             }
           }
           this.rowsobj = rows;
-          this.subscription2 = this.results$
-            .subscribe(
-              data => {
+          this.subscription2 = this.results$.subscribe( data => {
                 for(var i=0;i<data.length;i++){
                   var res = data[i];
                   var colidx = this.qtindexobj[res.question_type];
@@ -216,10 +214,10 @@ export class ResilienceDataComponent implements OnInit, OnDestroy {
                       else if(resobj && resobj.question_type_name=='r12'){//if qtype is none of these
                         r12_value=Number(resobj.value);
                       }
-                      else if (this.qtindexrevarr[rri] == 'Average'){
-                        avg_value = ((100-r11_value)+r12_value)/2;
-                        rowresults[rri] = {value:avg_value.toFixed(2) + "%"};
-                      }
+//                      else if (this.qtindexrevarr[rri] == 'Average'){
+//                        avg_value = ((100-r11_value)+r12_value)/2;
+//                        rowresults[rri] = {value:avg_value.toFixed(2) + "%"};
+//                      }
                     }
                   }
                   for(var rri = 0; rri < rowresults.length; rri++){
@@ -229,6 +227,47 @@ export class ResilienceDataComponent implements OnInit, OnDestroy {
                   if(data_valid)
                     this.rows.push(this.rowsobj[ri]);
                 }
+
+this.qtypes_new = [
+{'display_text':'1. Have National DRR strategies been adopted and implemented in line with the Sendai Framework for DRR 2015-2030?',
+'min_col_width':10},
+{'display_text':'2. Have climate change adaption and/or DRR been integrated into national development planning relevant to this target?',
+'min_col_width':10},
+{'display_text':'3. Are there national financing mechanisms for DRR relevant for this target?',
+'min_col_width':10},
+{'display_text':'4. Are lead agencies conducting (independent) periodic outcome reviews of the implementation of national and local DRR strategies relevant to this target?',
+'min_col_width':10},
+{'display_text':'5. Have sector specific DRR strategies been adopted and implemented  in line with the Sendai Framework for DRR?',
+'min_col_width':10},
+{'display_text':'6. Have cross-sectoral bodies/forums been formed that have  clear roles and responsibilities identified across state institutions, civil society, private sector and international actors , for the implementation and review of DRR measures for this target?',
+'min_col_width':10},
+{'display_text':'7. Do lead agencies have spatial and land use planning mechanisms for DRR?',
+'min_col_width':10},
+{'display_text':'Proportion of positive responses for \'DRR Strategies\'',
+'min_col_width':10},
+{'display_text':'8. Are multi-hazard national risk assessments or information available, with results in an accessible, understandable and usable format  for stakeholders and the public?',
+'min_col_width':10},
+{'display_text':'9. Do lead agencies for this target have  open data policies and mechanisms to make hazard and risk data accessible and available to all users',
+'min_col_width':10},
+{'display_text':'10. Does the lead agency for this target run  programmes to enhance awareness, disaster risk information and risk assessment?',
+'min_col_width':10},
+{'display_text':'Proportion of positive responses for \'Risk Information and Assessments\'',
+'min_col_width':10},
+{'display_text':'11. What proportion of state and private critical infrastructure are located in high hazard/disaster risk areas?',
+'min_col_width':10},
+{'display_text':'12. What proportion of state and private critical  infrastructure have Hazard, Risk and Vulnerability Analysis (or other risk  assessments) completed?',
+'min_col_width':10},
+{'display_text':'13. Have lead agencies for this target adopted and implemented relevant critical infrastructure protection plans?',
+'min_col_width':10},
+{'display_text':'14. What is the predicted economic loss, based on risk assessments completed, due to damage or destruction of critical infrastructure from disaster impact?',
+'min_col_width':10},
+{'display_text':'15. Has funding been allocated towards post-disaster infrastructure reconstruction?',
+'min_col_width':10},
+{'display_text':'16. What amount of funding is allocated towards post-disaster infrastructure reconstruction for this target?',
+'min_col_width':10}];
+for(var i=0;i<this.qtypes_new.length;i++)
+this.qtypes_new[i].min_col_width = parseInt((this.qtypes_new[i].display_text.length*1.5).toFixed(0));
+
               },
               error => {
                 this.alertService.error(error);

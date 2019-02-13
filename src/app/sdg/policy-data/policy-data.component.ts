@@ -151,30 +151,24 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
             var ct = ctar[c];
             row["catname"] = ct.name;
             var scl = ct.sub_category.length;
+            row["rowspan"] = scl;
+            var catrow1 = true;
             for (var sc = 0; sc < scl; sc++){
               var newrow = {catname:row["catname"], rowspan:row["rowspan"], roworder:roworder};
               roworder++;
               var sct = ct.sub_category[sc];
               newrow["subcatname"] = sct.name;
-
-              if(sc==0){
-                newrow["rowspan"] = scl;
-                newrow["catrow"] = true;
-              }
-              else{
+              newrow["catrow"] = catrow1;
+              if(sct.order == 2)
                 newrow["rowspan"] = 0;
-                newrow["catrow"] = false;
-              }
-
+              catrow1 = false;
               var resultsarr = Array.apply(null, Array(qtindex)).map(function () {});
               newrow["resultsarr"] = resultsarr;
               rows[sct.id] = newrow;
             }
           }
           this.rowsobj = rows;
-          this.subscription2 = this.results$
-            .subscribe(
-              data => {
+          this.subscription2 = this.results$.subscribe( data => {
               var rows_temp = [];
                 for(var i=0;i<data.length;i++){
                   var res = data[i];

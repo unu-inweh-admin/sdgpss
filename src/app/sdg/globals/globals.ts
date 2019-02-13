@@ -27,6 +27,13 @@ export const ChartConfig = {
         'rgba(110,123,152, 1)',
         'rgba(175,180,193, 1)'
     ],
+    piechart_colors_blue5 : [
+        'rgba(24,57,98, 1)',
+        'rgba(29,68,117, 1)',
+        'rgba(110,123,152, 1)',
+        'rgba(136,145,167, 1)',
+        'rgba(182,187,198, 1)'
+    ],
     piechart_colors : [
         'rgba(255, 99, 132, 1)',
         'rgba(54, 162, 235, 1)',
@@ -162,6 +169,31 @@ export const ChartConfig = {
             return context.dataset.backgroundColor;
         }
     },
+    usd_datalabels : {
+        display: true,
+        align	: 'end',
+        anchor : 'end',
+        borderRadius: 4,
+        color: '#ffffff',
+        padding: {
+            top: 1,
+            bottom: 1,
+            left: 1,
+            right: 1
+        },
+        font: {
+            size:9,
+            weight: 'bold'
+        },
+        backgroundColor: function(context) {
+            return context.dataset.backgroundColor;
+        },
+        formatter: function(value, context) {
+            return '$' + value.toLocaleString();
+//            return '$' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+        }
+    },
     percentage_ticks : {
         fontSize: 18,
         beginAtZero:true,
@@ -289,6 +321,36 @@ export const ChartConfig = {
                 fontSize: 20,
                 display: true,
                 labelString: 'Score (0-100)'
+            }
+        }]
+    },
+    scales_y_percent_x_sdg6 : {
+        xAxes: [{
+            display: true,
+            ticks: {
+              fontSize: 18,
+              autoSkip: false
+            },
+            scaleLabel: {
+                fontSize: 20,
+                display: true,
+                labelString: 'SDG 6 indicator'
+            },
+        }],
+        yAxes: [{
+            display: true,
+            ticks: {
+                fontSize: 18,
+                beginAtZero:true,
+                stepSize: 20,
+                min:0,
+                max:100,
+                callback: function(value, index, values) {
+                    return value + '%';
+                }
+            },
+            gridLines: {
+                display: true
             }
         }]
     },

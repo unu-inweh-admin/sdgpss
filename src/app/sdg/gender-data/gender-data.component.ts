@@ -43,9 +43,7 @@ export class GenderDataComponent implements OnInit, OnDestroy {
 
     this.results$ = this.resultService.getResultData(environment.component.gender);
     this.sdgcomponent$ = this.sdgComponentService.getAll(environment.component.gender);
-    this.subscription1 = this.sdgcomponent$
-      .subscribe(
-        data => {
+    this.subscription1 = this.sdgcomponent$.subscribe( data => {
           var qtindex = 0;
           var qtindexobj = {};
           var qtindexrevarr = [];
@@ -198,6 +196,8 @@ export class GenderDataComponent implements OnInit, OnDestroy {
           this.qtindexobj = qtindexobj;
           this.qtindexrevarr = qtindexrevarr;
           var ctar = data['category'];
+          console.log('ctar');
+          console.log(ctar);
           var rows = {};
           var row = {};
           for (var c = 0; c < ctar.length; c++){
@@ -213,7 +213,7 @@ export class GenderDataComponent implements OnInit, OnDestroy {
               newrow["subcatname"] = sct.name;
               newrow["subcat_order"] = sct.order;
               newrow["catrow"] = catrow1;
-              if(!catrow1)
+              if(sct.order == 2)
                 newrow["rowspan"] = 0;
               catrow1 = false;
               var resultsarr = Array.apply(null, Array(qtindex)).map(function () {});
@@ -221,10 +221,10 @@ export class GenderDataComponent implements OnInit, OnDestroy {
               rows[sct.id] = newrow;
             }
           }
+          console.log('rows');
+          console.log(rows);
           this.rowsobj = rows;
-          this.subscription2 = this.results$
-            .subscribe(
-              data => {
+          this.subscription2 = this.results$.subscribe( data => {
                 for(var i=0;i<data.length;i++){
                   var res = data[i];
                   var colidx = this.qtindexobj[res.question_type];
@@ -424,7 +424,9 @@ export class GenderDataComponent implements OnInit, OnDestroy {
                     return -1;
                   }
                   return 0;
-                })
+                });
+                console.log('this.rows');
+                console.log(this.rows);
 
 this.qctypes_new = [
 {
