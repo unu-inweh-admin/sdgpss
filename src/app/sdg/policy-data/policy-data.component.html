@@ -37,9 +37,6 @@
         <tr>
           <th class="rowspan target_column" rowspan="3" style="min-width:350px;">Target</th>
           <th class="rowspan indicator_column" rowspan="3" style="min-width:250px;">Indicator</th>
-          <th [attr.colspan]="qcg.span" class="text-center first-row" *ngFor="let qcg of qcgroups;">{{qcg.name}}</th>
-        </tr>
-        <tr>
           <th [ngStyle]="{'min-width.px': qct.min_col_width}" [attr.colspan]="qct.span" class="text-center" *ngFor="let qct of qctypes;">{{qct.display_text}}</th>
         </tr>
         <tr>

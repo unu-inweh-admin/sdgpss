@@ -139,6 +139,8 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
               for(var l = 0; l< ql; l++){
 
                 var question = question_cat.question[l];
+                if(!question)
+                  debugger;
                 var question_id = question.id;
                 var q_qgroup = question.question_grp;
                 var question_text = question.question_text;
@@ -218,15 +220,27 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
                     this.option=[this.option1,this.option2,this.option3,this.option4];
                     this.values[question_id] = this.option[default_option][question_id];
                   }
-                  else if (qcat_qtype=='Radother'){
+                  else if (qcat_qtype=='RadioButtons3'){
                     this.option1[question_id] = {'value':qc_op1, 'wt':1, 'detail_value':'', 'display_value':q_op1};
                     this.option2[question_id] = {'value':qc_op2, 'wt':2, 'detail_value':'', 'display_value':q_op2};
                     this.option3[question_id] = {'value':qc_op3, 'wt':3, 'detail_value':'', 'display_value':q_op3};
-                    this.option4[question_id] = {'value':qc_op4, 'wt':4, 'detail_value':'', 'display_value':q_op4};
-                    this.option5[question_id] = {'value':qc_op5, 'wt':5, 'detail_value':'', 'display_value':q_op5};
-                    this.option6[question_id] = {'value':qc_op6, 'wt':6, 'detail_value':'', 'display_value':q_op6};
-                    this.option=[this.option1,this.option2,this.option3,this.option4,this.option5,this.option6];
+                    this.option=[this.option1,this.option2,this.option3];
                     this.values[question_id] = this.option[default_option][question_id];
+                  }
+                  else if (qcat_qtype=='Radother'){
+                    if(question.question_type_name=="11a"){
+                      this.values[question_id]= {'value':'', 'wt':1};
+                    }
+                    else{
+                      this.option1[question_id] = {'value':qc_op1, 'wt':1, 'detail_value':'', 'display_value':q_op1};
+                      this.option2[question_id] = {'value':qc_op2, 'wt':2, 'detail_value':'', 'display_value':q_op2};
+                      this.option3[question_id] = {'value':qc_op3, 'wt':3, 'detail_value':'', 'display_value':q_op3};
+                      this.option4[question_id] = {'value':qc_op4, 'wt':4, 'detail_value':'', 'display_value':q_op4};
+                      this.option5[question_id] = {'value':qc_op5, 'wt':5, 'detail_value':'', 'display_value':q_op5};
+                      this.option6[question_id] = {'value':qc_op6, 'wt':6, 'detail_value':'', 'display_value':q_op6};
+                      this.option=[this.option1,this.option2,this.option3,this.option4,this.option5,this.option6];
+                      this.values[question_id] = this.option[default_option][question_id];
+                    }
                   }
                 }
                 else {
@@ -250,9 +264,7 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
             }
           }
         }
-        this.subscription2 = this.results$
-           .subscribe(
-             data1 => {
+        this.subscription2 = this.results$.subscribe( data1 => {
                 for(var idx=0;idx<data1.length;idx++){
                   var res = data1[idx];
                   if (!this.last_saved){

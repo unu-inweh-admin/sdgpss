@@ -130,16 +130,19 @@ export class TransparencyDataComponent implements OnInit, OnDestroy {
         var ctar = data['category'];
         var rows = {};
         var row = {};
+                  function label_name(ct){
+            return ct.label_id.substr(1,ct.label_id.length-1) + ' ' + ct.name;
+          }
         for (var c = 0; c < ctar.length; c++){
           var ct = ctar[c];
-          row["catname"] = ct.name;
+          row["catname"] = label_name(ct);
           var scl = ct.sub_category.length;
           row["rowspan"] = scl;
           var catrow1 = true;
           for (var sc = 0; sc < scl; sc++){
             var newrow = {catname:row["catname"], rowspan:row["rowspan"]};
             var sct = ct.sub_category[sc];
-            newrow["subcatname"] = sct.name;
+            newrow["subcatname"] = label_name(sct);
             newrow["catrow"] = catrow1;
             if(sct.order == 2)
               newrow["rowspan"] = 0;

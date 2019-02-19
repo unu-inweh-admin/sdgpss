@@ -164,14 +164,14 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                 data: formulation_policy.slice(0, 9),
                 borderWidth: 1,
                 backgroundColor: 'rgba(28,65,111, 1)',
-                datalabels : cc.percentage_datalabels
+                datalabels : cc.simple_datalabels
               },
               {
                 label: 'Implementation of existing regulations',
                 data: regulatory_policy.slice(0, 9),
                 borderWidth: 1,
                 backgroundColor: 'rgba(146,167,192, 1)',
-                datalabels : cc.percentage_datalabels
+                datalabels : cc.simple_datalabels
               }]
             },
             options: {

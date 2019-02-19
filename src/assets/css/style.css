@@ -557,6 +557,8 @@ table#summaryTable tbody td
     text-align: center;
 }
 @media (min-width: 767px) {
+
+
     #introduction{
         font-size: 16px;
     }
@@ -577,6 +579,7 @@ table#summaryTable tbody td
         /*height:50px;*/
         display:inline;
         padding:0 30px;
+        margin: 15px auto;
     }
 .topbar-logo{
     text-align: left;
@@ -622,7 +625,8 @@ table#summaryTable tbody td
   border-radius:90px !important;
   width:150px; height:150px;
   line-height:125px;
-  margin-right:70px;
+  margin-left:70px;
+  margin-right:0 !important;
   background:#ccc;
   font-weight:900;
 } /* This is for home page (3) buttons now convert in circle, this will update.*/
@@ -642,6 +646,14 @@ table#summaryTable tbody td
 }
 .pb {
     padding-bottom: 0;
+}
+footer {
+position: relative;
+    bottom: 0;
+    background: #fff;
+    right: 0px;
+    margin: 0 auto;
+    width: 100%;
 }
 footer {
     padding: 50px 0;
@@ -872,7 +884,8 @@ padding: 6px!important;
 
 @media (min-width: 2560px){
 	.intro{max-height:1000px;min-height:1000px;}
-	.content-section{position:fixed; width:100%; bottom:0; background:#fff;}
+	//.content-section{position:fixed; width:100%; bottom:0; background:#fff;}
+	.login-buttons{ margin-top: 90px}
 }
 
 .text-color{
@@ -898,3 +911,6 @@ color:#16b6f1;
 
 .line:before{position:absolute; content:''; border-top:1px solid #333; width:130px; margin:10px 0 0 -150px;}
 .line:after{position:absolute; content:''; border-top:1px solid #333; width:130px; margin:10px 0 0 20px;}
+.logo1{
+margin: 15px auto !important;
+}

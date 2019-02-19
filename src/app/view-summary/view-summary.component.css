@@ -18,8 +18,8 @@
   border: none;
   color: #1f497d;
 }
-.content-section table tbody tr td.blue {
-  background: #d9eefd;
+.content-section table tbody tr td.lightgreen {
+  background: #cff3e5;
 }
 .content-section table tbody tr td.green {
   background: #46c389;
@@ -28,4 +28,7 @@
 .content-section table tbody tr td.red {
  background: #CC4E49;
  color: white;
+}
+.content-section table tbody tr td.lightblue {
+ background: #d9eefd;
 }

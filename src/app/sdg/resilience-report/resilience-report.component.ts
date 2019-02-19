@@ -78,9 +78,9 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
           //go through each results elements
           for (i=0; i<res.length; i++){
             if(res[i].question_type_name=='r14')
-              qt_r14[this.subcat_index[res[i].sub_category]] = res[i].value;
+              qt_r14[this.subcat_index[res[i].sub_category]] = parseInt(res[i].value);
             else if (res[i].question_type_name=='r15b')
-              qt_r15b[this.subcat_index[res[i].sub_category]] = res[i].value;
+              qt_r15b[this.subcat_index[res[i].sub_category]] = parseInt(res[i].value);
             else if (res[i].question_type_name=='r11')
               qt_r11_labels_perc[this.subcat_index[res[i].sub_category]] = parseFloat(res[i].value);
             else if (res[i].question_type_name=='r12')
@@ -92,27 +92,30 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
             }
           }
 
+          //convert this count array into percentage array to show in pie chart
           for (var i=0; i< qt_r13_labels_count.length; i++)
-            //convert this count array into percentage array to show in pie chart
-          qt_r13_labels_count[i]= +((qt_r13_labels_count[i]/9)*100).toFixed(0);
+            qt_r13_labels_count[i]= +((qt_r13_labels_count[i]/9)*100).toFixed(0);
 
-          var step = 1, max = 0;
-
-            for(var i=0; i<qt_r14.length; i++){
-              qt_r14[i] *= 1000;
-              if(qt_r14[i] > max)
-                max = qt_r14[i];
-            }
-            for(var i=0; i<qt_r15b.length; i++){
-              qt_r15b[i] *= 1000;
-              if(qt_r15b[i] > max)
-                max = qt_r15b[i];
-            }
-
-//          if(max>10){
-//            step = Math.floor((max+10)/10);
-//            max = (max+10)-max%10;
-//          }
+          var step = 1, max = 0, residue_factor, datalabel_fontsize, extra, extra_steps;
+          for(var i=0; i<qt_r14.length; i++){
+            if(qt_r14[i] > max)
+              max = qt_r14[i];
+          }
+          for(var i=0; i<qt_r15b.length; i++){
+            if(qt_r15b[i] > max)
+              max = qt_r15b[i];
+          }
+          if(max<10)       {residue_factor = 1;datalabel_fontsize = 12;}
+          else if(max<100) {residue_factor = 10;datalabel_fontsize = 12;}
+          else if(max<1000) {residue_factor = 100;datalabel_fontsize = 11;}
+          else if(max<10000) {residue_factor = 1000;datalabel_fontsize = 10;}
+          else if(max>=10000) {residue_factor = 10000;datalabel_fontsize = 9;}
+          extra = max % residue_factor;
+          max = max - extra;
+          step = max / 5;
+          extra_steps = Math.ceil(extra / step);
+          if (extra > 0)
+            max += step * extra_steps;
 
               var subcatlabels = [];
               var subcatlabels_small = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
@@ -134,6 +137,24 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               chart4_title.text = ['Proportion of critical public infrastructure with hazard, risk and',
               'vulnerability analysis already completed for each SDG 6 indicator'];
 
+              var usd_datalabels = {
+                  display: true,
+                  align	: 'end',
+                  anchor : 'end',
+                  borderRadius: 4,
+                  color: '#ffffff',
+                  padding: 1,
+                  font: {
+                      size:datalabel_fontsize,
+                      weight: 'bold'
+                  },
+                  backgroundColor: function(context) {
+                      return context.dataset.backgroundColor;
+                  },
+                  formatter: function(value, context) {
+                      return '$' + value.toLocaleString();
+                  }
+              };
               this.chart1 = new Chart('canvas1', {
                 type: 'bar',
                 data:{
@@ -143,14 +164,14 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                     data: qt_r14,
                     borderWidth: 1,
                     backgroundColor: 'rgba(28,65,111, 1)',
-                    datalabels : cc.usd_datalabels
+                    datalabels : usd_datalabels
                   },
                   {
                     label: 'Funds allocated for post-disaster infrastructure reconstruction',
                     data: qt_r15b,
                     borderWidth: 1,
                     backgroundColor: 'rgba(146,167,192, 1)',
-                    datalabels : cc.usd_datalabels
+                    datalabels : usd_datalabels
                   }]
                 },
                 options: {

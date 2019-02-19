@@ -70,7 +70,7 @@
         <tr class="row-name ">
           <ng-container *ngFor="let component of columnHeading; let i = index">
             <th class="border-none" *ngIf="i !== 1" ></th>
-            <th [attr.colspan]="summaryData[component].span">{{component}}</th>
+            <th [attr.colspan]="summaryData[component].span" style="font-size:20px;">{{component}}</th>
           </ng-container>
           <th class="border-none"></th>
         </tr>

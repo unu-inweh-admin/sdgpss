@@ -40,9 +40,7 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
 
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
-    this.subscription1 = this.sdgcomponent$
-      .subscribe(
-        data => {
+    this.subscription1 = this.sdgcomponent$.subscribe( data => {
           var qtindex = 0;
           var qtindexobj = {};
           var qtindexrevarr = [];
@@ -147,17 +145,35 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
           var rows = {};
           var row = {};
           var roworder = 0;
+
+          function get_subcat_index(co, sco){
+          /*co category order, sco subcategory order, sci subcat_index*/
+            let sci;
+            if (co==1 && sco==1) sci = 0;
+            if (co==2 && sco==1) sci = 1;
+            if (co==3 && sco==1) sci = 2;
+            if (co==3 && sco==2) sci = 3;
+            if (co==4 && sco==1) sci = 4;
+            if (co==4 && sco==2) sci = 5;
+            if (co==5 && sco==1) sci = 6;
+            if (co==5 && sco==2) sci = 7;
+            if (co==6 && sco==1) sci = 8;
+            return sci;
+          }
+          function label_name(ct){
+            return ct.label_id.substr(1,ct.label_id.length-1) + ' ' + ct.name;
+          }
           for (var c = 0; c < ctar.length; c++){
             var ct = ctar[c];
-            row["catname"] = ct.name;
+            row["catname"] = label_name(ct);
             var scl = ct.sub_category.length;
             row["rowspan"] = scl;
             var catrow1 = true;
             for (var sc = 0; sc < scl; sc++){
-              var newrow = {catname:row["catname"], rowspan:row["rowspan"], roworder:roworder};
-              roworder++;
               var sct = ct.sub_category[sc];
-              newrow["subcatname"] = sct.name;
+              roworder = get_subcat_index(ct.order,sct.order);
+              var newrow = {catname:row["catname"], rowspan:row["rowspan"], roworder:roworder};
+              newrow["subcatname"] = label_name(sct);
               newrow["catrow"] = catrow1;
               if(sct.order == 2)
                 newrow["rowspan"] = 0;
@@ -167,6 +183,7 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
               rows[sct.id] = newrow;
             }
           }
+          debugger;
           this.rowsobj = rows;
           this.subscription2 = this.results$.subscribe( data => {
               var rows_temp = [];
@@ -272,8 +289,10 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
                     rows_temp.push(this.rowsobj[ri]);
                 }
                var rows_ordered = Array.apply(null, Array(rows_temp.length)).map(function () {});
+               debugger;
                for (var r=0; r<rows_temp.length; r++)
-               rows_ordered[rows_temp[r].roworder] = rows_temp[r];
+                rows_ordered[rows_temp[r].roworder] = rows_temp[r];
+
                this.rows = rows_ordered;
                console.log('this.rows');
                console.log(this.rows);

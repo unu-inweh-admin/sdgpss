@@ -42,7 +42,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   subscription8:Subscription;
 
   summaryData : Object = {
-    "Targets": {
+    "Target": {
       "name": "Water-related SDG Targets",
       "span": 2,
       "subComponents": {"id":{},"targets":{}}
@@ -72,10 +72,10 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
 //        }
 //      }
 //    },
-    "National Capacity": {},
+    "Capacity": {},
     "Finance": {},
     "Policy & Institutional": {},
-    "Gender Mainstreaming": {},
+    "Gender": {},
     "DRR/Resilience": {},
     "Integrity": {}
   };
@@ -97,6 +97,8 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.summaryColumns$ = this.summaryService.getAll();
     this.subscription1 = this.summaryColumns$.subscribe(
       data => {
+      console.log('data');
+      console.log(data);
         this.extractColumns(data);
         this.extractRows(data);
         this.calculateDRR();
@@ -154,6 +156,9 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         this.router.navigateByUrl('/manage-team')
     }
   extractColumns(data) {
+  debugger;
+        console.log('this.summaryData');
+      console.log(this.summaryData);
     let tsch = data[2].tsch;
     for (let colm of tsch){
       let type, componentName, componentId;
@@ -167,6 +172,12 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       }
       componentName = type.component.name;
       componentId = type.component.id;
+console.log(componentName);
+console.log(componentId);
+if(componentName=='Gender Mainstreaming')
+componentName='Gender'
+if(componentName=='National Capacity')
+componentName='Capacity'
       this.summaryData[componentName]["id"] = componentId
       if (this.summaryData[componentName]["span"] === undefined)
         this.summaryData[componentName]["span"] = 1;
@@ -213,13 +224,13 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       "result":""
     }
     if (avg_value === 9999 || avg_value === 999900){
-      result_obj.class = "blue"
+      result_obj.class = ""
       result_obj.result = "No evidence"
     } else if(avg_value > 66){
       result_obj.class = "green"
       result_obj.result = "Significant"
     } else if(avg_value > 33){
-      result_obj.class = ""
+      result_obj.class = "lightgreen"
       result_obj.result = "Adequate"
     } else if(avg_value >= 0){
       result_obj.class = "red"
@@ -657,13 +668,15 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         obj.count_1_national++;
       }
       obj.count_non_empty_national++;
-    } else if (resobj && curr_qcat_name == "g2"){
+    }
+    else if (resobj && curr_qcat_name == "g2"){
       if(resobj.value_weight == 1){
         obj.count_1_national++;
       }
       obj.all_3_national = (resobj.value_weight == 3 && obj.all_3_national);
       obj.count_non_empty_national++;
-    } else if (resobj && curr_qcat_name == "g3"){
+    }
+    else if (resobj && curr_qcat_name == "g3"){
       if(resobj.value_weight == 1){
         obj.count_1_national++;
       }
@@ -681,7 +694,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         let result = this.generateResult(national_value);
         let qcg = this.qcgToSSC[resobj.question_category_group]
         if(qcg !== undefined)
-          this.summaryData["Gender Mainstreaming"]["subComponents"][qcg][sub_category] = result;
+          this.summaryData["Gender"]["subComponents"][qcg][sub_category] = result;
       }
     }
   }
@@ -703,7 +716,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       let result = this.generateResult(res_val);
       let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
-        this.summaryData["Gender Mainstreaming"]["subComponents"][qcg][sub_category] = result;
+        this.summaryData["Gender"]["subComponents"][qcg][sub_category] = result;
     }
   }
   calculateGenderMainstreaming(resobj, curr_qcat_name, obj){
@@ -736,7 +749,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       let result = this.generateResult(res_val);
       let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
-        this.summaryData["Gender Mainstreaming"]["subComponents"][qcg][sub_category] = result;
+        this.summaryData["Gender"]["subComponents"][qcg][sub_category] = result;
     }
   }
   calculateGender(){
@@ -788,7 +801,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     let result = this.generateResult(response_value);
     let qcg = this.qcgToSSC[row.question_category_group]
     if(qcg !== undefined)
-      this.summaryData["National Capacity"]["subComponents"][qcg][sub_category] = result;
+      this.summaryData["Capacity"]["subComponents"][qcg][sub_category] = result;
   }
   calculateCapacityStrengthening(resobj, curr_qtype_name, obj){
     if(curr_qtype_name != "Details"){
@@ -816,7 +829,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       let result = this.generateResult(response_value);
       let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
-        this.summaryData["National Capacity"]["subComponents"][qcg][sub_category] = result;
+        this.summaryData["Capacity"]["subComponents"][qcg][sub_category] = result;
     }
   }
   calculateCapacityProgress(resobj, curr_qtype_name , obj){
@@ -840,7 +853,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       let result = this.generateResult(response_value);
       let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
-        this.summaryData["National Capacity"]["subComponents"][qcg][sub_category] = result;
+        this.summaryData["Capacity"]["subComponents"][qcg][sub_category] = result;
     }
   }
   calculateCapacity(){
