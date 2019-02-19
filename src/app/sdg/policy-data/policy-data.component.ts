@@ -51,16 +51,18 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
 
           //create an array of question category types using order as array index
           for (var i=0; i < qct.length; i++){
-            let span;
+            let cspan, rspan=1;
             if (qct[i].name=="p14")
-              span=1;
+              cspan=1;
             else
-              span = qct[i].question_type.length;
+              cspan = qct[i].question_type.length;
             if(qct[i].average)
-              span += 1;
+              cspan += 1;
             if(qct[i].positive_response_percent)
-              span += 1;
+              cspan += 1;
 
+            if (qct[i].name=="p2" || qct[i].name=="p10" || qct[i].name=="p12" || qct[i].name=="p13" || qct[i].name=="p14" )
+              rspan=2;
             var min_col_width = 0, qctl=0;
             if(qct[i].display_text){
               qctl = qct[i].display_text.length;
@@ -68,7 +70,7 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
                 min_col_width = qctl*2;
             }
 
-            this.qctypes[qct[i].order-1] = {"name":qct[i].name,"span":span,"question_type":qct[i].question_type,
+            this.qctypes[qct[i].order-1] = {"name":qct[i].name,"cspan":cspan,"rspan":rspan,"question_type":qct[i].question_type,
               "category_group":qct[i].category_group, "order":qct[i].order, "display_text": qct[i].display_text,
               "average": qct[i].average, "positive_response_percent": qct[i].positive_response_percent,
               "aggregate_title": qct[i].aggregate_title, "min_col_width": min_col_width}
@@ -81,12 +83,12 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
           var groupspan=0;
           for (var i=0; i < this.qctypes.length; i++){
             if(this.qctypes[i].category_group == qcgroup){
-              groupspan += this.qctypes[i].span;
+              groupspan += this.qctypes[i].cspan;
             }
             else{
               this.qcgroups.push({"name":qcgroup,"span":groupspan});
               qcgroup = this.qctypes[i].category_group;
-              groupspan = this.qctypes[i].span;
+              groupspan = this.qctypes[i].cspan;
             }
           }
           this.qcgroups.push({"name":qcgroup,"span":groupspan});
@@ -109,6 +111,8 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
             //and reverse lookup columnorder => qtype
             for (var k=0; k < arr.length; k++){
               if(arr[k] != undefined){
+              debugger;
+              if(arr[k].name != '2 Default' && arr[k].name != '10 Default' && arr[k].name != '12 Default' && arr[k].name != '13 Default' && arr[k].name != '14a' )
                 this.qtypes.push(arr[k]);
                 qtindexobj[arr[k].id] = qtindex;
                 qtindexrevarr[qtindex] = arr[k].name;
@@ -207,7 +211,7 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
                   data_valid = true;
                   var rowresults = this.rowsobj[ri].resultsarr;
                   var all_3 = true, count_1 = 0, count_non_empty = 0;
-                  var response5_value=0, response5 = false, response14 = 0;
+                  var response5_value=0, response5, response14 = 0;
                   var curr_qcat_name = '', curr_qtype_name = '';
                   //go through each result in the row, compute aggregate (average, proportion etc)
                   //at the end of results in a question category and save them
@@ -221,10 +225,7 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
 
                     if(curr_qcat_name == 'p5'){
                       if (this.qtindexrevarr[rri] == 'Response'){
-                        if(response5_value > 0)
-                          response5 = true;
-                        else
-                          response5 = false;
+                          response5 = response5_value.toString() + '%';
                         rowresults[rri] = {value:response5};
                       }
                       else{

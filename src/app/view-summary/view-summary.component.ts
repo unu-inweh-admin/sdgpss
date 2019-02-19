@@ -95,8 +95,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
 
     this.objectKeys = Object.keys;
     this.summaryColumns$ = this.summaryService.getAll();
-    this.subscription1 = this.summaryColumns$.subscribe(
-      data => {
+    this.subscription1 = this.summaryColumns$.subscribe( data => {
       console.log('data');
       console.log(data);
         this.extractColumns(data);
@@ -156,47 +155,48 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         this.router.navigateByUrl('/manage-team')
     }
   extractColumns(data) {
-  debugger;
-        console.log('this.summaryData');
+      debugger;
+      console.log('this.summaryData');
       console.log(this.summaryData);
-    let tsch = data[2].tsch;
-    for (let colm of tsch){
-      let type, componentName, componentId;
-      if (colm.question_category_type !== null){
-        type = colm.question_category_type;
-        this.qcgToSSC[type.category_group] = colm.display_text;
-
-      } else if (colm.question_type !== null){
-        type = colm.question_type.question_category_type;
-        this.qcgToSSC[type.category_group] = colm.display_text;
-      }
-      componentName = type.component.name;
-      componentId = type.component.id;
-console.log(componentName);
-console.log(componentId);
-if(componentName=='Gender Mainstreaming')
-componentName='Gender'
-if(componentName=='National Capacity')
-componentName='Capacity'
-      this.summaryData[componentName]["id"] = componentId
-      if (this.summaryData[componentName]["span"] === undefined)
-        this.summaryData[componentName]["span"] = 1;
-      else
-        this.summaryData[componentName]["span"] += 1;
-      if (this.summaryData[componentName]["subComponents"] === undefined) {
-        this.summaryData[componentName]["subComponents"] = {}
-        this.summaryData[componentName]["subComponents"][colm.display_text] = {
+      let tsch = data[2].tsch;
+      for (let colm of tsch){
+        let type, componentName, componentId;
+        if (colm.question_category_type !== null){
+          type = colm.question_category_type;
+          this.qcgToSSC[type.category_group] = colm.display_text;
+        }
+        else if (colm.question_type !== null){
+          type = colm.question_type.question_category_type;
+          this.qcgToSSC[type.category_group] = colm.display_text;
+        }
+        componentName = type.component.name;
+        componentId = type.component.id;
+        console.log(componentName);
+        console.log(componentId);
+        if(componentName=='Gender Mainstreaming')
+          componentName='Gender'
+        if(componentName=='National Capacity')
+          componentName='Capacity'
+        this.summaryData[componentName]["id"] = componentId
+        if (this.summaryData[componentName]["span"] === undefined)
+          this.summaryData[componentName]["span"] = 1;
+        else
+          this.summaryData[componentName]["span"] += 1;
+        if (this.summaryData[componentName]["subComponents"] === undefined) {
+          this.summaryData[componentName]["subComponents"] = {}
+          this.summaryData[componentName]["subComponents"][colm.display_text] = {
           "6.1.1": {}, "6.2.1": {}, "6.3.1": {}, "6.3.2": {}, "6.4.1": {},
           "6.4.2": {}, "6.5.1": {}, "6.5.2": {}, "6.6.1": {}
+          }
         }
-      } else {
-        this.summaryData[componentName]["subComponents"][colm.display_text] = {
+        else {
+          this.summaryData[componentName]["subComponents"][colm.display_text] = {
           "6.1.1": {}, "6.2.1": {}, "6.3.1": {}, "6.3.2": {}, "6.4.1": {},
           "6.4.2": {}, "6.5.1": {}, "6.5.2": {}, "6.6.1": {}
+          }
         }
       }
-    }
-    this.columnHeading = Object.keys(this.summaryData);
+      this.columnHeading = Object.keys(this.summaryData);
   }
 
   extractRows(data){
@@ -804,6 +804,7 @@ componentName='Capacity'
       this.summaryData["Capacity"]["subComponents"][qcg][sub_category] = result;
   }
   calculateCapacityStrengthening(resobj, curr_qtype_name, obj){
+//    debugger;
     if(curr_qtype_name != "Details"){
       obj.count_non_empty++;
       if(resobj.value_weight == 1)
@@ -859,8 +860,7 @@ componentName='Capacity'
   calculateCapacity(){
     let capacity_comp = environment.component.capacity;
     this.genderResults$ = this.resultService.getSummaryResults(capacity_comp);
-    this.subscription6 = this.genderResults$.subscribe(
-      data => {
+    this.subscription6 = this.genderResults$.subscribe( data => {
         let value_obj = {
           "count_non_empty": 0, "count_1": 0, "all_3": true,  "none_1": false
         }
@@ -870,12 +870,15 @@ componentName='Capacity'
           let curr_qcat_name = row.question_category_type_name;
           let curr_qtype_name = row.question_type_name;
           if(curr_qcat_name == "c2"){
+          console.log('c2');
             this.calculateCapacityOverall(row);
           }
           else if(curr_qcat_name == 'c3'){
+          console.log('c3');
             this.calculateCapacityStrengthening(resobj, curr_qtype_name, value_obj);
           }
           else if(curr_qcat_name == 'c4'){
+          console.log('c4');
             this.calculateCapacityProgress(resobj, curr_qtype_name , value_obj)
           }
         }
