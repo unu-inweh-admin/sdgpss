@@ -223,7 +223,7 @@ debugger;
                       if (f3_counter == 1){
                         rowresults[rri] = {value:needed_funds-available_funds}
                       } else {
-                        rowresults[rri] = {value:(available_funds/needed_funds * 100).toFixed(2) + "%"}
+                        rowresults[rri] = {value:Math.round((available_funds/needed_funds * 100)) + "%"}
                       }
                     }
                     f3_counter++;
@@ -240,7 +240,7 @@ debugger;
                         if (!all_3_flows){
                           res_val = count_1_flows/8
                         }
-                        rowresults[rri] = {value:(res_val*100).toFixed(2).toString()+"%"}
+                        rowresults[rri] = {value:Math.round((res_val*100)).toString()+"%"}
                       }
                    }else if(curr_qcat_name == "f13"){
                       if (resobj){
@@ -253,7 +253,7 @@ debugger;
                         if (!all_3_accountability){
                           res_val = count_1_accountability/4
                         }
-                        rowresults[rri] = {value:(res_val*100).toFixed(2).toString()+"%"}
+                        rowresults[rri] = {value:Math.round((res_val*100)).toString()+"%"}
                       }
                    }else if(curr_qcat_name == "f14" || curr_qcat_name == "f15" || curr_qcat_name == "f16" ||
                             curr_qcat_name == "f17" || curr_qcat_name == "f18"){
@@ -267,7 +267,7 @@ debugger;
                         if (!all_3_sources){
                           res_val = count_1_sources/5
                         }
-                        rowresults[rri] = {value:(res_val*100).toFixed(2).toString()+"%"}
+                        rowresults[rri] = {value:Math.round((res_val*100)).toString()+"%"}
                       }
                    }else if(curr_qcat_name == "f19" || curr_qcat_name == "f20"){
                       if (resobj){
@@ -280,7 +280,7 @@ debugger;
                         if (!all_3_equity){
                           res_val = count_1_equity/12
                         }
-                        rowresults[rri] = {value:(res_val*100).toFixed(2).toString()+"%"}
+                        rowresults[rri] = {value:Math.round((res_val*100)).toString()+"%"}
                       }
                    }
                  }

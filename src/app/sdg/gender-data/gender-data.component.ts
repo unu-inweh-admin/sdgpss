@@ -291,9 +291,9 @@ export class GenderDataComponent implements OnInit, OnDestroy {
                         if(!all_3_national || !all_3_gender || !all_3_policy)
                           national_value = count_1_national/count_non_empty_national;
 
-                        rowresults[rri] = {value:(gender_value*100).toString()+"%"}
-                        rowresults[rri+1] = {value:(policy_value*100).toString()+"%"}
-                        rowresults[rri+2] = {value:(national_value*100).toString()+"%"}
+                        rowresults[rri] = {value:Math.round((gender_value*100)).toString()+"%"}
+                        rowresults[rri+1] = {value:Math.round((policy_value*100)).toString()+"%"}
+                        rowresults[rri+2] = {value:Math.round((national_value*100)).toString()+"%"}
                       }
                     }
                     if(curr_qcat_name == "g6"){
@@ -324,7 +324,7 @@ export class GenderDataComponent implements OnInit, OnDestroy {
                         } else if (gender_count == 9){
                           res_val = (count_female_senior + count_female_director) / (count_female_senior + count_female_director + count_male_senior + count_male_director);
                         }
-                        rowresults[rri] = {value:(res_val * 100).toFixed(2) + "%"}
+                        rowresults[rri] = {value:Math.round((res_val * 100)) + "%"}
                         gender_count++;
                       }
                     }
@@ -348,7 +348,7 @@ export class GenderDataComponent implements OnInit, OnDestroy {
                       } else {
                         var res_val = 0;
                         res_val = (female_contrib_junior + female_contrib_senior + female_contrib_director) / (female_contrib_junior + female_contrib_senior + female_contrib_director + male_contrib_junior + male_contrib_senior + male_contrib_director);
-                        rowresults[rri] = {value:(res_val * 100).toFixed(2) + "%"}
+                        rowresults[rri] = {value:Math.round((res_val * 100)) + "%"}
                       }
                     }
                     if(curr_qcat_name == "g9"){
@@ -363,7 +363,7 @@ export class GenderDataComponent implements OnInit, OnDestroy {
                       } else {
                         var res_val = 0;
                         staff_per = (staff_female) / (staff_female + staff_male);
-                        rowresults[rri] = {value:(staff_per * 100).toFixed(2) + "%"}
+                        rowresults[rri] = {value:Math.round((staff_per * 100)) + "%"}
                       }
                     }
                     if(curr_qcat_name == "g10"){
@@ -377,14 +377,14 @@ export class GenderDataComponent implements OnInit, OnDestroy {
                         rep_count++;
                       } else {
                         rep_per = (rep_female) / (rep_female + rep_male);
-                        rowresults[rri] = {value:(rep_per * 100).toFixed(2) + "%"}
+                        rowresults[rri] = {value:Math.round((rep_per * 100)) + "%"}
                       }
                     }
                     if(curr_qcat_name == "g11"){
                       if (!resobj){
                         var res_val = 0;
                         res_val = (staff_per + rep_per) / 2;
-                        rowresults[rri] = {value:(res_val * 100).toFixed(2) + "%"}
+                        rowresults[rri] = {value:Math.round((res_val * 100)) + "%"}
                       }
                     }
                   }

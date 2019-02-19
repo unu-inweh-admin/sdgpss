@@ -189,7 +189,7 @@ export class TransparencyDataComponent implements OnInit, OnDestroy {
                       avg_value = count_yes/(count_non_empty-1);
                       avg_value*=100;
                       }
-                      rowresults[rri] = {value:avg_value.toFixed(2) + "%"};
+                      rowresults[rri] = {value:Math.round(avg_value) + "%"};
                       count_yes=0;
                       count_3_5=0;
                       count_non_empty=0;

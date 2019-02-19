@@ -107,6 +107,21 @@ export class CapacityDataComponent implements OnInit, OnDestroy {
           var rows = {};
           var row = {};
           var roworder = 0;
+          function get_subcat_index(co, sco){
+          /*co category order, sco subcategory order, sci subcat_index*/
+            let sci;
+            if (co==1 && sco==1) sci = 0;
+            if (co==2 && sco==1) sci = 1;
+            if (co==3 && sco==1) sci = 2;
+            if (co==3 && sco==2) sci = 3;
+            if (co==4 && sco==1) sci = 4;
+            if (co==4 && sco==2) sci = 5;
+            if (co==5 && sco==1) sci = 6;
+            if (co==5 && sco==2) sci = 7;
+            if (co==6 && sco==1) sci = 8;
+            return sci;
+          }
+
           function label_name(ct){
             return ct.label_id.substr(1,ct.label_id.length-1) + ' ' + ct.name;
           }
@@ -118,9 +133,9 @@ export class CapacityDataComponent implements OnInit, OnDestroy {
             row["rowspan"] = scl;
             var catrow1 = true;
             for (var sc = 0; sc < scl; sc++){
-              var newrow = {catname:row["catname"], rowspan:row["rowspan"], roworder:roworder};
-              roworder++;
               var sct = ct.sub_category[sc];
+              roworder = get_subcat_index(ct.order,sct.order);
+              var newrow = {catname:row["catname"], rowspan:row["rowspan"], roworder:roworder};
               newrow["subcatname"] = label_name(sct);
               newrow["catrow"] = catrow1;
               if(sct.order == 2)
@@ -197,7 +212,8 @@ export class CapacityDataComponent implements OnInit, OnDestroy {
                           response_value = 0;
                         else
                           response_value = v;
-                       rowresults[rri] = {value:response_value.toFixed(2) + "%"};
+                       rowresults[rri] = {value:response_value.toFixed(2)*100 + "%"};
+                       console.log(rowresults[rri]);
                        all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
                      }
                    }
@@ -217,7 +233,7 @@ export class CapacityDataComponent implements OnInit, OnDestroy {
                          response_value = 0;
                        else
                          response_value = count_1/count_non_empty;
-                       rowresults[rri] = {value:response_value.toFixed(2) + "%"};
+                       rowresults[rri] = {value:response_value.toFixed(2)*100 + "%"};
                        all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
                      }
                    }
