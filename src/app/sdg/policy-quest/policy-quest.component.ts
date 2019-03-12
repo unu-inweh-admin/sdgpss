@@ -69,9 +69,7 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
 
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
-    this.subscription1 = this.sdgcomponent$
-      .subscribe(data => {
-        //get my user's team
+    this.subscription1 = this.sdgcomponent$.subscribe(data => {
         let user: any ;
         if (localStorage.getItem('currentUserId')) {
             user = JSON.parse(localStorage.getItem('currentUserId'));
@@ -228,7 +226,7 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
                     this.values[question_id] = this.option[default_option][question_id];
                   }
                   else if (qcat_qtype=='Radother'){
-                    if(question.question_type_name=="11a"){
+                    if(question.question_type_name=="Other"){
                       this.values[question_id]= {'value':'', 'wt':1};
                     }
                     else{
@@ -348,9 +346,10 @@ submitForm(valid){
     }
     this.loading = true;
 
+console.log(this.values);
     for(var i = 0; i< this.values.length; i++){
-      if (typeof(this.values[i]) != "undefined"){
-    this.answers[i]={
+      if (this.values[i]){
+        this.answers[i]={
           question: i,
           value: this.values[i].value,
           value_weight: this.values[i].wt,
@@ -359,17 +358,15 @@ submitForm(valid){
       }
     }
 
-    this.resultService.create(this.answers, COMP, this.is_partial)
-    .subscribe(
-      data => {
-        if (this.is_partial == "false"){
-          this.router.navigateByUrl('/sdg/policy');
-        } else {
-          this.alertService.success("Form Saved Successfully");
+    this.resultService.create(this.answers, COMP, this.is_partial).subscribe( data => {
+          this.loading = false;
+          if (this.is_partial == "false")
+            this.alertService.success("Form Submitted Successfully");
+          else
+            this.alertService.success("Form Saved Successfully");
+
           this.last_saved = new Date();
           window.scroll(0,0);
-        }
-        this.loading = false;
       },
       error => {
           this.alertService.error(error);

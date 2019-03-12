@@ -32,26 +32,35 @@ export class RegisterComponent {
     }
 
     register() {
-    console.log(this.model);
-    debugger;
         this.loading = true;
         if(this.model.role == 2)
         delete this.model.team;
-        this.userService.create(this.model)
-            .subscribe(
-                data => {
-                    console.log(this.model);
-                    this.alertService.success('Registration successful', true);
-                    this.router.navigate(['/login']);
-                },
-                error => {
-                    if (error.error['username']){
-                        this.alertService.error(error.error['username'][0]);
-                    }
-                    else{
-                        this.alertService.error('Something went wrong, please try again.');
-                    }
-                    this.loading = false;
-                });
+        this.userService.create(this.model).subscribe( data => {
+            this.alertService.success('Registration successful', true);
+            this.router.navigate(['/login']);
+        },
+        error => {
+            var msg='', svc = this.alertService;
+            if (error.error['username']){
+              var msgcount = error.error['username'].length;
+              error.error['username'].forEach(function(err){
+                msg = msg + err + '\n'; msgcount--;
+                if(msgcount==0)
+                  svc.error(msg);
+              });
+            }
+            else if (error.error['password']){
+              var msgcount = error.error['password'].length;
+              error.error['password'].forEach(function(err){
+                msg = msg + err + '\n'; msgcount--;
+                if(msgcount==0)
+                  svc.error(msg);
+              });
+            }
+            else{
+                this.alertService.error('Something went wrong, please try again.');
+            }
+            this.loading = false;
+        });
     }
 }

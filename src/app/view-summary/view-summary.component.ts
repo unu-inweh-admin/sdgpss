@@ -90,7 +90,8 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     private statusService: StatusService) { }
 
   ngOnInit() {
-          var currentUserId = JSON.parse(localStorage.getItem('currentUserId'));
+        var currentUserId = JSON.parse(localStorage.getItem('currentUserId'));
+        if(currentUserId)
         this.is_country_fp = currentUserId.country_focal_point;
 
     this.objectKeys = Object.keys;

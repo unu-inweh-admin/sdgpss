@@ -20,7 +20,7 @@
         <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !username.valid }">
             <label for="email" i18n>Email</label>
             <input type="email" pattern="[^ @]*@[^ @]*" class="form-control" name="email" [(ngModel)]="model.email" #email="ngModel" required id="email"/>
-            <div *ngIf="f.submitted && !email.valid" class="help-block" i18n>Please enter a valid Email</div>
+            <div *ngIf="f.submitted && !email.valid" class="help-block" i18n>Please enter a valid email</div>
         </div>
 
         <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !userteam.valid }" *ngIf="model.role!= 2">
@@ -35,7 +35,7 @@
         <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !organization.valid }">
             <label for="organization" i18n>Organization</label>
             <input type="text" class="form-control" name="organization" [(ngModel)]="model.organization" #organization="ngModel" required id="organization"/>
-            <div *ngIf="f.submitted && !organization.valid" class="help-block" i18n>organization is required</div>
+            <div *ngIf="f.submitted && !organization.valid" class="help-block" i18n>Organization is required</div>
         </div>
 
 
@@ -57,7 +57,7 @@
         <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !password.valid }">
             <label for="password" i18n>Password</label>
             <input type="password" class="form-control" name="password" [(ngModel)]="model.password" #password="ngModel" required id="password" />
-            <div *ngIf="f.submitted && !password.valid" class="help-block" i18n>Password is required</div>
+            <div *ngIf="f.submitted && !password.valid" class="help-block" i18n>Password is required, it should have 8 characters, atleast 1 alphabet and 1 digit</div>
         </div>
 
         <div class="form-group">

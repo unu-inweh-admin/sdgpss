@@ -42,8 +42,7 @@
               time-consuming and complex. At the bottom of the page, a button allows the user to save the answers
               already entered in the questionnaire.<br><br>
               For more information and description of this component, please go to the
-              <a href="http://inweh.unu.edu/wp-content/uploads/2018/06/SDG-PSS-user-guide-June2018_EN.docx"
-                 target="_blank">User Guide</a>​​.
+              <a href="../../assets/SDG-PSS-guidelines-2019-V3.pdf" download><strong>User Guide</strong></a>​​.
             </p>
           </div>
         </div>
@@ -83,7 +82,7 @@
           <div *ngIf="quecat.question_type!='Empty'">
             <div class="row" *ngIf="quecat.itself_question">
               <div class="col-md-6 pr">
-                <div class="questions-section single_que">
+                <div class="questions-section-alt single_que" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
                   <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode"
                      class="edit-link" target="_blank">edit</a>
                   {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} other {{{quecat.name}}} }
@@ -128,13 +127,11 @@
             <div *ngFor="let ques of quecat.question; let l = index">
               <div class="row" *ngIf="quecat.itself_question && ques.question_text!='Default'">
                 <div class="col-md-6 pr">
-                  <div class="questions">
-                    <p>
+                  <div class="questions-alt" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
                       <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode"
                          class="edit-link" target="_blank">edit</a>
                       {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other
                       {{{ques.question_text}}} }
-                    </p>
                   </div>
                 </div>
                 <div *ngIf="ques.question_type_name!='Details'" class="col-md-6 pl">
@@ -164,7 +161,7 @@
 
             <div class="row" *ngIf="!quecat.itself_question">
               <div class="col-md-6 pr">
-                <div class="questions-section">
+                <div class="questions-section-alt" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
                   <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode"
                      class="edit-link" target="_blank">edit</a>
                   {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} other {{{quecat.name}}} }
@@ -183,13 +180,11 @@
             <div *ngFor="let ques of quecat.question; let l = index">
               <div class="row" *ngIf="!quecat.itself_question">
                 <div class="col-md-6 pr">
-                  <div class="questions">
-                    <p>
+                  <div class="questions-alt" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
                       <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode"
                          class="edit-link" target="_blank">edit</a>
                       {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other
                       {{{ques.question_text}}} }
-                    </p>
                   </div>
                 </div>
                 <div *ngIf="ques.question_type_name!='Details'" class="col-md-6 pl">
@@ -222,7 +217,7 @@
 
             <div class="row" *ngIf="team_pool_questions>0">
               <div class="col-md-6 pr">
-                <div class="questions-section">
+                <div class="questions-section-alt" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
                   <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode"
                      class="edit-link" target="_blank">edit</a>
                   {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} other {{{quecat.name}}} }
@@ -241,13 +236,11 @@
             <div *ngFor="let ques of quecat.question; let l = index">
               <div class="row" *ngIf="ques.team==team">
                 <div class="col-md-6 pr">
-                  <div class="questions single_que">
-                    <p>
+                  <div class="questions-alt single_que" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
                       <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode"
                          class="edit-link" target="_blank">edit</a>
                       {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other
                       {{{ques.question_text}}} }
-                    </p>
                   </div>
                 </div>
                 <div class="col-md-6 pl">

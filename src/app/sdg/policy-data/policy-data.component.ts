@@ -111,7 +111,6 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
             //and reverse lookup columnorder => qtype
             for (var k=0; k < arr.length; k++){
               if(arr[k] != undefined){
-              debugger;
               if(arr[k].name != '2 Default' && arr[k].name != '10 Default' && arr[k].name != '12 Default' && arr[k].name != '13 Default' && arr[k].name != '14a' )
                 this.qtypes.push(arr[k]);
                 qtindexobj[arr[k].id] = qtindex;
@@ -187,19 +186,20 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
               rows[sct.id] = newrow;
             }
           }
-          debugger;
           this.rowsobj = rows;
           this.subscription2 = this.results$.subscribe( data => {
               var rows_temp = [];
                 for(var i=0;i<data.length;i++){
                   var res = data[i];
-                  if(res.question_category_type_name=='2. What proportion of lead Government Ministries/institutions are considering structural or other changes in order to better achieve this indicator?')
-                    res.value = res.value.toString() + '%';
-                  if(res.question_category_type_name=='9. At central Government level, what are the main governance challenges in water policy-making?')
-                    if(res.value == 'Unknown')
-                      res.value = 'N/A';
-                  if(res.display_value)
-                    res.value=res.display_value;
+//                  if(res.question_category_type_name == 'p6')
+//                    console.log('p6');
+//                  if(res.question_category_type_name=='p2')
+//                    res.value = res.value.toString() + '%';
+//                  if(res.question_category_type_name=='9. At central Government level, what are the main governance challenges in water policy-making?')
+//                    if(res.value == 'Unknown')
+//                      res.value = 'N/A';
+//                  if(res.display_value)
+//                    res.value=res.display_value;
 
                   var colidx = this.qtindexobj[res.question_type];
                   this.rowsobj[res.sub_category].resultsarr[colidx] = res;
@@ -211,7 +211,7 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
                   data_valid = true;
                   var rowresults = this.rowsobj[ri].resultsarr;
                   var all_3 = true, count_1 = 0, count_non_empty = 0;
-                  var response5_value=0, response5, response14 = 0;
+                  var p5a=0, p5b=0, p5c=0, p5d=0, p5e=0, p5o=0, p5=0,response14 = 0;
                   var curr_qcat_name = '', curr_qtype_name = '';
                   //go through each result in the row, compute aggregate (average, proportion etc)
                   //at the end of results in a question category and save them
@@ -225,34 +225,43 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
 
                     if(curr_qcat_name == 'p5'){
                       if (this.qtindexrevarr[rri] == 'Response'){
-                          response5 = response5_value.toString() + '%';
-                        rowresults[rri] = {value:response5};
+                          if(p5e==1) p5 = 1;
+                          else if(p5b==1) p5 = 0.5;
+                          else if(p5d==1) p5 = 0.75;
+                          else if(p5c==1) p5 = 0.5;
+                          else if(p5a==1) p5 = 0;
+                          else if(p5o==1) p5 = 0.5;
+                          p5 *= 100;
+                          let response5 = p5.toFixed(0) + '%';
+                          rowresults[rri] = {value:response5};
                       }
                       else{
+//                      r=a, s=b, t=c, u=d, v=e, w=o
+//                      =IF(V7="Yes",1,IF(S7="Yes, Partial",0.5,IF(U7="Yes, Partial",0.75,IF(T7="Yes, Partial",0.5,IF(R7="No, in development",0,IF(W7="Other",0.5))))))
                         if(resobj.value_weight == 1){
                           if(curr_qtype_name == '5e')
-                            response5_value = 1;
+                            p5e = 1;
                           else if(curr_qtype_name == '5d')
-                            response5_value = 0.75;
-                          else if(curr_qtype_name == '5b' || curr_qtype_name == '5c' || curr_qtype_name == '5o')
-                            response5_value = 0.5;
+                            p5d = 1;
+                          else if(curr_qtype_name == '5b')
+                            p5b = 1;
+                          else if(curr_qtype_name == '5c')
+                            p5c = 1;
+                          else if(curr_qtype_name == '5o')
+                            p5o = 1;
                         }
-                        else if(resobj.value_weight == 0 && curr_qtype_name == '5a'){
-                          response5_value = 0;
-                        }
+                        else if(resobj.value_weight == 2 && curr_qtype_name == '5a')
+                            p5a = 1;
                       }
                     }
                     else if(curr_qcat_name == 'p6' || curr_qcat_name == 'p8' || curr_qcat_name == 'p9'){
                      if (this.qtindexrevarr[rri] == 'Response'){
                        var v,response_value;
                         if(all_3)
-                          v = 9999;
+                          v = 0; //9999
                         else
-                          v = count_1/count_non_empty;
-                        if (v == 9999)
-                          response_value = 0;
-                        else
-                          response_value = v;
+                          v = (count_1/count_non_empty) * 100;
+                        response_value = v.toFixed(0) + '%'
                        rowresults[rri] = {value:response_value};
                        all_3 = true, count_1 = 0, count_non_empty = 0;
                      }
@@ -290,7 +299,6 @@ export class PolicyDataComponent implements OnInit, OnDestroy {
                     rows_temp.push(this.rowsobj[ri]);
                 }
                var rows_ordered = Array.apply(null, Array(rows_temp.length)).map(function () {});
-               debugger;
                for (var r=0; r<rows_temp.length; r++)
                 rows_ordered[rows_temp[r].roworder] = rows_temp[r];
 

@@ -20,6 +20,7 @@ export class HomeComponent implements OnInit {
     ngOnInit() {
         this.currentUser = JSON.parse(localStorage.getItem('currentUser'));
         var currentUserId = JSON.parse(localStorage.getItem('currentUserId'));
+        if(currentUserId)
         this.is_country_fp = currentUserId.country_focal_point;
         this.loadAllUsers();
     }

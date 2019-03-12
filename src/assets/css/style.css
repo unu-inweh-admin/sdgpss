@@ -366,7 +366,8 @@ a:hover, a:focus {
 }
 /*following five classes are for coloring cells in status-see-data*/
 .content-section .question-section {
-     background: #a2c8f7; color: #000;
+     background: #a2c8f7;
+     color: #000;
 }
 .content-section table tbody tr td.blue1{
   background-color: rgb(22,54,92);
@@ -451,6 +452,17 @@ table#summaryTable tbody td
     padding: 10px 12px;
     color: #000;
 }
+.content-section .questions-section-alt {
+    padding: 10px 12px;
+}
+.dark_blue {
+    background: #a2c8f7;
+    color: #000;
+}
+.light_blue {
+    background: #d7e9ff;
+    color: #000;
+}
 .content-section .answers-section {
     display: grid;
     grid-template-columns: 25% 25% 25% 25%;
@@ -499,21 +511,33 @@ table#summaryTable tbody td
 }
 .content-section .input-section-status {
     display: grid;
-    grid-template-columns: 33% 33% 33%}
+    grid-template-columns: 33% 33% 33%
+}
 .content-section .input-section-status .column {
     text-align: center;
     padding: 5px 5px;
     font-size: 12px;
 }
 .input-section-status .column input {
-     padding: 6px 2px; font-size: 14px; border: 1px solid #d7e9ff; width: 100%;
+     padding: 6px 2px;
+     font-size: 14px;
+     border: 1px solid #d7e9ff;
+     width: 100%;
 }
 .content-section .questions {
     background: #d7e9ff;
     padding: 12px 12px;
     color: #000;
 }
+.content-section .questions-alt {
+    padding: 12px 12px;
+    color: #000;
+}
 .content-section .questions p {
+    margin-bottom: 0;
+    text-indent: 15px;
+}
+.content-section .questions-alt p {
     margin-bottom: 0;
     text-indent: 15px;
 }
@@ -852,6 +876,15 @@ padding: 6px!important;
 .content-section .mat-header-row .mat-header-cell{
     padding:0 4px;
 }
+.mat-column-column1,.mat-column-column12 {
+  flex: 0 0 250px;
+}
+.mat-column-column12 {
+  flex: 0 0 300px;
+}
+.mat-column-column4,.mat-column-column7 {
+  flex: 0 0 150px;
+}
 .content-section .questions{
     background:#a2c8f7;
 }
@@ -890,6 +923,10 @@ padding: 6px!important;
 
 .text-color{
 color:#16b6f1;
+}
+.dark-blue{
+color:#a2c8f7;
+font-weight: bold;
 }
 
 .inline-edit{
