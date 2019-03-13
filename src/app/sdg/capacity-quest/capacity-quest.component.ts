@@ -247,18 +247,15 @@ empty_objects(objects_arrays){
       }
     }
 
-    this.resultService.create(this.answers, COMP, this.is_partial)
-    .subscribe(
-      data => {
-        if (this.is_partial == "false"){
-          this.router.navigateByUrl('/sdg/capacity-resource');
-        } else {
-          console.log(data);
-          this.alertService.success("Form Saved Successfully");
+    this.resultService.create(this.answers, COMP, this.is_partial).subscribe( data => {
+          this.loading = false;
+          if (this.is_partial == "false")
+            this.alertService.success("Form Submitted Successfully");
+          else
+            this.alertService.success("Form Saved Successfully");
+
           this.last_saved = new Date();
           window.scroll(0,0);
-        }
-        this.loading = false;
       },
       error => {
           this.alertService.error(error);

@@ -37,7 +37,7 @@
         <tr>
           <th class="rowspan target_column" rowspan="3" style="min-width:350px;">Target</th>
           <th class="rowspan indicator_column" rowspan="3" style="min-width:250px;">Indicator</th>
-          <th [ngStyle]="{'min-width.px': qct.min_col_width}" [attr.colspan]="qct.span" class="text-center" *ngFor="let qct of qctypes;">{{qct.display_text}}</th>
+          <th [ngStyle]="{'min-width.px': qct.min_col_width}" [attr.colspan]="qct.cspan" [attr.rowspan]="qct.rspan" class="text-center" *ngFor="let qct of qctypes;">{{qct.display_text}}</th>
         </tr>
         <tr>
           <th [ngStyle]="{'min-width.px': qt.min_col_width}" *ngFor="let qt of qtypes; let i = index">{{qt.display_text}}</th>

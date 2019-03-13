@@ -322,17 +322,15 @@ ngOnDestroy() {
           };
         }
       }
-      this.resultService.create(this.sel, COMP, this.is_partial)
-      .subscribe(
-        data => {
-          if (this.is_partial == "false"){
-            this.router.navigateByUrl('/sdg/finance');
-          } else {
-            this.alertService.success("Form Saved Successfully");
-            this.last_saved = new Date();
-            window.scroll(0,0);
-          }
+      this.resultService.create(this.sel, COMP, this.is_partial).subscribe( data => {
           this.loading = false;
+          if (this.is_partial == "false")
+            this.alertService.success("Form Submitted Successfully");
+          else
+            this.alertService.success("Form Saved Successfully");
+
+          this.last_saved = new Date();
+          window.scroll(0,0);
         },
         error => {
           this.alertService.error(error);

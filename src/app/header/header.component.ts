@@ -12,6 +12,7 @@ is_country_fp = false;
   constructor(private router: Router) { }
   ngOnInit() {
       var currentUserId = JSON.parse(localStorage.getItem('currentUserId'));
+      if(currentUserId)
       this.is_country_fp = currentUserId.country_focal_point;
   }
   introButtonClick(){

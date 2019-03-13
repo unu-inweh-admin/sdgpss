@@ -232,8 +232,9 @@ export class CapacityDataComponent implements OnInit, OnDestroy {
                        if(all_3)
                          response_value = 0;
                        else
-                         response_value = count_1/count_non_empty;
-                       rowresults[rri] = {value:response_value.toFixed(2)*100 + "%"};
+                         response_value = (count_1/count_non_empty)*100;
+                         response_value = response_value.toFixed(0) + "%";
+                       rowresults[rri] = {value:response_value};
                        all_3 = true, none_1 = false, count_1 = 0, count_non_empty = 0;
                      }
                    }
