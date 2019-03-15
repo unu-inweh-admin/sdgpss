@@ -23,6 +23,16 @@
             <div *ngIf="f.submitted && !email.valid" class="help-block" i18n>Please enter a valid email</div>
         </div>
 
+        <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !userrole.valid }">
+            <label for="userrole" i18n>Role</label>
+            <select [(ngModel)]="model.role" required id="userrole" class="form-control" name="second" #userrole="ngModel">
+                <option [ngValue]="undefined" selected i18n>Select a role</option>
+                <option *ngFor="let role of rolelist" [value]="role.id">{{role.name}}</option>
+            </select>
+            <div *ngIf="f.submitted && !userrole.valid" class="help-block" i18n>Please select a role</div>
+        </div>
+
+
         <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !userteam.valid }" *ngIf="model.role!= 2">
             <label for="userteam" i18n>Country (Team)</label>
             <select [(ngModel)]="model.team" class="form-control" required id="userteam" name="first" #userteam="ngModel">
@@ -36,16 +46,6 @@
             <label for="organization" i18n>Organization</label>
             <input type="text" class="form-control" name="organization" [(ngModel)]="model.organization" #organization="ngModel" required id="organization"/>
             <div *ngIf="f.submitted && !organization.valid" class="help-block" i18n>Organization is required</div>
-        </div>
-
-
-        <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !userrole.valid }">
-            <label for="userrole" i18n>Role</label>
-            <select [(ngModel)]="model.role" required id="userrole" class="form-control" name="second" #userrole="ngModel">
-                <option [ngValue]="undefined" selected i18n>Select a role</option>
-                <option *ngFor="let role of rolelist" [value]="role.id">{{role.name}}</option>
-            </select>
-            <div *ngIf="f.submitted && !userrole.valid" class="help-block" i18n>Please select a role</div>
         </div>
 
         <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !username.valid }">
