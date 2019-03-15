@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result } from '../../_models/index';
@@ -7,6 +7,8 @@ import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
 import * as GlobalVariables from '../globals/globals';
 import * as $ from 'jquery';
+import { MatDialog } from '@angular/material/dialog';
+import { SaveDiscardDialogComponent } from '../save-discard-dialog/save-discard-dialog.component';
 
 var COMP = environment.component.status;
 
@@ -42,17 +44,52 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
   questions: Object = {};
   values : Array<ValWt> = [];
   quesid_grp : Array<Array<Number>>=[[]];
+  @ViewChild('f') f: any;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private sdgComponentService: SDGComponentService,
     private alertService: AlertService,
-    private resultService: ResultService){}
+    private resultService: ResultService,
+    public matdialog: MatDialog){}
+
+    canDeactivate():Observable<boolean> {
+
+      const questcomp = this;
+
+      const obs = Observable.create(function(observer){
+      var form_dirty = questcomp.f.dirty;
+      if (form_dirty){
+        const dialogRef = questcomp.matdialog.open(SaveDiscardDialogComponent, { width: '400px' });
+        dialogRef.afterClosed().subscribe(result => {
+         if(result=='save'){
+          questcomp.is_partial='true';
+          questcomp.submitForm(true);
+          Object.keys(questcomp.f.controls).forEach(control => {
+              questcomp.f.controls[control].markAsPristine();
+          });
+          $(".header_active").removeClass("header_active")
+          $(".status-click").addClass("header_active")
+          observer.next(false);
+          observer.complete();
+         }
+         else if(result=='discard'){
+          observer.next(true);
+          observer.complete();
+         }
+       });
+      }
+      else{
+          observer.next(true);
+          observer.complete();
+      }
+
+      });
+      return obs;
+    }
 
   ngOnInit() {
-  console.log('status-quest:ngoninit');
-  debugger;
     $(".header_active").removeClass("header_active")
     $(".status-click").addClass("header_active")
     if (window.location.href.indexOf("/fr/") > -1)
@@ -137,8 +174,8 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
 //                  this.status_comp.category[i].sub_category[j].question_category[k].question[l];
                 var qcat_qtype = question_cat.question_type;
                 var question_id = question.id;
-                console.log(question.id);
-                console.log(question.required);
+//                console.log(question.id);
+//                console.log(question.required);
                 var q_qgroup = question.question_grp;
                 var question_text = question.question_text;
                 var grp = false;
@@ -202,10 +239,7 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
             }
           }
         }
-console.log('this.questions');
-console.log(this.questions);
         this.subscription2 = this.results$.subscribe( data1 => {
-        debugger;
 //            if (data1[0].is_partial){
               for(var idx=0;idx<data1.length;idx++){
                 var res = data1[idx];
@@ -234,32 +268,32 @@ console.log(this.questions);
     return option_text;
   }
 
-empty_objects(objects_arrays){
-  for (var j=0; j<objects_arrays.length; j++){
-    var props = Object.getOwnPropertyNames(objects_arrays[j]);
-    for (var i = 0; i < props.length; i++) {
-      delete objects_arrays[j][props[i]];
+  empty_objects(objects_arrays){
+    for (var j=0; j<objects_arrays.length; j++){
+      var props = Object.getOwnPropertyNames(objects_arrays[j]);
+      for (var i = 0; i < props.length; i++) {
+        delete objects_arrays[j][props[i]];
+      }
     }
   }
-}
 
-empty_array_of_arrays(arr_of_arr){
-  for (var j=0; j<arr_of_arr.length; j++){
-  arr_of_arr[j] = null;
+  empty_array_of_arrays(arr_of_arr){
+    for (var j=0; j<arr_of_arr.length; j++){
+    arr_of_arr[j] = null;
+    }
+    arr_of_arr = null;
   }
-  arr_of_arr = null;
-}
 
-ngOnDestroy() {
-  this.empty_objects([this.status_comp,this.answers,this.questions]);
-  this.empty_array_of_arrays(this.quesid_grp);
-  this.values = null;
+  ngOnDestroy() {
+    this.empty_objects([this.status_comp,this.answers,this.questions]);
+    this.empty_array_of_arrays(this.quesid_grp);
+    this.values = null;
 
-  if(this.subscription1)
-    this.subscription1.unsubscribe();
-  if(this.subscription2)
-    this.subscription2.unsubscribe();
-  }
+    if(this.subscription1)
+      this.subscription1.unsubscribe();
+    if(this.subscription2)
+      this.subscription2.unsubscribe();
+    }
 
   submitForm(valid){
     let user;

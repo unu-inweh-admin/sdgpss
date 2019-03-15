@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
 import { SDGComponent, Result, ResultData } from '../../_models/index';
@@ -7,6 +7,8 @@ import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../../environments/environment';
 import * as GlobalVariables from '../globals/globals';
 import * as $ from 'jquery';
+import { MatDialog } from '@angular/material/dialog';
+import { SaveDiscardDialogComponent } from '../save-discard-dialog/save-discard-dialog.component';
 
 var COMP = environment.component.resilience;
 
@@ -48,14 +50,52 @@ export class ResilienceQuestComponent implements OnInit, OnDestroy {
   option6 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
   quesid_grp : Array<Array<Number>>=[[]];
-
+  @ViewChild('f') f: any;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private sdgComponentService: SDGComponentService,
     private alertService: AlertService,
-    private resultService: ResultService){}
+    private resultService: ResultService,
+    public matdialog: MatDialog){}
+
+  canDeactivate():Observable<boolean> {
+
+      const questcomp = this;
+
+      const obs = Observable.create(function(observer){
+
+      var form_dirty = questcomp.f.dirty;
+      form_dirty = true;//hardcoded to show save dialog, needs to be worked on, not getting dirty on change in radio button, working with textbox in status-quest
+      if (form_dirty){
+        const dialogRef = questcomp.matdialog.open(SaveDiscardDialogComponent, { width: '400px' });
+        dialogRef.afterClosed().subscribe(result => {
+         if(result=='save'){
+          questcomp.is_partial='true';
+          questcomp.submitForm(true);
+          Object.keys(questcomp.f.controls).forEach(control => {
+              questcomp.f.controls[control].markAsPristine();
+          });
+          $(".header_active").removeClass("header_active")
+          $(".resilience-click").addClass("header_active")
+          observer.next(false);
+          observer.complete();
+         }
+         else if(result=='discard'){
+          observer.next(true);
+          observer.complete();
+         }
+       });
+      }
+      else{
+          observer.next(true);
+          observer.complete();
+      }
+
+      });
+      return obs;
+    }
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")

@@ -356,7 +356,6 @@ export class StatusComponent implements OnInit {
   }
 
   quesBtnClick(){
-  debugger;
     this.router.navigateByUrl('/sdg/status-quest')
   }
   dataBtnClick(){

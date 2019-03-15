@@ -4,7 +4,7 @@ import { HomeComponent } from './home/home.component';
 import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
 
-import { AuthGuard, RoleGuard } from './_guards/index';
+import { AuthGuard, RoleGuard, CanDeactivateGuard } from './_guards/index';
 
 import { IntroductionComponent } from './introduction/introduction.component';
 import { IntroHomeComponent } from './introduction/intro-home/intro-home.component';
@@ -76,7 +76,7 @@ const appRoutes: Routes = [
         data: {
             authenticatedRole: [1,2,3]
         } },
-        { path: 'capacity-quest', component: CapacityQuestComponent, canActivate: [RoleGuard],
+        { path: 'capacity-quest', component: CapacityQuestComponent, canActivate: [RoleGuard], canDeactivate: [CanDeactivateGuard],
         data: {
             authenticatedRole: [1,2,3]
         }  },
@@ -112,7 +112,7 @@ const appRoutes: Routes = [
         data: {
             authenticatedRole: [1,2,3]
         } },
-        { path: 'finance-quest', component: FinanceQuestComponent, canActivate: [RoleGuard],
+        { path: 'finance-quest', component: FinanceQuestComponent, canActivate: [RoleGuard], canDeactivate: [CanDeactivateGuard],
         data: {
             authenticatedRole: [1,2,3]
         }  },
@@ -124,7 +124,7 @@ const appRoutes: Routes = [
         data: {
             authenticatedRole: [1,2,3]
         } },
-        { path: 'policy-quest', component: PolicyQuestComponent, canActivate: [RoleGuard],
+        { path: 'policy-quest', component: PolicyQuestComponent, canActivate: [RoleGuard], canDeactivate: [CanDeactivateGuard],
         data: {
             authenticatedRole: [1,2,3]
         }  },
@@ -136,7 +136,7 @@ const appRoutes: Routes = [
         data: {
             authenticatedRole: [1,2,3]
         } },
-        { path: 'gender-quest', component: GenderQuestComponent, canActivate: [RoleGuard],
+        { path: 'gender-quest', component: GenderQuestComponent, canActivate: [RoleGuard], canDeactivate: [CanDeactivateGuard],
         data: {
             authenticatedRole: [1,2,3]
         }  },
@@ -148,7 +148,7 @@ const appRoutes: Routes = [
         data: {
             authenticatedRole: [1,2,3]
         } },
-        { path: 'resilience-quest', component: ResilienceQuestComponent, canActivate: [RoleGuard],
+        { path: 'resilience-quest', component: ResilienceQuestComponent, canActivate: [RoleGuard], canDeactivate: [CanDeactivateGuard],
         data: {
             authenticatedRole: [1,2,3]
         }  },
@@ -164,7 +164,7 @@ const appRoutes: Routes = [
         data: {
             authenticatedRole: [1,2,3]
         }  },
-        { path: 'transparency-quest', component: TransparencyQuestComponent, canActivate: [RoleGuard],
+        { path: 'transparency-quest', component: TransparencyQuestComponent, canActivate: [RoleGuard], canDeactivate: [CanDeactivateGuard],
         data: {
             authenticatedRole: [1,2,3]
         } },
@@ -180,7 +180,7 @@ const appRoutes: Routes = [
 //        data: {
 //            authenticatedRole: [1,2,3]
 //        }  },
-//        { path: 'integrity-quest', component: IntegrityQuestComponent, canActivate: [RoleGuard],
+//        { path: 'integrity-quest', component: IntegrityQuestComponent, canActivate: [RoleGuard], canDeactivate: [CanDeactivateGuard],
 //        data: {
 //            authenticatedRole: [1,2,3]
 //        } },
@@ -192,7 +192,7 @@ const appRoutes: Routes = [
 //        data: {
 //            authenticatedRole: [1,2,3]
 //        } },
-        { path: 'status-quest', component: StatusQuestComponent, canActivate: [RoleGuard],
+        { path: 'status-quest', component: StatusQuestComponent, canActivate: [RoleGuard], canDeactivate: [CanDeactivateGuard],
         data: {
             authenticatedRole: [1,2,3]
         }  },
@@ -204,7 +204,7 @@ const appRoutes: Routes = [
         data: {
             authenticatedRole: [1,2,3]
         } },
-        { path: 'add-question/:cid', component: AddQuestionComponent, canActivate: [RoleGuard],
+        { path: 'add-question/:cid', component: AddQuestionComponent, canActivate: [RoleGuard], canDeactivate: [CanDeactivateGuard],
         data: {
             authenticatedRole: [1,2,3]
         } },

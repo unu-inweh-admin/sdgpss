@@ -17,7 +17,7 @@ import { AppComponent }  from './app.component';
 import { routing }  from './app.routing';
 
 import { AlertComponent } from './_directives/index';
-import { AuthGuard, RoleGuard } from './_guards/index';
+import { AuthGuard, RoleGuard, CanDeactivateGuard } from './_guards/index';
 import { JwtInterceptor } from './_helpers/index';
 import { AlertService, AuthenticationService, UserService, SDGComponentService, ResultService, SummaryService, AddQuestionService, FeedbackService, TeamMembersService } from './_services/index';
 import { StatusService } from './_services/status.service'
@@ -76,6 +76,8 @@ import { ManageTeamComponent } from './manage-team/manage-team.component';
 //import { IntegrityDataComponent } from './sdg/integrity-data/integrity-data.component';
 //import { IntegrityReportComponent } from './sdg/integrity-report/integrity-report.component';
 //import { IntegrityComponent } from './sdg/integrity/integrity.component';
+import { MatDialogModule } from '@angular/material/dialog';
+import { SaveDiscardDialogComponent } from './sdg/save-discard-dialog/save-discard-dialog.component';
 @NgModule({
     imports: [
         BrowserModule,
@@ -87,6 +89,7 @@ import { ManageTeamComponent } from './manage-team/manage-team.component';
         MaterialAppModule,
         ReactiveFormsModule,
         FormsModule,
+        MatDialogModule
 //        HttpClientXsrfModule.withOptions({
 //          cookieName: 'csrftoken',
 //          headerName: 'X-CSRFToken',
@@ -144,12 +147,16 @@ import { ManageTeamComponent } from './manage-team/manage-team.component';
         ProfileComponent,
         UserApprovalComponent,
         FeedbackComponent,
-        ManageTeamComponent
+        ManageTeamComponent,
+        SaveDiscardDialogComponent
 //        IntegrityQuestComponent,
 //        IntegrityDataComponent,
 //        IntegrityReportComponent,
 //        IntegrityComponent
     ],
+    entryComponents: [
+    SaveDiscardDialogComponent
+  ],
     providers: [
         AuthGuard,
         RoleGuard,
@@ -174,7 +181,8 @@ import { ManageTeamComponent } from './manage-team/manage-team.component';
         },
 */
         // provider used to create fake backend
-        fakeBackendProvider
+        fakeBackendProvider,
+        CanDeactivateGuard
     ],
     bootstrap: [AppComponent]
 })
