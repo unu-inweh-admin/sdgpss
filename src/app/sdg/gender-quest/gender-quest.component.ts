@@ -8,7 +8,9 @@ import { environment } from '../../../environments/environment';
 import * as GlobalVariables from '../globals/globals';
 import * as $ from 'jquery';
 import { MatDialog } from '@angular/material/dialog';
+import { MatRadioChange } from '@angular/material';
 import { SaveDiscardDialogComponent } from '../save-discard-dialog/save-discard-dialog.component';
+import { and } from '@angular/router/src/utils/collection';
 
 var COMP = environment.component.gender;
 var testmode = environment.testmode;
@@ -53,6 +55,7 @@ export class GenderQuestComponent implements OnInit, OnDestroy {
   option : Array<Array<ValWt>> = [[]];
   quesid_grp : Array<Array<Number>>=[[]];
   @ViewChild('f') f: any;
+  rad_btn_change : boolean = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -70,7 +73,7 @@ export class GenderQuestComponent implements OnInit, OnDestroy {
       const obs = Observable.create(function(observer){
 
       var form_dirty = questcomp.f.dirty;
-      form_dirty = true;//hardcoded to show save dialog, needs to be worked on, not getting dirty on change in radio button, working with textbox in status-quest
+      //form_dirty = true;//hardcoded to show save dialog, needs to be worked on, not getting dirty on change in radio button, working with textbox in status-quest
       if (form_dirty){
         const dialogRef = questcomp.matdialog.open(SaveDiscardDialogComponent, { width: '400px' });
         dialogRef.afterClosed().subscribe(result => {
@@ -100,6 +103,14 @@ export class GenderQuestComponent implements OnInit, OnDestroy {
       return obs;
     }
 
+  radioChange($event: MatRadioChange) {
+    //If radio button changes
+      //this.f.form.markAsDirty();
+      // if ($event.source.name === 'radioOpt1') {
+      //     // Do whatever you want here
+      // }
+  }
+  
   ngOnInit() {
     this._compiler.clearCache();
     $(".header_active").removeClass("header_active")

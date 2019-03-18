@@ -195,14 +195,14 @@ For more information and description of this component, please go to the
                     </div>
 
                     <div *ngIf="quecat.question_type=='Radetail1'" class="col-md-6 pl">
-                      <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section3">
+                      <mat-radio-group [(ngModel)]="values[ques.id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section3">
                         <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                         <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                         <input [(ngModel)]="values[ques.id].detail_value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-12 form-control" maxlength="255"/>
                       </mat-radio-group>
                     </div>
                     <div *ngIf="quecat.question_type=='Radetail2'" class="col-md-6 pl">
-                      <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
+                      <mat-radio-group [(ngModel)]="values[ques.id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
                         <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                         <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                         <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
@@ -211,7 +211,7 @@ For more information and description of this component, please go to the
                     </div>
                     <div *ngIf="quecat.question_type=='RadioButtons'" class="col-md-6 pl">
                       <div *ngIf="ques.question_text!='Other'">
-                        <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
+                        <mat-radio-group [(ngModel)]="values[ques.id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
                           <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                           <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                           <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
@@ -224,7 +224,7 @@ For more information and description of this component, please go to the
                     </div>
                     <div *ngIf="quecat.question_type=='RadioButtons3'" class="col-md-6 pl">
                       <div *ngIf="ques.question_text!='Other'">
-                        <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section3eq">
+                        <mat-radio-group [(ngModel)]="values[ques.id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section3eq">
                           <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                           <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                           <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
@@ -236,7 +236,7 @@ For more information and description of this component, please go to the
                     </div>
                     <div *ngIf="quecat.question_type=='Radother'" class="col-md-6 pl">
                       <div *ngIf="ques.question_text!='Other'">
-                        <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section6">
+                        <mat-radio-group [(ngModel)]="values[ques.id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section6">
                           <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                           <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                           <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
@@ -361,14 +361,14 @@ For more information and description of this component, please go to the
               <div *ngIf="quecat.question_type!='Tabular'">
                 <div class="row">
                   <div *ngIf="quecat.question_type=='Radetail1'" class="col-md-6 pl">
-                    <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section3">
+                    <mat-radio-group [(ngModel)]="values[ques.id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section3">
                       <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <input [(ngModel)]="values[ques.id].detail_value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-12 form-control" maxlength="255"/>
                     </mat-radio-group>
                   </div>
                   <div *ngIf="quecat.question_type=='Radetail2'" class="col-md-6 pl">
-                    <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
+                    <mat-radio-group [(ngModel)]="values[ques.id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
                       <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
@@ -377,7 +377,7 @@ For more information and description of this component, please go to the
                   </div>
                   <div *ngIf="quecat.question_type=='RadioButtons'" class="col-md-6 pl">
                     <div *ngIf="ques.question_text!='Other'">
-                      <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
+                      <mat-radio-group [(ngModel)]="values[ques.id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
                         <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                         <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                         <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
@@ -390,7 +390,7 @@ For more information and description of this component, please go to the
                   </div>
                   <div *ngIf="quecat.question_type=='RadioButtons3'" class="col-md-6 pl">
                     <div *ngIf="ques.question_text!='Other'">
-                      <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section3eq">
+                      <mat-radio-group [(ngModel)]="values[ques.id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section3eq">
                         <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                         <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                         <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
@@ -402,7 +402,7 @@ For more information and description of this component, please go to the
                   </div>
                   <div *ngIf="quecat.question_type=='Radother'" class="col-md-6 pl">
                     <div *ngIf="ques.question_text!='Other'">
-                      <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section6">
+                      <mat-radio-group [(ngModel)]="values[ques.id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section6">
                         <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                         <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                         <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
@@ -450,14 +450,14 @@ For more information and description of this component, please go to the
                   </div>
                 </div>
                 <div *ngIf="quecat.question_type=='Radetail1'" class="col-md-6 pl">
-                  <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section3">
+                  <mat-radio-group [(ngModel)]="values[ques.id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section3">
                     <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                     <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                     <input [(ngModel)]="values[ques.id].detail_value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-12 form-control" maxlength="255"/>
                   </mat-radio-group>
                 </div>
                 <div *ngIf="quecat.question_type=='Radetail2'" class="col-md-6 pl">
-                  <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
+                  <mat-radio-group [(ngModel)]="values[ques.id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
                     <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                     <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                     <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
@@ -466,7 +466,7 @@ For more information and description of this component, please go to the
                 </div>
                 <div *ngIf="quecat.question_type=='RadioButtons'" class="col-md-6 pl">
                   <div *ngIf="ques.question_text!='Other'">
-                    <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
+                    <mat-radio-group [(ngModel)]="values[ques.id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
                       <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
@@ -479,7 +479,7 @@ For more information and description of this component, please go to the
                 </div>
                 <div *ngIf="quecat.question_type=='RadioButtons3'" class="col-md-6 pl">
                   <div *ngIf="ques.question_text!='Other'">
-                    <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section3eq">
+                    <mat-radio-group [(ngModel)]="values[ques.id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section3eq">
                       <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
@@ -491,7 +491,7 @@ For more information and description of this component, please go to the
                 </div>
                 <div *ngIf="quecat.question_type=='Radother'" class="col-md-6 pl">
                   <div *ngIf="ques.question_text!='Other'">
-                    <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section6">
+                    <mat-radio-group [(ngModel)]="values[ques.id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section6">
                       <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
@@ -548,7 +548,7 @@ For more information and description of this component, please go to the
               </div>
             </div>
             <div *ngIf="ques.question_options!='1'" class="col-md-6 pl">
-              <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
+              <mat-radio-group [(ngModel)]="values[ques.id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
                 <mat-radio-button *ngIf="ques.option1" #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                 <mat-radio-button *ngIf="ques.option2" [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                 <mat-radio-button *ngIf="ques.option3" [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>

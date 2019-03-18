@@ -123,8 +123,8 @@ export class ResilienceDataComponent implements OnInit, OnDestroy {
           var ctar = data['category'];
           var rows = {};
           var row = {};
-                    function label_name(ct){
-            return ct.label_id.substr(1,ct.label_id.length-1) + ' ' + ct.name;
+          function label_name(ct){
+            return ct.name.replace("Target ","").replace("Indicator ","");
           }
           for (var c = 0; c < ctar.length; c++){
             var ct = ctar[c];

@@ -165,7 +165,7 @@ debugger;
          this.qtindexobj = qtindexobj;
          this.qtindexrevarr = qtindexrevarr;
           function label_name(ct){
-            return ct.label_id.substr(1,ct.label_id.length-1) + ' ' + ct.name;
+            return ct.name.replace("Target ","").replace("Indicator ","");
           }
           var ctar = data['category'];
           var rows = {};

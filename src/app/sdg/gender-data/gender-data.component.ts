@@ -44,6 +44,7 @@ export class GenderDataComponent implements OnInit, OnDestroy {
     this.results$ = this.resultService.getResultData(environment.component.gender);
     this.sdgcomponent$ = this.sdgComponentService.getAll(environment.component.gender);
     this.subscription1 = this.sdgcomponent$.subscribe( data => {
+          debugger;
           var qtindex = 0;
           var qtindexobj = {};
           var qtindexrevarr = [];
@@ -200,8 +201,8 @@ export class GenderDataComponent implements OnInit, OnDestroy {
           console.log(ctar);
           var rows = {};
           var row = {};
-                    function label_name(ct){
-            return ct.label_id.substr(1,ct.label_id.length-1) + ' ' + ct.name;
+          function label_name(ct){
+            return ct.name.replace("Target ","").replace("Indicator ","");
           }
           for (var c = 0; c < ctar.length; c++){
             var ct = ctar[c];
@@ -488,7 +489,12 @@ this.qctypes_new = [
 'display_text':'11. Presence of gender-sensitive training at least once a year within responsible water ministries/lead agencies',
 'rspan':2,'cspan':1,
 'min_col_width':10
-}];
+// },{
+// 'display_text':'Orgnization mainstreaming (average percentage of staff responsable for gender issues and proportion of female representation on national and international scientifc or advisory boards)',
+// 'rspan':2,'cspan':1,
+// 'min_col_width':10
+  }
+];
 
 this.qtypes_new = [
 {
