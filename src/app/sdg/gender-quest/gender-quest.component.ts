@@ -105,7 +105,7 @@ export class GenderQuestComponent implements OnInit, OnDestroy {
 
   radioChange($event: MatRadioChange) {
     //If radio button changes
-      //this.f.form.markAsDirty();
+      this.f.form.markAsDirty();
       // if ($event.source.name === 'radioOpt1') {
       //     // Do whatever you want here
       // }

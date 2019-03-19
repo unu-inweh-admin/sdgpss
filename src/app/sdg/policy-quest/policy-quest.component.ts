@@ -8,6 +8,7 @@ import { environment } from '../../../environments/environment';
 import * as GlobalVariables from '../globals/globals';
 import * as $ from 'jquery';
 import { MatDialog } from '@angular/material/dialog';
+import { MatRadioChange } from '@angular/material';
 import { SaveDiscardDialogComponent } from '../save-discard-dialog/save-discard-dialog.component';
 
 var COMP = environment.component.policy;
@@ -68,7 +69,7 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
       const obs = Observable.create(function(observer){
 
       var form_dirty = questcomp.f.dirty;
-      form_dirty = true;//hardcoded to show save dialog, needs to be worked on, not getting dirty on change in radio button, working with textbox in status-quest
+      //form_dirty = true;//hardcoded to show save dialog, needs to be worked on, not getting dirty on change in radio button, working with textbox in status-quest
       if (form_dirty){
         const dialogRef = questcomp.matdialog.open(SaveDiscardDialogComponent, { width: '400px' });
         dialogRef.afterClosed().subscribe(result => {
@@ -96,6 +97,11 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
 
       });
       return obs;
+    }
+
+    radioChange($event: MatRadioChange) {
+      //If radio button changes
+        this.f.form.markAsDirty();
     }
 
   ngOnInit() {
