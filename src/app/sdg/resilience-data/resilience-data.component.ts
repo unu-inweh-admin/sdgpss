@@ -99,14 +99,14 @@ export class ResilienceDataComponent implements OnInit, OnDestroy {
             }
 
             var dt='';
-            //move qtindex forward to add columns for avearage and response if needed
-//            if(qctypeobj.average){
-//            if(qctypeobj.category_group=="Infrastructure")
-//              dt = "Average score: Infrastructure hazard level assessed AND infrastructure risk zone level";
-//              this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order, display_text: dt});
-//              qtindexrevarr[qtindex] = "Average";
-//              qtindex++;
-//            }
+           // move qtindex forward to add columns for avearage and response if needed
+           if(qctypeobj.average){
+           if(qctypeobj.category_group=="Infrastructure")
+             dt = "Average score: Infrastructure hazard level assessed AND infrastructure risk zone level";
+             this.qtypes.push({id:0,"name":"Average",order:this.qtypes[this.qtypes.length-1].order, display_text: dt});
+             qtindexrevarr[qtindex] = "Average";
+             qtindex++;
+           }
             if(qctypeobj.positive_response_percent){
             if(qctypeobj.category_group=="Disaster Risk Reduction Strategies")
               dt = "Proportion of positive responses for 'DRR Strategies'";
@@ -217,17 +217,22 @@ export class ResilienceDataComponent implements OnInit, OnDestroy {
                       else if(resobj && resobj.question_type_name=='r12'){//if qtype is none of these
                         r12_value=Number(resobj.value);
                       }
-//                      else if (this.qtindexrevarr[rri] == 'Average'){
-//                        avg_value = ((100-r11_value)+r12_value)/2;
-//                        rowresults[rri] = {value:avg_value.toFixed(2) + "%"};
-//                      }
+                     else if (this.qtindexrevarr[rri] == 'Average'){
+                       avg_value = ((r11_value)+r12_value)/2;
+                       rowresults[rri] = {value:avg_value.toFixed(2) + "%"};
+                     }
                     }
                   }
                   for(var rri = 0; rri < rowresults.length; rri++){
                     if(!rowresults[rri])
-                      data_valid = false;
+                      rowresults[rri]="not entered";
+                      //data_valid = false;
                   }
                   if(data_valid)
+                  //Add new average column (i.e last column) in specified location (i.e 14) then remove last element
+                    this.rowsobj[ri].resultsarr.splice(14, 0 , this.rowsobj[ri].resultsarr[18]);
+                    this.rowsobj[ri].resultsarr.splice(-1,1)
+                    debugger;
                     this.rows.push(this.rowsobj[ri]);
                 }
 
@@ -259,6 +264,8 @@ this.qtypes_new = [
 {'display_text':'11. What proportion of state and private critical infrastructure are located in high hazard/disaster risk areas?',
 'min_col_width':10},
 {'display_text':'12. What proportion of state and private critical  infrastructure have Hazard, Risk and Vulnerability Analysis (or other risk  assessments) completed?',
+'min_col_width':10},
+{'display_text':'Infrastructural assessment',
 'min_col_width':10},
 {'display_text':'13. Have lead agencies for this target adopted and implemented relevant critical infrastructure protection plans?',
 'min_col_width':10},

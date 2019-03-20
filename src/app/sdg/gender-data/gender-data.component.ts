@@ -220,7 +220,8 @@ export class GenderDataComponent implements OnInit, OnDestroy {
               if(sct.order == 2)
                 newrow["rowspan"] = 0;
               catrow1 = false;
-              var resultsarr = Array.apply(null, Array(qtindex)).map(function () {});
+              //add one in qtindex i.e (qtindex+1) for adding extra column at the end
+              var resultsarr = Array.apply(null, Array(qtindex+1)).map(function () {});
               newrow["resultsarr"] = resultsarr;
               rows[sct.id] = newrow;
             }
@@ -489,10 +490,10 @@ this.qctypes_new = [
 'display_text':'11. Presence of gender-sensitive training at least once a year within responsible water ministries/lead agencies',
 'rspan':2,'cspan':1,
 'min_col_width':10
-// },{
-// 'display_text':'Orgnization mainstreaming (average percentage of staff responsable for gender issues and proportion of female representation on national and international scientifc or advisory boards)',
-// 'rspan':2,'cspan':1,
-// 'min_col_width':10
+},{
+'display_text':'Orgnization mainstreaming (average percentage of staff responsable for gender issues and proportion of female representation on national and international scientifc or advisory boards)',
+'rspan':2,'cspan':1,
+'min_col_width':10
   }
 ];
 
