@@ -219,7 +219,7 @@ export class ResilienceDataComponent implements OnInit, OnDestroy {
                       }
                      else if (this.qtindexrevarr[rri] == 'Average'){
                        avg_value = ((r11_value)+r12_value)/2;
-                       rowresults[rri] = {value:avg_value.toFixed(2) + "%"};
+                       rowresults[rri] = {value:avg_value.toFixed(0) + "%"};
                      }
                     }
                   }
