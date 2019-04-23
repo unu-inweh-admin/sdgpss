@@ -18,12 +18,36 @@
           <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="446ded550c1681644a10ce890cb8965d76f9ccfe" datatype="html">
+        <source>SDG 6 Policy Support System (SDG-PSS)</source>
+        <target>Système d’appui à la décision de l’ODD 6 (SAD-ODD)</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="cb1b1bfe729181f1c5fa5d4a9d7c3cb7e4e254e7" datatype="html">
+        <source>SDG-PSS is designed as part of the project <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘​Water in the World We Want​’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to enable government actors and stakeholders to better collaborate to create national-level evidence around SDG 6, its targets and indicators.</source>
+        <target>Le SAD-ODD a été conçu dans le cadre du projet <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>« L’eau dans le monde que nous voulons​ »<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> pour permettre aux acteurs gouvernementaux de collaborer et de créer une base de données nationale sur l’ODD 6, ses cibles et ses indicateurs.</target>        
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="5499b81e5db6d551e39b1731b360d787148bfea2" datatype="html">
         <source>Introduction</source>
         <target>Introduction</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="16f48e8858552177f3da7a0ccf2449b2522ebe14" datatype="html">
+        <source>Components</source>
+        <target>Composantes</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">34</context>
         </context-group>
       </trans-unit>
       <trans-unit id="584a60567b34f00c7743f3074cf461b1650ae7ee" datatype="html">
@@ -56,7 +80,7 @@
       </trans-unit>
       <trans-unit id="f443b5a4c8e48c6b845d7b52289aa98f5c7c6e7a" datatype="html">
         <source>© UNU-INWEH and UNOSD 2017</source>
-        <target>© UNU-INWEH and UNOSD 2017</target>
+        <target>© UNU-INWEH et UNOSD 2017</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">55</context>
