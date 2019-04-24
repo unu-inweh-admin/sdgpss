@@ -1743,6 +1743,30 @@ politiques et planifier plus efficacement d’ici à l’horizon 2030.
           <context context-type="linenumber">70</context>
         </context-group>
       </trans-unit>
+        <trans-unit id="4c0712994d75340b02bd2c4c56504431a1c7854b" datatype="html">
+        <source>| ENGLISH</source>
+        <target>| Anglais</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="58e7cfacd1cde30466db1d05ed7494707b2ec226" datatype="html">
+        <source>| FRENCH |</source>
+        <target>| Français |</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ba3a9d0c38db7d7eb07d421b19fac4b1bc5a71a6" datatype="html">
+        <source>SPANISH |</source>
+        <target>Espagnol |</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>
