@@ -348,10 +348,34 @@
       </trans-unit>
       <trans-unit id="e510b9d1e68aed097965fec8345f69c2d002fac3" datatype="html">
         <source>Capacity Assessment</source>
-        <target>Évaluation des Capacités</target>
+        <target>Capacité</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dc8573954055182014cfbb6244268fdb7e6fd29c" datatype="html">
+        <source>Finance Assessment</source>
+        <target>Finance</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="b81360ba3d77712e48c26346860be938b3d9f3ec" datatype="html">
+        <source>Policy and Institutional Assessment</source>
+        <target>Politiques et Évaluation Institutionnelle</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8d4812a07250846771eb61f695eb4f19abdb5ec8" datatype="html">
+        <source>Disaster Risk Reduction (DRR)/Resilience Mainstreaming</source>
+        <target>Réduction des Risques de Catastrophes (RRC)/Résilience</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">28</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5681458deed6abb82231868ade8d1aabd30e2547" datatype="html">
@@ -380,7 +404,7 @@
       </trans-unit>
       <trans-unit id="e267a4d9574eb633c46e04a369d25bd386831f48" datatype="html">
         <source>Gender Mainstreaming</source>
-        <target>Intégration du genre </target>
+        <target>Genre</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">47</context>
@@ -388,7 +412,7 @@
       </trans-unit>
       <trans-unit id="247822cf572f05611977d8697434cc1168b099a5" datatype="html">
         <source>DRR/Resilience Mainstreaming</source>
-        <target>RRC / l’Inclusion de résilience</target>
+        <target>Finance</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">48</context>
@@ -396,7 +420,7 @@
       </trans-unit>
       <trans-unit id="69930c11eeeeaa4959775e9db65a532a5afa0768" datatype="html">
         <source>Transparency</source>
-        <target>Transparence </target>
+        <target>Intégrité</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">49</context>
@@ -922,7 +946,7 @@
       </trans-unit>
       <trans-unit id="732607878131a975bacba6aaa752c43e94dde43e" datatype="html">
         <source>Integrity</source>
-        <target>Transparence</target>
+        <target>Intégrité</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
           <context context-type="linenumber">63</context>
@@ -1765,6 +1789,84 @@ politiques et planifier plus efficacement d’ici à l’horizon 2030.
         <context-group purpose="location">
           <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
           <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+            <trans-unit id="26b142408e2e18fe9636678bc34229e2468c8228" datatype="html">
+        <source>The Sustainable Development Goal 6 Policy Support System (SDG-PSS) is developed by the
+United Nations University Institute for Water, Environment and Health (UNU-INWEH), the
+United Nations Office for Sustainable Development (UNOSD), the Korea Environment
+Corporation (K-eco), and the Ministry of Environment, Republic of Korea as part of the project ‘​Water in the World We Want​’.
+          Other key institutions contributing to the development of SDG-PSS are:</source>
+        <target>Le Système d’appui à la décision de l’ODD 6 (SAD-ODD) a été développé par l’Institut de l’eau,
+de l’environnement et de la santé de l’Université des Nations Unies (UNU-INWEH), le United
+Nations Office for Sustainable Development (UNOSD), la société Coréenne de l’Environnement
+(KECO, Korean Environment Corporation) et le Ministère Coréen de l'Environnement dans le
+cadre du projet « ​ L’eau dans le monde que nous voulons ». Le projet a également bénéficié
+de la contribution des établissements et organisations suivantes :</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+            <trans-unit id="c8b0c8a97d94474eeb0e8f9641a0be8f9a51045a" datatype="html">
+        <source>Click &apos;​Next​&apos; to continue to the overview page with general information about SDG-PSS or click
+            &apos;​Home​&apos; to navigate directly through different components of SDG-PSS.</source>
+        <target>Cliquez sur &apos;​Suivant​&apos;​ pour accéder à la page de présentation du SAD-ODD ou cliquez sur
+&apos;​Accueil​&apos;​ pour retourner à la page d’accueil.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2353458cf61b53863f7c624878b7b0c6e9923a18" datatype="html">
+        <source>Overview: General Information</source>
+        <target>Vue d’ensemble : informations générales</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ed36236ef4c09d835c89e3244caae0c9b6261b5f" datatype="html">
+        <source>The SDG-PSS is designed to enable government actors and stakeholders to collaborate and create
+an agreed, authoritative national-level evidence around Sustainable Development Goal (SDG) 6.
+The evidence base is critically needed for policy level water-related issues as driven by the 2030
+Agenda on Sustainable Development and, more specifically, SDG 6 to ensure access to water and
+sanitation for all.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              The SDG-PSS builds upon several years of work around water and sanitation issues and draws on
+already well-established tools, frameworks, and resources that are commonly used for
+water-related management at the national and international levels. In this way, the countries that
+are used to report data while using such international tools should be able to easily adopt and
+adapt the SDG-PSS for their national reporting on SDG 6.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              The SDG-PSS has a generic ‘Status’ component to present data and information related to each
+SDG 6 target and indicator while considering aspiration in 2030. This generic component can be
+used to set up national targets for SDG 6 for international monitoring mechanisms.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              There are six critical components of SDG-PSS designed around an Evidence Framework. Each
+critical component presents a perspective of related priorities, needs and gaps to assist policy
+makers on decision making.
+        </source>
+        <target>Le SAD-ODD a été conçu pour permettre aux acteurs gouvernementaux de mieux collaborer
+afin de créer une base de données factuelle, reconnue et fiable, au niveau national autour de
+l’Objectif de développement durable (ODD) 6. Il est indispensable de disposer d’une telle base
+de données factuelle pour définir les politiques sur les questions liées à l’eau, comme décrit par
+le Programme sur le Développement Durable à l’Horizon 2030 et, plus particulièrement, par
+l’ODD 6, afin d’assurer l'accès à l'eau et à l'assainissement à tous.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              Le SAD-ODD s'appuie sur plusieurs années de travail dans les questions d'eau et
+d'assainissement. Le système a été construit à partir des outils et ressources déjà bien établis,
+couramment utilisés dans la gestion de l'eau à l’échelle nationale et internationale. De cette
+manière, les pays qui sont habitués à présenter leurs données tout en utilisant de tels outils et
+ressources devraient pouvoir facilement adopter et adapter le SAD-ODD pour leurs rapports
+nationaux sur l'ODD 6.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              Le SAD-ODD contient une composante générique « Statut » qui présente les données et les
+informations relatives à chaque cible et indicateur de l’ODD 6 tout en considérant les aspirations
+pour 2030. Cette composante générique peut être utilisée pour définir des objectifs nationaux
+autour de l’ODD 6 pour les mécanismes internationaux de suivi.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              Le SAD-ODD comporte aussi six composantes critiques conçues autour d'un cadre de normes
+orienté sur des données. Chaque composante présente une perspective des priorités, des
+besoins et des lacunes afin d’aider les décideurs politiques à la prise de décision.
+            </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">6</context>
         </context-group>
       </trans-unit>
     </body>
