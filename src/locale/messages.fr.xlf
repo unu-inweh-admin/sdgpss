@@ -332,7 +332,7 @@
       </trans-unit>
       <trans-unit id="81b97b8ea996ad1e4f9fca8415021850214884b1" datatype="html">
         <source>Status</source>
-        <target>État</target>
+        <target>Statut</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">43</context>
@@ -946,7 +946,7 @@ Pour une description complète de ces éléments, veuillez consulter le ​​<x
       </trans-unit>
       <trans-unit id="003d4f5e4909ccf01b6a204c688fd6dab15c20bd" datatype="html">
         <source>Gender</source>
-        <target>Genre</target>
+        <target>Gendre</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
           <context context-type="linenumber">55</context>
@@ -2072,6 +2072,50 @@ des PDF de graphiques sélectionnés.
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
           <context context-type="linenumber">86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="fb91a4a1e824329b6f298f28b295720fbe8ef2f6" datatype="html">
+        <source>The summary view is the highest-level overview of all components of SDG-PSS where data and
+information provided into different components becomes useable evidence. In the summary view, the
+datasets are synthesised and analysed to present key evidence that best presents the progress against
+each SDG 6 target and indicator at the national level.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+In the summary view, the six critical components are presented in the following sequence: Capacity
+Assessment; Finance Assessment; Policy and Institutional Assessment; Gender Mainstreaming; Disaster
+Risk Reduction (DRR)/Resilience Mainstreaming; and Integrity.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Reading across the summary view, each component is summarised under sub-components where red
+colour represents inadequate progress that needs attention towards achieving the specific target; dark green
+colour represents significant progress suggesting good progress towards the achievement of the specific
+target; light green colour shows an area of adequate progress that needs to be maintained; and white colour
+shows no data available for the specific target or indicator.</source>
+        <target>Le résumé est la vue d'ensemble au plus haut niveau de toutes les composantes du SAD-ODD
+où les données et informations fournies dans différentes composantes deviennent des preuves
+utilisables. Dans le résumé, les ensembles de données sont synthétisés et analysés afin de
+présenter des preuves qui mieux présentent le progrès par rapport à chaque cible et indicateur
+de l’ODD6 à l’échelle nationale.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Dans le résumé, les six composantes critiques sont présentées dans l’ordre suivant : Capacité ;
+Finances ; Politiques et Évaluation institutionnelle ; Genre ; Réduction des Risques de
+Catastrophes (RRC)/Résilience ; et Intégrité.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+En lisant le résumé, chaque composante est présentée avec ses sous-composantes. La couleur
+rouge représente un progrès insuffisant qui nécessite une attention particulière pour atteindre la
+cible spécifique ; la couleur verte foncée représente un progrès significatif, suggérant de bons
+progrès vers la réalisation de l'objectif spécifique ; la couleur verte claire indique un domaine de
+progrès adéquat qui doit être maintenu ; et la couleur blanche indique qu’aucune donnée n’est
+disponible pour la cible ou l’indicateur spécifique.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ef0ae9df6bf6023f3502044d0b1db205016fd69c" datatype="html">
+        <source>SDG 6 Policy Support System</source>
+        <target>Système d’appui à la décision de l’ODD 6</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
+          <context context-type="linenumber">7</context>
         </context-group>
       </trans-unit>
     </body>
