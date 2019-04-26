@@ -900,6 +900,30 @@
           <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="157ad58527e45071f2feab58d369122ed0bd0cf0" datatype="html">
+        <source>Key elements within each SDG-PSS component</source>
+        <target>Éléments critiques dans chaque composante du SAD-ODD</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="f832a00489f5f5292718512e35d9af1a9d7aa0be" datatype="html">
+        <source>Each component of the SDG-PSS is organised around fours elements: Resources, Questionnaire,
+Data, and Reporting.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              Click on the buttons below to see a short description of each element. For more information and
+description of these elements, please go to the ​​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>&apos;User Guide&apos;<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​
+            </source>
+        <target>Chaque composante du SAD-ODD est organisée autour de quatre éléments: ressources,
+questionnaire, données et rapport.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              Cliquez sur les boutons ci-dessous pour accéder à une brève description de chaque élément.
+Pour une description complète de ces éléments, veuillez consulter le ​​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>Guide de l'utilisateur​<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​
+        </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="ce9dfdc6dccb28dc75a78c704e09dc18fb02dcfa" datatype="html">
         <source>Capacity</source>
         <target>Capacités</target>
@@ -1867,6 +1891,187 @@ besoins et des lacunes afin d’aider les décideurs politiques à la prise de d
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="b394a7f7b52a2b448b5fbc36aa9ae739fee483c2" datatype="html">
+        <source>
+                  Resources
+                </source>
+        <target>Ressources</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="42ffd2ce9f460b7dd1d788716cfee8775de240d3" datatype="html">
+        <source>
+                  Questionnaire
+                </source>
+        <target>Questionnaire</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ed66962a4385e914983280d220b8925871094993" datatype="html">
+        <source>
+                  Data
+                </source>
+        <target>Données</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="11ee3ee1d798fe0b775e690e7c129983b42eccfd" datatype="html">
+        <source>
+                  Reporting
+                </source>
+        <target>Rapport</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="d7b29d7cc05e2baf5c6052884a29a98f635fe555" datatype="html">
+        <source>The SDG-PSS builds upon several years of work around water and sanitation issues and draws on
+the already well-established tools, frameworks, and resources that are commonly used for
+water-related management at the national and international levels.
+            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+            The resource element lists the critical information about all the tools, frameworks, and resources
+considered for each component of the SDG-PSS. This is based on specific criteria to decide
+whether an indicator or measure would be included in SDG-PSS.
+          </source>
+          <target>
+          Le SAD-ODD s'appuie sur plusieurs années de travail dans les questions d'eau et
+d'assainissement. Le système a été construit à partir des outils et ressources déjà bien établis,
+couramment utilisés dans la gestion de l’eau à l’échelle nationale et internationale.
+            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+            L'élément « Ressources » répertorie les principales informations sur tous les outils et
+ressources pris en compte pour chaque composante du SAD-ODD. Les indicateurs ou mesures
+inclus dans les ressources du SAD-ODD ont été choisis à partir des critères spécifiques.
+          </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1d25a3e11074882d8b9ae070ffae078933adc191" datatype="html">
+        <source>
+            A key aim of the SDG-PSS is to bring together resources such as data, information, and trends that
+are part of different tools, frameworks, and resources. However, data entry can be prone to error,
+time-consuming and difficult for professionals not used to the task. Therefore, the SDG-PSS uses
+questionnaires to make data entry easier, systematic, and more accurate.
+            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+The questionnaires are quite repetitive as the same questions are asked for each SDG 6 target and
+indicator. However, because the SDG 6 targets and indicators cover different water-related
+aspects, professionals from different agencies and institutions will answer these questions
+differently based on a specific SDG 6 target or indicator. In other cases, one person tasked with
+filling in the questionnaire for a specific component may need to collaborate with some water
+professionals in the country to enter the response to the questionnaires. The approach and
+process need to be discussed and decided on between all partners interested in using the
+SDG-PSS components at the national level.
+            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+It is anticipated that some questions might be easily answered, while others might take some time
+and discussions with specific professionals. Questionnaires should be answered annually to create
+an increasing evidence base for progress on SDG 6 targets and indicators during the SDG era.
+Nevertheless, it is possible to use the SDG-PSS without having all the data available – the answer
+to a specific question can be left blank whenever the answer is unknown, or there is missing data,
+information, trend to report.
+            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+There is a specific note for questionnaire related to ‘Status’ component of SDG-PSS. For each
+question in this component, three answers are required: baseline value, current value, and
+aspirational or projected value. The baseline value has been set at 2016, the start of the SDG era
+where countries were expected to set baselines for SDGs. However, discussions at the
+international and national levels may have caused some delays, which may mean that a different
+year is chosen for the baseline of some SDG 6 targets and indicators. The user can change the
+baseline year from 2016 to a different year. Moreover, baseline figures for many indicators may
+not be known yet. In such cases, they should be left blank, and when a baseline value is known in a  specific year, that year would become the baseline year for that target or indicator. The
+aspirational or projected value is the measure of an indicator that is nationally agreed to be
+achievable and desirable by 2030.
+          </source>
+          <target> Un des objectifs clés du SAD-ODD est de rassembler les données et informations qui font partie
+de différents outils et ressources. Cependant, la collecte de données peut être longue, sujette
+aux erreurs et difficile pour les professionnels non habitués à la tâche. Par conséquent, le
+SAD-ODD utilise des questionnaires pour faciliter la collecte des données de manière
+systématique et précise.
+            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Les questionnaires sont assez répétitifs, car les mêmes questions sont posées pour chaque
+cible et indicateur de l'ODD 6. Cependant, étant donné que les cibles et indicateurs de l'ODD 6
+couvrent différents aspects liés à l'eau, les professionnels de différents établissements et
+agences répondront différemment aux questions en fonction d'une cible ou indicateur
+spécifique. Dans d'autres cas, une personne responsable pour remplir le questionnaire pour
+une composante spécifique peut avoir besoin de collaborer avec certains professionnels dans le
+pays pour entrer les réponses dans le questionnaire. L'approche et le processus doivent être
+discutés et décidés entre tous les partenaires intéressés par l'utilisation du SAD-ODD à l’échelle
+nationale appropriée.
+            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Il est prévu que certaines questions pourront être facilement répondues, tandis que d'autres
+pourraient prendre du temps et des discussions avec des professionnels. Chaque année, il
+faudrait répondre aux questionnaires afin de constituer une base de données de plus en plus
+complète sur les progrès accomplis dans la réalisation des cibles et des indicateurs de l'ODD 6
+d’ici 2030. Néanmoins, il est possible d'utiliser le SAD-ODD sans disposer de toutes les
+données. La réponse à une question spécifique peut être laissée en blanc à chaque fois que la
+réponse est inconnue, ou s'il manque des données ou informations à rapporter.
+            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Une observation doit être faite à la composante « Statut » du SAD-ODD. Pour chaque question
+de cette composante, trois réponses sont requises: valeur de base, valeur actuelle et valeur
+souhaitée ou projetée. La valeur de référence a été fixée comme étant 2016, le début de l'ère
+des objectifs de développement durable, où les pays étaient censés d’établir des références
+pour les ODDs. Cependant, les discussions à l’échelle nationale et internationale peuvent avoir
+causé des retards, ce qui peut signifier qu'une année différente est choisie pour la référence de
+quelques cibles et indicateurs de l'ODD 6. L'utilisateur peut, alors, changer l'année de référence
+de 2016 pour une autre année. De plus, les chiffres de base pour de nombreux indicateurs
+peuvent ne pas être connus pour le moment. Dans ce cas, elles doivent être laissées en blanc.
+Lorsqu'une valeur de référence est connue pour une année donnée, cette année devient
+l'année de référence pour cette cible ou cet indicateur. La valeur souhaitée ou projetée est la
+mesure d'un indicateur qui est reconnu comme réalisable et souhaitable à l'échelle nationale
+d'ici 2030.
+        </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5ad66738d04bc339f91f02e9f25f657cc752f0bb" datatype="html">
+        <source>
+            The ‘Data’ element consists of a table that holds all the data, information, trends – the measures,
+values, and responses – that were entered into the questionnaire for each component of the
+SDG-PSS. There is one table for each component of the system.
+            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+The data element is automatically created as the users answer the questionnaire for each
+component. Therefore, to change a value in the data element, the user must go back to the
+questionnaire and revise the specific value there.
+          </source>
+        <target>
+            L’élément « Données » consiste d’un tableau qui contient toutes les données et informations -
+mesures, valeurs et réponses - entrées dans le questionnaire pour chaque composante du
+SAD-ODD. Il existe un tableau pour chaque composante du système.
+            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+L'élément « Données » est créé automatiquement lorsque les usagers répondent au
+questionnaire pour chaque composante. Par conséquent, pour modifier une valeur dans le
+tableau, l’usager doit revenir au questionnaire et y réviser la valeur spécifique.
+          </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">77</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="99b66980b54475f682328de51e15157e39bdc233" datatype="html">
+        <source>
+            The SDG-PSS provides the users with an automatic reporting page. The reporting element consists
+of a series of graphs, charts or diagrams developed using the data, information, trends entered by
+the users. These charts can be copied and pasted for reporting purposes. In addition, the system
+can generate PDFs of selected graphs, charts or diagrams.
+          </source>
+          <target>  Le SAD-ODD fournit aux utilisateurs une page de rapport automatique. L'élément « Rapport »
+consiste d’une série de graphiques élaborés à l'aide des données et informations saisies par les
+usagers. Ces graphiques peuvent être aussi copiés et collés. De plus, le système peut générer
+des PDF de graphiques sélectionnés.
+          </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">86</context>
         </context-group>
       </trans-unit>
     </body>

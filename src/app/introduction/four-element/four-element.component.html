@@ -10,22 +10,22 @@ description of these elements, please go to the ​​<a href="http://inweh.unu.
         </div>
         <div class="col-md-12 col-sm-12 col-xs-12 circle-arrow-container">
           <ul class="four-steps">
-              <li><a class="col-xs-12 col-sm-6 col-md-8 btn btn-circle btn-circle-4" (click) = "show_resources_text()" [class.pressed]="!hide_resources_text">
+              <li><a class="col-xs-12 col-sm-6 col-md-8 btn btn-circle btn-circle-4" (click) = "show_resources_text()" [class.pressed]="!hide_resources_text" i18n>
                   Resources
                 </a>
               </li>
               <li><p class="circle-arrow">➡</p></li>
-              <li><a class="col-xs-12 col-sm-6 col-md-8 btn btn-circle btn-circle-4" (click) = "show_enterdata_text()" [class.pressed]="!hide_enterdata_text">
+              <li><a class="col-xs-12 col-sm-6 col-md-8 btn btn-circle btn-circle-4" (click) = "show_enterdata_text()" [class.pressed]="!hide_enterdata_text" i18n>
                   Questionnaire
                 </a>
               </li>
               <li><p class="circle-arrow">➡</p></li>
-              <li><a class="col-xs-12 col-sm-6 col-md-8 btn btn-circle btn-circle-4" (click) = "show_seedata_text()" [class.pressed]="!hide_seedata_text">
+              <li><a class="col-xs-12 col-sm-6 col-md-8 btn btn-circle btn-circle-4" (click) = "show_seedata_text()" [class.pressed]="!hide_seedata_text" i18n>
                   Data
                 </a>
               </li>
               <li><p class="circle-arrow">➡</p></li>
-              <li><a class="col-xs-12 col-sm-6 col-md-8 btn btn-circle btn-circle-4" (click) = "show_reporting_text()" [class.pressed]="!hide_reporting_text">
+              <li><a class="col-xs-12 col-sm-6 col-md-8 btn btn-circle btn-circle-4" (click) = "show_reporting_text()" [class.pressed]="!hide_reporting_text" i18n>
                   Reporting
                 </a>
               </li>
@@ -33,7 +33,7 @@ description of these elements, please go to the ​​<a href="http://inweh.unu.
         </div>
 
         <div class="col-md-12">
-          <div id="resources_text" [hidden]="hide_resources_text"><p>The SDG-PSS builds upon several years of work around water and sanitation issues and draws on
+          <div id="resources_text" [hidden]="hide_resources_text"><p i18n>The SDG-PSS builds upon several years of work around water and sanitation issues and draws on
 the already well-established tools, frameworks, and resources that are commonly used for
 water-related management at the national and international levels.
             <br><br>
@@ -41,7 +41,7 @@ water-related management at the national and international levels.
 considered for each component of the SDG-PSS. This is based on specific criteria to decide
 whether an indicator or measure would be included in SDG-PSS.
           </p></div>
-          <div id="enterdata_text" [hidden]="hide_enterdata_text"><p>
+          <div id="enterdata_text" [hidden]="hide_enterdata_text"><p i18n>
             A key aim of the SDG-PSS is to bring together resources such as data, information, and trends that
 are part of different tools, frameworks, and resources. However, data entry can be prone to error,
 time-consuming and difficult for professionals not used to the task. Therefore, the SDG-PSS uses
@@ -74,7 +74,7 @@ not be known yet. In such cases, they should be left blank, and when a baseline 
 aspirational or projected value is the measure of an indicator that is nationally agreed to be
 achievable and desirable by 2030.
           </p></div>
-          <div id="seedata_text" [hidden]="hide_seedata_text"><p>
+          <div id="seedata_text" [hidden]="hide_seedata_text"><p i18n>
             The ‘Data’ element consists of a table that holds all the data, information, trends – the measures,
 values, and responses – that were entered into the questionnaire for each component of the
 SDG-PSS. There is one table for each component of the system.
@@ -83,7 +83,7 @@ The data element is automatically created as the users answer the questionnaire 
 component. Therefore, to change a value in the data element, the user must go back to the
 questionnaire and revise the specific value there.
           </p></div>
-          <div id="reporting_text" [hidden]="hide_reporting_text"><p>
+          <div id="reporting_text" [hidden]="hide_reporting_text"><p i18n>
             The SDG-PSS provides the users with an automatic reporting page. The reporting element consists
 of a series of graphs, charts or diagrams developed using the data, information, trends entered by
 the users. These charts can be copied and pasted for reporting purposes. In addition, the system
