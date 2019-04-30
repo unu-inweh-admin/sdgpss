@@ -39,37 +39,37 @@ export class SdgHeaderComponent implements OnInit {
     capacityBtnClick(){
         $(".header_active").removeClass("header_active")
         $(".capacity-click").addClass("header_active")
-        this.router.navigateByUrl('/sdg/capacity-resource')
+        this.router.navigateByUrl('/sdg/capacity-quest')
     }
     statusBtnClick(){
         $(".header_active").removeClass("header_active")
         $(".status-click").addClass("header_active")
-        this.router.navigateByUrl('/sdg/status')
+        this.router.navigateByUrl('/sdg/status-quest')
     }
     financeBtnClick(){
         $(".header_active").removeClass("header_active")
         $(".finance-click").addClass("header_active")
-        this.router.navigateByUrl('/sdg/finance')
+        this.router.navigateByUrl('/sdg/finance-quest')
     }
     integrityBtnClick(){
         $(".header_active").removeClass("header_active")
         $(".integrity-click").addClass("header_active")
-        this.router.navigateByUrl('/sdg/transparency')
+        this.router.navigateByUrl('/sdg/transparency-quest')
     }
     genderBtnClick(){
         $(".header_active").removeClass("header_active")
         $(".gender-click").addClass("header_active")
-        this.router.navigateByUrl('/sdg/gender')
+        this.router.navigateByUrl('/sdg/gender-quest')
     }
     policyBtnClick(){
         $(".header_active").removeClass("header_active")
         $(".policy-click").addClass("header_active")
-        this.router.navigateByUrl('/sdg/policy')
+        this.router.navigateByUrl('/sdg/policy-quest')
     }
     resilienceBtnClick(){
         $(".header_active").removeClass("header_active")
         $(".resilience-click").addClass("header_active")
-        this.router.navigateByUrl('/sdg/resilience')
+        this.router.navigateByUrl('/sdg/resilience-quest')
     }
       profileIconClick(){
     $('.dropdown-content').slideToggle(400, 'swing');
