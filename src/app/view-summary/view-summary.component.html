@@ -2,61 +2,7 @@
 <link href="/assets/css/style.css" rel="stylesheet">
 
 <!-- Navigation -->
-<nav class="navbar navbar-custom" role="navigation">
-  <div class="dropdown">
-    <span> <a (click)= "profileIconClick()"><img class="profile_image" src = "../assets/img/user.png"></a></span>
-    <div class="dropdown-content">
-<!--       <a class="page-scroll" (click)= "register1Click()" style="cursor: pointer;" i18n>Register</a> -->
-      <a class="page-scroll" (click)= "profileClick()" style="cursor: pointer;" i18n>Profile</a>
-      <a *ngIf="is_country_fp" class="page-scroll" (click)= "manageTeamClick()" style="cursor: pointer;" i18n>Manage Team</a>
-      <a class="page-scroll" (click)= "feedbackClick()" style="cursor: pointer;" i18n>Feedback</a>
-      <a class="page-scroll" (click)= "logoutClick()" style="cursor: pointer;" i18n>Logout</a>
-    </div>
-  </div>
-  <lang-change></lang-change>
-  <div class="container-fluid">
-    <div class="navbar-header">
-      <button type="button" class="navbar-toggle navbar-togglecollapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-        Menu <i class="fa fa-bars"></i>
-      </button>
-    </div>
-    <!-- Collect the nav links, forms, and other content for toggling -->
-    <div id="navbar" class="collapse navbar-collapse collapsenavbar-collapse">
-      <ul class="nav navbar-nav">
-        <!-- Hidden li included to remove active class from introduction link when scrolled up past introduction section -->
-        <li class="hidden">
-          <a href="#page-top"></a>
-        </li>
-        <li>
-          <a class="page-scroll" (click) = "homeBtnClick()" style="cursor: pointer;" i18n>Home</a>
-        </li>
-        <li>
-          <a class="page-scroll" (click) = "statusBtnClick()" style="cursor: pointer;" i18n>Status</a>
-        </li>
-        <li>
-          <a class="page-scroll" (click) = "capacityBtnClick()" style="cursor: pointer;" i18n>Capacity</a>
-        </li>
-        <li>
-          <a class="page-scroll" (click) = "financeBtnClick()" style="cursor: pointer;" i18n>Finance</a>
-        </li>
-        <li>
-          <a class="page-scroll" (click) = "policyBtnClick()" style="cursor: pointer;" i18n="@@Policy Header">Policy & Institutional</a>
-        </li>
-        <li>
-          <a class="page-scroll" (click) = "genderBtnClick()" style="cursor: pointer;" i18n>Gender</a>
-        </li>
-        <li>
-          <a class="page-scroll" (click) = "resilienceBtnClick()" style="cursor: pointer;" i18n>DRR/Resilience</a>
-        </li>
-        <li>
-          <a class="page-scroll" (click) = "integrityBtnClick()" style="cursor: pointer;" i18n>Integrity</a>
-        </li>
-      </ul>
-    </div>
-    <!-- /.navbar-collapse -->
-  </div>
-  <!-- /.container -->
-</nav>
+<app-sdg-header></app-sdg-header> 
 
 <div class="col-sg-12" style="float: right; padding-right: 5px">
 <!--   <a href="{{admin_url}}admin/pss_app/teamsummaryview/" target="_blank" class="btn-sg btn btn-info btn-radius" style="margin: 15px 0; min-width: 150px;" i18n>Modify Summary View</a> -->
