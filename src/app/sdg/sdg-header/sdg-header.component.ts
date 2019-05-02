@@ -34,7 +34,7 @@ export class SdgHeaderComponent implements OnInit {
         this.router.navigateByUrl('/manage-team')
     }
     homeBtnClick(){
-        this.router.navigateByUrl('/')
+        this.router.navigateByUrl('/home')
     }
     capacityBtnClick(){
         $(".header_active").removeClass("header_active")

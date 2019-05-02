@@ -3,6 +3,7 @@
 import { HomeComponent } from './home/home.component';
 import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
+import { LandingComponent } from './landing/landing.component';
 
 import { AuthGuard, RoleGuard, CanDeactivateGuard } from './_guards/index';
 
@@ -57,9 +58,10 @@ import { ManageTeamComponent } from './manage-team/manage-team.component';
 
 const appRoutes: Routes = [
     { path: 'admin', component: AdminComponent },
-    { path: '', component: HomeComponent, canActivate: [AuthGuard] },
+    { path: 'home', component: HomeComponent, canActivate: [AuthGuard] },
     { path: 'login', component: LoginComponent },
     { path: 'register', component: RegisterComponent },
+    { path: '', component: LandingComponent },
     { path: 'forgot-pass', component: ForgotPasswordComponent },
     { path: 'password/reset/confirm/:uid/:token', component: ConfirmPasswordComponent },
     { path: 'user-approval/confirm/:uid', component: UserApprovalComponent, canActivate: [AuthGuard]},

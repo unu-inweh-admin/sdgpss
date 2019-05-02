@@ -36,7 +36,7 @@ is_country_fp = false;
   	this.router.navigateByUrl('/introduction/four-element')
   }
   homeButtonClick(){
-  	this.router.navigateByUrl('/')
+  	this.router.navigateByUrl('/home')
   }
   logoutClick(){
     localStorage.setItem('editmode', '0');

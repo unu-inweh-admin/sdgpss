@@ -78,6 +78,7 @@ import { ManageTeamComponent } from './manage-team/manage-team.component';
 //import { IntegrityComponent } from './sdg/integrity/integrity.component';
 import { MatDialogModule } from '@angular/material/dialog';
 import { SaveDiscardDialogComponent } from './sdg/save-discard-dialog/save-discard-dialog.component';
+import { LandingComponent } from './landing/landing.component';
 @NgModule({
     imports: [
         BrowserModule,
@@ -148,7 +149,8 @@ import { SaveDiscardDialogComponent } from './sdg/save-discard-dialog/save-disca
         UserApprovalComponent,
         FeedbackComponent,
         ManageTeamComponent,
-        SaveDiscardDialogComponent
+        SaveDiscardDialogComponent,
+        LandingComponent,
 //        IntegrityQuestComponent,
 //        IntegrityDataComponent,
 //        IntegrityReportComponent,
