@@ -2134,6 +2134,58 @@ disponible pour la cible ou l’indicateur spécifique.</target>
           <context context-type="linenumber">10</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="ab37258d87fd398a63d10ea34d77171b237b6135" datatype="html">
+        <source>Status - Reporting</source>
+        <target>Status - Reporting</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="79ab3a0b4b34763f55467358e0828e900bbbc87e" datatype="html">
+        <source>Status - Data</source>
+        <target>Status - Data</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="e5dee82f5b89e6efcf70ff4e60901f3d5c992160" datatype="html">
+        <source>Status - Questionnaire</source>
+        <target>État - Questionnaire</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="86e0ec887e53e74ce312239656ecbb6e91d2c329" datatype="html">
+        <source>The questionnaire for the ‘Status’ component aims to present the data and information that will
+allow assessment of each SDG 6 target and indicator while considering aspiration in 2030. This
+component is expected to present SDG-PSS as a collaboration tool, allowing different government
+partners to visualise all water-related datasets together, run simple scenarios, and different
+aspirational outcomes. The ‘Status’ component can also contribute to setting up national targets
+for SDG 6 and to the international monitoring mechanisms and processes.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+As answering all parts of the questionnaire may take time, a button at the bottom of the
+questionnaire page allows the user to save the answers already entered in the questionnaire.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+For more information and description of this component, please go to the
+              ​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>User Guide<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​.</source>
+        <target>Le questionnaire de la composante « État » vise à présenter les données et informations qui
+permettront d'évaluer chaque cible et indicateur de l'ODD 6 tout en prenant en compte les
+aspirations pour 2030. Cette composante devrait présenter le SAD-ODD comme un outil de
+collaboration permettant aux différents partenaires gouvernementaux de visualiser les données
+liées à l'eau ensemble et d'exécuter des scénarios simples. La composante « État » peut
+également contribuer à la définition d’objectifs nationaux pour l’ODD 6 et aux mécanismes et
+processus de suivi internationaux.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Alors que répondre à tout le questionnaire pourra prendre du temps, un bouton en bas de la
+page du questionnaire permet à l'utilisateur de sauvegarder les réponses déjà entrées dans le
+questionnaire.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Pour plus d'informations et une description complète de cette composante, veuillez consulter le
+              ​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Guide de l'utilisateur<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="452ef1b96854fe05618303ee601f8fed3b866c9f" datatype="html">
         <source>Resources</source>
         <target>Ressources</target>
@@ -2484,6 +2536,78 @@ disponible pour la cible ou l’indicateur spécifique.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
           <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="b6c9f41d49b5a5d21ea1a44bbdaab2ec5959ce75" datatype="html">
+        <source> Tool/Resource </source>
+        <target> Outil/Ressources </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="56fa3b5903c8b17d50550d2140939b24a4cdc210" datatype="html">
+        <source> Link to tool/resource </source>
+        <target> Lien vers outil/resources </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9625428befd6626285ddc568371b1f465c3f31d9" datatype="html">
+        <source> Data source  </source>
+        <target> Source des données </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5b731d0a807726223e6ce457dd2ca3fbca0d614c" datatype="html">
+        <source> Link to data source </source>
+        <target> Lien vers source des données </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="190e575c0f5878c9aeae01b7c476af4909eb12c7" datatype="html">
+        <source> Indicator number in tool/resource </source>
+        <target> Numéro d'indicateur dans l'outil/ressource </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="56ca278d3b67aafc4b34fb4b72d667100d7d0807" datatype="html">
+        <source> Used in SDG-PSS </source>
+        <target> Utilisé dans SDG-PSS </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1568f05d5dfe6c7d5120e8ada1d8bd5b41ac5107" datatype="html">
+        <source> Indicator title </source>
+        <target> Titre de l'indicateur </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="37530381135b8be80d0d2e5c722fc2ae4bc3e6d7" datatype="html">
+        <source> Measure/Question/Sub-indicator</source>
+        <target> Mesure/Question/Sous-indicateur </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4742dbf4632afedf99234e1524046f644f4342bf" datatype="html">
+        <source> Data description </source>
+        <target> Description des données </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">91</context>
         </context-group>
       </trans-unit>
     </body>

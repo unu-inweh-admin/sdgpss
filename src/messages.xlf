@@ -1287,12 +1287,79 @@ For more information and description of this component, please go to the
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">9</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="e80c9311fde2460c52897d238e4af026c85170e7" datatype="html">
         <source>Status - Resources</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="b6c9f41d49b5a5d21ea1a44bbdaab2ec5959ce75" datatype="html">
+        <source> Tool/Resource </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="56fa3b5903c8b17d50550d2140939b24a4cdc210" datatype="html">
+        <source> Link to tool/resource </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9625428befd6626285ddc568371b1f465c3f31d9" datatype="html">
+        <source> Data source  </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5b731d0a807726223e6ce457dd2ca3fbca0d614c" datatype="html">
+        <source> Link to data source </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="190e575c0f5878c9aeae01b7c476af4909eb12c7" datatype="html">
+        <source> Indicator number in tool/resource </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="56ca278d3b67aafc4b34fb4b72d667100d7d0807" datatype="html">
+        <source> Used in SDG-PSS </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1568f05d5dfe6c7d5120e8ada1d8bd5b41ac5107" datatype="html">
+        <source> Indicator title </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="37530381135b8be80d0d2e5c722fc2ae4bc3e6d7" datatype="html">
+        <source> Measure/Question/Sub-indicator</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4742dbf4632afedf99234e1524046f644f4342bf" datatype="html">
+        <source> Data description </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">91</context>
         </context-group>
       </trans-unit>
       <trans-unit id="494331ec2616140d51ac6d4f1a324cdfd39dfd38" datatype="html">
