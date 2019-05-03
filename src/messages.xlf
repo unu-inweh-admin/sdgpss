@@ -16,10 +16,6 @@
           <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
           <context context-type="linenumber">6</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/view-summary/view-summary.component.ts</context>
-          <context context-type="linenumber">10</context>
-        </context-group>
       </trans-unit>
       <trans-unit id="bf6a12fbbfe88cde468b5d328c527e3cb09bdd60" datatype="html">
         <source>Manage Team</source>
@@ -34,10 +30,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
           <context context-type="linenumber">7</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/view-summary/view-summary.component.ts</context>
-          <context context-type="linenumber">11</context>
         </context-group>
       </trans-unit>
       <trans-unit id="e9b20820eab2b7caad859fd12f5e211cdb4eae88" datatype="html">
@@ -54,10 +46,6 @@
           <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
           <context context-type="linenumber">8</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/view-summary/view-summary.component.ts</context>
-          <context context-type="linenumber">12</context>
-        </context-group>
       </trans-unit>
       <trans-unit id="bb694b49d408265c91c62799c2b3a7e3151c824d" datatype="html">
         <source>Logout</source>
@@ -73,10 +61,6 @@
           <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
           <context context-type="linenumber">9</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/view-summary/view-summary.component.ts</context>
-          <context context-type="linenumber">13</context>
-        </context-group>
       </trans-unit>
       <trans-unit id="446ded550c1681644a10ce890cb8965d76f9ccfe" datatype="html">
         <source>SDG 6 Policy Support System (SDG-PSS)</source>
@@ -84,12 +68,20 @@
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">25</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/landing/landing.component.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="cb1b1bfe729181f1c5fa5d4a9d7c3cb7e4e254e7" datatype="html">
         <source>SDG-PSS is designed as part of the project <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘​Water in the World We Want​’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to enable government actors and stakeholders to better collaborate to create national-level evidence around SDG 6, its targets and indicators.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">26</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/landing/landing.component.ts</context>
+          <context context-type="linenumber">20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5499b81e5db6d551e39b1731b360d787148bfea2" datatype="html">
@@ -126,6 +118,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">54</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/landing/landing.component.ts</context>
+          <context context-type="linenumber">58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="register button" datatype="html">
@@ -381,6 +377,10 @@
           <context context-type="sourcefile">app/admin/admin.component.ts</context>
           <context context-type="linenumber">10</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/landing/landing.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="d7b35c384aecd25a516200d6921836374613dfe7" datatype="html">
         <source>Cancel</source>
@@ -476,10 +476,6 @@ makers on decision making.
           <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
           <context context-type="linenumber">36</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/view-summary/view-summary.component.ts</context>
-          <context context-type="linenumber">52</context>
-        </context-group>
       </trans-unit>
       <trans-unit id="cda31dbd724cf5f4fa7a4274d9120651490c8a8c" datatype="html">
         <source>Back</source>
@@ -544,10 +540,6 @@ shows no data available for the specific target or indicator.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
           <context context-type="linenumber">27</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/view-summary/view-summary.component.ts</context>
-          <context context-type="linenumber">31</context>
         </context-group>
       </trans-unit>
       <trans-unit id="intro header Home" datatype="html">
@@ -760,10 +752,6 @@ can generate PDFs of selected graphs, charts or diagrams.
           <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
           <context context-type="linenumber">12</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/view-summary/view-summary.component.ts</context>
-          <context context-type="linenumber">34</context>
-        </context-group>
       </trans-unit>
       <trans-unit id="ce9dfdc6dccb28dc75a78c704e09dc18fb02dcfa" datatype="html">
         <source>Capacity</source>
@@ -774,10 +762,6 @@ can generate PDFs of selected graphs, charts or diagrams.
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
           <context context-type="linenumber">16</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/view-summary/view-summary.component.ts</context>
-          <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5681458deed6abb82231868ade8d1aabd30e2547" datatype="html">
@@ -790,20 +774,12 @@ can generate PDFs of selected graphs, charts or diagrams.
           <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
           <context context-type="linenumber">20</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/view-summary/view-summary.component.ts</context>
-          <context context-type="linenumber">40</context>
-        </context-group>
       </trans-unit>
       <trans-unit id="Policy Header" datatype="html">
         <source>Policy &amp; Institutional</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
           <context context-type="linenumber">39</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/view-summary/view-summary.component.ts</context>
-          <context context-type="linenumber">43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="003d4f5e4909ccf01b6a204c688fd6dab15c20bd" datatype="html">
@@ -816,10 +792,6 @@ can generate PDFs of selected graphs, charts or diagrams.
           <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
           <context context-type="linenumber">28</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/view-summary/view-summary.component.ts</context>
-          <context context-type="linenumber">46</context>
-        </context-group>
       </trans-unit>
       <trans-unit id="1bf8f12b4ec5c926520b8f9122639584aaf83f93" datatype="html">
         <source>DRR/Resilience</source>
@@ -830,10 +802,6 @@ can generate PDFs of selected graphs, charts or diagrams.
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
           <context context-type="linenumber">32</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/view-summary/view-summary.component.ts</context>
-          <context context-type="linenumber">49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ef0ae9df6bf6023f3502044d0b1db205016fd69c" datatype="html">
@@ -892,10 +860,6 @@ can generate PDFs of selected graphs, charts or diagrams.
           <context context-type="linenumber">14</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
-          <context context-type="linenumber">13</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">14</context>
         </context-group>
@@ -920,18 +884,6 @@ can generate PDFs of selected graphs, charts or diagrams.
           <context context-type="linenumber">15</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
-          <context context-type="linenumber">13</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/finance-report/finance-report.component.ts</context>
-          <context context-type="linenumber">13</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/finance-quest/finance-quest.component.ts</context>
-          <context context-type="linenumber">13</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/finance-data/finance-data.component.ts</context>
           <context context-type="linenumber">14</context>
         </context-group>
@@ -940,35 +892,11 @@ can generate PDFs of selected graphs, charts or diagrams.
           <context context-type="linenumber">14</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.ts</context>
-          <context context-type="linenumber">13</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/policy-report/policy-report.component.ts</context>
-          <context context-type="linenumber">13</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/gender-data/gender-data.component.ts</context>
           <context context-type="linenumber">14</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/gender-quest/gender-quest.component.ts</context>
-          <context context-type="linenumber">14</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/gender-report/gender-report.component.ts</context>
-          <context context-type="linenumber">13</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/resilience-data/resilience-data.component.ts</context>
-          <context context-type="linenumber">14</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/resilience-quest/resilience-quest.component.ts</context>
-          <context context-type="linenumber">13</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/resilience-report/resilience-report.component.ts</context>
           <context context-type="linenumber">14</context>
         </context-group>
         <context-group purpose="location">
@@ -976,27 +904,11 @@ can generate PDFs of selected graphs, charts or diagrams.
           <context context-type="linenumber">14</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/transparency-quest/transparency-quest.component.ts</context>
-          <context context-type="linenumber">14</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/transparency-data/transparency-data.component.ts</context>
           <context context-type="linenumber">14</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/transparency-report/transparency-report.component.ts</context>
-          <context context-type="linenumber">13</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
-          <context context-type="linenumber">14</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
-          <context context-type="linenumber">14</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
           <context context-type="linenumber">14</context>
         </context-group>
       </trans-unit>
@@ -1122,10 +1034,6 @@ can generate PDFs of selected graphs, charts or diagrams.
           <context context-type="linenumber">20</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
-          <context context-type="linenumber">19</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">20</context>
         </context-group>
@@ -1150,18 +1058,6 @@ can generate PDFs of selected graphs, charts or diagrams.
           <context context-type="linenumber">21</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
-          <context context-type="linenumber">19</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/finance-report/finance-report.component.ts</context>
-          <context context-type="linenumber">19</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/finance-quest/finance-quest.component.ts</context>
-          <context context-type="linenumber">19</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/finance-data/finance-data.component.ts</context>
           <context context-type="linenumber">20</context>
         </context-group>
@@ -1170,35 +1066,11 @@ can generate PDFs of selected graphs, charts or diagrams.
           <context context-type="linenumber">20</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.ts</context>
-          <context context-type="linenumber">19</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/policy-report/policy-report.component.ts</context>
-          <context context-type="linenumber">19</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/gender-data/gender-data.component.ts</context>
           <context context-type="linenumber">20</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/gender-quest/gender-quest.component.ts</context>
-          <context context-type="linenumber">20</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/gender-report/gender-report.component.ts</context>
-          <context context-type="linenumber">19</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/resilience-data/resilience-data.component.ts</context>
-          <context context-type="linenumber">20</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/resilience-quest/resilience-quest.component.ts</context>
-          <context context-type="linenumber">19</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/resilience-report/resilience-report.component.ts</context>
           <context context-type="linenumber">20</context>
         </context-group>
         <context-group purpose="location">
@@ -1206,28 +1078,12 @@ can generate PDFs of selected graphs, charts or diagrams.
           <context context-type="linenumber">20</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/transparency-quest/transparency-quest.component.ts</context>
-          <context context-type="linenumber">22</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/transparency-data/transparency-data.component.ts</context>
-          <context context-type="linenumber">20</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/transparency-report/transparency-report.component.ts</context>
-          <context context-type="linenumber">19</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
           <context context-type="linenumber">20</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
           <context context-type="linenumber">20</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
-          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="b3d233979eca90dd4e9d9050a1e67f1299928043" datatype="html">
@@ -1423,6 +1279,13 @@ For more information and description of this component, please go to the
         <context-group purpose="location">
           <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
           <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="c60b9467190df31ff3d8275721fde4e1618615cb" datatype="html">
+        <source>Water-Related Sustainable Development Goals</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">9</context>
         </context-group>
       </trans-unit>
       <trans-unit id="e80c9311fde2460c52897d238e4af026c85170e7" datatype="html">
@@ -1680,7 +1543,7 @@ For more information and description of this component, please go to the
         <source>Generate PDF</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/view-summary/view-summary.component.ts</context>
-          <context context-type="linenumber">63</context>
+          <context context-type="linenumber">9</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4c0712994d75340b02bd2c4c56504431a1c7854b" datatype="html">
@@ -1762,6 +1625,27 @@ For more information and description of this component, please go to the
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
           <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="d94b596e6271206965c70eeb5316044b56f2a3b1" datatype="html">
+        <source>REGISTER |</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/landing/landing.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6c893eefa8909712f5ea6bd1cc8e5ced60de5dcd" datatype="html">
+        <source>SIGN IN</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/landing/landing.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="287d3301a32a65a1b31116bda5d3a6463158c42a" datatype="html">
+        <source>Sign in</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/landing/landing.component.ts</context>
+          <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
     </body>
