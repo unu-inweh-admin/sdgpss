@@ -380,7 +380,7 @@
       </trans-unit>
       <trans-unit id="5681458deed6abb82231868ade8d1aabd30e2547" datatype="html">
         <source>Finance</source>
-        <target>Finances</target>
+        <target>Finance</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">45</context>
@@ -926,7 +926,7 @@ Pour une description complète de ces éléments, veuillez consulter le ​​<x
       </trans-unit>
       <trans-unit id="ce9dfdc6dccb28dc75a78c704e09dc18fb02dcfa" datatype="html">
         <source>Capacity</source>
-        <target>Capacités</target>
+        <target>Capacité</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
           <context context-type="linenumber">43</context>
@@ -2136,7 +2136,7 @@ disponible pour la cible ou l’indicateur spécifique.</target>
       </trans-unit>
       <trans-unit id="ab37258d87fd398a63d10ea34d77171b237b6135" datatype="html">
         <source>Status - Reporting</source>
-        <target>Status - Reporting</target>
+        <target>État - Rapport</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
           <context context-type="linenumber">9</context>

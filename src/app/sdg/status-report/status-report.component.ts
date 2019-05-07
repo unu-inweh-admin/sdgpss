@@ -50,7 +50,9 @@ interface Row {
 })
 export class StatusReportComponent implements OnInit, OnDestroy {
 
+  lang = 1;
   loading = true;
+  translation : any;
   sdgcomponent$ : Observable<SDGComponent>;
   results$ : Observable<Result[]>;
   subscription1:Subscription;
@@ -111,7 +113,14 @@ export class StatusReportComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".status-click").addClass("header_active")
+    if (window.location.href.indexOf("/fr/") > -1)
+      this.lang=2;
+    else if (window.location.href.indexOf("/es/") > -1)
+      this.lang=3;
+    else
+      this.lang=1;
 
+    this.translation = GlobalVariables.option_translations[this.lang];
     this.results$ = this.resultService.getAll(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$.subscribe( data => {
@@ -372,14 +381,14 @@ export class StatusReportComponent implements OnInit, OnDestroy {
         }
 
 
-      var chart1_bar_xlabels = ['Baseline', 'Current', '2030'];
+      var chart1_bar_xlabels = [this.translation['baseline'], this.translation['current'], '2030'];
       var b=rows1[4].baseline;
       var c=rows1[4].current;
       var a=rows1[4].aspiration;
       var chart1_bar_values = [b,c,a];
-      var chart1_bar_ytitle = 'Percentage';
+      var chart1_bar_ytitle = this.translation['Percentage'];
 
-      var chart2_bar_xlabels = ['Baseline', 'Current', '2030'];
+      var chart2_bar_xlabels = [this.translation['baseline'], this.translation['current'], '2030'];
       var b1=rows1[6].baseline;
       var c1=rows1[6].current;
       var a1=rows1[6].aspiration;
@@ -390,9 +399,9 @@ export class StatusReportComponent implements OnInit, OnDestroy {
       var chart2_bar_values2 = [b2,c2,a2];
 //      var chart2_bar_values1 = [20,40,60];
 //      var chart2_bar_values2 = [30,50,80];
-      var chart2_bar_ytitle = 'Percentage';
+      var chart2_bar_ytitle = this.translation['Percentage'];
 
-      var chart3_bar_xlabels = ['Baseline', 'Current', '2030'];
+      var chart3_bar_xlabels = [this.translation['baseline'], this.translation['current'], '2030'];
       var b1=rows1[9].baseline;
       var c1=rows1[9].current;
       var a1=rows1[9].aspiration;
@@ -409,16 +418,16 @@ export class StatusReportComponent implements OnInit, OnDestroy {
       var chart3_bar_values2 = [b2,c2,a2];
       var chart3_bar_values3 = [b3,c3,a3];
       var chart3_bar_values4 = [b4,c4,a4];
-      var chart3_bar_ytitle = 'Percentage';
+      var chart3_bar_ytitle = this.translation['Percentage'];
 
-      var chart4_bar_xlabels = ['Baseline', 'Current', '2030'];
+      var chart4_bar_xlabels = [this.translation['baseline'], this.translation['current'], '2030'];
       var b=rows1[15].baseline;
       var c=rows1[15].current;
       var a=rows1[15].aspiration;
       var chart4_bar_values = [b,c,a];
-      var chart4_bar_ytitle = 'Percentage';
+      var chart4_bar_ytitle = this.translation['Percentage'];
 
-      var chart5_bar_xlabels = ['Baseline', 'Current', '2030'];
+      var chart5_bar_xlabels = [this.translation['baseline'], this.translation['current'], '2030'];
       var b=rows1[23].baseline;
       var c=rows1[23].current;
       var a=rows1[23].aspiration;
@@ -426,15 +435,18 @@ export class StatusReportComponent implements OnInit, OnDestroy {
       var chart5_bar_ytitle = 'USD/m3';
 
 
-      var chart6_bar_xlabels = ['Baseline', 'Current', '2030'];
+      var chart6_bar_xlabels = [this.translation['baseline'], this.translation['current'], '2030'];
       var b=rows1[27].baseline;
       var c=rows1[27].current;
       var a=rows1[27].aspiration;
       var chart6_bar_values = [b,c,a];
 //      var chart6_bar_values = [11,66,44];
-      var chart6_bar_ytitle = 'Percentage';
+      var chart6_bar_ytitle = this.translation['Percentage'];
 
-      var chart7_bar_xlabels = [['Enabling','environment score'], ['Institutions and','participation score'], ['Management','instruments score'], ['Financing score']];
+      var chart7_bar_xlabels = [[...this.translation['Enabling'],this.translation['environment score']], 
+        [this.translation['Institutions and'],this.translation['participation score']], 
+        [this.translation['Management'], this.translation['instruments score']], 
+        [...this.translation['Financing score']]];
       var b1=rows1[28].baseline;
       var c1=rows1[28].current;
       var a1=rows1[28].aspiration;
@@ -452,15 +464,15 @@ export class StatusReportComponent implements OnInit, OnDestroy {
       var chart7_bar_values3 = [a1,a2,a3,a4];
       var chart7_bar_ytitle = 'Score (0-100)';
 
-      var chart8_bar_xlabels = ['Baseline', 'Current', '2030'];
+      var chart8_bar_xlabels = [this.translation['baseline'], this.translation['current'], '2030'];
       var b=rows1[34].baseline;
       var c=rows1[34].current;
       var a=rows1[34].aspiration;
       var chart8_bar_values = [b,c,a];
 //      var chart8_bar_values = [10,15,20];
-      var chart8_bar_ytitle = 'Percentage';
+      var chart8_bar_ytitle = this.translation['Percentage'];
 
-      var chart9_bar_xlabels = ['Current', '2030'];
+      var chart9_bar_xlabels = [this.translation['current'], '2030'];
       var c1=rows1[36].current;
       var a1=rows1[36].aspiration;
       var c2=rows1[40].current;
@@ -469,7 +481,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
       var chart9_bar_values2 = [c2,a2];
 //      var chart9_bar_values1 = [20,40,60];
 //      var chart9_bar_values2 = [30,50,80];
-      var chart9_bar_ytitle = 'Percentage';
+      var chart9_bar_ytitle = this.translation['Percentage'];
       var chart9_max = c1;
       if (a1>chart9_max) chart9_max = a1;
       if (c2>chart9_max) chart9_max = c2;
@@ -506,15 +518,15 @@ export class StatusReportComponent implements OnInit, OnDestroy {
       var chart7_title = Object.assign({}, cc.chart_title);
       var chart8_title = Object.assign({}, cc.chart_title);
       var chart9_title = Object.assign({}, cc.chart_title);
-      chart1_title.text = ['6.1.1 Proportion of population using','safely managed drinking water services'];
-      chart2_title.text = ['6.2.1 Proportion of population using','safely managed sanitation services'];
-      chart3_title.text = ['6.3.1 Proportion of wastewater safely treated'];
-      chart4_title.text = ['6.3.2 Proportion of water bodies with good ambient water quality'];
-      chart5_title.text = ['6.4.1 Change in water use efficiency over time'];
-      chart6_title.text = ['6.4.2 Level of water stress: freshwater withdrawal','in percentage of available freshwater resources'];
-      chart7_title.text = ['6.5.1 Degree of integrated water resources management'];
-      chart8_title.text = ['6.5.2 Proportion of transboundary basin area with','an operational arrangement for water cooperation'];
-      chart9_title.text = ['6.6.1 Change in the extent of water-related ecosystems over time'];
+      chart1_title.text = [this.translation['6.1.1 Proportion of population using'],this.translation['safely managed drinking water services']];
+      chart2_title.text = [this.translation['6.2.1 Proportion of population using'],this.translation['safely managed sanitation services']];
+      chart3_title.text = [this.translation['6.3.1 Proportion of wastewater safely treated']];
+      chart4_title.text = [this.translation['6.3.2 Proportion of water bodies with good ambient water quality']];
+      chart5_title.text = [this.translation['6.4.1 Change in water use efficiency over time']];
+      chart6_title.text = [this.translation['6.4.2 Level of water stress: freshwater withdrawal'],this.translation['in percentage of available freshwater resources']];
+      chart7_title.text = [this.translation['6.5.1 Degree of integrated water resources management']];
+      chart8_title.text = [this.translation['6.5.2 Proportion of transboundary basin area with'],this.translation['an operational arrangement for water cooperation']];
+      chart9_title.text = [this.translation['6.6.1 Change in the extent of water-related ecosystems over time']];
 
       this.chart1 = new Chart('canvas1', {
         type: 'bar',
@@ -557,14 +569,14 @@ export class StatusReportComponent implements OnInit, OnDestroy {
         data:{
           labels: chart2_bar_xlabels,
           datasets: [{
-              label: 'Population using improved sanitation services',
+              label: this.translation['Population using improved sanitation services'],
               data: chart2_bar_values1,
               borderWidth: 1,
               backgroundColor: 'rgb(27,64,110)',
               datalabels : cc.percentage_datalabels
           },
           {
-              label: 'Population using hygiene facility with soap and water at home',
+              label: this.translation['Population using hygiene facility with soap and water at home'],
               data: chart2_bar_values2,
               borderWidth: 1,
               backgroundColor: 'rgb(136,145,167)',
@@ -602,28 +614,28 @@ export class StatusReportComponent implements OnInit, OnDestroy {
         data:{
           labels: chart3_bar_xlabels,
           datasets: [{
-              label: 'Commercial establishments',
+              label: this.translation['Commercial establishments'],
               data: chart3_bar_values1,
               borderWidth: 1,
               backgroundColor: 'rgb(175,180,193)',
               datalabels : cc.percentage_datalabels
           },
           {
-              label: 'Non-hazardous industries',
+              label: this.translation['Non-hazardous industries'],
               data: chart3_bar_values2,
               borderWidth: 1,
               backgroundColor: 'rgb(110,123,152)',
               datalabels : cc.percentage_datalabels
           },
           {
-              label: 'Hazardous industries',
+              label: this.translation['Hazardous industries'],
               data: chart3_bar_values3,
               borderWidth: 1,
               backgroundColor: 'rgb(29,68,117)',
               datalabels : cc.percentage_datalabels
           },
           {
-              label: 'Household sources',
+              label: this.translation['Household sources'],
               data: chart3_bar_values4,
               borderWidth: 1,
               backgroundColor: 'rgb(24,57,98)',
@@ -857,14 +869,14 @@ export class StatusReportComponent implements OnInit, OnDestroy {
         data:{
           labels: chart9_bar_xlabels,
           datasets: [{
-              label: 'Change in the area extent of water-related ecosystems',
+              label: this.translation['Change in the area extent of water-related ecosystems'],
               data: chart9_bar_values1,
               borderWidth: 1,
               backgroundColor: 'rgb(136,145,167)',
               datalabels : cc.percentage_datalabels
           },
           {
-              label: 'Change in quantity of water contained within these ecosystems',
+              label: this.translation['Change in quantity of water contained within these ecosystems'],
               data: chart9_bar_values2,
               borderWidth: 1,
               backgroundColor: 'rgb(27,64,110)',
