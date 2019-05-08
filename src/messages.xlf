@@ -1205,6 +1205,29 @@ can generate PDFs of selected graphs, charts or diagrams.
           <context context-type="linenumber">27</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="c60b9467190df31ff3d8275721fde4e1618615cb" datatype="html">
+        <source>Water-Related Sustainable Development Goals</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="721735707075e53e31a14b719a34553ca364b8d0" datatype="html">
         <source>Capacity - Questionnaire</source>
         <context-group purpose="location">
@@ -1283,25 +1306,6 @@ For more information and description of this component, please go to the
         <context-group purpose="location">
           <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
           <context context-type="linenumber">17</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="c60b9467190df31ff3d8275721fde4e1618615cb" datatype="html">
-        <source>Water-Related Sustainable Development Goals</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
-          <context context-type="linenumber">9</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
-          <context context-type="linenumber">8</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
-          <context context-type="linenumber">9</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
-          <context context-type="linenumber">8</context>
         </context-group>
       </trans-unit>
       <trans-unit id="e80c9311fde2460c52897d238e4af026c85170e7" datatype="html">
