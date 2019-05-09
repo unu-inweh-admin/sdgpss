@@ -19,6 +19,8 @@ var cc = GlobalVariables.ChartConfig;
 })
 export class CapacityReportComponent implements OnInit, OnDestroy {
 
+  lang = 1;
+  translation: any;
   chart1 = [];
   chart2 = [];
   chart3 = [];
@@ -37,7 +39,14 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".capacity-click").addClass("header_active")
-
+    if (window.location.href.indexOf("/fr/") > -1)
+      this.lang=2;
+    else if (window.location.href.indexOf("/es/") > -1)
+      this.lang=3;
+    else
+      this.lang=1;
+    
+    this.translation = GlobalVariables.option_translations[this.lang];
     this.result.getAll(COMP)
       .subscribe(res => {
         var chart1_quest_type = '';
@@ -55,17 +64,17 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         var chart3_count = 0;
         var chart3_count_array = [0,0,0,0];
         var chart3_label: string = '';
-        var chart3_label_array = ['Not critical', 'Somewhat critical', 'Significantly critical', 'Very critical'];
+        var chart3_label_array = [this.translation['not critical'], this.translation['somewhat critical'], this.translation['significantly critical'], this.translation['very critical']];
 
         var chart4_count = 0;
         var chart4_count_array = [0,0,0,0];
         var chart4_label: string = '';
-        var chart4_label_array = ['Not critical', 'Somewhat critical', 'Significantly critical', 'Very critical'];
+        var chart4_label_array = [this.translation['not critical'], this.translation['somewhat critical'], this.translation['significantly critical'], this.translation['very critical']];
 
         var chart5_count = 0;
         var chart5_count_array = [0,0,0,0];
         var chart5_label: string = '';
-        var chart5_label_array = ['Not critical', 'Somewhat critical', 'Significantly critical', 'Very critical'];
+        var chart5_label_array = [this.translation['not critical'], this.translation['somewhat critical'], this.translation['significantly critical'], this.translation['very critical']];
 
         for(var i = 0; i< res.length; i++){
 
@@ -148,11 +157,11 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         var chart3_title = Object.assign({}, cc.chart_title);
         var chart4_title = Object.assign({}, cc.chart_title);
         var chart5_title = Object.assign({}, cc.chart_title);
-        chart1_title.text = ['Capacity building needed at the national level', 'to achieve SDG 6 in the country'];
-        chart2_title.text = ['Capacity available at the national level', 'to achieve SDG 6 in the country'];
-        chart3_title.text = ['Importance of human resources development for implementation of SDG 6'];
-        chart4_title.text = ['Importance of knowledge and data in implementation of SDG 6'];
-        chart5_title.text = ['Importance of human capacity to make policy for the implementation of SDG 6'];
+        chart1_title.text = [this.translation['Capacity building needed at the national level'], this.translation['to achieve SDG 6 in the country']];
+        chart2_title.text = [this.translation['Capacity available at the national level'], this.translation['to achieve SDG 6 in the country']];
+        chart3_title.text = [this.translation['Importance of human resources development for implementation of SDG 6']];
+        chart4_title.text = [this.translation['Importance of knowledge and data in implementation of SDG 6']];
+        chart5_title.text = [this.translation['Importance of human capacity to make policy for the implementation of SDG 6']];
 
         this.chart1 = new Chart('canvas1', {
           type: 'bar',

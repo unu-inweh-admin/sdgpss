@@ -490,6 +490,13 @@ var en_to_es = {
 'Financing score': 'Financing score',
 'Change in the area extent of water-related ecosystems': 'Change in the area extent of water-related ecosystems',
 'Change in quantity of water contained within these ecosystems': 'Change in quantity of water contained within these ecosystems',
+'Capacity building needed at the national level': 'Capacity building needed at the national level', 
+'to achieve SDG 6 in the country':'to achieve SDG 6 in the country',
+'Capacity available at the national level':'Capacity available at the national level', 
+// 'to achieve SDG 6 in the country': 'to achieve SDG 6 in the country'
+'Importance of human resources development for implementation of SDG 6': 'Importance of human resources development for implementation of SDG 6',
+'Importance of knowledge and data in implementation of SDG 6': 'Importance of knowledge and data in implementation of SDG 6',
+'Importance of human capacity to make policy for the implementation of SDG 6': 'Importance of human capacity to make policy for the implementation of SDG 6',
 }
 
 var en_to_fr = {
@@ -565,6 +572,13 @@ var en_to_fr = {
 'Financing score': ['Développement des ','infrastructures et ','ressources financières'],
 'Change in the area extent of water-related ecosystems': "Changement dans l'étendue des écosystèmes liés à l'eau",
 'Change in quantity of water contained within these ecosystems': "Changement de la quantité d'eau contenue dans ces écosystèmes",
+'Capacity building needed at the national level': 'Renforcement des capacités nécessaires au niveau', 
+'to achieve SDG 6 in the country':"national pour atteindre l'ODD 6 dans le pays",
+'Capacity available at the national level':'Capacités disponibles au niveau', 
+// 'to achieve SDG 6 in the country': 'to achieve SDG 6 in the country'
+'Importance of human resources development for implementation of SDG 6': "Importance du développement des ressources humaines pour l’implémentation de l'ODD 6",
+'Importance of knowledge and data in implementation of SDG 6': "Importance des connaissances et des données pour l’implémentation de l'ODD 6",
+'Importance of human capacity to make policy for the implementation of SDG 6': "Importance de la capacité à élaborer des politiques pour l’implémentation de l'ODD 6",
 }
 
 var en_to_en = {
@@ -640,6 +654,12 @@ var en_to_en = {
 'Financing score': 'Financing score',
 'Change in the area extent of water-related ecosystems': 'Change in the area extent of water-related ecosystems',
 'Change in quantity of water contained within these ecosystems': 'Change in quantity of water contained within these ecosystems',
-
+'Capacity building needed at the national level': 'Capacity building needed at the national level', 
+'to achieve SDG 6 in the country':'to achieve SDG 6 in the country',
+'Capacity available at the national level':'Capacity available at the national level', 
+// 'to achieve SDG 6 in the country': 'to achieve SDG 6 in the country'
+'Importance of human resources development for implementation of SDG 6': 'Importance of human resources development for implementation of SDG 6',
+'Importance of knowledge and data in implementation of SDG 6': 'Importance of knowledge and data in implementation of SDG 6',
+'Importance of human capacity to make policy for the implementation of SDG 6': 'Importance of human capacity to make policy for the implementation of SDG 6',
 }
 export const option_translations = [{}, en_to_en, en_to_fr, en_to_es ];
