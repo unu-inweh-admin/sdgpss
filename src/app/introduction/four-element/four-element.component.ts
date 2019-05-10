@@ -8,8 +8,8 @@ import * as $ from 'jquery';
 })
 export class FourElementComponent implements OnInit {
 
-  hide_resources_text = false;
-  hide_enterdata_text = true;
+  hide_resources_text = true;
+  hide_enterdata_text = false;
   hide_seedata_text = true;
   hide_reporting_text = true;
 
