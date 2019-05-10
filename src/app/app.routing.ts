@@ -12,6 +12,7 @@ import { IntroHomeComponent } from './introduction/intro-home/intro-home.compone
 import { OverviewComponent } from './introduction/overview/overview.component';
 import { SummaryComponent } from './introduction/summary/summary.component';
 import { FourElementComponent } from './introduction/four-element/four-element.component';
+import { EcourseComponent } from './introduction/ecourse/ecourse.component';
 import { SdgHomeComponent } from './sdg/sdg-home/sdg-home.component';
 import { AdminComponent } from './admin/admin.component';
 import { CapacityResourceComponent } from './sdg/capacity-resource/capacity-resource.component';
@@ -71,6 +72,7 @@ const appRoutes: Routes = [
         { path: 'overview', component: OverviewComponent, canActivate: [AuthGuard] },
         { path: 'summary', component: SummaryComponent, canActivate: [AuthGuard] },
         { path: 'four-element', component: FourElementComponent},
+        { path: 'ecourse', component: EcourseComponent},
     ]},
     { path: 'sdg', component: SdgComponent, canActivate: [AuthGuard],
     children: [

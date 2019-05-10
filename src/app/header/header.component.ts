@@ -35,6 +35,11 @@ is_country_fp = false;
     $(".intro-four").addClass("header_active")
   	this.router.navigateByUrl('/introduction/four-element')
   }
+  courseButtonClick(){
+    $(".header_active").removeClass("header_active")
+    $(".intro-ecourse").addClass("header_active")
+  	this.router.navigateByUrl('/introduction/ecourse')
+  }
   homeButtonClick(){
   	this.router.navigateByUrl('/home')
   }
