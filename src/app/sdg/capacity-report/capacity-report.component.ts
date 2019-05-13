@@ -83,19 +83,19 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
 
           if(res[i]['question_category_type'] == 'c1' && res[i]['question_type'] == 'Human skills'){
             var value_weight_index = res[i]['value_weight']-1;
-            chart3_label_array[value_weight_index] = res[i]['value'];
+            //chart3_label_array[value_weight_index] = res[i]['value'];
             chart3_count_array[value_weight_index] += 1;
           }
 
           if(res[i]['question_category_type'] == 'c1' && res[i]['question_type'] == 'Knowledge and data'){
             var value_weight_index = res[i]['value_weight']-1;
-            chart4_label_array[value_weight_index] = res[i]['value'];
+            //chart4_label_array[value_weight_index] = res[i]['value'];
             chart4_count_array[value_weight_index] += 1;
           }
 
           if(res[i]['question_category_type'] == 'c1' && res[i]['question_type'] == 'Policy'){
             var value_weight_index = res[i]['value_weight']-1;
-            chart5_label_array[value_weight_index] = res[i]['value'];
+            //chart5_label_array[value_weight_index] = res[i]['value'];
             chart5_count_array[value_weight_index] += 1;
           }
 
