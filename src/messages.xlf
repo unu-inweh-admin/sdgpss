@@ -113,17 +113,6 @@
           <context context-type="linenumber">5</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="f443b5a4c8e48c6b845d7b52289aa98f5c7c6e7a" datatype="html">
-        <source>© UNU-INWEH and UNOSD 2017</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/home/home.component.ts</context>
-          <context context-type="linenumber">54</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/landing/landing.component.ts</context>
-          <context context-type="linenumber">58</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="register button" datatype="html">
         <source>Register</source>
         <context-group purpose="location">
@@ -489,7 +478,11 @@ makers on decision making.
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
-          <context context-type="linenumber">94</context>
+          <context context-type="linenumber">140</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context>
+          <context context-type="linenumber">19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="f732c304c7433e5a83ffcd862c3dce709a0f4982" datatype="html">
@@ -499,12 +492,16 @@ makers on decision making.
           <context context-type="linenumber">34</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
           <context context-type="linenumber">31</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
-          <context context-type="linenumber">95</context>
+          <context context-type="linenumber">141</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fb91a4a1e824329b6f298f28b295720fbe8ef2f6" datatype="html">
@@ -525,21 +522,6 @@ shows no data available for the specific target or indicator.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
           <context context-type="linenumber">6</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="92eee6be6de0b11c924e3ab27db30257159c0a7c" datatype="html">
-        <source>Home</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
-          <context context-type="linenumber">23</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
-          <context context-type="linenumber">30</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
-          <context context-type="linenumber">27</context>
         </context-group>
       </trans-unit>
       <trans-unit id="intro header Home" datatype="html">
@@ -564,7 +546,7 @@ shows no data available for the specific target or indicator.</source>
         </context-group>
       </trans-unit>
       <trans-unit id="intro header Four Elements" datatype="html">
-        <source>Four Elements</source>
+        <source>Two Elements</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/header/header.component.ts</context>
           <context context-type="linenumber">37</context>
@@ -579,6 +561,13 @@ shows no data available for the specific target or indicator.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
           <context context-type="linenumber">42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="Ecourse short" datatype="html">
+        <source>E-course</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/header/header.component.ts</context>
+          <context context-type="linenumber">43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="26b142408e2e18fe9636678bc34229e2468c8228" datatype="html">
@@ -608,6 +597,21 @@ Corporation (K-eco), and the Ministry of Environment, Republic of Korea as part 
           <context context-type="linenumber">26</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="92eee6be6de0b11c924e3ab27db30257159c0a7c" datatype="html">
+        <source>Home</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="157ad58527e45071f2feab58d369122ed0bd0cf0" datatype="html">
         <source>Key elements within each SDG-PSS component</source>
         <context-group purpose="location">
@@ -615,38 +619,20 @@ Corporation (K-eco), and the Ministry of Environment, Republic of Korea as part 
           <context context-type="linenumber">4</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="f832a00489f5f5292718512e35d9af1a9d7aa0be" datatype="html">
-        <source>Each component of the SDG-PSS is organised around fours elements: Resources, Questionnaire,
-Data, and Reporting.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
-              Click on the buttons below to see a short description of each element. For more information and
-description of these elements, please go to the ​​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>&apos;User Guide&apos;<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​
-            </source>
+      <trans-unit id="ef6ea4fc1306a4d0ab42d70c1f96f5bc1c4df7f0" datatype="html">
+        <source>Each component of the SDG-PSS is organised around two elements: Questionnaire and Reporting.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                  Click on the buttons below to see a short description of each element. For more information and
+                  description of these elements, please go to the ​​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>&apos;User Guide&apos;<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​
+              </source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
-          <context context-type="linenumber">5</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="b394a7f7b52a2b448b5fbc36aa9ae739fee483c2" datatype="html">
-        <source>
-                  Resources
-                </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
-          <context context-type="linenumber">13</context>
+          <context context-type="linenumber">10</context>
         </context-group>
       </trans-unit>
       <trans-unit id="42ffd2ce9f460b7dd1d788716cfee8775de240d3" datatype="html">
         <source>
                   Questionnaire
-                </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
-          <context context-type="linenumber">18</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="ed66962a4385e914983280d220b8925871094993" datatype="html">
-        <source>
-                  Data
                 </source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
@@ -659,7 +645,7 @@ description of these elements, please go to the ​​<x id="START_LINK" ctype="
                 </source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
-          <context context-type="linenumber">28</context>
+          <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="d7b29d7cc05e2baf5c6052884a29a98f635fe555" datatype="html">
@@ -673,46 +659,43 @@ whether an indicator or measure would be included in SDG-PSS.
           </source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="1d25a3e11074882d8b9ae070ffae078933adc191" datatype="html">
+      <trans-unit id="2485ac520c19eb88015a8463a98b0ba95dc6693a" datatype="html">
         <source>
-            A key aim of the SDG-PSS is to bring together resources such as data, information, and trends that
-are part of different tools, frameworks, and resources. However, data entry can be prone to error,
-time-consuming and difficult for professionals not used to the task. Therefore, the SDG-PSS uses
-questionnaires to make data entry easier, systematic, and more accurate.
-            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
-The questionnaires are quite repetitive as the same questions are asked for each SDG 6 target and
-indicator. However, because the SDG 6 targets and indicators cover different water-related
-aspects, professionals from different agencies and institutions will answer these questions
-differently based on a specific SDG 6 target or indicator. In other cases, one person tasked with
-filling in the questionnaire for a specific component may need to collaborate with some water
-professionals in the country to enter the response to the questionnaires. The approach and
-process need to be discussed and decided on between all partners interested in using the
-SDG-PSS components at the national level.
-            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
-It is anticipated that some questions might be easily answered, while others might take some time
-and discussions with specific professionals. Questionnaires should be answered annually to create
-an increasing evidence base for progress on SDG 6 targets and indicators during the SDG era.
-Nevertheless, it is possible to use the SDG-PSS without having all the data available – the answer
-to a specific question can be left blank whenever the answer is unknown, or there is missing data,
-information, trend to report.
-            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
-There is a specific note for questionnaire related to ‘Status’ component of SDG-PSS. For each
-question in this component, three answers are required: baseline value, current value, and
-aspirational or projected value. The baseline value has been set at 2016, the start of the SDG era
-where countries were expected to set baselines for SDGs. However, discussions at the
-international and national levels may have caused some delays, which may mean that a different
-year is chosen for the baseline of some SDG 6 targets and indicators. The user can change the
-baseline year from 2016 to a different year. Moreover, baseline figures for many indicators may
-not be known yet. In such cases, they should be left blank, and when a baseline value is known in a  specific year, that year would become the baseline year for that target or indicator. The
-aspirational or projected value is the measure of an indicator that is nationally agreed to be
-achievable and desirable by 2030.
+              A key aim of the SDG-PSS is to bring together resources such as data, information, and trends that are
+              part of different tools, frameworks, and resources. However, data entry can be prone to error,
+              time-consuming and difficult for professionals not used to the task. Therefore, the SDG-PSS uses
+              questionnaires to make data entry easier, systematic, and more accurate.
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              The questionnaires are quite repetitive as the same questions are asked for each SDG 6 target and
+              indicator. However, because the SDG 6 targets and indicators cover different water related aspects,
+              professionals from different agencies and institutions will answer to a range of questions based on a
+              specific SDG 6 target or indicator. In other cases, one person tasked with filling in the questionnaire for a
+              specific component may need to collaborate with some water professionals in the country to enter the
+              response to the questionnaires. The approach and process need to be discussed and decided between
+              all partners interested in using the SDG-PSS components at the national level.
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              It is anticipated that some questions might be easily answered, while others might take some time and
+              discussions with specific professionals. Questionnaires should be answered annually to create an
+              increasing evidence base for progress on SDG 6 targets and indicators during the SDG era. Nevertheless,
+              it is possible to use the SDG-PSS without having all the data available – the answer to a specific question
+              can be left blank when the answer is unknown, or there is missing data and information to report.
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              There is a specific note for questionnaire related to ‘Status’ component of SDG-PSS. For each question in
+              this component, three answers are required: baseline value, current value, and aspirational or projected
+              value. The baseline value has been set at 2016, the start of the SDG era where countries were expected
+              to set baselines for SDGs. However, discussions at the international and national levels may have causedsome delays, which may mean that a different year is chosen for the baseline of some SDG 6 targets and
+              indicators. The user can change the baseline year from 2016 to a different year. Moreover, baseline
+              figures for many indicators may not be known yet. In such cases, they should be left blank, and when a
+              baseline value is known in a specific year, that year would become the baseline year for that target or
+              indicator. The aspirational or projected value is the measure of an indicator that is nationally agreed to
+              be achievable and desirable by 2030.
           </source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">82</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5ad66738d04bc339f91f02e9f25f657cc752f0bb" datatype="html">
@@ -727,19 +710,23 @@ questionnaire and revise the specific value there.
           </source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
-          <context context-type="linenumber">77</context>
+          <context context-type="linenumber">113</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="99b66980b54475f682328de51e15157e39bdc233" datatype="html">
+      <trans-unit id="3ade51b410c2a6d704de0cc2c2ffb7db984f8a54" datatype="html">
         <source>
-            The SDG-PSS provides the users with an automatic reporting page. The reporting element consists
-of a series of graphs, charts or diagrams developed using the data, information, trends entered by
-the users. These charts can be copied and pasted for reporting purposes. In addition, the system
-can generate PDFs of selected graphs, charts or diagrams.
-          </source>
+              The SDG-PSS aims to empower policymakers, scientists and development actors with critical
+information, evidence and data (where available) to define and develop national policies around SDG 6.
+Each component of SDG-PSS provides the users with a reporting page.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+The reporting page consists of a series of graphs or charts developed by the system while using the data,
+information, trends entered by the users for all targets and indicators of SDG 6. These graphs and charts
+can be copied and pasted for reporting purposes. In addition, the system can generate PDFs of these
+graphs and charts.
+            </source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
-          <context context-type="linenumber">86</context>
+          <context context-type="linenumber">128</context>
         </context-group>
       </trans-unit>
       <trans-unit id="81b97b8ea996ad1e4f9fca8415021850214884b1" datatype="html">
@@ -866,6 +853,14 @@ can generate PDFs of selected graphs, charts or diagrams.
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-report/policy-report.component.ts</context>
           <context context-type="linenumber">8</context>
         </context-group>
         <context-group purpose="location">
@@ -1786,6 +1781,37 @@ For more information and description of this component, please go to the
         <context-group purpose="location">
           <context context-type="sourcefile">app/landing/landing.component.ts</context>
           <context context-type="linenumber">38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="f443b5a4c8e48c6b845d7b52289aa98f5c7c6e7a" datatype="html">
+        <source>© UNU-INWEH and UNOSD 2017</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/landing/landing.component.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="580dd3cb0f8184fa0fb1ba31229e7523c9aed576" datatype="html">
+        <source>SDG-PSS E-course</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="e569d62bae9ccfe99b11d2dc07fa325ccc9461e2" datatype="html">
+        <source>The SDG-PSS is designed as a web-based user-friendly system and users are expected to learn quickly
+                how the system operates. However, filling the SDG-PSS with data and information may be
+                time-consuming and complex. Therefore, a free web-based course was created to provide training on
+                how to use the system systematically and effectively. The SDG-PSS e-course can be accessed at the <x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>UN
+                    Water Learning Centre​ .<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                This course usually takes about one hour and generates a certificate of course completion. The
+                participants of this self-paced course should be able to: access the SDG-PSS online; navigate through the
+                SDG-PSS pages and its critical components; and use the SDG-PSS to generate and analyze the progress
+                on the achievement of SDG 6 at the national level.
+              </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context>
+          <context context-type="linenumber">6</context>
         </context-group>
       </trans-unit>
     </body>

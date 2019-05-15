@@ -47,9 +47,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
       this.lang=1;
     
     this.translation = GlobalVariables.option_translations[this.lang];
-    console.log(this.lang)
-    console.log(this.translation)
-    console.log(this.translation['somewhat critical'])
+
     this.result.getAll(COMP)
       .subscribe(res => {
         var chart1_quest_type = '';

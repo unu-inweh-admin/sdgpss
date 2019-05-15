@@ -497,6 +497,13 @@ var en_to_es = {
 'Importance of human resources development for implementation of SDG 6': 'Importance of human resources development for implementation of SDG 6',
 'Importance of knowledge and data in implementation of SDG 6': 'Importance of knowledge and data in implementation of SDG 6',
 'Importance of human capacity to make policy for the implementation of SDG 6': 'Importance of human capacity to make policy for the implementation of SDG 6',
+'Institutions considering structural changes to achieve SDG 6': 'Institutions considering structural changes to achieve SDG 6',
+'Lack of staff and time as an obstacle to achieve SDG 6': 'Lack of staff and time as an obstacle to achieve SDG 6',
+'Mechanisms existing for cooperation with private sector to achieve SDG 6': 'Mechanisms existing for cooperation with private sector to achieve SDG 6',
+'Level of cooperation with other countries to achieve SDG 6': 'Level of cooperation with other countries to achieve SDG 6',
+'Development partners collaborating with government for each SDG 6 indicator': 'Development partners collaborating with government for each SDG 6 indicator',
+'Number of partners': 'Number of partners',
+'SDG 6 indicator': 'SDG 6 indicator',
 }
 
 var en_to_fr = {
@@ -579,6 +586,13 @@ var en_to_fr = {
 'Importance of human resources development for implementation of SDG 6': "Importance du développement des ressources humaines pour l’implémentation de l'ODD 6",
 'Importance of knowledge and data in implementation of SDG 6': "Importance des connaissances et des données pour l’implémentation de l'ODD 6",
 'Importance of human capacity to make policy for the implementation of SDG 6': "Importance de la capacité à élaborer des politiques pour l’implémentation de l'ODD 6",
+'Institutions considering structural changes to achieve SDG 6': 'Institutions qui envisagent des changements structurels pour atteindre l’ODD 6',
+'Lack of staff and time as an obstacle to achieve SDG 6': "Manque d'employé(e)s et de temps comme obstacle pour atteindre l’ODD 6",
+'Mechanisms existing for cooperation with private sector to achieve SDG 6': "Mécanismes existants pour la coopération avec le secteur privé afin d'atteindre l'ODD 6",
+'Level of cooperation with other countries to achieve SDG 6': "Niveau de coopération avec les autres pays pour atteindre l'ODD 6",
+'Development partners collaborating with government for each SDG 6 indicator': "Partenaires pour le développement qui collaborent avec le gouvernement pour chaque indicateur de l’ODD 6",
+'Number of partners': 'Nombre de partenaires',
+'SDG 6 indicator': 'Indicateur de l’ODD 6',
 }
 
 var en_to_en = {
@@ -661,5 +675,12 @@ var en_to_en = {
 'Importance of human resources development for implementation of SDG 6': 'Importance of human resources development for implementation of SDG 6',
 'Importance of knowledge and data in implementation of SDG 6': 'Importance of knowledge and data in implementation of SDG 6',
 'Importance of human capacity to make policy for the implementation of SDG 6': 'Importance of human capacity to make policy for the implementation of SDG 6',
+'Institutions considering structural changes to achieve SDG 6': 'Institutions considering structural changes to achieve SDG 6',
+'Lack of staff and time as an obstacle to achieve SDG 6': 'Lack of staff and time as an obstacle to achieve SDG 6',
+'Mechanisms existing for cooperation with private sector to achieve SDG 6': 'Mechanisms existing for cooperation with private sector to achieve SDG 6',
+'Level of cooperation with other countries to achieve SDG 6': 'Level of cooperation with other countries to achieve SDG 6',
+'Development partners collaborating with government for each SDG 6 indicator': 'Development partners collaborating with government for each SDG 6 indicator',
+'Number of partners': 'Number of partners',
+'SDG 6 indicator': 'SDG 6 indicator',
 }
 export const option_translations = [{}, en_to_en, en_to_fr, en_to_es ];

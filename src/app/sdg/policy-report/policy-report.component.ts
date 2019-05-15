@@ -20,6 +20,8 @@ var cc = GlobalVariables.ChartConfig;
 
 export class PolicyReportComponent implements OnInit, OnDestroy {
 
+  lang = 1;
+  translation: any;
   chart1 = [];
   chart2 = [];
   chart3 = [];
@@ -40,15 +42,24 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".policy-click").addClass("header_active")
+    if (window.location.href.indexOf("/fr/") > -1)
+      this.lang=2;
+    else if (window.location.href.indexOf("/es/") > -1)
+      this.lang=3;
+    else
+      this.lang=1;
+    
+    this.translation = GlobalVariables.option_translations[this.lang];
 
     this.result.getAll(COMP).subscribe(results => {
-        var chart1_pie_legend_values = ['Yes', 'No', 'Unknown'];
+        var chart1_pie_legend_values = [this.translation['yes'], this.translation['no'], this.translation['unknown']];
         var chart1_pie_values = [0,0,0];
-        var chart2_pie_legend_values = ['Very important', 'Somewhat important', 'Not important', 'Unknown'];
+        var chart2_pie_legend_values = [this.translation['very important'], this.translation['somewhat important'], this.translation['not important'], this.translation['unknown']];
         var chart2_pie_values = [0,0,0,0];
-        var chart3_pie_legend_values = ['Yes', 'No', 'Unknown', 'Other'];
+        var chart3_pie_legend_values = [this.translation['yes'], this.translation['no'], this.translation['unknown'],this.translation['other']];
         var chart3_pie_values = [0,0,0,0];
-        var chart4_pie_legend_values = ['Very high', 'Significant', 'Low', 'None', 'Informal only','Other'];
+        var chart4_pie_legend_values = [this.translation['very high'], this.translation['significant'], this.translation['low'], this.translation['none'],
+         this.translation['informal only'],this.translation['other']];
         var chart4_pie_values = [0,0,0,0,0,0];
         var chart5_bar_ylabels = [];
         var chart5_bar_values = [];
@@ -136,11 +147,11 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         var chart3_title = Object.assign({}, cc.chart_title);
         var chart4_title = Object.assign({}, cc.chart_title);
         var chart5_title = Object.assign({}, cc.chart_title);
-        chart1_title.text = ['Institutions considering structural changes to achieve SDG 6'];
-        chart2_title.text = ['Lack of staff and time as an obstacle to achieve SDG 6'];
-        chart3_title.text = ['Mechanisms existing for cooperation with private sector to achieve SDG 6'];
-        chart4_title.text = ['Level of cooperation with other countries to achieve SDG 6'];
-        chart5_title.text = ['Development partners collaborating with government for each SDG 6 indicator'];
+        chart1_title.text = [this.translation['Institutions considering structural changes to achieve SDG 6']];
+        chart2_title.text = [this.translation['Lack of staff and time as an obstacle to achieve SDG 6']];
+        chart3_title.text = [this.translation['Mechanisms existing for cooperation with private sector to achieve SDG 6']];
+        chart4_title.text = [this.translation['Level of cooperation with other countries to achieve SDG 6']];
+        chart5_title.text = [this.translation['Development partners collaborating with government for each SDG 6 indicator']];
 
         this.chart1 = new Chart('canvas1', {
           type: 'pie',
@@ -242,7 +253,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                 scaleLabel: {
                   fontSize: 20,
                   display: true,
-                  labelString: 'SDG 6 indicator'
+                  labelString: this.translation['SDG 6 indicator']
                 }
               }],
               yAxes: [{
@@ -257,7 +268,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                 scaleLabel: {
                   fontSize: 20,
                   display: true,
-                  labelString: 'Number of partners'
+                  labelString: this.translation['Number of partners']
                 }
               }],
             },

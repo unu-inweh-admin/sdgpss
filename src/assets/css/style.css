@@ -42,6 +42,14 @@ p {
     color: #fff;
     padding: 0px 20px;
 }
+.intro-body1 {
+    margin: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-right: -50%;
+    transform: translate(-50%, -50%);
+}
 @media (min-width: 768px) {
     p {
      margin: 0 0 35px;
@@ -172,7 +180,7 @@ a:hover, a:focus {
     padding-top: 20px;
 }
 .intro .intro-body .brand-heading {
-    text-align: left;
+    text-align: center;
     font-size:60px
 } /* This is for home page heading font size.*/
 
@@ -710,6 +718,7 @@ body {
 
 .brand-heading-text{
     padding: 0px;
+    text-align: center;
 }
 .brand-heading-text p{
   font-size:24px;
@@ -925,6 +934,23 @@ padding: 6px!important;
 	.login-buttons{ margin-top: 90px}
 }
 
+
+@media (max-width: 768px){
+
+    .intro-body1 {
+        margin: 0;
+        position: relative;
+        top: 0px;
+        left: 0px;
+        margin-right: 0px;
+        transform: none;
+        }
+    .landing-high .login-buttons {
+        background: #214c7f;
+    }
+.reduce-height {height:300px !important}
+}
+
 .text-color{
 color:#16b6f1;
 }
@@ -984,4 +1010,7 @@ background: #1f487c;
 }
 .landing-high {
     padding-bottom: 140px;
+}
+.landing-high .login-buttons {
+    margin-top: 50px;
 }
