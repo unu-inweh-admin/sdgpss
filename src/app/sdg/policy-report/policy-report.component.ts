@@ -52,11 +52,11 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
     this.translation = GlobalVariables.option_translations[this.lang];
 
     this.result.getAll(COMP).subscribe(results => {
-        var chart1_pie_legend_values = [this.translation['yes'], this.translation['no'], this.translation['unknown']];
+        var chart1_pie_legend_values = [this.translation['yes'], this.translation['no'], this.translation['Unknown']];
         var chart1_pie_values = [0,0,0];
-        var chart2_pie_legend_values = [this.translation['very important'], this.translation['somewhat important'], this.translation['not important'], this.translation['unknown']];
+        var chart2_pie_legend_values = [this.translation['very important'], this.translation['somewhat important'], this.translation['not important'], this.translation['Unknown']];
         var chart2_pie_values = [0,0,0,0];
-        var chart3_pie_legend_values = [this.translation['yes'], this.translation['no'], this.translation['unknown'],this.translation['other']];
+        var chart3_pie_legend_values = [this.translation['yes'], this.translation['no'], this.translation['Unknown'],this.translation['other']];
         var chart3_pie_values = [0,0,0,0];
         var chart4_pie_legend_values = [this.translation['very high'], this.translation['significant'], this.translation['low'], this.translation['none'],
          this.translation['informal only'],this.translation['other']];
