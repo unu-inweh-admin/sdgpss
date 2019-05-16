@@ -2754,7 +2754,7 @@ Pour plus d'informations et une description de cette composante, veuillez consul
       </trans-unit>
             <trans-unit id="2c80ef7829988a9ac8d0003eff26bbcbe9f962e1" datatype="html">
         <source>Finance - Reporting</source>
-        <target>Finance - Reporting</target>
+        <target>Finance - Rapport</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/finance-report/finance-report.component.ts</context>
           <context context-type="linenumber">9</context>

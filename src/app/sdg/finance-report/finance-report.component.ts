@@ -21,6 +21,9 @@ var cc = GlobalVariables.ChartConfig;
   styleUrls: ['./finance-report.component.css']
 })
 export class FinanceReportComponent implements OnInit, OnDestroy {
+
+  lang = 1;
+  translation: any;
   chart1 = [];
   chart2 = [];
   chart3 = [];
@@ -42,6 +45,15 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".finance-click").addClass("header_active")
+
+    if (window.location.href.indexOf("/fr/") > -1)
+      this.lang=2;
+    else if (window.location.href.indexOf("/es/") > -1)
+      this.lang=3;
+    else
+      this.lang=1;
+    
+    this.translation = GlobalVariables.option_translations[this.lang];
 
     this.subscription1 = this.sdgComponentService.getAll(COMP).subscribe(data => {
 
@@ -203,24 +215,23 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           var chart3_title = Object.assign({}, cc.chart_title);
           var chart4_title = Object.assign({}, cc.chart_title);
           var chart5_title = Object.assign({}, cc.chart_title);
-          chart1_title.text = ['Availability of financial flows for each SDG 6 Indicator'];
-          chart2_title.text = ['Estimated funds to achieve each SDG 6 indicator by 2030'];
-          chart3_title.text = ['Funds needed and available for each SDG 6 indicator in the current year'];
-          chart4_title.text = ['Progress on accountability, attracting funds and funding for equity'];
-          chart5_title.text = ['Mechanisms for including civil society in',
-                                'the financial planning process for SDG 6'];
+          chart1_title.text = [this.translation['Availability of financial flows for each SDG 6 Indicator']];
+          chart2_title.text = [this.translation['Estimated funds to achieve each SDG 6 indicator by 2030']];
+          chart3_title.text = [this.translation['Funds needed and available for each SDG 6 indicator in the current year']];
+          chart4_title.text = [this.translation['Progress on accountability, attracting funds and funding for equity']];
+          chart5_title.text = [...this.translation['Mechanisms for including civil society in']];
           this.chart1 = new Chart('canvas1', {
             type: 'bar',
             data:{
               labels: subcatlabels_small,
               datasets: [{
-                  label: 'Available funds as % of funds needed',
+                  label: this.translation['Available funds as % of funds needed'],
                   data: available_funds_of_needed,
                   borderWidth: 1,
                   backgroundColor: 'rgba(28,65,111, 1)',
                   datalabels : cc.percentage_datalabels
               },{
-                label: 'Positive responses for financial flows',
+                label: this.translation['Positive responses for financial flows'],
                 data: financial_flows_percent,
                 borderWidth: 1,
                 backgroundColor: 'rgba(146,167,192, 1)',
@@ -257,6 +268,9 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
             }
           });
 
+          //change the translation of labels
+          cc.scales_y_usd_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_usd_x_sdg6.xAxes[0].scaleLabel.labelString]
+
           this.chart2 = new Chart('canvas2', {
             type: 'bar',
             data:{
@@ -284,14 +298,14 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
             data:{
               labels: subcatlabels_small,
               datasets: [{
-                  label: ['Funds available (\'000,000 USD)'],
+                  label: [this.translation['Funds available (\'000,000 USD)']],
                   data: available_funds,
                   borderWidth: 1,
                   backgroundColor: 'rgba(28,65,111, 1)',
                   datalabels : cc.simple_datalabels
               },
               {
-                  label: ['Funds needed (\'000,000 USD)'],
+                  label: [this.translation['Funds needed (\'000,000 USD)']],
                   data: funds_needed,
                   borderWidth: 1,
                   backgroundColor: 'rgba(146,167,192, 1)',
@@ -307,24 +321,27 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
             }
           });
 
+          //change the translation of labels
+          cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString]
+
           this.chart4 = new Chart('canvas4', {
             type: 'bar',
             data:{
               labels: subcatlabels_small,
               datasets: [{
-                  label: 'Accountability',
+                  label: this.translation['Accountability'],
                   data: accountability,
                   borderWidth: 1,
                   backgroundColor: 'rgb(110,123,152)',
                   datalabels : cc.simple_datalabels
               },{
-                  label: 'Attracting funds',
+                  label: this.translation['Attracting funds'],
                   data: funding_sources,
                   borderWidth: 1,
                   backgroundColor: 'rgb(29,68,117)',
                   datalabels : cc.simple_datalabels
               },{
-                  label: 'Funding for equity',
+                  label: this.translation['Funding for equity'],
                   data: funding_equity,
                   borderWidth: 1,
                   backgroundColor: 'rgb(24,57,98)',

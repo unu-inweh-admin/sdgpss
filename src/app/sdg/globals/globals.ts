@@ -505,6 +505,18 @@ var en_to_es = {
 'Development partners collaborating with government for each SDG 6 indicator': 'Development partners collaborating with government for each SDG 6 indicator',
 'Number of partners': 'Number of partners',
 'SDG 6 indicator': 'SDG 6 indicator',
+'Availability of financial flows for each SDG 6 Indicator': 'Availability of financial flows for each SDG 6 Indicator',
+'Estimated funds to achieve each SDG 6 indicator by 2030': 'Estimated funds to achieve each SDG 6 indicator by 2030',
+'Funds needed and available for each SDG 6 indicator in the current year': 'Funds needed and available for each SDG 6 indicator in the current year',
+'Progress on accountability, attracting funds and funding for equity': 'Progress on accountability, attracting funds and funding for equity',
+'Mechanisms for including civil society in': ['Mechanisms for including civil society in', 'the financial planning process for SDG 6'],
+'Available funds as % of funds needed': 'Available funds as % of funds needed',
+'Positive responses for financial flows': 'Positive responses for financial flows',
+'Funds available (\'000,000 USD)': 'Funds available (\'000,000 USD)',
+'Funds needed (\'000,000 USD)': 'Funds needed (\'000,000 USD)',
+'Accountability': 'Accountability',
+'Attracting funds': 'Attracting funds',
+'Funding for equity': 'Funding for equity',
 }
 
 var en_to_fr = {
@@ -595,6 +607,18 @@ var en_to_fr = {
 'Development partners collaborating with government for each SDG 6 indicator': "Partenaires pour le développement qui collaborent avec le gouvernement pour chaque indicateur de l’ODD 6",
 'Number of partners': 'Nombre de partenaires',
 'SDG 6 indicator': 'Indicateur de l’ODD 6',
+'Availability of financial flows for each SDG 6 Indicator': "Disponibilité des flux financiers pour chaque indicateur de l'ODD 6",
+'Estimated funds to achieve each SDG 6 indicator by 2030': "Fonds estimés pour atteindre chaque indicateur de l'ODD 6 d'ici 2030",
+'Funds needed and available for each SDG 6 indicator in the current year': "Fonds nécessaires et fonds disponibles pour chaque indicateur de l'ODD 6 dans l'année en cours",
+'Progress on accountability, attracting funds and funding for equity': "Progrès en matière de responsabilité, d'attraction de fonds et de financement pour l'équité",
+'Mechanisms for including civil society in': ['Mechanisms for including civil society in', 'the financial planning process for SDG 6'],
+'Available funds as % of funds needed': "Fonds disponibles en % des fonds nécessaires",
+'Positive responses for financial flows': "Réponses positives pour les flux financiers",
+'Funds available (\'000,000 USD)': "Fonds disponibles (‘000,000 USD)",
+'Funds needed (\'000,000 USD)': "Fonds nécessaires (‘000,000 USD)",
+'Accountability': 'Responsabilité',
+'Attracting funds': 'Attraction de fonds',
+'Funding for equity': "Financement pour l'équité",
 }
 
 var en_to_en = {
@@ -685,5 +709,17 @@ var en_to_en = {
 'Development partners collaborating with government for each SDG 6 indicator': 'Development partners collaborating with government for each SDG 6 indicator',
 'Number of partners': 'Number of partners',
 'SDG 6 indicator': 'SDG 6 indicator',
+'Availability of financial flows for each SDG 6 Indicator': 'Availability of financial flows for each SDG 6 Indicator',
+'Estimated funds to achieve each SDG 6 indicator by 2030': 'Estimated funds to achieve each SDG 6 indicator by 2030',
+'Funds needed and available for each SDG 6 indicator in the current year': 'Funds needed and available for each SDG 6 indicator in the current year',
+'Progress on accountability, attracting funds and funding for equity': 'Progress on accountability, attracting funds and funding for equity',
+'Mechanisms for including civil society in': ['Mechanisms for including civil society in', 'the financial planning process for SDG 6'],
+'Available funds as % of funds needed': 'Available funds as % of funds needed',
+'Positive responses for financial flows': 'Positive responses for financial flows',
+'Funds available (\'000,000 USD)': 'Funds available (\'000,000 USD)',
+'Funds needed (\'000,000 USD)': 'Funds needed (\'000,000 USD)',
+'Accountability': 'Accountability',
+'Attracting funds': 'Attracting funds',
+'Funding for equity': 'Funding for equity',
 }
 export const option_translations = [{}, en_to_en, en_to_fr, en_to_es ];
