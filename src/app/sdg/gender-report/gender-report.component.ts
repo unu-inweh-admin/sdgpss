@@ -20,6 +20,8 @@ var cc = GlobalVariables.ChartConfig;
 
 export class GenderReportComponent implements OnInit, OnDestroy {
 
+  lang = 1;
+  translation: any;
   chart1 = [];
   chart2 = [];
   chart3 = [];
@@ -39,22 +41,30 @@ export class GenderReportComponent implements OnInit, OnDestroy {
     this._compiler.clearCache();
     $(".header_active").removeClass("header_active")
     $(".gender-click").addClass("header_active")
+    if (window.location.href.indexOf("/fr/") > -1)
+     this.lang=2;
+    else if (window.location.href.indexOf("/es/") > -1)
+      this.lang=3;
+    else
+      this.lang=1;
+    
+    this.translation = GlobalVariables.option_translations[this.lang];
 
     this.result.getAll(COMP)
       .subscribe(res => {
         var chart_quest_type = '';
 
         var chart1_count_array = [0,0,0,0];
-        var chart1_label_array = ['Yes', 'No', 'Unknown', 'In developmemt'];
+        var chart1_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
 
         var chart2_count_array = [0,0,0,0];
-        var chart2_label_array = ['Yes', 'No', 'Unknown', 'In developmemt'];
+        var chart2_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
 
         var chart3_count_array = [0,0,0,0];
-        var chart3_label_array = ['Yes', 'No', 'Unknown', 'In developmemt'];
+        var chart3_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
 
         var chart4_count_array = [0,0,0,0];
-        var chart4_label_array = ['Yes', 'No', 'Unknown', 'In developmemt'];
+        var chart4_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
 
         for(var i = 0; i< res.length; i++){
           //For chart1
@@ -100,14 +110,10 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         var chart3_title = Object.assign({}, cc.chart_title);
         var chart4_title = Object.assign({}, cc.chart_title);
 
-        chart1_title.text = ['Gender considerations incorporated by national stakeholders',
-                             'in their studies to contribute to SDG 6'];
-        chart2_title.text = ['Gender analysis undertaken to inform national policy',
-                             'responses to gender issues for SDG 6'];
-        chart3_title.text = ['Resources allocation by lead ministry to implement',
-                             'gender strategies for SDG 6'];
-        chart4_title.text = ['Performance-based mechanisms for staff to pursue gender',
-                             'mainstreaming in their work for SDG 6'];
+        chart1_title.text = [...this.translation['Gender considerations incorporated by national stakeholders']];
+        chart2_title.text = [...this.translation['Gender analysis undertaken to inform national policy']];
+        chart3_title.text = [...this.translation['Resources allocation by lead ministry to implement']];
+        chart4_title.text = [...this.translation['Performance-based mechanisms for staff to pursue gender']];
 
         this.chart1 = new Chart('canvas1', {
           type: 'pie',

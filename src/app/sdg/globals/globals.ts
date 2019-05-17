@@ -436,6 +436,7 @@ var en_to_es = {
 'other':'Otro',
 'not applicable':'No aplica',
 'in development':'En desarrollo',
+'In development': 'In development',
 'lead ministry/ institution 1':'El Ministerio / Institución responsable 1',
 'lead ministry/ institution 2':'El Ministerio / Institución responsable 2',
 'lead ministry/ institution 3':'El Ministerio / Institución responsable 3',
@@ -517,6 +518,14 @@ var en_to_es = {
 'Accountability': 'Accountability',
 'Attracting funds': 'Attracting funds',
 'Funding for equity': 'Funding for equity',
+'Gender considerations incorporated by national stakeholders': ['Gender considerations incorporated by national stakeholders',
+                             'in their studies to contribute to SDG 6'],
+'Gender analysis undertaken to inform national policy': ['Gender analysis undertaken to inform national policy',
+                             'responses to gender issues for SDG 6'],
+'Resources allocation by lead ministry to implement': ['Resources allocation by lead ministry to implement',
+                             'gender strategies for SDG 6'],
+'Performance-based mechanisms for staff to pursue gender':['Performance-based mechanisms for staff to pursue gender',
+                             'mainstreaming in their work for SDG 6'],
 }
 
 var en_to_fr = {
@@ -538,6 +547,7 @@ var en_to_fr = {
 'other':'Autre',
 'not applicable':'Non applicable',
 'in development':'En cours',
+'In development':'En développement',
 'lead ministry/ institution 1':'Ministère / Institution Responsable 1',
 'lead ministry/ institution 2':'Ministère / Institution Responsable 2',
 'lead ministry/ institution 3':'Ministère / Institution Responsable 3',
@@ -619,6 +629,14 @@ var en_to_fr = {
 'Accountability': 'Responsabilité',
 'Attracting funds': 'Attraction de fonds',
 'Funding for equity': "Financement pour l'équité",
+'Gender considerations incorporated by national stakeholders': ["Questions de genre incorporées dans les études faites par les parties prenantes",
+                             "in their studies to contribute to SDG 6à l'échelle nationale pour contribuer à l'ODD 6"],
+'Gender analysis undertaken to inform national policy': ["Analyse réalisée pour informer les réponses politiques nationales",
+                             "aux questions de genre pour l'ODD 6"],
+'Resources allocation by lead ministry to implement': ["Allocation de ressources par le ministère responsable pour la mise en œuvre",
+                             "de stratégies pour les questions de genre pour l'ODD 6"],
+'Performance-based mechanisms for staff to pursue gender':["Mécanismes basés sur la performance permettant au personnel de poursuivre",
+                             "l'intégration de questions de genre dans le milieu de travail pour l’ODD 6"],
 }
 
 var en_to_en = {
@@ -640,6 +658,7 @@ var en_to_en = {
 'other':'Other',
 'not applicable':'Not Applicable',
 'in development':'In development',
+'In development': 'In development',
 'lead ministry/ institution 1':'Lead Ministry/ Institution 1',
 'lead ministry/ institution 2':'Lead Ministry/ Institution 2',
 'lead ministry/ institution 3':'Lead Ministry/ Institution 3',
@@ -721,5 +740,13 @@ var en_to_en = {
 'Accountability': 'Accountability',
 'Attracting funds': 'Attracting funds',
 'Funding for equity': 'Funding for equity',
+'Gender considerations incorporated by national stakeholders': ['Gender considerations incorporated by national stakeholders',
+                             'in their studies to contribute to SDG 6'],
+'Gender analysis undertaken to inform national policy': ['Gender analysis undertaken to inform national policy',
+                             'responses to gender issues for SDG 6'],
+'Resources allocation by lead ministry to implement': ['Resources allocation by lead ministry to implement',
+                             'gender strategies for SDG 6'],
+'Performance-based mechanisms for staff to pursue gender':['Performance-based mechanisms for staff to pursue gender',
+                             'mainstreaming in their work for SDG 6'],
 }
 export const option_translations = [{}, en_to_en, en_to_fr, en_to_es ];

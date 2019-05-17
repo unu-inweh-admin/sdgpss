@@ -2776,6 +2776,30 @@ Pour plus d'informations et une description de cette composante, veuillez consul
           <context context-type="linenumber">10</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="201c456cba5ee09c49b3c77363b5c453039653e5" datatype="html">
+        <source>Gender - Data</source>
+        <target>Gender - Data</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-data/gender-data.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="e3a2617431aa1ccbd3902e954f70b621e125f335" datatype="html">
+        <source>Gender - Questionnaire</source>
+        <target>Genre - Questionnaire</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-quest/gender-quest.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="edd437a5c5fad7d7f57faea52c10cfa4bf2a23b9" datatype="html">
+        <source>Gender - Reporting</source>
+        <target>Genre - Rapport</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-report/gender-report.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>
