@@ -21,6 +21,8 @@ var cc = GlobalVariables.ChartConfig;
 })
 export class ResilienceReportComponent implements OnInit, OnDestroy {
 
+  lang = 1;
+  translation: any;
   loading = true;
   subscription1:Subscription;
   subscription2:Subscription;
@@ -42,6 +44,14 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
     $(".header_active").removeClass("header_active")
     $(".resilience-click").addClass("header_active")
 
+    if (window.location.href.indexOf("/fr/") > -1)
+      this.lang=2;
+    else if (window.location.href.indexOf("/es/") > -1)
+      this.lang=3;
+    else
+      this.lang=1;
+    
+    this.translation = GlobalVariables.option_translations[this.lang];
     this.subscription1 = this.sdgComponentService.getAll(COMP).subscribe(data => {
 
       for (var i=0; i<data.category.length; i++){
@@ -68,7 +78,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
           let qt_r14 = [];
           let qt_r15b = [];
           var qt_r13_labels_count = [0,0,0,0];
-          var qt_r13_labels = ['Yes', 'No', 'Unknown', 'In developmemt'];
+          var qt_r13_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
 
           //count all labels number of occurence
           let r13_count=0;
@@ -128,14 +138,10 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               var chart2_title = Object.assign({}, cc.chart_title);
               var chart3_title = Object.assign({}, cc.chart_title);
               var chart4_title = Object.assign({}, cc.chart_title);
-              chart1_title.text = ['Predicted economic loss and funds allocated to address',
-              'infrastructure reconstruction for each indicator'];
-              chart2_title.text = ['Protection plans implemented for critical',
-              'infrastructure for achieving SDG 6'];
-              chart3_title.text = ['Proportion of critical public infrastructure located in',
-              'disaster risk areas related to each SDG 6 indicator'];
-              chart4_title.text = ['Proportion of critical public infrastructure with hazard, risk and',
-              'vulnerability analysis already completed for each SDG 6 indicator'];
+              chart1_title.text = [...this.translation['Predicted economic loss and funds allocated to address']];
+              chart2_title.text = [...this.translation['Protection plans implemented for critical']];
+              chart3_title.text = [...this.translation['Proportion of critical public infrastructure located in']]
+              chart4_title.text = [...this.translation['Proportion of critical public infrastructure with hazard, risk and']]
 
               var usd_datalabels = {
                   display: true,
@@ -160,14 +166,14 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                 data:{
                   labels: subcatlabels_small,
                   datasets: [{
-                    label: 'Predicted economic loss',
+                    label: this.translation['Predicted economic loss'],
                     data: qt_r14,
                     borderWidth: 1,
                     backgroundColor: 'rgba(28,65,111, 1)',
                     datalabels : usd_datalabels
                   },
                   {
-                    label: 'Funds allocated for post-disaster infrastructure reconstruction',
+                    label: this.translation['Funds allocated for post-disaster infrastructure reconstruction'],
                     data: qt_r15b,
                     borderWidth: 1,
                     backgroundColor: 'rgba(146,167,192, 1)',
@@ -206,7 +212,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                         scaleLabel: {
                             fontSize: 20,
                             display: true,
-                            labelString: 'SDG 6 indicator'
+                            labelString: this.translation['SDG 6 indicator']
                         },
                     }],
                     yAxes: [{
@@ -250,6 +256,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                 }
               });
 
+              //translating the legends
+              cc.scales_y_percent_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_percent_x_sdg6.xAxes[0].scaleLabel.labelString]
               this.chart3 = new Chart('canvas3', {
                 type: 'bar',
                 data:{

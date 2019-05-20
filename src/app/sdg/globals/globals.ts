@@ -526,6 +526,17 @@ var en_to_es = {
                              'gender strategies for SDG 6'],
 'Performance-based mechanisms for staff to pursue gender':['Performance-based mechanisms for staff to pursue gender',
                              'mainstreaming in their work for SDG 6'],
+'Predicted economic loss and funds allocated to address' :['Predicted economic loss and funds allocated to address',
+                             'infrastructure reconstruction for each indicator'],
+'Protection plans implemented for critical': ['Protection plans implemented for critical',
+                'infrastructure for achieving SDG 6'],
+'Proportion of critical public infrastructure located in': ['Proportion of critical public infrastructure located in',
+                'disaster risk areas related to each SDG 6 indicator'],
+'Proportion of critical public infrastructure with hazard, risk and': ['Proportion of critical public infrastructure with hazard, risk and',
+                'vulnerability analysis already completed for each SDG 6 indicator'],
+'Predicted economic loss': 'Predicted economic loss',
+'Funds allocated for post-disaster infrastructure reconstruction': 'Funds allocated for post-disaster infrastructure reconstruction',
+
 }
 
 var en_to_fr = {
@@ -637,6 +648,16 @@ var en_to_fr = {
                              "de stratégies pour les questions de genre pour l'ODD 6"],
 'Performance-based mechanisms for staff to pursue gender':["Mécanismes basés sur la performance permettant au personnel de poursuivre",
                              "l'intégration de questions de genre dans le milieu de travail pour l’ODD 6"],
+'Predicted economic loss and funds allocated to address' :['Perte économique prévue et fonds alloués pour la reconstruction des infrastructures',
+                             'après une catastrophe pour chaque indicateur de l’ODD 6'],
+'Protection plans implemented for critical': ['Plans de protection mis en œuvre pour les infrastructures',
+                "critiques pour la réalisation de l'ODD 6"],
+'Proportion of critical public infrastructure located in': ["Proportion d'infrastructures publiques critiques situées dans des zones",
+                "à risque de catastrophe pour chaque indicateur de l'ODD 6"],
+'Proportion of critical public infrastructure with hazard, risk and': ["Proportion d'infrastructures publiques critiques pour lesquelles une analyse de danger,",
+                "de risque et de vulnérabilité a déjà été réalisée pour chaque indicateur de l'ODD 6"],
+'Predicted economic loss': 'Perte économique prévue',
+'Funds allocated for post-disaster infrastructure reconstruction': 'Fonds alloués pour la reconstruction des infrastructures après une catastrophe',
 }
 
 var en_to_en = {
@@ -748,5 +769,15 @@ var en_to_en = {
                              'gender strategies for SDG 6'],
 'Performance-based mechanisms for staff to pursue gender':['Performance-based mechanisms for staff to pursue gender',
                              'mainstreaming in their work for SDG 6'],
+'Predicted economic loss and funds allocated to address' :['Predicted economic loss and funds allocated to address',
+              'infrastructure reconstruction for each indicator'],
+'Protection plans implemented for critical': ['Protection plans implemented for critical',
+              'infrastructure for achieving SDG 6'],
+'Proportion of critical public infrastructure located in': ['Proportion of critical public infrastructure located in',
+              'disaster risk areas related to each SDG 6 indicator'],
+'Proportion of critical public infrastructure with hazard, risk and': ['Proportion of critical public infrastructure with hazard, risk and',
+              'vulnerability analysis already completed for each SDG 6 indicator'],
+'Predicted economic loss': 'Predicted economic loss',
+'Funds allocated for post-disaster infrastructure reconstruction': 'Funds allocated for post-disaster infrastructure reconstruction',
 }
 export const option_translations = [{}, en_to_en, en_to_fr, en_to_es ];

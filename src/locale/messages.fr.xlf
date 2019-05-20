@@ -2800,6 +2800,22 @@ Pour plus d'informations et une description de cette composante, veuillez consul
           <context context-type="linenumber">9</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="d8cbd48785d0cb748c71ab3ee8176b7a1478659f" datatype="html">
+        <source>DRR/Resilience - Questionnaire</source>
+        <target>RCC/Résilience - Questionnaire</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-quest/resilience-quest.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9d07c569a68832fa90275d86a34633d053c014c3" datatype="html">
+        <source>DRR/Resilience - Reporting</source>
+        <target>RRC/Résilience - Rapport</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-report/resilience-report.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>
