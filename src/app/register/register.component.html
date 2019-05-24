@@ -1,7 +1,7 @@
 ﻿<lang-change></lang-change>
 <div class="container login-container">
     <div class="card card-container">
-        <p id="profile-name" class="profile-name-card"> Register</p>
+        <p id="profile-name" class="profile-name-card" i18n> Register</p>
     <form name="form" (ngSubmit)="f.form.valid && register()" #f="ngForm" novalidate>
 
         <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !username.valid }">

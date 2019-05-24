@@ -536,7 +536,14 @@ var en_to_es = {
                 'vulnerability analysis already completed for each SDG 6 indicator'],
 'Predicted economic loss': 'Predicted economic loss',
 'Funds allocated for post-disaster infrastructure reconstruction': 'Funds allocated for post-disaster infrastructure reconstruction',
-
+'Transparency in formulation of new policies and implementation': ['Transparency in formulation of new policies and implementation',
+          'of existing regulations/policies for each SDG 6 indicator'],
+'Fair and equitable access of stakeholders to the': ['Fair and equitable access of stakeholders to the',
+          'development and implementation of policies for SDG 6'],
+'Integrity training promoted at least once a year': ['Integrity training promoted at least once a year',
+          'in lead ministry/institution for SDG 6'],
+'Formulation of new policies': 'Formulation of new policies',
+'Implementation of existing regulations': 'Implementation of existing regulations',                    
 }
 
 var en_to_fr = {
@@ -658,6 +665,14 @@ var en_to_fr = {
                 "de risque et de vulnérabilité a déjà été réalisée pour chaque indicateur de l'ODD 6"],
 'Predicted economic loss': 'Perte économique prévue',
 'Funds allocated for post-disaster infrastructure reconstruction': 'Fonds alloués pour la reconstruction des infrastructures après une catastrophe',
+'Transparency in formulation of new policies and implementation': ['Transparence dans la formulation des nouvelles politiques et mise en œuvre des',
+          "réglementations et politiques existantes pour chaque indicateur de l'ODD 6"],
+'Fair and equitable access of stakeholders to the': ["Accès juste et équitable des parties prenantes à l'élaboration et à la mise",
+          "en œuvre de politiques pour l'ODD 6"],
+'Integrity training promoted at least once a year': ["Formation à l'intégrité promue au moins une fois par an dans le(s) ministère(s)",
+          "/ institution(s) responsable(s) pour l'ODD 6"],
+'Formulation of new policies': 'Formulation des nouvelles politiques',
+'Implementation of existing regulations': 'Mise en œuvre des réglementations existantes',          
 }
 
 var en_to_en = {
@@ -779,5 +794,13 @@ var en_to_en = {
               'vulnerability analysis already completed for each SDG 6 indicator'],
 'Predicted economic loss': 'Predicted economic loss',
 'Funds allocated for post-disaster infrastructure reconstruction': 'Funds allocated for post-disaster infrastructure reconstruction',
+'Transparency in formulation of new policies and implementation': ['Transparency in formulation of new policies and implementation',
+          'of existing regulations/policies for each SDG 6 indicator'],
+'Fair and equitable access of stakeholders to the': ['Fair and equitable access of stakeholders to the',
+          'development and implementation of policies for SDG 6'],
+'Integrity training promoted at least once a year': ['Integrity training promoted at least once a year',
+          'in lead ministry/institution for SDG 6'],
+'Formulation of new policies': 'Formulation of new policies',
+'Implementation of existing regulations': 'Implementation of existing regulations',          
 }
 export const option_translations = [{}, en_to_en, en_to_fr, en_to_es ];

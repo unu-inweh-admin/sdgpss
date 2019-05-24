@@ -60,7 +60,7 @@
       </trans-unit>
       <trans-unit id="feb5d3c00a7df4045e9a59a0314d5a90431ee772" datatype="html">
         <source>Summary View</source>
-        <target>Voir le Résumé</target>
+        <target>Résumé</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">43</context>
@@ -164,7 +164,7 @@
       </trans-unit>
       <trans-unit id="244aae9346da82b0922506c2d2581373a15641cc" datatype="html">
         <source>Email</source>
-        <target>Email</target>
+        <target>Courriel</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">6</context>
@@ -204,7 +204,7 @@
       </trans-unit>
       <trans-unit id="18280fd7c30c26d3cc033e13de819b0c80fc602a" datatype="html">
         <source>select a role</source>
-        <target>sélectionner un rôle</target>
+        <target>Sélectionnez un rôle</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">19</context>
@@ -2814,6 +2814,110 @@ Pour plus d'informations et une description de cette composante, veuillez consul
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/resilience-report/resilience-report.component.ts</context>
           <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5299c926db5e37a1a621f81135f58e43e9e29520" datatype="html">
+        <source>Integrity - Resources</source>
+        <target>Integrity - Resources</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency/transparency.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4698132fd785274f164258921c420028166ceb29" datatype="html">
+        <source>Integrity - Questionnaire</source>
+        <target>Intégrité - Questionnaire</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-quest/transparency-quest.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="b1a05a4dca4368f77071e38a999f0eabef65a1ec" datatype="html">
+        <source>Integrity - Data</source>
+        <target>Integrity - Data</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-data/transparency-data.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="fe5baa9f5be1a0828ae89faec126785e7f4957af" datatype="html">
+        <source>Integrity - Reporting</source>
+        <target>Integrité - Rapport</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-report/transparency-report.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register button" datatype="html">
+        <source>Register</source>
+        <target>Créer votre compte</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/login/login.component.ts</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="or" datatype="html">
+        <source>or</source>
+        <target>ou</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/login/login.component.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6255a8674662e55d6ccc3ad46cc1dd0dd6394d75" datatype="html">
+        <source>Forgot Password?</source>
+        <target>Mot de passe oublié ?</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/login/login.component.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="c73a0dcbea512ca613e72aa4ca635ecd31c386ee" datatype="html">
+        <source> Register</source>
+        <target>Créer votre compte</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="632168853816bae4675566778cffcead1db7f13d" datatype="html">
+        <source>Country (Team)</source>
+        <target>Pays</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="08aafeb99eab21c181b2a3653b0ed5ce9e3a428b" datatype="html">
+        <source>Select a country</source>
+        <target>Choisissez un pays</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="63a0fbc927d60c9e57d515971230c1963306819e" datatype="html">
+        <source>Please select a country</source>
+        <target>Please select a country</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="f3a58c8a81b9ffda26a154eae25a422c9f7de37b" datatype="html">
+        <source>Organization</source>
+        <target>Organisation</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
     </body>

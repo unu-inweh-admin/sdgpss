@@ -21,6 +21,8 @@ var cc = GlobalVariables.ChartConfig;
 })
 export class TransparencyReportComponent implements OnInit, OnDestroy {
 
+  lang = 1;
+  translation: any;
   loading = true;
   subscription1:Subscription;
   subscription2:Subscription;
@@ -40,6 +42,15 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".integrity-click").addClass("header_active")
+    
+    if (window.location.href.indexOf("/fr/") > -1)
+      this.lang=2;
+    else if (window.location.href.indexOf("/es/") > -1)
+      this.lang=3;
+    else
+      this.lang=1;
+    
+    this.translation = GlobalVariables.option_translations[this.lang];
 
     this.subscription1 = this.sdgComponentService.getAll(COMP).subscribe(data => {
       for (var i=0; i<data.category.length; i++){
@@ -67,9 +78,9 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           let regulatory_policy : Number[]=[];
 
           let equitable_access_count = [0,0,0,0];
-          let equity_access_labels = ['Yes', 'No', 'Unknown', 'In developmemt'];
+          let equity_access_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
           let integrity_train_count = [0,0,0,0,0];
-          let integrity_train_labels = ['Yes', 'No', 'Unknown', 'In developmemt', 'Not applicable'];
+          let integrity_train_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development'], this.translation['not applicable']];
 
           //maintain state of value for each subcategory(9) of Formulation of Policy
           let count_yes_fp = [0,0,0,0,0,0,0,0,0],count_non_empty_fp=[0,0,0,0,0,0,0,0,0], count_3_5_fp=[0,0,0,0,0,0,0,0,0];
@@ -148,26 +159,26 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           var chart1_title = Object.assign({}, cc.chart_title);
           var chart2_title = Object.assign({}, cc.chart_title);
           var chart3_title = Object.assign({}, cc.chart_title);
-          chart1_title.text = ['Transparency in formulation of new policies and implementation',
-          'of existing regulations/policies for each SDG 6 indicator'];
-          chart2_title.text = ['Fair and equitable access of stakeholders to the',
-          'development and implementation of policies for SDG 6'];
-          chart3_title.text = ['Integrity training promoted at least once a year',
-          'in lead ministry/institution for SDG 6'];
-
+          chart1_title.text = [...this.translation['Transparency in formulation of new policies and implementation']];
+          chart2_title.text = [...this.translation['Fair and equitable access of stakeholders to the']];
+          chart3_title.text = [...this.translation['Integrity training promoted at least once a year']];
+          
+          //translating the legends
+          cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString]
+                        
           this.chart1 = new Chart('canvas1', {
             type: 'bar',
             data:{
               labels: subcatlabels_small,
               datasets: [{
-                label: 'Formulation of new policies',
+                label: this.translation['Formulation of new policies'],
                 data: formulation_policy.slice(0, 9),
                 borderWidth: 1,
                 backgroundColor: 'rgba(28,65,111, 1)',
                 datalabels : cc.simple_datalabels
               },
               {
-                label: 'Implementation of existing regulations',
+                label: this.translation['Implementation of existing regulations'],
                 data: regulatory_policy.slice(0, 9),
                 borderWidth: 1,
                 backgroundColor: 'rgba(146,167,192, 1)',

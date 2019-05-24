@@ -758,6 +758,11 @@ body {
     background: #1f4676;
     text-decoration: underline;
 }
+.lang_active{
+    color: #5ab0c9 !important;
+    background: #1f4676;
+    text-decoration: underline;
+}
 .dropdown {
   position: relative;
   display: inline-block;
