@@ -1013,6 +1013,10 @@ background: #1f487c;
     display: inline-block;
     margin: 40px 20px;
 }
+.center-text .two-btn {
+    padding-top: 55px;
+    line-height: 1;
+}
 .landing-high {
     padding-bottom: 140px;
 }
