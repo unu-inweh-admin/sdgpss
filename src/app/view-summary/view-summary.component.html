@@ -16,7 +16,7 @@
         <tr class="row-name ">
           <ng-container *ngFor="let component of columnHeading; let i = index">
             <th class="border-none" *ngIf="i !== 1" ></th>
-            <th [attr.colspan]="summaryData[component].span" style="font-size:20px;">{{component}}</th>
+            <th [attr.colspan]="summaryData[component].span" style="font-size:20px;">{{doTranslate(component)}}</th>
           </ng-container>
           <th class="border-none"></th>
         </tr>
@@ -28,7 +28,7 @@
             <td class="border-none" *ngIf="i !== 1" ></td>
             <ng-container *ngFor="let subComponent of objectKeys(summaryData[component].subComponents)">
               <td class="border-none">
-                <span *ngIf="i >= 2">{{subComponent}}</span>
+                <span *ngIf="i >= 2">{{doTranslate(subComponent)}}</span>
                 <!--<span *ngIf="i >= 3">{{subComponent}}</span>-->
               </td>
             </ng-container>
@@ -41,9 +41,9 @@
               <!-- Water-related SDG Targets -->
               <td class="border-none"></td>
               <td class="blue" *ngIf="i == 0" [attr.rowspan]="target.indicator.length">{{target.label_id}}</td>
-              <td *ngIf="i == 0" [attr.rowspan]="target.indicator.length" style="min-width: 300px;align:left;">{{target.name}}</td>
+              <td *ngIf="i == 0" [attr.rowspan]="target.indicator.length" style="min-width: 300px;align:left;">{lang, plural, =2 {{{target.name_fr}}} =3 {{{target.name_es}}} other {{{target.name}}} }</td>
               <td class="blue" >{{indicator.label_id}}</td>
-              <td style="min-width: 300px;align:left;">{{indicator.name}}</td>
+              <td style="min-width: 300px;align:left;">{lang, plural, =2 {{{indicator.name_fr}}} =3 {{{indicator.name_es}}} other {{{indicator.name}}} }</td>
               <!-- Dynamic results -->
               <ng-container *ngFor="let component of columnHeading; let i = index">
                 <ng-container *ngIf="i >= 2">

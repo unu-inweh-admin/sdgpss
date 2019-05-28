@@ -6,6 +6,7 @@ import { StatusService } from '../_services/status.service'
 import { Observable } from 'rxjs/Observable';
 import { Subscription } from 'rxjs/Subscription';
 import { environment } from '../../environments/environment';
+import * as GlobalVariables from '../sdg/globals/globals';
 import * as html2canvas from 'html2canvas';
 import * as jsPDF from 'jspdf';
 import * as $ from 'jquery';
@@ -17,6 +18,9 @@ import * as $ from 'jquery';
 })
 
 export class ViewSummaryComponent implements OnInit, OnDestroy {
+
+  lang = 1;
+  translation: any;
   is_country_fp = false;
   admin_url = environment.url_django;
   summaryColumns$ : Observable<any>;
@@ -93,6 +97,16 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         var currentUserId = JSON.parse(localStorage.getItem('currentUserId'));
         if(currentUserId)
         this.is_country_fp = currentUserId.country_focal_point;
+    
+    if (window.location.href.indexOf("/fr/") > -1)
+      this.lang=2;
+    else if (window.location.href.indexOf("/es/") > -1)
+      this.lang=3;
+    else
+      this.lang=1;
+    this.translation = GlobalVariables.option_translations[this.lang];
+    
+    //this.no_evidence = this.translation["No evidence"]
 
     this.objectKeys = Object.keys;
     this.summaryColumns$ = this.summaryService.getAll();
@@ -226,16 +240,16 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     }
     if (avg_value === 9999 || avg_value === 999900){
       result_obj.class = ""
-      result_obj.result = "No evidence"
+      result_obj.result = this.translation["No evidence"]
     } else if(avg_value > 66){
       result_obj.class = "green"
-      result_obj.result = "Significant"
+      result_obj.result = this.translation["Significant"]
     } else if(avg_value > 33){
       result_obj.class = "lightgreen"
-      result_obj.result = "Adequate"
+      result_obj.result = this.translation["Adequate"]
     } else if(avg_value >= 0){
       result_obj.class = "red"
-      result_obj.result = "Inadequate"
+      result_obj.result = this.translation["Inadequate"]
     }
     return result_obj
   }
@@ -253,7 +267,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
 
     if (avg_value === 9999 || avg_value === 999900 || isNaN(avg_value)){
       result_obj.class = "blue"
-      result_obj.result = "No evidence"
+      result_obj.result = this.translation["No evidence"]
     } else if(avg_value == 100){
       result_obj.class = "green"
     } else if(avg_value > 66){
@@ -947,5 +961,9 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   }
     profileIconClick(){
     $('.dropdown-content').slideToggle(400, 'swing');
+  }
+
+  doTranslate(key: string){
+      return this.translation[key]
   }
 }
