@@ -1702,6 +1702,15 @@ For more information and description of this component, please go to the
           <context context-type="linenumber">31</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="1b5f5bc432015f3eff11c80905ed3555d1a65be8" datatype="html">
+        <source>
+                Supporting Information
+              </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">99</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="54da20d3b2edef57b1458a11d3bf30e8e8002167" datatype="html">
         <source>Generate PDF</source>
         <context-group purpose="location">

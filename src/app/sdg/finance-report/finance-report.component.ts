@@ -106,7 +106,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           let qt_f12_labels_count: number[]=[0,0,0,0];
           //save each labels in an index position
           let qt_r13_labels: string[]=[];
-          let qt_f12_labels: string[]=['Yes', 'No', 'Unknown', 'In developmemt'];
+          let qt_f12_labels: string[]=[this.translation['yes'], this.translation['no'], this.translation['Unknown'],this.translation['In development']];
           //count all labels number of occurence
           let r13_count=0;
           let f12_count=0;

@@ -12,7 +12,7 @@
       </trans-unit>
       <trans-unit id="bb694b49d408265c91c62799c2b3a7e3151c824d" datatype="html">
         <source>Logout</source>
-        <target>Connectez - Out</target>
+        <target>Déconnexion</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">40</context>
@@ -364,7 +364,7 @@
       </trans-unit>
       <trans-unit id="b81360ba3d77712e48c26346860be938b3d9f3ec" datatype="html">
         <source>Policy and Institutional Assessment</source>
-        <target>Politiques et Évaluation Institutionnelle</target>
+        <target>Politique et Évaluation Institutionnelle</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">26</context>
@@ -380,7 +380,7 @@
       </trans-unit>
       <trans-unit id="5681458deed6abb82231868ade8d1aabd30e2547" datatype="html">
         <source>Finance</source>
-        <target>Finance</target>
+        <target>Finances</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">45</context>
@@ -926,7 +926,7 @@ Pour une description complète de ces éléments, veuillez consulter le ​​<x
       </trans-unit>
       <trans-unit id="ce9dfdc6dccb28dc75a78c704e09dc18fb02dcfa" datatype="html">
         <source>Capacity</source>
-        <target>Capacité</target>
+        <target>Capacités</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
           <context context-type="linenumber">43</context>
@@ -946,7 +946,7 @@ Pour une description complète de ces éléments, veuillez consulter le ​​<x
       </trans-unit>
       <trans-unit id="003d4f5e4909ccf01b6a204c688fd6dab15c20bd" datatype="html">
         <source>Gender</source>
-        <target>Gendre</target>
+        <target>Genre</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
           <context context-type="linenumber">55</context>
@@ -2812,7 +2812,7 @@ Pour plus d'informations et une description de cette composante, veuillez consul
       </trans-unit>
       <trans-unit id="17f4b9e05d5096385a69043b34b0d139688903a4" datatype="html">
         <source>Policy &amp; Institutional - Questionnaire</source>
-        <target>Politiques et Évaluation Institutionnelle - Questionnaire</target>
+        <target>Politique et Évaluation Institutionnelle - Questionnaire</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -2820,7 +2820,7 @@ Pour plus d'informations et une description de cette composante, veuillez consul
       </trans-unit>
       <trans-unit id="3a94f51f31a44f8de5ab3d8854a2960c0f1c0845" datatype="html">
         <source>Policy &amp; Institutional - Reporting</source>
-        <target>Politiques et Évaluation Institutionnelle - Rapport</target>
+        <target>Politique et Évaluation Institutionnelle - Rapport</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/policy-report/policy-report.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -3097,6 +3097,32 @@ et dans l'environnement propice à la réalisation de l'ODD 6.
         <context-group purpose="location">
           <context context-type="sourcefile">app/header/header.component.ts</context>
           <context context-type="linenumber">43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1b5f5bc432015f3eff11c80905ed3555d1a65be8" datatype="html">
+        <source>
+                Supporting Information
+              </source>
+        <target>Renseignements à l'appui</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">99</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="994363f08f9fbfa3b3994ff7b35c6904fdff18d8" datatype="html">
+        <source>Profile</source>
+        <target>Profil</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/header/header.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">6</context>
         </context-group>
       </trans-unit>
     </body>
