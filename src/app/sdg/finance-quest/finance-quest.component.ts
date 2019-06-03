@@ -27,6 +27,7 @@ interface ValWt {
 
 export class FinanceQuestComponent implements OnInit, OnDestroy {
   lang = 1;
+  src_pdf: string;
   testmode = (environment.testmode || localStorage.getItem('editmode')=='1');
   admin_url = environment.url_django;
   sdgcomponent$ : Observable<SDGComponent>;
@@ -109,12 +110,15 @@ export class FinanceQuestComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".finance-click").addClass("header_active")
-    if (window.location.href.indexOf("/fr/") > -1)
-      this.lang=2;
-    else if (window.location.href.indexOf("/es/") > -1)
+    if (window.location.href.indexOf("/fr/") > -1) {
+        this.lang=2;
+        this.src_pdf="../../assets/SDG-PSS-guidelines-2019-FR.pdf";}
+    else if (window.location.href.indexOf("/es/") > -1){
       this.lang=3;
-    else
+      this.src_pdf="../../assets/SDG-PSS-guidelines-2019-V3.pdf";}
+    else {
       this.lang=1;
+      this.src_pdf="../../assets/SDG-PSS-guidelines-2019-V3.pdf";}
 
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
