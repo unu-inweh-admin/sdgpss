@@ -80,6 +80,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { SaveDiscardDialogComponent } from './sdg/save-discard-dialog/save-discard-dialog.component';
 import { LandingComponent } from './landing/landing.component';
 import { EcourseComponent } from './introduction/ecourse/ecourse.component';
+import { SafePipe } from './_pipes/safe.pipe';
 @NgModule({
     imports: [
         BrowserModule,
@@ -153,6 +154,7 @@ import { EcourseComponent } from './introduction/ecourse/ecourse.component';
         SaveDiscardDialogComponent,
         LandingComponent,
         EcourseComponent,
+        SafePipe,
 //        IntegrityQuestComponent,
 //        IntegrityDataComponent,
 //        IntegrityReportComponent,
