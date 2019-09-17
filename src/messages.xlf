@@ -1354,8 +1354,8 @@ For more information and description of this component, please go to the
           <context context-type="linenumber">14</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="14ed52388f70bc3e0b8d52a863eaf90cef678096" datatype="html">
-        <source>Email is sent, plz check your inbox</source>
+      <trans-unit id="dbf17235245d8ff9b959789fcbe8a2d788c8ccc3" datatype="html">
+        <source>A link to reset your password was sent.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
           <context context-type="linenumber">17</context>

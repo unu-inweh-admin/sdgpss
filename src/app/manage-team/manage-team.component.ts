@@ -26,7 +26,7 @@ export class ManageTeamComponent implements OnInit {
       private alertService: AlertService) { }
 
   ngOnInit() {
-    this.results$ = this.teammemberService.getTeamMembers(1);
+    this.results$ = this.teammemberService.getTeamMembers();
     this.results$.subscribe( data => {
       this.team_members = data;
       for(var i=0;i<data.length;i++)

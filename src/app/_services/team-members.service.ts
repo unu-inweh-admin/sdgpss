@@ -11,14 +11,14 @@ export class TeamMembersService {
       private http: HttpClient
     ) { }
 
-    getTeamMembers(team_id: number) {
-//      let user: any ;
-//      if (localStorage.getItem('currentUserId')) {
-//          user = JSON.parse(localStorage.getItem('currentUserId'));
-//      }
+    getTeamMembers() {
+     let user: any ;
+     if (localStorage.getItem('currentUserId')) {
+         user = JSON.parse(localStorage.getItem('currentUserId'));
+     }
       let params = new HttpParams();
-      params = params.append('team', team_id.toString());
-//      params = params.append('team', user.team);
+      //params = params.append('team', team_id.toString());
+      params = params.append('team', user.team);
       return this.http.get<TeamMember[]>(URL+'pss_app/team-members/', {params: params});
     }
     update(user: User) {

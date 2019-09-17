@@ -2,6 +2,7 @@
 import { Router } from '@angular/router';
 import { AlertService, UserService } from '../_services/index';
 import { Observable } from 'rxjs/Observable';
+import * as _ from 'underscore';
 
 @Component({
     moduleId: module.id.toString(),
@@ -27,7 +28,8 @@ export class RegisterComponent {
       this.teams$
       .subscribe(
           data => {
-          this.teamlist = data;
+          //this.teamlist = data;
+          this.teamlist = _.sortBy(data, 'name');
           });
     }
 
