@@ -97,7 +97,21 @@ For more information and description of this component, please go to the
                   {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} other {{{quecat.name}}} }
                 </div>
               </div>
-              <div class="col-md-6 pl">
+              <div  *ngIf="quecat.question_type=='RadioButtons3'" class="col-md-6 pl">
+                <div class="answers-section">
+                  <div class="column">{{option_translation(quecat.option1, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option2, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option3, lang)}}</div>
+                </div>
+                <div>
+                  <mat-radio-group [(ngModel)]="values[quecat.question[0].id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
+                    <mat-radio-button #firstName [checked]="true" [value]="option1[quecat.question[0].id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="option2[quecat.question[0].id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                    <mat-radio-button [value]="option3[quecat.question[0].id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                  </mat-radio-group>
+                </div>
+              </div>
+              <div  *ngIf="quecat.question_type=='RadioButtons'" class="col-md-6 pl">
                 <div class="answers-section">
                   <div class="column">{{option_translation(quecat.option1, lang)}}</div>
                   <div class="column">{{option_translation(quecat.option2, lang)}}</div>
