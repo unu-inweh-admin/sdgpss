@@ -131,6 +131,7 @@ For more information and description of this component, please go to the
 
             <div *ngFor="let ques of quecat.question; let l = index">
               <div class="row" *ngIf="quecat.itself_question==false">
+                <ng-container *ngIf="ques.visible">
                 <div class="col-md-6 pr">
                   <div class="questions-alt" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
                       <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
@@ -150,6 +151,7 @@ For more information and description of this component, please go to the
                     <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text" class="form-control" maxlength="255"/>
                   </div>
                 </div>
+                </ng-container>
               </div>
             </div>
           </div>
