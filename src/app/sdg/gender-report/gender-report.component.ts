@@ -26,6 +26,13 @@ export class GenderReportComponent implements OnInit, OnDestroy {
   chart2 = [];
   chart3 = [];
   chart4 = [];
+  chart5 = [];
+  chart6 = [];
+  chart7 = [];
+  chart8 = [];
+  chart9 = [];
+
+
   loading = true;
   subscription1:Subscription;
   subscription2:Subscription;
@@ -66,6 +73,22 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         var chart4_count_array = [0,0,0,0];
         var chart4_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
 
+        var chart5_count_array = [0,0,0,0];
+        var chart5_label_array = [this.translation['yes'], this.translation['no'], this.translation['In development'],this.translation['Unknown']];
+
+        var chart6_count_array = [0,0,0,0];
+        var chart6_label_array = [this.translation['yes'], this.translation['no'], this.translation['In development'],this.translation['Unknown']];
+
+        var chart7_count_array = [0,0,0,0];
+        var chart7_label_array = [['Always'],['Often'],['Sometimes'],['Never']];
+
+        var chart8_count_array = [0,0,0,0];
+        var chart8_label_array = [this.translation['yes'], this.translation['no'], this.translation['In development'],this.translation['Unknown']];
+
+        var chart9_count_array = [0,0,0,0];
+        var chart9_label_array = [['Male'], ['Female']];
+
+
         for(var i = 0; i< res.length; i++){
           //For chart1
           if(res[i]['question_category_type'] == 'g2'){
@@ -87,6 +110,26 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               var weight_index = res[i]['value_weight']-1;
               chart4_count_array[weight_index]+=1;
           }
+          else if(res[i]['question_category_type'] == 'g3' && res[i]['question_type'] == 'g3a'){
+              var weight_index = res[i]['value_weight']-1;
+              chart5_count_array[weight_index]+=1;
+          }
+          else if(res[i]['question_category_type'] == 'g3' && res[i]['question_type'] == 'g3b'){
+              var weight_index = res[i]['value_weight']-1;
+              chart6_count_array[weight_index]+=1;
+          }
+          else if(res[i]['question_category_type'] == 'g4'){
+              var weight_index = res[i]['value_weight']-1;
+              chart7_count_array[weight_index]+=1;
+          }
+          else if(res[i]['question_category_type'] == 'g5'){
+              var weight_index = res[i]['value_weight']-1;
+              chart8_count_array[weight_index]+=1;
+          }
+          else if(res[i]['question_category_type'] == 'g6'){
+              var weight_index = res[i]['value_weight']-1;
+              chart9_count_array[weight_index]+=1;
+          }
         }
 
         var chart1_total = 0;
@@ -105,15 +148,48 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         for (let v of chart4_count_array) chart4_total += v;
         for (let i in chart4_count_array) chart4_count_array[i] = +(chart4_count_array[i]/chart4_total*100).toFixed(0);
 
+        var chart5_total = 0;
+        for (let v of chart5_count_array) chart5_total += v;
+        for (let i in chart5_count_array) chart5_count_array[i] = +(chart5_count_array[i]/chart5_total*100).toFixed(0);
+
+        var chart6_total = 0;
+        for (let v of chart6_count_array) chart6_total += v;
+        for (let i in chart6_count_array) chart6_count_array[i] = +(chart6_count_array[i]/chart6_total*100).toFixed(0);
+
+        var chart7_total = 0;
+        for (let v of chart7_count_array) chart7_total += v;
+        for (let i in chart7_count_array) chart7_count_array[i] = +(chart7_count_array[i]/chart7_total*100).toFixed(0);
+
+        var chart8_total = 0;
+        for (let v of chart8_count_array) chart8_total += v;
+        for (let i in chart8_count_array) chart8_count_array[i] = +(chart8_count_array[i]/chart8_total*100).toFixed(0);
+
+        var chart9_total = 0;
+        for (let v of chart9_count_array) chart9_total += v;
+        for (let i in chart9_count_array) chart9_count_array[i] = +(chart9_count_array[i]/chart9_total*100).toFixed(0);
+
+
         var chart1_title = Object.assign({}, cc.chart_title);
         var chart2_title = Object.assign({}, cc.chart_title);
         var chart3_title = Object.assign({}, cc.chart_title);
         var chart4_title = Object.assign({}, cc.chart_title);
+        var chart5_title = Object.assign({}, cc.chart_title);
+        var chart6_title = Object.assign({}, cc.chart_title);
+        var chart7_title = Object.assign({}, cc.chart_title);
+        var chart8_title = Object.assign({}, cc.chart_title);
+        var chart9_title = Object.assign({}, cc.chart_title);
+
 
         chart1_title.text = [...this.translation['Gender considerations incorporated by national stakeholders']];
         chart2_title.text = [...this.translation['Gender analysis undertaken to inform national policy']];
         chart3_title.text = [...this.translation['Resources allocation by lead ministry to implement']];
         chart4_title.text = [...this.translation['Performance-based mechanisms for staff to pursue gender']];
+        chart5_title.text = ['Status of policies to align and inform on investments to fulfill gender mainstreaming goals for SDG 6'];
+        chart6_title.text = ['Status of resources allocated to implement gender mainstreaming goals for SDG 6'];
+        chart7_title.text = ['Consultation with national gender specialists in decision-making for SDG 6'];
+        chart8_title.text = ['Institutional commitment to promote gender equality for achieving SDG 6'];
+        chart9_title.text = ['Staff in lead Ministries/Institutions for each SDG 6 indicator'];
+
 
         this.chart1 = new Chart('canvas1', {
           type: 'pie',
@@ -191,6 +267,101 @@ export class GenderReportComponent implements OnInit, OnDestroy {
           }
         });
 
+        this.chart5 = new Chart('canvas5', {
+          type: 'pie',
+          data:{
+            labels: chart5_label_array,
+            datasets: [{
+                datalabels : cc.percentage_datalabels,
+                data: chart5_count_array,
+                backgroundColor: cc.piechart_colors_blue
+            }],
+          },
+          options: {
+            layout: cc.piechart_layout,
+            responsive: false,
+            title : chart5_title,
+            legend: cc.piechart_legend,
+            tooltips: cc.piechart_tooltips
+          }
+        });
+
+        this.chart6 = new Chart('canvas6', {
+          type: 'pie',
+          data:{
+            labels: chart6_label_array,
+            datasets: [{
+                datalabels : cc.percentage_datalabels,
+                data: chart6_count_array,
+                backgroundColor: cc.piechart_colors_blue
+            }],
+          },
+          options: {
+            layout: cc.piechart_layout,
+            responsive: false,
+            title : chart6_title,
+            legend: cc.piechart_legend,
+            tooltips: cc.piechart_tooltips
+          }
+        });
+
+        this.chart7 = new Chart('canvas7', {
+          type: 'pie',
+          data:{
+            labels: chart7_label_array,
+            datasets: [{
+                datalabels : cc.percentage_datalabels,
+                data: chart7_count_array,
+                backgroundColor: cc.piechart_colors_blue
+            }],
+          },
+          options: {
+            layout: cc.piechart_layout,
+            responsive: false,
+            title : chart7_title,
+            legend: cc.piechart_legend,
+            tooltips: cc.piechart_tooltips
+          }
+        });
+
+        this.chart8 = new Chart('canvas8', {
+          type: 'pie',
+          data:{
+            labels: chart8_label_array,
+            datasets: [{
+                datalabels : cc.percentage_datalabels,
+                data: chart8_count_array,
+                backgroundColor: cc.piechart_colors_blue
+            }],
+          },
+          options: {
+            layout: cc.piechart_layout,
+            responsive: false,
+            title : chart8_title,
+            legend: cc.piechart_legend,
+            tooltips: cc.piechart_tooltips
+          }
+        });
+
+        this.chart9 = new Chart('canvas9', {
+          type: 'bar',
+          data:{
+            labels: chart9_label_array,
+            datasets: [{
+                datalabels : cc.percentage_datalabels,
+                data: chart9_count_array,
+                backgroundColor: cc.piechart_colors_blue
+            }],
+          },
+          options: {
+            layout: cc.piechart_layout,
+            responsive: false,
+            title : chart9_title,
+            legend: cc.piechart_legend,
+            tooltips: cc.piechart_tooltips
+          }
+        });
+
         setInterval(() => {
           this.loading = false;
           this.chRef.markForCheck();
@@ -217,6 +388,13 @@ export class GenderReportComponent implements OnInit, OnDestroy {
       this.chart2 = null;
       this.chart3 = null;
       this.chart4 = null;
+      this.chart5 = null;
+      this.chart6 = null;
+      this.chart7 = null;
+      this.chart8 = null;
+      this.chart9 = null;
+
+
 
       if(this.subscription1)
         this.subscription1.unsubscribe();
