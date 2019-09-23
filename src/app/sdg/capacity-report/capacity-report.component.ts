@@ -8,6 +8,7 @@ import * as GlobalVariables from '../globals/globals';
 import * as jsPDF from 'jspdf';
 import { Subscription } from 'rxjs/Subscription';
 import * as $ from 'jquery';
+import { debug } from 'util';
 
 var COMP = environment.component.capacity;
 var cc = GlobalVariables.ChartConfig;
@@ -27,6 +28,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
   chart4 = [];
   chart5 = [];
   chart6 = [];
+  chart7 = [];
   loading = true;
   subscription1:Subscription;
   subscription2:Subscription;
@@ -83,6 +85,16 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         var chart6_label: string = '';
         var chart6_label_array = ['Low Capacity', 'Partial Capacity', 'Complete Capacity'];
 
+        var chart7_quest_type = '';
+        var chart7_quest_type_array = [['Human resource development ', 'and improvement'],['Access to information ','and knowledge'],
+                                      ['Science, technology ','and innovation'], ['Inclusion, participation, ','equity and empowerment of excluded ','groups, such as minorities']];
+        var chart7_sum_type: number = 0;
+        var chart7_count = 1;
+        var chart7_datasets = {'Yes': [0,0,0,0],
+                                'No': [0,0,0,0],
+                                'Unknown': [0,0,0,0],
+                                'In development': [0,0,0,0]}
+        var chart7_sum_type_array = [0,0,0,0];
 
         for(var i = 0; i< res.length; i++){
 
@@ -145,6 +157,24 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
               chart2_sum_type = chart2_sum_type + res[i]['value_weight'];
             }
           }
+          else if(res[i]['question_category_type'] == 'c4'){
+            if (res[i]['question_type'] == 'Human Policy'){
+              chart7_datasets[res[i]['value']][0]++;
+              chart7_sum_type_array[0]++;
+            }
+            else if (res[i]['question_type'] == 'Human enforced'){
+              chart7_datasets[res[i]['value']][1]++;
+              chart7_sum_type_array[1]++;
+            }
+            else if (res[i]['question_type'] == 'Knowledge policy'){
+              chart7_datasets[res[i]['value']][2]++;
+              chart7_sum_type_array[2]++;
+            }
+            else if (res[i]['question_type'] == 'Knowledge enforced'){
+              chart7_datasets[res[i]['value']][3]++;
+              chart7_sum_type_array[3]++;
+            }
+          }
         }
 
         chart1_sum_type = parseFloat((((chart1_sum_type/chart1_count)/4) * 100).toFixed(0));
@@ -169,18 +199,28 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         for (let v of chart6_count_array) char6_total += v;
         for (let i in chart6_count_array) chart6_count_array[i] = parseFloat((chart6_count_array[i]/char6_total*100).toFixed(0));
 
+        console.log(chart7_sum_type_array)
+
+        Object.keys(chart7_datasets).forEach(function(key) {
+          for (let i in chart7_datasets[key]) {
+            chart7_datasets[key][i] = parseFloat(((chart7_datasets[key][i]/chart7_sum_type_array[i]) * 100).toFixed(0));
+          }
+        });
+
         var chart1_title = Object.assign({}, cc.chart_title);
         var chart2_title = Object.assign({}, cc.chart_title);
         var chart3_title = Object.assign({}, cc.chart_title);
         var chart4_title = Object.assign({}, cc.chart_title);
         var chart5_title = Object.assign({}, cc.chart_title);
         var chart6_title = Object.assign({}, cc.chart_title);
+        var chart7_title = Object.assign({}, cc.chart_title);
         chart1_title.text = [this.translation['Capacity building needed at the national level'], this.translation['to achieve SDG 6 in the country']];
         chart2_title.text = [this.translation['Capacity available at the national level'], this.translation['to achieve SDG 6 in the country']];
         chart3_title.text = [this.translation['Importance of human resources development for implementation of SDG 6']];
         chart4_title.text = [this.translation['Importance of knowledge and data in implementation of SDG 6']];
         chart5_title.text = [this.translation['Importance of human capacity to make policy for the implementation of SDG 6']];
         chart6_title.text = ['Level of available capacity at the national level for achieving SDG 6'];
+        chart7_title.text = ['Long-term policy options and mechanisms for building critical capacity at the national level for each SDG 6 indicator'];
 
         this.chart1 = new Chart('canvas1', {
           type: 'bar',
@@ -298,6 +338,51 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
             responsive: false,
             title : chart6_title,
             legend: cc.piechart_legend
+          }
+        });
+
+        this.chart7 = new Chart('canvas7', {
+          type: 'bar',
+          data:{
+            labels: chart7_quest_type_array,
+            datasets: [{
+                data: chart7_datasets['Yes'],
+                borderWidth: 1,
+                backgroundColor: 'rgb(27,64,110)',
+                datalabels : cc.percentage_datalabels_small,
+                label: 'Yes'
+            },
+            {
+              data: chart7_datasets['No'],
+              borderWidth: 1,
+              backgroundColor: 'rgba(29,68,117, 1)',
+              datalabels : cc.percentage_datalabels_small,
+              label : 'No',
+            },
+            {
+              data: chart7_datasets['Unknown'],
+              borderWidth: 1,
+              backgroundColor: 'rgba(110,123,152, 1)',
+              datalabels : cc.percentage_datalabels_small,
+              label : 'Unknown',
+            },{
+              data: chart7_datasets['In development'],
+              borderWidth: 1,
+              backgroundColor: 'rgba(175,180,193, 1)',
+              datalabels : cc.percentage_datalabels_small,
+              label : 'In-development',
+             }]
+          },
+          options: {
+            tooltips: cc.barchart_tooltips,
+            layout: cc.barchart_layout,
+            responsive: false,
+            title : chart7_title,
+            legend: {display: true},
+            scales: {
+              xAxes: [{ stacked: true }],
+              yAxes: [{ stacked: true }]
+            },
           }
         });
 
