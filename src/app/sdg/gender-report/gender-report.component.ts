@@ -31,6 +31,8 @@ export class GenderReportComponent implements OnInit, OnDestroy {
   chart7 = [];
   chart8 = [];
   chart9 = [];
+  chart10 = [];
+
 
 
   loading = true;
@@ -88,6 +90,10 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         var chart9_count_array = [0,0,0,0];
         var chart9_label_array = [['Male'], ['Female']];
 
+        var chart10_count_array = [0,0,0,0];
+        var chart10_label_array = [this.translation['yes'], this.translation['no'], this.translation['In development']];
+
+
 
         for(var i = 0; i< res.length; i++){
           //For chart1
@@ -130,6 +136,10 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               var weight_index = res[i]['value_weight']-1;
               chart9_count_array[weight_index]+=1;
           }
+          else if(res[i]['question_category_type'] == 'g11'){
+              var weight_index = res[i]['value_weight']-1;
+              chart10_count_array[weight_index]+=1;
+          }
         }
 
         var chart1_total = 0;
@@ -168,6 +178,10 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         for (let v of chart9_count_array) chart9_total += v;
         for (let i in chart9_count_array) chart9_count_array[i] = +(chart9_count_array[i]/chart9_total*100).toFixed(0);
 
+        var chart10_total = 0;
+        for (let v of chart10_count_array) chart10_total += v;
+        for (let i in chart10_count_array) chart10_count_array[i] = +(chart10_count_array[i]/chart10_total*100).toFixed(0);
+
 
         var chart1_title = Object.assign({}, cc.chart_title);
         var chart2_title = Object.assign({}, cc.chart_title);
@@ -178,6 +192,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         var chart7_title = Object.assign({}, cc.chart_title);
         var chart8_title = Object.assign({}, cc.chart_title);
         var chart9_title = Object.assign({}, cc.chart_title);
+        var chart10_title = Object.assign({}, cc.chart_title);
 
 
         chart1_title.text = [...this.translation['Gender considerations incorporated by national stakeholders']];
@@ -189,6 +204,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         chart7_title.text = ['Consultation with national gender specialists in decision-making for SDG 6'];
         chart8_title.text = ['Institutional commitment to promote gender equality for achieving SDG 6'];
         chart9_title.text = ['Staff in lead Ministries/Institutions for each SDG 6 indicator'];
+        chart10_title.text = ['Annual status of training to raise awareness on gender equality within lead Ministries/Institutions for SDG 6'];
 
 
         this.chart1 = new Chart('canvas1', {
@@ -357,6 +373,24 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             layout: cc.piechart_layout,
             responsive: false,
             title : chart9_title,
+            legend: cc.piechart_legend,
+            tooltips: cc.piechart_tooltips
+          }
+        });
+        this.chart10 = new Chart('canvas10', {
+          type: 'pie',
+          data:{
+            labels: chart10_label_array,
+            datasets: [{
+                datalabels : cc.percentage_datalabels,
+                data: chart10_count_array,
+                backgroundColor: cc.piechart_colors_blue
+            }],
+          },
+          options: {
+            layout: cc.piechart_layout,
+            responsive: false,
+            title : chart10_title,
             legend: cc.piechart_legend,
             tooltips: cc.piechart_tooltips
           }
