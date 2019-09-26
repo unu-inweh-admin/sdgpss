@@ -85,8 +85,10 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         var chart8_count_array = [0,0,0,0];
         var chart8_label_array = [this.translation['yes'], this.translation['no'], this.translation['In development'],this.translation['Unknown']];
 
-        var chart9_count_array = [0,0,0,0];
-        var chart9_label_array = [['Male'], ['Female']];
+        var chart9_label_array = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
+        var chart9_subcategory = { 47 : 0, 49: 1, 54: 2, 55: 3, 48: 4, 50: 5, 52: 6, 53: 7, 51: 8}
+        var chart9_datasets = {'Male': [0,0,0,0,0,0,0,0,0],
+                                'Female': [0,0,0,0,0,0,0,0,0]}
 
 
         for(var i = 0; i< res.length; i++){
@@ -127,8 +129,14 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               chart8_count_array[weight_index]+=1;
           }
           else if(res[i]['question_category_type'] == 'g6'){
-              var weight_index = res[i]['value_weight']-1;
-              chart9_count_array[weight_index]+=1;
+            if (res[i]['question_type'] == 'g6m1'){
+              debugger;
+              chart9_datasets['Male'][chart9_subcategory[res[i]['sub_category']]]= Number(res[i]['value'])
+            }
+            else if(res[i]['question_type'] == 'g6f1'){
+              debugger;
+              chart9_datasets['Female'][chart9_subcategory[res[i]['sub_category']]] = Number(res[i]['value'])
+            }
           }
         }
 
@@ -163,11 +171,8 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         var chart8_total = 0;
         for (let v of chart8_count_array) chart8_total += v;
         for (let i in chart8_count_array) chart8_count_array[i] = +(chart8_count_array[i]/chart8_total*100).toFixed(0);
-
-        var chart9_total = 0;
-        for (let v of chart9_count_array) chart9_total += v;
-        for (let i in chart9_count_array) chart9_count_array[i] = +(chart9_count_array[i]/chart9_total*100).toFixed(0);
-
+        
+        console.log(chart9_datasets)
 
         var chart1_title = Object.assign({}, cc.chart_title);
         var chart2_title = Object.assign({}, cc.chart_title);
@@ -347,19 +352,32 @@ export class GenderReportComponent implements OnInit, OnDestroy {
           type: 'bar',
           data:{
             labels: chart9_label_array,
-            datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart9_count_array,
-                backgroundColor: cc.piechart_colors_blue
-            }],
-          },
-          options: {
-            layout: cc.piechart_layout,
-            responsive: false,
-            title : chart9_title,
-            legend: cc.piechart_legend,
-            tooltips: cc.piechart_tooltips
-          }
+            datasets: [
+              {
+              data: chart9_datasets['Male'],
+              borderWidth: 1,
+              backgroundColor: 'rgb(27,64,110)',
+              label: 'Male'
+              },
+              {
+                data: chart9_datasets['Female'],
+                borderWidth: 1,
+                backgroundColor: 'rgba(175,180,193, 1)',
+                label : 'Female',
+              }
+            ],
+              },
+            options: {
+              tooltips: cc.barchart_tooltips_simple,
+              layout: cc.barchart_layout,
+              responsive: false,
+              title : chart9_title,
+              legend: {display: true},
+              scales: {
+                xAxes: [{ stacked: true }],
+                yAxes: [{ stacked: true }]
+              },
+            }
         });
 
         setInterval(() => {

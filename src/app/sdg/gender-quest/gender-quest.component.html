@@ -134,7 +134,7 @@ For more information and description of this component, please go to the
                       </div>
                     </div>
                     <div class="col-md-6 pl answers-section3eq">
-                      <div class="column">
+                      <div class="column" *ngIf="quecat.option1 != null">
                        <div *ngFor="let q1 of [questions[quesid_grp[ques.question_grp][0]]]">
                           <input name="name{{q1.id}}" class="form-control" [(ngModel)]="values[quesid_grp[ques.question_grp][0]].value" type="number"
                                  #institution1="ngModel" [required]="q1.question_type_required=='True'" [pattern]="q1.pattern" tabindex="l">
@@ -148,7 +148,7 @@ For more information and description of this component, please go to the
                           </div>
                        </div>
                        </div>
-                      <div class="column">
+                      <div class="column" *ngIf="quecat.option2 != null">
                        <div *ngIf="quesid_grp[ques.question_grp][1]">
                        <div *ngFor="let q1 of [questions[quesid_grp[ques.question_grp][1]]]">
                           <input name="name{{q1.id}}" class="form-control" [(ngModel)]="values[quesid_grp[ques.question_grp][1]].value" type="number"
@@ -164,7 +164,7 @@ For more information and description of this component, please go to the
                        </div>
                        </div>
                        </div>
-                      <div class="column">
+                      <div class="column" *ngIf="quecat.option3 != null">
                       <div *ngIf="quesid_grp[ques.question_grp][2]">
                        <div *ngFor="let q1 of [questions[quesid_grp[ques.question_grp][2]]]">
                           <input name="name{{q1.id}}" class="form-control" [(ngModel)]="values[quesid_grp[ques.question_grp][2]].value" type="number"
