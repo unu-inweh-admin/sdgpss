@@ -37,6 +37,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
   chart7 = [];
   chart8 = [];
   chart9 = [];
+  chart10 = [];
 
 
 
@@ -102,6 +103,9 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
           var chart9_labels_count = [0,0,0,0];
           var chart9_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
 
+          var chart10_labels_count = [0,0,0,0];
+          var chart10_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+
 
           //count all labels number of occurence
           let r13_count=0;
@@ -147,6 +151,11 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
             {
             	var weight_index = res[i]['value_weight']-1;
               chart9_labels_count[weight_index]+=1;
+            }
+            else if (res[i].question_type_name=='r9')
+            {
+            	var weight_index = res[i]['value_weight']-1;
+              chart10_labels_count[weight_index]+=1;
             }
           }
 
@@ -194,6 +203,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               var chart7_title = Object.assign({}, cc.chart_title);
               var chart8_title = Object.assign({}, cc.chart_title);
               var chart9_title = Object.assign({}, cc.chart_title);
+              var chart10_title = Object.assign({}, cc.chart_title);
 
 
               chart1_title.text = [...this.translation['Predicted economic loss and funds allocated to address']];
@@ -205,6 +215,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               chart7_title.text = ['Status of national funding mechanisms for DRR in support of SDG 6']
               chart8_title.text = ['Status of independent reviews of the implementation of DRR strategies for SDG 6']
               chart9_title.text = ['Availability status of multi-hazard national risk assessments for SDG 6']
+              chart10_title.text = ['Status of policies and mechanisms to make hazard and risk data accessible to public for SDG 6']
 
 
               var usd_datalabels = {
@@ -457,6 +468,25 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   layout: cc.piechart_layout,
                   responsive: false,
                   title : chart9_title,
+                  legend: cc.piechart_legend
+                }
+              });
+
+              this.chart10 = new Chart('canvas10', {
+                type: 'pie',
+                data:{
+                  labels: chart10_labels,
+                  datasets: [{
+                    datalabels : cc.percentage_datalabels,
+                    data: chart10_labels_count,
+                    backgroundColor: cc.piechart_colors_blue
+                  }],
+                },
+                options: {
+                  tooltips: cc.piechart_tooltips,
+                  layout: cc.piechart_layout,
+                  responsive: false,
+                  title : chart10_title,
                   legend: cc.piechart_legend
                 }
               });
