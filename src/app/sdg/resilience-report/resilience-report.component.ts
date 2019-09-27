@@ -35,6 +35,9 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
   chart5 = [];
   chart6 = [];
   chart7 = [];
+  chart8 = [];
+  chart9 = [];
+
 
 
   constructor(private router: Router,
@@ -93,6 +96,12 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
           var chart7_labels_count = [0,0,0,0];
           var chart7_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
 
+          var chart8_labels_count = [0,0,0,0];
+          var chart8_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+
+          var chart9_labels_count = [0,0,0,0];
+          var chart9_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+
 
           //count all labels number of occurence
           let r13_count=0;
@@ -128,6 +137,16 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
             {
             	var weight_index = res[i]['value_weight']-1;
               chart7_labels_count[weight_index]+=1;
+            }
+            else if (res[i].question_type_name=='r4')
+            {
+            	var weight_index = res[i]['value_weight']-1;
+              chart8_labels_count[weight_index]+=1;
+            }
+            else if (res[i].question_type_name=='r8')
+            {
+            	var weight_index = res[i]['value_weight']-1;
+              chart9_labels_count[weight_index]+=1;
             }
           }
 
@@ -173,6 +192,9 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               var chart5_title = Object.assign({}, cc.chart_title);
               var chart6_title = Object.assign({}, cc.chart_title);
               var chart7_title = Object.assign({}, cc.chart_title);
+              var chart8_title = Object.assign({}, cc.chart_title);
+              var chart9_title = Object.assign({}, cc.chart_title);
+
 
               chart1_title.text = [...this.translation['Predicted economic loss and funds allocated to address']];
               chart2_title.text = [...this.translation['Protection plans implemented for critical']];
@@ -181,6 +203,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               chart5_title.text = ['Status of national DRR strategies adopted in line with the Sendai Framework to support the achievement of SDG 6']
               chart6_title.text = ['Status of integrating climate change adaptation into national strategies for SDG 6']
               chart7_title.text = ['Status of national funding mechanisms for DRR in support of SDG 6']
+              chart8_title.text = ['Status of independent reviews of the implementation of DRR strategies for SDG 6']
+              chart9_title.text = ['Availability status of multi-hazard national risk assessments for SDG 6']
 
 
               var usd_datalabels = {
@@ -399,6 +423,43 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                 }
               });
 
+              this.chart8 = new Chart('canvas8', {
+                type: 'pie',
+                data:{
+                  labels: chart8_labels,
+                  datasets: [{
+                    datalabels : cc.percentage_datalabels,
+                    data: chart8_labels_count,
+                    backgroundColor: cc.piechart_colors_blue
+                  }],
+                },
+                options: {
+                  tooltips: cc.piechart_tooltips,
+                  layout: cc.piechart_layout,
+                  responsive: false,
+                  title : chart8_title,
+                  legend: cc.piechart_legend
+                }
+              });
+
+              this.chart9 = new Chart('canvas9', {
+                type: 'pie',
+                data:{
+                  labels: chart9_labels,
+                  datasets: [{
+                    datalabels : cc.percentage_datalabels,
+                    data: chart9_labels_count,
+                    backgroundColor: cc.piechart_colors_blue
+                  }],
+                },
+                options: {
+                  tooltips: cc.piechart_tooltips,
+                  layout: cc.piechart_layout,
+                  responsive: false,
+                  title : chart9_title,
+                  legend: cc.piechart_legend
+                }
+              });
 
               setInterval(() => {
                 this.loading = false;
