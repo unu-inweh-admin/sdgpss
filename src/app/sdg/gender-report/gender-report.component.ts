@@ -32,6 +32,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
   chart8 = [];
   chart9 = [];
   chart10 = [];
+  chart11 = [];
 
 
 
@@ -96,6 +97,9 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         var chart10_label_array = [this.translation['yes'], this.translation['no'], this.translation['In development']];
 
 
+        var chart11_subcategory = { 47 : 0, 49: 1, 54: 2, 55: 3, 48: 4, 50: 5, 52: 6, 53: 7, 51: 8}
+        var chart11_datasets = {'Male': [0,0,0,0,0,0,0,0,0],
+                                'Female': [0,0,0,0,0,0,0,0,0]}
 
         for(var i = 0; i< res.length; i++){
           //For chart1
@@ -136,12 +140,18 @@ export class GenderReportComponent implements OnInit, OnDestroy {
           }
           else if(res[i]['question_category_type'] == 'g6'){
             if (res[i]['question_type'] == 'g6m1'){
-              debugger;
               chart9_datasets['Male'][chart9_subcategory[res[i]['sub_category']]]= Number(res[i]['value'])
             }
             else if(res[i]['question_type'] == 'g6f1'){
-              debugger;
               chart9_datasets['Female'][chart9_subcategory[res[i]['sub_category']]] = Number(res[i]['value'])
+            }
+          }
+          else if(res[i]['question_category_type'] == 'g9'){
+            if (res[i]['question_type'] == 'g9m'){
+              chart11_datasets['Male'][chart11_subcategory[res[i]['sub_category']]]= Number(res[i]['value'])
+            }
+            else if(res[i]['question_type'] == 'g9f'){
+              chart11_datasets['Female'][chart11_subcategory[res[i]['sub_category']]] = Number(res[i]['value'])
             }
           }
           else if(res[i]['question_category_type'] == 'g11'){
@@ -414,6 +424,39 @@ export class GenderReportComponent implements OnInit, OnDestroy {
           }
         });
 
+
+        this.chart11 = new Chart('canvas11', {
+          type: 'bar',
+          data:{
+            labels: chart9_label_array,
+            datasets: [
+              {
+              data: chart11_datasets['Male'],
+              borderWidth: 1,
+              backgroundColor: 'rgb(27,64,110)',
+              label: 'Male'
+              },
+              {
+                data: chart11_datasets['Female'],
+                borderWidth: 1,
+                backgroundColor: 'rgba(175,180,193, 1)',
+                label : 'Female',
+              }
+            ],
+              },
+            options: {
+              tooltips: cc.barchart_tooltips_simple,
+              layout: cc.barchart_layout,
+              responsive: false,
+              title : chart9_title,
+              legend: {display: true},
+              scales: {
+                xAxes: [{ stacked: true }],
+                yAxes: [{ stacked: true }]
+              },
+            }
+        });
+
         setInterval(() => {
           this.loading = false;
           this.chRef.markForCheck();
@@ -445,6 +488,8 @@ export class GenderReportComponent implements OnInit, OnDestroy {
       this.chart7 = null;
       this.chart8 = null;
       this.chart9 = null;
+      this.chart10 = null;
+      this.chart11 = null;
 
 
 
