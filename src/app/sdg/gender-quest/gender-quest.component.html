@@ -73,8 +73,8 @@ For more information and description of this component, please go to the
         <div *ngFor="let quecat of subcat.question_category; let k = index">
           <!-- If not a  pool question -->
           <div *ngIf="quecat.question_type!='Empty'">
-
             <div class="row" *ngIf="!quecat.itself_question">
+              <ng-container *ngIf="quecat.visible">
               <div class="col-md-6 pr">
                 <div class="questions-section-alt" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
                   <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
@@ -121,9 +121,10 @@ For more information and description of this component, please go to the
                   <div class="column">{{option_translation(quecat.option6, lang)}}</div>
                 </div>
               </div>
+            </ng-container>
             </div>
             <div *ngFor="let ques of quecat.question; let l = index">
-
+              <ng-container *ngIf="ques.visible">
               <div *ngIf="!quecat.itself_question">
                 <div *ngIf="quecat.question_type=='Tabular'">
                   <div class="row" *ngIf="ques.grp">
@@ -256,8 +257,9 @@ For more information and description of this component, please go to the
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="row" *ngIf="quecat.itself_question">
+            </ng-container>
+          </div>
+          <div class="row" *ngIf="quecat.itself_question && quecat.visible">
              <div class="col-md-6 pr">
               <div class="questions-section-alt single_que" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
                <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
