@@ -64,6 +64,8 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         var chart5_bar_ylabels = [];
         var chart5_bar_values = [];
         var chart5_results = [];
+        var chart6_pie_legend_values = [['Excellent'],['Adequate'],['Inadequate'],['None']];
+        var chart6_pie_values = [0,0,0,0];
 
           function get_subcat_index(co, sco){
           /*co category order, sco subcategory order, sci subcat_index*/
@@ -106,6 +108,9 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             else if(r['value_weight'] == 6)
                 chart4_pie_values[3]++;
           }
+          else if(r['question_category_type'] == 'p14'){
+              chart6_pie_values[r['value_weight']-1]++;
+          }
         }
 
         var chart2_total = 0;
@@ -122,6 +127,12 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         for (let v of chart4_pie_values) chart4_total += v;
         if(chart4_total==0) chart4_total=1;
         for (let i in chart4_pie_values) chart4_pie_values[i] = parseFloat((chart4_pie_values[i]/chart4_total*100).toFixed(0));
+        
+        var chart6_total = 0;
+        for (let v of chart6_pie_values) chart6_total += v;
+        if(chart6_total==0) chart6_total=1;
+        for (let i in chart6_pie_values) chart6_pie_values[i] = parseFloat((chart6_pie_values[i]/chart6_total*100).toFixed(0));
+
 
         for (var i=0; i< chart1_pie_values.length; i++)
           chart1_pie_values[i]= +((chart1_pie_values[i]/9)*100).toFixed(0);
@@ -147,11 +158,15 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         var chart3_title = Object.assign({}, cc.chart_title);
         var chart4_title = Object.assign({}, cc.chart_title);
         var chart5_title = Object.assign({}, cc.chart_title);
+        var chart6_title = Object.assign({}, cc.chart_title);
+
         chart1_title.text = [this.translation['Institutions considering structural changes to achieve SDG 6']];
         chart2_title.text = [this.translation['Lack of staff and time as an obstacle to achieve SDG 6']];
         chart3_title.text = [this.translation['Mechanisms existing for cooperation with private sector to achieve SDG 6']];
         chart4_title.text = [this.translation['Level of cooperation with other countries to achieve SDG 6']];
         chart5_title.text = [this.translation['Development partners collaborating with government for each SDG 6 indicator']];
+        chart6_title.text = ['Public awareness efforts led by the national government for achieving SDG 6'];
+
 
         this.chart1 = new Chart('canvas1', {
           type: 'pie',
@@ -274,6 +289,26 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             },
           }
         });
+
+        this.chart6 = new Chart('canvas6', {
+          type: 'pie',
+          data:{
+            labels: chart6_pie_legend_values,
+            datasets: [{
+                datalabels : cc.percentage_datalabels,
+                data: chart6_pie_values,
+                backgroundColor: cc.piechart_colors_blue
+            }],
+          },
+          options: {
+            layout: cc.piechart_layout,
+            responsive: false,
+            title : chart6_title,
+            legend: cc.piechart_legend,
+            tooltips: cc.piechart_tooltips
+          }
+        });
+
 
         setInterval(() => {
           this.loading = false;
