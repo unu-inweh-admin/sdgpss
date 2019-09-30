@@ -375,7 +375,11 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
             layout: cc.barchart_layout,
             responsive: false,
             title : chart7_title,
-            legend: {display: true},
+            legend: {
+              display: true,
+              position: 'right',
+              align: 'start'
+            },
             scales: {
               xAxes: [{ stacked: true }],
               yAxes: [{ stacked: true }]
