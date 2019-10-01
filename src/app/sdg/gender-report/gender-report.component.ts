@@ -208,6 +208,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         var chart8_title = Object.assign({}, cc.chart_title);
         var chart9_title = Object.assign({}, cc.chart_title);
         var chart10_title = Object.assign({}, cc.chart_title);
+        var chart11_title = Object.assign({}, cc.chart_title);
 
 
         chart1_title.text = [...this.translation['Gender considerations incorporated by national stakeholders']];
@@ -219,6 +220,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         chart7_title.text = ['Consultation with national gender specialists in decision-making for SDG 6'];
         chart8_title.text = ['Institutional commitment to promote gender equality for achieving SDG 6'];
         chart9_title.text = ['Staff in lead Ministries/Institutions for each SDG 6 indicator'];
+        chart11_title.text = ['Staff responsible for addressing water related gender issues in','lead Ministries/Institutions for each SDG 6 indicator'];
         chart10_title.text = ['Annual status of training to raise awareness on gender equality within lead Ministries/Institutions for SDG 6'];
 
 
@@ -448,7 +450,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               tooltips: cc.barchart_tooltips_simple,
               layout: cc.barchart_layout,
               responsive: false,
-              title : chart9_title,
+              title : chart11_title,
               legend: {display: true},
               scales: {
                 xAxes: [{ stacked: true }],

@@ -180,7 +180,14 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
         this.policy_comp = data;
         for(var i = 0; i< this.policy_comp.category.length; i++){
           for(var j = 0; j< this.policy_comp.category[i].sub_category.length; j++){
+            let bg_color_counter = 0;
             for(var k = 0; k< this.policy_comp.category[i].sub_category[j].question_category.length; k++){
+
+              //Set the class either light blue or dark blue
+              if (this.policy_comp.category[i].sub_category[j].question_category[k].visible){
+                this.policy_comp.category[i].sub_category[j].question_category[k].k = bg_color_counter;
+                bg_color_counter++;
+              }
 
               var question_cat = this.policy_comp.category[i].sub_category[j].question_category[k];
               var ql = question_cat.question.length;
@@ -251,7 +258,7 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
                   else if (qcat_qtype=='Radetail1'){
                     this.option1[question_id] = {'value':qc_op1, 'wt':1, 'detail_value':'', 'display_value':q_op1};
                     this.option2[question_id] = {'value':qc_op2, 'wt':2, 'detail_value':'', 'display_value':q_op2};
-                    this.option=[this.option1,this.option2];
+                    this.option=[this.option1,this.option2, this.option1];
                     this.values[question_id] = this.option[default_option][question_id];
                   }
                   else if (qcat_qtype=='Radetail2'){
