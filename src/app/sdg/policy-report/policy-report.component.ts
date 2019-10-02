@@ -8,6 +8,7 @@ import * as GlobalVariables from '../globals/globals';
 import * as jsPDF from 'jspdf';
 import { Subscription } from 'rxjs/Subscription';
 import * as $ from 'jquery';
+import { debug } from 'util';
 
 var COMP = environment.component.policy;
 var cc = GlobalVariables.ChartConfig;
@@ -29,6 +30,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
   chart5 = [];
   chart6 = [];
   chart7 = [];
+  chart8 = [];
   loading = true;
   subscription1:Subscription;
   subscription2:Subscription;
@@ -66,6 +68,22 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         var chart5_results = [];
         var chart6_pie_legend_values = [['Excellent'],['Adequate'],['Inadequate'],['None']];
         var chart6_pie_values = [0,0,0,0];
+
+        var chart7_quest_type_array = ['Poor populations',['Populations living in',' informal settlements'],['Populations living',' in remote areas'],
+                                      'Indigenous populations',['Internally displaced ','persons and/or refugees'],'Women and girls',
+                                      'Ethnic minorities', 'People with disabilities',['Populations with high',' burden of diseases']];
+        var chart7_datasets = {'Yes': [0,0,0,0,0,0,0,0,0],
+                                'No': [0,0,0,0,0,0,0,0,0]}
+        var chart7_sum_type_array = [0,0,0,0,0,0,0,0,0];
+
+        var chart8_quest_type_array = [['hydrological and administrative boundaries'],['Allocation of water resources'],
+                                      ['Local and regional government capacity'], ['Enforcement of environmental norms'],
+                                      'Economic regulation', 'Limited public participation'];
+        var chart8_datasets = {'very important': [0,0,0,0,0,0],
+                                'somewhat important': [0,0,0,0,0,0],
+                                'not important': [0,0,0,0,0,0],
+                                'unknown': [0,0,0,0,0,0]}
+        var chart8_sum_type_array = [0,0,0,0,0,0];
 
           function get_subcat_index(co, sco){
           /*co category order, sco subcategory order, sci subcat_index*/
@@ -108,11 +126,76 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             else if(r['value_weight'] == 6)
                 chart4_pie_values[3]++;
           }
+          else if (r['question_category_type'] == 'p6'){
+            if (r['question_type'] == '6a'){
+              chart7_datasets[r['value']][0]++;
+              chart7_sum_type_array[0]++;
+            }
+            else if (r['question_type'] == '6b'){
+              chart7_datasets[r['value']][1]++;
+              chart7_sum_type_array[1]++;
+            }
+            else if (r['question_type'] == '6c'){
+              chart7_datasets[r['value']][2]++;
+              chart7_sum_type_array[2]++;
+            }
+            else if (r['question_type'] == '6d'){
+              chart7_datasets[r['value']][3]++;
+              chart7_sum_type_array[3]++;
+            }
+            else if (r['question_type'] == '6e'){
+              chart7_datasets[r['value']][4]++;
+              chart7_sum_type_array[4]++;
+            }
+            else if (r['question_type'] == '6f'){
+              chart7_datasets[r['value']][5]++;
+              chart7_sum_type_array[5]++;
+            }
+            else if (r['question_type'] == '6g'){
+              chart7_datasets[r['value']][6]++;
+              chart7_sum_type_array[6]++;
+            }
+            else if (r['question_type'] == '6h'){
+              chart7_datasets[r['value']][7]++;
+              chart7_sum_type_array[7]++;
+            }
+            else if (r['question_type'] == '6i'){
+              chart7_datasets[r['value']][8]++;
+              chart7_sum_type_array[8]++;
+            }
+          }
+          else if (r['question_category_type'] == 'p9'){
+            let value = r['value'].toLowerCase()
+            if (r['question_type'] == '9a'){
+              chart8_datasets[value][0]++;
+              chart8_sum_type_array[0]++;
+            }
+            else if (r['question_type'] == '9b'){
+              chart8_datasets[value][1]++;
+              chart8_sum_type_array[1]++;
+            }
+            else if (r['question_type'] == '9c'){
+              chart8_datasets[value][2]++;
+              chart8_sum_type_array[2]++;
+            }
+            else if (r['question_type'] == '9d'){
+              chart8_datasets[value][3]++;
+              chart8_sum_type_array[3]++;
+            }
+            else if (r['question_type'] == '9e'){
+              chart8_datasets[value][4]++;
+              chart8_sum_type_array[4]++;
+            }
+            else if (r['question_type'] == '9f'){
+              chart8_datasets[value][5]++;
+              chart8_sum_type_array[5]++;
+            }
+          }
           else if(r['question_category_type'] == 'p14'){
               chart6_pie_values[r['value_weight']-1]++;
           }
         }
-
+        console.log(chart8_datasets)
         var chart2_total = 0;
         for (let v of chart2_pie_values) chart2_total += v;
         if(chart2_total==0) chart2_total=1;
@@ -133,6 +216,17 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         if(chart6_total==0) chart6_total=1;
         for (let i in chart6_pie_values) chart6_pie_values[i] = parseFloat((chart6_pie_values[i]/chart6_total*100).toFixed(0));
 
+        Object.keys(chart7_datasets).forEach(function(key) {
+          for (let i in chart7_datasets[key]) {
+            chart7_datasets[key][i] = parseFloat(((chart7_datasets[key][i]/chart7_sum_type_array[i]) * 100).toFixed(0));
+          }
+        });
+
+        Object.keys(chart8_datasets).forEach(function(key) {
+          for (let i in chart8_datasets[key]) {
+            chart8_datasets[key][i] = parseFloat(((chart8_datasets[key][i]/chart8_sum_type_array[i]) * 100).toFixed(0));
+          }
+        });
 
         for (var i=0; i< chart1_pie_values.length; i++)
           chart1_pie_values[i]= +((chart1_pie_values[i]/9)*100).toFixed(0);
@@ -159,6 +253,8 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         var chart4_title = Object.assign({}, cc.chart_title);
         var chart5_title = Object.assign({}, cc.chart_title);
         var chart6_title = Object.assign({}, cc.chart_title);
+        var chart7_title = Object.assign({}, cc.chart_title);
+        var chart8_title = Object.assign({}, cc.chart_title);
 
         chart1_title.text = [this.translation['Institutions considering structural changes to achieve SDG 6']];
         chart2_title.text = [this.translation['Lack of staff and time as an obstacle to achieve SDG 6']];
@@ -166,6 +262,8 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         chart4_title.text = [this.translation['Level of cooperation with other countries to achieve SDG 6']];
         chart5_title.text = [this.translation['Development partners collaborating with government for each SDG 6 indicator']];
         chart6_title.text = ['Public awareness efforts led by the national government for achieving SDG 6'];
+        chart7_title.text = ['Status of water related policies for equity at national level for achieving SDG 6 '];
+        chart8_title.text = ['Challenges in water policymaking at national level for achieving SDG 6'];
 
 
         this.chart1 = new Chart('canvas1', {
@@ -309,6 +407,91 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
           }
         });
 
+        this.chart7 = new Chart('canvas7', {
+          type: 'bar',
+          data:{
+            labels: chart7_quest_type_array,
+            datasets: [{
+                data: chart7_datasets['Yes'],
+                borderWidth: 1,
+                backgroundColor: 'rgb(27,64,110)',
+                datalabels : cc.percentage_datalabels_small,
+                label: 'Yes'
+            },
+            {
+              data: chart7_datasets['No'],
+              borderWidth: 1,
+              backgroundColor: 'rgba(175,180,193, 1)',
+              datalabels : cc.percentage_datalabels_small,
+              label : 'No',
+            }]
+          },
+          options: {
+            tooltips: cc.barchart_tooltips,
+            layout: cc.barchart_layout,
+            responsive: false,
+            title : chart7_title,
+            legend: {
+              display: true,
+              position: 'right',
+              align: 'start'
+            },
+            scales: {
+              xAxes: [{ stacked: true }],
+              yAxes: [{ stacked: true }]
+            },
+          }
+        });
+
+        this.chart8 = new Chart('canvas8', {
+          type: 'bar',
+          data:{
+            labels: chart8_quest_type_array,
+            datasets: [{
+              data: chart8_datasets['very important'],
+              borderWidth: 1,
+              backgroundColor: 'rgb(27,64,110)',
+              datalabels : cc.percentage_datalabels_small,
+              label: 'very important'
+          },
+          {
+            data: chart8_datasets['somewhat important'],
+            borderWidth: 1,
+            backgroundColor: 'rgba(29,68,117, 1)',
+            datalabels : cc.percentage_datalabels_small,
+            label : 'somewhat important',
+          },
+          {
+            data: chart8_datasets['not important'],
+            borderWidth: 1,
+            backgroundColor: 'rgba(110,123,152, 1)',
+            datalabels : cc.percentage_datalabels_small,
+            label : 'not important',
+          },{
+            data: chart8_datasets['unknown'],
+            borderWidth: 1,
+            backgroundColor: 'rgba(175,180,193, 1)',
+            datalabels : cc.percentage_datalabels_small,
+            label : 'unknown',
+           }]
+          },
+          options: {
+            tooltips: cc.barchart_tooltips,
+            layout: cc.barchart_layout,
+            responsive: false,
+            title : chart8_title,
+            legend: {
+              display: true,
+              position: 'right',
+              align: 'start'
+            },
+            scales: {
+              xAxes: [{ stacked: true }],
+              yAxes: [{ stacked: true }]
+            },
+          }
+        });
+
 
         setInterval(() => {
           this.loading = false;
@@ -338,6 +521,7 @@ ngOnDestroy() {
   this.chart5 = null;
   this.chart6 = null;
   this.chart7 = null;
+  this.chart8 = null;
 
   if(this.subscription1)
     this.subscription1.unsubscribe();
