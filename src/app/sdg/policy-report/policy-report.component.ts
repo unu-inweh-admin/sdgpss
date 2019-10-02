@@ -31,6 +31,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
   chart6 = [];
   chart7 = [];
   chart8 = [];
+  chart9 = [];
   loading = true;
   subscription1:Subscription;
   subscription2:Subscription;
@@ -63,9 +64,11 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         var chart4_pie_legend_values = [this.translation['very high'], this.translation['significant'], this.translation['low'], this.translation['none'],
          this.translation['informal only'],this.translation['other']];
         var chart4_pie_values = [0,0,0,0,0,0];
-        var chart5_bar_ylabels = [];
-        var chart5_bar_values = [];
+
         var chart5_results = [];
+
+        var chart9_results = [];
+
         var chart6_pie_legend_values = [['Excellent'],['Adequate'],['Inadequate'],['None']];
         var chart6_pie_values = [0,0,0,0];
 
@@ -76,9 +79,9 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                                 'No': [0,0,0,0,0,0,0,0,0]}
         var chart7_sum_type_array = [0,0,0,0,0,0,0,0,0];
 
-        var chart8_quest_type_array = [['hydrological and administrative boundaries'],['Allocation of water resources'],
-                                      ['Local and regional government capacity'], ['Enforcement of environmental norms'],
-                                      'Economic regulation', 'Limited public participation'];
+        var chart8_quest_type_array = [['hydrological and ','administrative boundaries'],['Allocation of ','water resources'],
+                                      ['Local and regional',' government capacity'], ['Enforcement of ','environmental norms'],
+                                      'Economic regulation', 'Limited public ','participation'];
         var chart8_datasets = {'very important': [0,0,0,0,0,0],
                                 'somewhat important': [0,0,0,0,0,0],
                                 'not important': [0,0,0,0,0,0],
@@ -191,6 +194,10 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               chart8_sum_type_array[5]++;
             }
           }
+          else if(r['question_category_type'] == 'p13'){
+            var sci = get_subcat_index(co,sco);
+            chart9_results[sci] = r['value'];
+          }
           else if(r['question_category_type'] == 'p14'){
               chart6_pie_values[r['value_weight']-1]++;
           }
@@ -255,6 +262,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         var chart6_title = Object.assign({}, cc.chart_title);
         var chart7_title = Object.assign({}, cc.chart_title);
         var chart8_title = Object.assign({}, cc.chart_title);
+        var chart9_title = Object.assign({}, cc.chart_title);
 
         chart1_title.text = [this.translation['Institutions considering structural changes to achieve SDG 6']];
         chart2_title.text = [this.translation['Lack of staff and time as an obstacle to achieve SDG 6']];
@@ -264,6 +272,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         chart6_title.text = ['Public awareness efforts led by the national government for achieving SDG 6'];
         chart7_title.text = ['Status of water related policies for equity at national level for achieving SDG 6 '];
         chart8_title.text = ['Challenges in water policymaking at national level for achieving SDG 6'];
+        chart9_title.text = ['Events, meetings and workshops organized by the government for each SDG 6 indicator'];
 
 
         this.chart1 = new Chart('canvas1', {
@@ -492,6 +501,44 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
           }
         });
 
+        this.chart9 = new Chart('canvas9', {
+          type: 'bar',
+          data:{
+            labels: subcatlabels_small,
+            datasets: [{
+                label: 'Percentage',
+                data: chart9_results,
+                borderWidth: 1,
+                backgroundColor: 'rgba(28,65,111, 1)',
+                datalabels : cc.simple_datalabels
+            }]
+          },
+          options: {
+            tooltips: true,
+            layout: cc.barchart_layout,
+            responsive: false,
+            title : chart9_title,
+            legend: cc.barchart_legend,
+            scales: {
+              xAxes: [{
+                display: true,
+                scaleLabel: {
+                  fontSize: 20,
+                  display: true,
+                  labelString: this.translation['SDG 6 indicator']
+                }
+              }],
+              yAxes: [{
+                display: true,
+                scaleLabel: {
+                  fontSize: 20,
+                  display: true,
+                  labelString: 'Number of events'
+                }
+              }],
+            },
+          }
+        });
 
         setInterval(() => {
           this.loading = false;
@@ -522,6 +569,7 @@ ngOnDestroy() {
   this.chart6 = null;
   this.chart7 = null;
   this.chart8 = null;
+  this.chart9 = null;
 
   if(this.subscription1)
     this.subscription1.unsubscribe();

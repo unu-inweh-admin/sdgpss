@@ -121,6 +121,7 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
     this.subscription1 = this.sdgcomponent$.subscribe(data => {
+        console.log(data)
         let user: any ;
         if (localStorage.getItem('currentUserId')) {
             user = JSON.parse(localStorage.getItem('currentUserId'));
