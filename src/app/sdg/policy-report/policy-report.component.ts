@@ -81,7 +81,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
 
         var chart8_quest_type_array = [['hydrological and ','administrative boundaries'],['Allocation of ','water resources'],
                                       ['Local and regional',' government capacity'], ['Enforcement of ','environmental norms'],
-                                      'Economic regulation', 'Limited public ','participation'];
+                                      'Economic regulation', ['Limited public ','participation']];
         var chart8_datasets = {'very important': [0,0,0,0,0,0],
                                 'somewhat important': [0,0,0,0,0,0],
                                 'not important': [0,0,0,0,0,0],

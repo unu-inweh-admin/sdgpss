@@ -84,6 +84,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
       }
 
         this.resultService.getResultData(COMP).subscribe(res => {
+          console.log(res)
           let qt_r14 = [];
           let qt_r15b = [];
           var qt_r13_labels_count = [0,0,0,0];
@@ -134,47 +135,49 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
             	var weight_index = res[i]['value_weight']-1;
               qt_r13_labels_count[weight_index]+=1;
             }
-            else if (res[i].question_type_name=='r1')
+            else if (res[i].question_category_type_name=='r1')
             {
             	var weight_index = res[i]['value_weight']-1;
               chart5_labels_count[weight_index]+=1;
             }
-            else if (res[i].question_type_name=='r2')
+            else if (res[i].question_category_type_name=='r2')
             {
             	var weight_index = res[i]['value_weight']-1;
               chart6_labels_count[weight_index]+=1;
             }
-            else if (res[i].question_type_name=='r3')
+            else if (res[i].question_category_type_name=='r3')
             {
             	var weight_index = res[i]['value_weight']-1;
               chart7_labels_count[weight_index]+=1;
             }
-            else if (res[i].question_type_name=='r4')
+            else if (res[i].question_category_type_name=='r4')
             {
             	var weight_index = res[i]['value_weight']-1;
               chart8_labels_count[weight_index]+=1;
             }
-            else if (res[i].question_type_name=='r8')
+            else if (res[i].question_category_type_name=='r8')
             {
             	var weight_index = res[i]['value_weight']-1;
               chart9_labels_count[weight_index]+=1;
             }
-            else if (res[i].question_type_name=='r9')
+            else if (res[i].question_category_type_name=='r9')
             {
             	var weight_index = res[i]['value_weight']-1;
               chart10_labels_count[weight_index]+=1;
             }
-            else if (res[i].question_type_name=='r10')
+            else if (res[i].question_category_type_name=='r10')
             {
             	var weight_index = res[i]['value_weight']-1;
               chart11_labels_count[weight_index]+=1;
             }
-            else if (res[i].question_type_name=='r15')
+            else if (res[i].question_category_type_name=='r15')
             {
+              debugger;
             	var weight_index = res[i]['value_weight']-1;
               chart12_labels_count[weight_index]+=1;
             }
           }
+          console.log(chart12_labels_count);
 
           //convert this count array into percentage array to show in pie chart
           for (var i=0; i< qt_r13_labels_count.length; i++)
@@ -182,6 +185,27 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
           for (var i=0; i< chart5_labels_count.length; i++)
             chart5_labels_count[i]= +((chart5_labels_count[i]/9)*100).toFixed(0);
+
+          for (var i=0; i< chart5_labels_count.length; i++)
+            chart6_labels_count[i]= +((chart6_labels_count[i]/9)*100).toFixed(0);
+
+          for (var i=0; i< chart5_labels_count.length; i++)
+            chart7_labels_count[i]= +((chart7_labels_count[i]/9)*100).toFixed(0);
+          
+          for (var i=0; i< chart5_labels_count.length; i++)
+            chart8_labels_count[i]= +((chart8_labels_count[i]/9)*100).toFixed(0);
+        
+          for (var i=0; i< chart5_labels_count.length; i++)
+            chart9_labels_count[i]= +((chart9_labels_count[i]/9)*100).toFixed(0);
+          
+          for (var i=0; i< chart5_labels_count.length; i++)
+            chart10_labels_count[i]= +((chart10_labels_count[i]/9)*100).toFixed(0);
+          
+          for (var i=0; i< chart5_labels_count.length; i++)
+            chart11_labels_count[i]= +((chart11_labels_count[i]/9)*100).toFixed(0);
+          
+          for (var i=0; i< chart5_labels_count.length; i++)
+            chart12_labels_count[i]= +((chart12_labels_count[i]/9)*100).toFixed(0);
 
           var step = 1, max = 0, residue_factor, datalabel_fontsize, extra, extra_steps;
           for(var i=0; i<qt_r14.length; i++){

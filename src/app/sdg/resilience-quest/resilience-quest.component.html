@@ -76,7 +76,7 @@ For more information and description of this component, please go to the
       <!-- If not pool question -->
       <div *ngIf="quecat.question_type!='Empty'">
 
-        <div class="row">
+        <div class="row" *ngIf="quecat.visible">
           <!--Question Category-->
           <div class="col-md-6 pr">
             <div class="questions-section-alt" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0" [class.single_que]="quecat.itself_question">
