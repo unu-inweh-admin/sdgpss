@@ -32,6 +32,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
   chart7 = [];
   chart8 = [];
   chart9 = [];
+  chart10 = [];
   loading = true;
   subscription1:Subscription;
   subscription2:Subscription;
@@ -88,6 +89,11 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                                 'unknown': [0,0,0,0,0,0]}
         var chart8_sum_type_array = [0,0,0,0,0,0];
 
+        var chart10_pie_legend_values = ['No implementation','Partial implementation','Complete implementation'];
+        var chart10_datasets = {'Yes': [0,0,0],
+                              'No': [0,0,0,]}
+        var chart10_sum_type_array = [0,0,0,0,0,0];
+
           function get_subcat_index(co, sco){
           /*co category order, sco subcategory order, sci subcat_index*/
             let sci;
@@ -128,6 +134,20 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                 chart4_pie_values[r['value_weight']-1]++;
             else if(r['value_weight'] == 6)
                 chart4_pie_values[3]++;
+          }
+          else if (r['question_category_type'] == 'p5'){
+            if (r['question_type'] == '5a'){
+              chart10_datasets[r['value']][0]++;
+              chart10_sum_type_array[0]++;
+            }
+            else if (r['question_type'] == '5b'){
+              chart10_datasets[r['value']][1]++;
+              chart10_sum_type_array[1]++;
+            }
+            else if (r['question_type'] == '5c'){
+              chart10_datasets[r['value']][2]++;
+              chart10_sum_type_array[2]++;
+            }
           }
           else if (r['question_category_type'] == 'p6'){
             if (r['question_type'] == '6a'){
@@ -235,6 +255,12 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
           }
         });
 
+        Object.keys(chart10_datasets).forEach(function(key) {
+          for (let i in chart10_datasets[key]) {
+            chart10_datasets[key][i] = parseFloat(((chart10_datasets[key][i]/chart10_sum_type_array[i]) * 100).toFixed(0));
+          }
+        });
+
         for (var i=0; i< chart1_pie_values.length; i++)
           chart1_pie_values[i]= +((chart1_pie_values[i]/9)*100).toFixed(0);
 
@@ -263,6 +289,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         var chart7_title = Object.assign({}, cc.chart_title);
         var chart8_title = Object.assign({}, cc.chart_title);
         var chart9_title = Object.assign({}, cc.chart_title);
+        var chart10_title = Object.assign({}, cc.chart_title);
 
         chart1_title.text = [this.translation['Institutions considering structural changes to achieve SDG 6']];
         chart2_title.text = [this.translation['Lack of staff and time as an obstacle to achieve SDG 6']];
@@ -273,6 +300,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         chart7_title.text = ['Status of water related policies for equity at national level for achieving SDG 6 '];
         chart8_title.text = ['Challenges in water policymaking at national level for achieving SDG 6'];
         chart9_title.text = ['Events, meetings and workshops organized by the government for each SDG 6 indicator'];
+        chart10_title.text = ['Status of national policies and implementation plans for achieving SGD 6'];
 
 
         this.chart1 = new Chart('canvas1', {
@@ -537,6 +565,25 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                 }
               }],
             },
+          }
+        });
+
+        this.chart10 = new Chart('canvas10', {
+          type: 'pie',
+          data:{
+            labels: chart10_pie_legend_values,
+            datasets: [{
+                datalabels : cc.percentage_datalabels,
+                data: chart10_datasets['Yes'],
+                backgroundColor: cc.piechart_colors_blue
+            }],
+          },
+          options: {
+            layout: cc.piechart_layout,
+            responsive: false,
+            title : chart10_title,
+            legend: cc.piechart_legend,
+            tooltips: cc.piechart_tooltips
           }
         });
 
