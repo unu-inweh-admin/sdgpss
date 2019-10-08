@@ -420,7 +420,8 @@ submitForm(valid){
             this.alertService.success("Form Submitted Successfully");
           else
             this.alertService.success("Form Saved Successfully");
-
+            
+          this.f.form.markAsPristine();
           this.last_saved = new Date();
           window.scroll(0,0);
     },

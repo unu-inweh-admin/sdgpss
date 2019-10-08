@@ -372,6 +372,7 @@ submitForm(valid){
           else
             this.alertService.success("Form Saved Successfully");
 
+          this.f.form.markAsPristine();
           this.last_saved = new Date();
           window.scroll(0,0);
         },
