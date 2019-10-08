@@ -289,6 +289,7 @@ ngOnDestroy() {
 
   submitForm(valid){
     let user;
+    const questcomp = this;
     if (localStorage.getItem('currentUserId')) {
         user = localStorage.getItem('currentUserId');
         user = JSON.parse(user);
@@ -316,12 +317,15 @@ ngOnDestroy() {
         };
       }
     }
+
     this.resultService.create( this.answers,COMP, this.is_partial).subscribe( data => {
         this.loading = false;
         if (this.is_partial == "false")
           this.alertService.success("Form Submitted Successfully");
         else
           this.alertService.success("Form Saved Successfully");
+
+        questcomp.f.form.markAsPristine()
 
         this.last_saved = new Date();
         window.scroll(0,0);

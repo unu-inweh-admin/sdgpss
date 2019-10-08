@@ -177,7 +177,6 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               chart12_labels_count[weight_index]+=1;
             }
           }
-          console.log(chart12_labels_count);
 
           //convert this count array into percentage array to show in pie chart
           for (var i=0; i< qt_r13_labels_count.length; i++)

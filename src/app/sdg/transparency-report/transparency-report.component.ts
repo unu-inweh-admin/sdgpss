@@ -29,6 +29,11 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
   chart1 = [];
   chart2 = [];
   chart3 = [];
+  chart4 = [];
+  chart5 = [];
+  chart6 = [];
+  chart7 = [];
+  chart8 = [];
   subcategories: String[] = [];
   subcat_index : Array<number>=[];
 
@@ -89,9 +94,30 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
 
           var subcatlabels_small = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
 
+          let chart4_labels_count = [0,0,0,0];
+          let chart4_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+
+          let chart5_labels_count = [0,0,0,0];
+          let chart5_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+
+          let chart6_labels_count = [0,0,0,0];
+          let chart6_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+
+          let chart7_labels_count = [0,0,0,0];
+          let chart7_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+
+          let chart8_labels_count = [0,0,0,0];
+          let chart8_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+
           //go through each results elements
           for (i=0; i<res.length; i++){
             if(res[i].question_category_group == 'Formulation of Policies'){
+              
+              //chart 4 contains values of t1a & t1b
+              if (res[i].question_type_name=='t1a' || res[i].question_type_name=='t2a'){
+                let weight_index = res[i]['value_weight']-1;
+                chart4_labels_count[weight_index]+=1;
+              }
               //maintains the array of equitable access
               if(res[i].question_type_name=='t2a'){
                 var weight_index = res[i]['value_weight']-1;
@@ -107,6 +133,13 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               }
             }
             else if(res[i].question_category_group == 'Regulatory Policy'){
+
+              //chart 5 contains values of t3a & t7a
+              if (res[i].question_type_name=='t3a' || res[i].question_type_name=='t7a'){
+                let weight_index = res[i]['value_weight']-1;
+                chart5_labels_count[weight_index]+=1;
+              }
+
               count_non_empty_rp[this.subcat_index[res[i].sub_category]]++;
               if(res[i] && res[i].value=='Yes'){//if qtype is none of these
                 count_yes_rp[this.subcat_index[res[i].sub_category]]++;
@@ -115,13 +148,33 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                 count_3_5_rp[this.subcat_index[res[i].sub_category]]++;
               }
             }
+            else if(res[i].question_category_group == 'Development Cooperation'){
+              if(res[i].question_type_name=='t4a' || res[i].question_type_name=='t4b' || res[i].question_type_name=='t4c'){
+                var weight_index = res[i]['value_weight']-1;
+                chart6_labels_count[weight_index]+=1;
+              }
+            }
             else if(res[i].question_category_group == 'Public Sector Integrity'){
+
+              if(res[i].question_type_name=='t5a' || res[i].question_type_name=='t5b' || res[i].question_type_name=='t5c'){
+                var weight_index = res[i]['value_weight']-1;
+                chart7_labels_count[weight_index]+=1;
+              }
+
               if(res[i].question_type_name=='t5a'){
                 var weight_index = res[i]['value_weight']-1;
                 integrity_train_count[weight_index]+=1;
               }
             }
+            else if(res[i].question_category_group == 'Whistle-blower Protection'){
+
+              if(res[i].question_type_name=='t6a' || res[i].question_type_name=='t6b' || res[i].question_type_name=='t6c'){
+                var weight_index = res[i]['value_weight']-1;
+                chart8_labels_count[weight_index]+=1;
+              }
+            }
           }
+          console.log(chart4_labels_count)
 
           //Calculation of Proportion using above array of values
           for (var i=0; i< this.subcat_index.length; i++){
@@ -156,12 +209,38 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           for (var i=0; i< integrity_train_count.length; i++)
             integrity_train_count[i]= +((integrity_train_count[i]/9)*100).toFixed(0);
 
+          for (var i=0; i< chart4_labels_count.length; i++)
+            chart4_labels_count[i]= +Math.trunc((chart4_labels_count[i]/18)*100);
+          
+          for (var i=0; i< chart5_labels_count.length; i++)
+            chart5_labels_count[i]= +Math.trunc((chart5_labels_count[i]/18)*100);
+                      
+          for (var i=0; i< chart6_labels_count.length; i++)
+            chart6_labels_count[i]= +Math.trunc((chart6_labels_count[i]/27)*100);
+          
+          for (var i=0; i< chart7_labels_count.length; i++)
+            chart7_labels_count[i]= +Math.trunc((chart7_labels_count[i]/27)*100);
+
+          for (var i=0; i< chart8_labels_count.length; i++)
+            chart8_labels_count[i]= +Math.trunc((chart8_labels_count[i]/27)*100);
+
           var chart1_title = Object.assign({}, cc.chart_title);
           var chart2_title = Object.assign({}, cc.chart_title);
           var chart3_title = Object.assign({}, cc.chart_title);
+          var chart4_title = Object.assign({}, cc.chart_title);
+          var chart5_title = Object.assign({}, cc.chart_title);
+          var chart6_title = Object.assign({}, cc.chart_title);
+          var chart7_title = Object.assign({}, cc.chart_title);
+          var chart8_title = Object.assign({}, cc.chart_title);
+
           chart1_title.text = [...this.translation['Transparency in formulation of new policies and implementation']];
           chart2_title.text = [...this.translation['Fair and equitable access of stakeholders to the']];
           chart3_title.text = [...this.translation['Integrity training promoted at least once a year']];
+          chart4_title.text = ['Integrity assessment of water related policymaking for each SDG 6'];
+          chart5_title.text = ['Integrity assessment of regulatory processes for achieving SDG 6'];
+          chart6_title.text = ['Integrity assessment of international funding for achieving SDG 6'];
+          chart7_title.text = ['Public sector integrity assessment for achieving SDG 6'];
+          chart8_title.text = ['Whistle-blower protection assessment for achieving SDG 6'];
           
           //translating the legends
           cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString]
@@ -233,6 +312,101 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
             }
           });
 
+          this.chart4 = new Chart('canvas4', {
+            type: 'pie',
+            data:{
+              labels: chart4_labels,
+              datasets: [{
+                datalabels : cc.percentage_datalabels,
+                data: chart4_labels_count,
+                backgroundColor: cc.piechart_colors_blue
+              }],
+            },
+            options: {
+              tooltips: cc.piechart_tooltips,
+              layout: cc.piechart_layout,
+              responsive: false,
+              title : chart4_title,
+              legend: cc.piechart_legend
+            }
+          });
+
+          this.chart5 = new Chart('canvas5', {
+            type: 'pie',
+            data:{
+              labels: chart5_labels,
+              datasets: [{
+                datalabels : cc.percentage_datalabels,
+                data: chart5_labels_count,
+                backgroundColor: cc.piechart_colors_blue
+              }],
+            },
+            options: {
+              tooltips: cc.piechart_tooltips,
+              layout: cc.piechart_layout,
+              responsive: false,
+              title : chart5_title,
+              legend: cc.piechart_legend
+            }
+          });
+
+          this.chart6 = new Chart('canvas6', {
+            type: 'pie',
+            data:{
+              labels: chart6_labels,
+              datasets: [{
+                datalabels : cc.percentage_datalabels,
+                data: chart6_labels_count,
+                backgroundColor: cc.piechart_colors_blue
+              }],
+            },
+            options: {
+              tooltips: cc.piechart_tooltips,
+              layout: cc.piechart_layout,
+              responsive: false,
+              title : chart6_title,
+              legend: cc.piechart_legend
+            }
+          });
+
+          this.chart7 = new Chart('canvas7', {
+            type: 'pie',
+            data:{
+              labels: chart7_labels,
+              datasets: [{
+                datalabels : cc.percentage_datalabels,
+                data: chart7_labels_count,
+                backgroundColor: cc.piechart_colors_blue
+              }],
+            },
+            options: {
+              tooltips: cc.piechart_tooltips,
+              layout: cc.piechart_layout,
+              responsive: false,
+              title : chart7_title,
+              legend: cc.piechart_legend
+            }
+          });
+
+          this.chart8 = new Chart('canvas8', {
+            type: 'pie',
+            data:{
+              labels: chart8_labels,
+              datasets: [{
+                datalabels : cc.percentage_datalabels,
+                data: chart8_labels_count,
+                backgroundColor: cc.piechart_colors_blue
+              }],
+            },
+            options: {
+              tooltips: cc.piechart_tooltips,
+              layout: cc.piechart_layout,
+              responsive: false,
+              title : chart8_title,
+              legend: cc.piechart_legend
+            }
+          });
+
           setInterval(() => {
             this.loading = false;
             this.chRef.markForCheck();
@@ -268,6 +442,12 @@ ngOnDestroy() {
   this.chart1 = null;
   this.chart2 = null;
   this.chart3 = null;
+  this.chart4 = null;
+  this.chart5 = null;
+  this.chart6 = null;
+  this.chart7 = null;
+  this.chart8 = null;
+
   this.subcat_index = null;
 
   if(this.subscription1)

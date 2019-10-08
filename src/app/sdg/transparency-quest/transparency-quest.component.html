@@ -124,6 +124,7 @@ For more information and description of this component, please go to the
               </div>
             </div>
             <div *ngFor="let ques of quecat.question; let l = index">
+              <ng-container *ngIf="ques.visible">
               <div class="row" *ngIf="quecat.itself_question && ques.question_text!='Default'">
                 <div class="col-md-6 pr">
                   <div class="questions-alt" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
@@ -156,6 +157,7 @@ For more information and description of this component, please go to the
                          class="form-control" maxlength="255"/>
                 </div>
               </div>
+              </ng-container>
             </div>
 
             <div class="row" *ngIf="!quecat.itself_question">
@@ -172,12 +174,13 @@ For more information and description of this component, please go to the
                   <div class="column">{{option_translation(quecat.option2, lang)}}</div>
                   <div class="column">{{option_translation(quecat.option3, lang)}}</div>
                   <div class="column">{{option_translation(quecat.option4, lang)}}</div>
-                  <div class="column">{{option_translation(quecat.option5, lang)}}</div>
+                  <div class="column" *ngIf="quecat.option5">{{option_translation(quecat.option5, lang)}}</div>
                 </div>
               </div>
             </div>
             <div *ngFor="let ques of quecat.question; let l = index">
               <div class="row" *ngIf="!quecat.itself_question">
+                <ng-container *ngIf="ques.visible">
                 <div class="col-md-6 pr">
                   <div class="questions-alt" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
                       <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode"
@@ -198,7 +201,7 @@ For more information and description of this component, please go to the
                     <mat-radio-button [value]="option4[ques.id]" class="radio-input"
                                       style="margin: 0 auto;"></mat-radio-button>
                     <mat-radio-button [value]="option5[ques.id]" class="radio-input"
-                                      style="margin: 0 auto;"></mat-radio-button>
+                                      style="margin: 0 auto;" *ngIf="quecat.option5"></mat-radio-button>
                   </mat-radio-group>
                   <!-- <mat-slider name="first" class="answers answers-section" *ngIf="quecat.question_type=='Slider'" min="1" max="4"
                   step="1" [(ngModel)]="values[ques.id]">
@@ -208,6 +211,7 @@ For more information and description of this component, please go to the
                   <input [(ngModel)]="values[ques.id].value" [ngModelOptions]="{standalone: true}" type="text"
                          class="form-control" maxlength="255"/>
                 </div>
+              </ng-container>
               </div>
             </div>
           </div>
