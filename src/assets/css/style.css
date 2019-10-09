@@ -1023,3 +1023,6 @@ background: #1f487c;
 .landing-high .login-buttons {
     margin-top: 50px;
 }
+
+.ans-title {margin-top:15px; text-align: center;}
+.multi-row {display:block !important;padding-left:20px; position: relative; top: -5px;}
