@@ -326,7 +326,10 @@ export const ChartConfig = {
             display: true,
             ticks: {
                 fontSize: 18,
-                beginAtZero:true
+                beginAtZero:true,
+                min: 0,
+                max: 100,
+                stepSize: 10,
             },
             scaleLabel: {
                 fontSize: 20,

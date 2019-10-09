@@ -144,6 +144,7 @@ For more information and description of this component, please go to the
               </div>
 
               <div *ngFor="let ques of quecat.question; let l = index">
+                <ng-container *ngIf="ques.visible">
                 <div *ngIf="quecat.question_type!='Tabular'">
                   <div class="row" *ngIf="quecat.itself_question && ques.question_text!='Default'">
                     <div class="col-md-6 pr" *ngIf="ques.question_text!='Default'">
@@ -177,6 +178,7 @@ For more information and description of this component, please go to the
                     </div>
                   </div>
                 </div>
+              </ng-container>
               </div>
             </div>
 
@@ -207,6 +209,7 @@ For more information and description of this component, please go to the
               </div>
 
               <div *ngFor="let ques of quecat.question; let l = index">
+                <ng-container *ngIf="ques.visible">
                 <div *ngIf="quecat.question_type!='Tabular'">
                   <div class="row">
                     <div class="col-md-6 pr">
@@ -240,6 +243,7 @@ For more information and description of this component, please go to the
 
                   </div>
                 </div>
+              </ng-container>
               </div>
             </div>
           </div>
