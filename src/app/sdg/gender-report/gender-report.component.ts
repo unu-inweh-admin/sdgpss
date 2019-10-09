@@ -126,7 +126,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               var weight_index = res[i]['value_weight']-1;
               chart5_count_array[weight_index]+=1;
           }
-          else if(res[i]['question_category_type'] == 'g3' && res[i]['question_type'] == 'g3b'){
+          else if(res[i]['question_category_type'] == 'g4_new' && res[i]['question_type'] == 'g4_new'){
               var weight_index = res[i]['value_weight']-1;
               chart6_count_array[weight_index]+=1;
           }
