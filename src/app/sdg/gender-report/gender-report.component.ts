@@ -77,16 +77,16 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         var chart4_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
 
         var chart5_count_array = [0,0,0,0];
-        var chart5_label_array = [this.translation['yes'], this.translation['no'], this.translation['In development'],this.translation['Unknown']];
+        var chart5_label_array = [this.translation['yes'], this.translation['no'],this.translation['Unknown'], this.translation['In development']];
 
         var chart6_count_array = [0,0,0,0];
-        var chart6_label_array = [this.translation['yes'], this.translation['no'], this.translation['In development'],this.translation['Unknown']];
+        var chart6_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development'],];
 
         var chart7_count_array = [0,0,0,0];
         var chart7_label_array = [['Always'],['Often'],['Sometimes'],['Never']];
 
         var chart8_count_array = [0,0,0,0];
-        var chart8_label_array = [this.translation['yes'], this.translation['no'], this.translation['In development'],this.translation['Unknown']];
+        var chart8_label_array = [this.translation['yes'], this.translation['no'],this.translation['Unknown'], this.translation['In development']];
 
         var chart9_label_array = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
         var chart9_subcategory = { 47 : 0, 49: 1, 54: 2, 55: 3, 48: 4, 50: 5, 52: 6, 53: 7, 51: 8}
@@ -94,7 +94,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
                                 'Female': [0,0,0,0,0,0,0,0,0]}
 
         var chart10_count_array = [0,0,0,0];
-        var chart10_label_array = [this.translation['yes'], this.translation['no'], this.translation['In development']];
+        var chart10_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
 
 
         var chart11_subcategory = { 47 : 0, 49: 1, 54: 2, 55: 3, 48: 4, 50: 5, 52: 6, 53: 7, 51: 8}
@@ -221,7 +221,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         chart8_title.text = ['Institutional commitment to promote gender equality for achieving SDG 6'];
         chart9_title.text = ['Staff in lead Ministries/Institutions for each SDG 6 indicator'];
         chart11_title.text = ['Staff responsible for addressing water related gender issues in','lead Ministries/Institutions for each SDG 6 indicator'];
-        chart10_title.text = ['Annual status of training to raise awareness on gender equality within lead Ministries/Institutions for SDG 6'];
+        chart10_title.text = ['Annual status of training to raise awareness on gender ','equality within lead Ministries/Institutions for SDG 6'];
 
 
         this.chart1 = new Chart('canvas1', {

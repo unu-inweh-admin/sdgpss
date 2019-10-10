@@ -182,7 +182,14 @@ export class ResilienceQuestComponent implements OnInit, OnDestroy {
         this.resilient_comp = data;
         for(var i = 0; i< this.resilient_comp.category.length; i++){
           for(var j = 0; j< this.resilient_comp.category[i].sub_category.length; j++){
+            let bg_color_counter = 0;
             for(var k = 0; k< this.resilient_comp.category[i].sub_category[j].question_category.length; k++){
+              //Set the class either light blue or dark blue
+              if (this.resilient_comp.category[i].sub_category[j].question_category[k].visible){
+                this.resilient_comp.category[i].sub_category[j].question_category[k].k = bg_color_counter;
+                bg_color_counter++;
+              }
+
               for(var l = 0; l< this.resilient_comp.category[i].sub_category[j].question_category[k].question.length; l++){
 
                 var question_cat = this.resilient_comp.category[i].sub_category[j].question_category[k];
@@ -265,13 +272,9 @@ export class ResilienceQuestComponent implements OnInit, OnDestroy {
             }
           }
         }
+        console.log(this.resilient_comp)
       this.subscription2 = this.results$.subscribe( data1 => {
-        console.log('data1');
-        console.log(data1);
-        console.log('this.values');
-        console.log(this.values);
-        console.log('this.option');
-        console.log(this.option);
+
             for(var idx=0;idx<data1.length;idx++){
               var res = data1[idx];
               if (!this.last_saved){

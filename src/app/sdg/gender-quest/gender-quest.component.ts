@@ -191,7 +191,15 @@ export class GenderQuestComponent implements OnInit, OnDestroy {
         this.gender_comp = data;
         for(var i = 0; i< this.gender_comp.category.length; i++){
           for(var j = 0; j< this.gender_comp.category[i].sub_category.length; j++){
+            let bg_color_counter = 0;
             for(var k = 0; k< this.gender_comp.category[i].sub_category[j].question_category.length; k++){
+
+              //Set the class either light blue or dark blue
+              if (this.gender_comp.category[i].sub_category[j].question_category[k].visible){
+                this.gender_comp.category[i].sub_category[j].question_category[k].k = bg_color_counter;
+                bg_color_counter++;
+              }
+
               for(var l = 0; l< this.gender_comp.category[i].sub_category[j].question_category[k].question.length; l++){
 
                 var question_cat = this.gender_comp.category[i].sub_category[j].question_category[k];

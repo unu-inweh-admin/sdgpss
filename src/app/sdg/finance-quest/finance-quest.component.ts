@@ -185,7 +185,15 @@ export class FinanceQuestComponent implements OnInit, OnDestroy {
 
         for(var i = 0; i< this.finance_comp.category.length; i++){
           for(var j = 0; j< this.finance_comp.category[i].sub_category.length; j++){
+            let bg_color_counter = 0;
             for(var k = 0; k< this.finance_comp.category[i].sub_category[j].question_category.length; k++){
+
+              //Set the class either light blue or dark blue
+              if (this.finance_comp.category[i].sub_category[j].question_category[k].visible){
+                this.finance_comp.category[i].sub_category[j].question_category[k].k = bg_color_counter;
+                bg_color_counter++;
+              }
+
               for(var l = 0; l< this.finance_comp.category[i].sub_category[j].question_category[k].question.length; l++){
                 var question_cat = this.finance_comp.category[i].sub_category[j].question_category[k];
                 var question = question_cat.question[l];
