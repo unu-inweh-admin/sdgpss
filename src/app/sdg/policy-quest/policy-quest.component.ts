@@ -10,6 +10,7 @@ import * as $ from 'jquery';
 import { MatDialog } from '@angular/material/dialog';
 import { MatRadioChange } from '@angular/material';
 import { SaveDiscardDialogComponent } from '../save-discard-dialog/save-discard-dialog.component';
+import { debug } from 'util';
 
 var COMP = environment.component.policy;
 
@@ -102,6 +103,7 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
 
     radioChange($event: MatRadioChange) {
       //If radio button changes
+        console.log($event.value);
         this.f.form.markAsDirty();
     }
 
@@ -320,8 +322,10 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
               }
             }
           }
+          this.option=[this.option1,this.option2,this.option3,this.option4, this.option5, this.option6];
         }
         this.subscription2 = this.results$.subscribe( data1 => {
+                console.log(this.option)
                 for(var idx=0;idx<data1.length;idx++){
                   var res = data1[idx];
                   if (!this.last_saved){
@@ -333,6 +337,7 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
                     this.values[res.question] = <ValWt>{'value':res.value, 'wt':1};
                   }
                 }
+                console.log(this.values)
              },
              error => {
                this.alertService.error(error);

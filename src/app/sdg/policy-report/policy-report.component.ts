@@ -33,6 +33,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
   chart8 = [];
   chart9 = [];
   chart10 = [];
+  chart11 = [];
   loading = true;
   subscription1:Subscription;
   subscription2:Subscription;
@@ -60,11 +61,11 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         var chart1_pie_values = [0,0,0];
         var chart2_pie_legend_values = [this.translation['very important'], this.translation['somewhat important'], this.translation['not important'], this.translation['Unknown']];
         var chart2_pie_values = [0,0,0,0];
-        var chart3_pie_legend_values = [this.translation['yes'], this.translation['no'], this.translation['Unknown'],this.translation['other']];
-        var chart3_pie_values = [0,0,0,0];
+        var chart3_pie_legend_values = [this.translation['yes'], this.translation['no'], this.translation['Unknown']];
+        var chart3_pie_values = [0,0,0];
         var chart4_pie_legend_values = [this.translation['very high'], this.translation['significant'], this.translation['low'], this.translation['none'],
-         this.translation['informal only'],this.translation['other']];
-        var chart4_pie_values = [0,0,0,0,0,0];
+         this.translation['informal only']];
+        var chart4_pie_values = [0,0,0,0,0];
 
         var chart5_results = [];
 
@@ -93,6 +94,13 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         var chart10_datasets = {'Yes': [0,0,0],
                               'No': [0,0,0,]}
         var chart10_sum_type_array = [0,0,0,0,0,0];
+
+        var chart11_quest_type_array = ['Minister of Water', 'Line Ministry', ['Central Water ','agency'], 
+                                      ['Ad-hoc high ','level structure'], 'Inter-ministerial body',
+                                      'inter-agency programme', ['No specific ','coordination ','mechanism'],'other']
+        var chart11_datasets = {'Yes': [0,0,0,0,0,0,0,0],
+                                'No': [0,0,0,0,0,0,0,0]}
+        var chart11_sum_type_array = [0,0,0,0,0,0,0,0,0];
 
           function get_subcat_index(co, sco){
           /*co category order, sco subcategory order, sci subcat_index*/
@@ -130,10 +138,15 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               chart3_pie_values[r['value_weight']-2]++;
           }
           else if(r['question_type'] == '11a'){
-            if(r['value_weight'] < 4)
-                chart4_pie_values[r['value_weight']-1]++;
-            else if(r['value_weight'] == 6)
-                chart4_pie_values[3]++;
+            chart4_pie_values[r['value_weight']-1]++;
+            // if(r['value_weight'] < 4)
+            //     chart4_pie_values[r['value_weight']-1]++;
+            // else if(r['value_weight'] == 6)
+            //     chart4_pie_values[3]++;
+          }
+          else if (r['question_category_type'] == 'p3'){
+            chart11_datasets[r['value']][Number(r['question_type_order'])-1]++;
+            chart11_sum_type_array[Number(r['question_type_order'])-1]++;
           }
           else if (r['question_category_type'] == 'p5'){
             if (r['question_type'] == '5a'){
@@ -261,6 +274,12 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
           }
         });
 
+        Object.keys(chart11_datasets).forEach(function(key) {
+          for (let i in chart11_datasets[key]) {
+            chart11_datasets[key][i] = parseFloat(((chart11_datasets[key][i]/chart11_sum_type_array[i]) * 100).toFixed(0));
+          }
+        });
+
         for (var i=0; i< chart1_pie_values.length; i++)
           chart1_pie_values[i]= +((chart1_pie_values[i]/9)*100).toFixed(0);
 
@@ -290,6 +309,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         var chart8_title = Object.assign({}, cc.chart_title);
         var chart9_title = Object.assign({}, cc.chart_title);
         var chart10_title = Object.assign({}, cc.chart_title);
+        var chart11_title = Object.assign({}, cc.chart_title);
 
         chart1_title.text = [this.translation['Institutions considering structural changes to achieve SDG 6']];
         chart2_title.text = [this.translation['Lack of staff and time as an obstacle to achieve SDG 6']];
@@ -301,6 +321,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         chart8_title.text = ['Challenges in water policymaking at national level for achieving SDG 6'];
         chart9_title.text = ['Events, meetings and workshops organized by the government for each SDG 6 indicator'];
         chart10_title.text = ['Status of national policies and implementation plans for achieving SGD 6'];
+        chart11_title.text = ['Attribution of roles at the national level for SDG 6'];
 
 
         this.chart1 = new Chart('canvas1', {
@@ -584,6 +605,42 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             title : chart10_title,
             legend: cc.piechart_legend,
             tooltips: cc.piechart_tooltips
+          }
+        });
+
+        this.chart11 = new Chart('canvas11', {
+          type: 'bar',
+          data:{
+            labels: chart11_quest_type_array,
+            datasets: [{
+                data: chart11_datasets['Yes'],
+                borderWidth: 1,
+                backgroundColor: 'rgb(27,64,110)',
+                datalabels : cc.percentage_datalabels_small,
+                label: 'Yes'
+            },
+            {
+              data: chart11_datasets['No'],
+              borderWidth: 1,
+              backgroundColor: 'rgba(175,180,193, 1)',
+              datalabels : cc.percentage_datalabels_small,
+              label : 'No',
+            }]
+          },
+          options: {
+            tooltips: cc.barchart_tooltips,
+            layout: cc.barchart_layout,
+            responsive: false,
+            title : chart11_title,
+            legend: {
+              display: true,
+              position: 'right',
+              align: 'start'
+            },
+            scales: {
+              xAxes: [{ stacked: true }],
+              yAxes: [{ stacked: true }]
+            },
           }
         });
 

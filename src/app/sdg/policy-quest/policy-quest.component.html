@@ -187,8 +187,8 @@ For more information and description of this component, please go to the
                           <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                           <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                           <mat-radio-button [value]="option4[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                          <mat-radio-button [value]="option5[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                          <mat-radio-button [value]="option6[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                          <mat-radio-button *ngIf="quecat.option5" [value]="option5[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
+                          <mat-radio-button *ngIf="quecat.option6" [value]="option6[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                         </mat-radio-group>
                       </div>
                       <div *ngIf="ques.question_type_name=='Other'">
