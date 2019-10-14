@@ -228,13 +228,13 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                   label: this.translation['Available funds as % of funds needed'],
                   data: available_funds_of_needed,
                   borderWidth: 1,
-                  backgroundColor: 'rgba(28,65,111, 1)',
+                  backgroundColor: cc.barchart_colors[0],
                   datalabels : cc.percentage_datalabels
               },{
                 label: this.translation['Positive responses for financial flows'],
                 data: financial_flows_percent,
                 borderWidth: 1,
-                backgroundColor: 'rgba(146,167,192, 1)',
+                backgroundColor: cc.barchart_colors[1],
                 datalabels : cc.percentage_datalabels
             }]
             },
@@ -279,7 +279,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                   label: '\'000,000 USD',
                   data: total_expense,
                   borderWidth: 1,
-                  backgroundColor: 'rgba(28,65,111, 1)',
+                  backgroundColor: cc.barchart_colors[0],
                   datalabels : cc.simple_datalabels
               }]
             },
@@ -301,14 +301,14 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                   label: [this.translation['Funds available (\'000,000 USD)']],
                   data: available_funds,
                   borderWidth: 1,
-                  backgroundColor: 'rgba(28,65,111, 1)',
+                  backgroundColor: cc.barchart_colors[0],
                   datalabels : cc.simple_datalabels
               },
               {
                   label: [this.translation['Funds needed (\'000,000 USD)']],
                   data: funds_needed,
                   borderWidth: 1,
-                  backgroundColor: 'rgba(146,167,192, 1)',
+                  backgroundColor: cc.barchart_colors[1],
                   datalabels : cc.simple_datalabels
               }]
             },
@@ -332,19 +332,19 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                   label: this.translation['Accountability'],
                   data: accountability,
                   borderWidth: 1,
-                  backgroundColor: 'rgb(110,123,152)',
+                  backgroundColor: cc.barchart_colors[0],
                   datalabels : cc.simple_datalabels
               },{
                   label: this.translation['Attracting funds'],
                   data: funding_sources,
                   borderWidth: 1,
-                  backgroundColor: 'rgb(29,68,117)',
+                  backgroundColor: cc.barchart_colors[1],
                   datalabels : cc.simple_datalabels
               },{
                   label: this.translation['Funding for equity'],
                   data: funding_equity,
                   borderWidth: 1,
-                  backgroundColor: 'rgb(24,57,98)',
+                  backgroundColor: cc.barchart_colors[3],
                   datalabels : cc.simple_datalabels
               }]
             },

@@ -134,8 +134,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               chart2_pie_values[r['value_weight']-1]++;
           }
           else if(r['question_type'] == '10 Default'){
-          if(r['value_weight']>1)
-              chart3_pie_values[r['value_weight']-2]++;
+              chart3_pie_values[r['value_weight']-1]++;
           }
           else if(r['question_type'] == '11a'){
             chart4_pie_values[r['value_weight']-1]++;
@@ -408,7 +407,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                 label: 'Percentage',
                 data: chart5_results,
                 borderWidth: 1,
-                backgroundColor: 'rgba(28,65,111, 1)',
+                backgroundColor: cc.barchart_colors[0],
                 datalabels : cc.simple_datalabels
             }]
           },
@@ -434,7 +433,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                     beginAtZero:true,
                     stepSize: step,
                     min:0,
-                    max:max
+                    //max:max
                 },
                 scaleLabel: {
                   fontSize: 20,
@@ -472,14 +471,14 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             datasets: [{
                 data: chart7_datasets['Yes'],
                 borderWidth: 1,
-                backgroundColor: 'rgb(27,64,110)',
+                backgroundColor: cc.stackbarchart_colors[0],
                 datalabels : cc.percentage_datalabels_small,
                 label: 'Yes'
             },
             {
               data: chart7_datasets['No'],
               borderWidth: 1,
-              backgroundColor: 'rgba(175,180,193, 1)',
+              backgroundColor: cc.stackbarchart_colors[1],
               datalabels : cc.percentage_datalabels_small,
               label : 'No',
             }]
@@ -508,27 +507,27 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             datasets: [{
               data: chart8_datasets['very important'],
               borderWidth: 1,
-              backgroundColor: 'rgb(27,64,110)',
+              backgroundColor: cc.stackbarchart_colors[0],
               datalabels : cc.percentage_datalabels_small,
               label: 'very important'
           },
           {
             data: chart8_datasets['somewhat important'],
             borderWidth: 1,
-            backgroundColor: 'rgba(29,68,117, 1)',
+            backgroundColor: cc.stackbarchart_colors[1],
             datalabels : cc.percentage_datalabels_small,
             label : 'somewhat important',
           },
           {
             data: chart8_datasets['not important'],
             borderWidth: 1,
-            backgroundColor: 'rgba(110,123,152, 1)',
+            backgroundColor: cc.stackbarchart_colors[2],
             datalabels : cc.percentage_datalabels_small,
             label : 'not important',
           },{
             data: chart8_datasets['unknown'],
             borderWidth: 1,
-            backgroundColor: 'rgba(175,180,193, 1)',
+            backgroundColor: cc.stackbarchart_colors[3],
             datalabels : cc.percentage_datalabels_small,
             label : 'unknown',
            }]
@@ -558,7 +557,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                 label: 'Percentage',
                 data: chart9_results,
                 borderWidth: 1,
-                backgroundColor: 'rgba(28,65,111, 1)',
+                backgroundColor: cc.barchart_colors[0],
                 datalabels : cc.simple_datalabels
             }]
           },
@@ -615,14 +614,14 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             datasets: [{
                 data: chart11_datasets['Yes'],
                 borderWidth: 1,
-                backgroundColor: 'rgb(27,64,110)',
+                backgroundColor: cc.stackbarchart_colors[0],
                 datalabels : cc.percentage_datalabels_small,
                 label: 'Yes'
             },
             {
               data: chart11_datasets['No'],
               borderWidth: 1,
-              backgroundColor: 'rgba(175,180,193, 1)',
+              backgroundColor: cc.stackbarchart_colors[1],
               datalabels : cc.percentage_datalabels_small,
               label : 'No',
             }]

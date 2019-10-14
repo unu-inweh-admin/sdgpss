@@ -384,13 +384,13 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               {
               data: chart9_datasets['Male'],
               borderWidth: 1,
-              backgroundColor: 'rgb(27,64,110)',
+              backgroundColor: cc.stackbarchart_colors[0],
               label: 'Male'
               },
               {
                 data: chart9_datasets['Female'],
                 borderWidth: 1,
-                backgroundColor: 'rgba(175,180,193, 1)',
+                backgroundColor: cc.stackbarchart_colors[1],
                 label : 'Female',
               }
             ],
@@ -435,13 +435,13 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               {
               data: chart11_datasets['Male'],
               borderWidth: 1,
-              backgroundColor: 'rgb(27,64,110)',
+              backgroundColor: cc.stackbarchart_colors[0],
               label: 'Male'
               },
               {
                 data: chart11_datasets['Female'],
                 borderWidth: 1,
-                backgroundColor: 'rgba(175,180,193, 1)',
+                backgroundColor: cc.stackbarchart_colors[1],
                 label : 'Female',
               }
             ],

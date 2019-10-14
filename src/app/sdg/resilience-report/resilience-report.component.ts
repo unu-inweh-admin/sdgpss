@@ -288,14 +288,14 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                     label: this.translation['Predicted economic loss'],
                     data: qt_r14,
                     borderWidth: 1,
-                    backgroundColor: 'rgba(28,65,111, 1)',
+                    backgroundColor: cc.barchart_colors[0],
                     datalabels : usd_datalabels
                   },
                   {
                     label: this.translation['Funds allocated for post-disaster infrastructure reconstruction'],
                     data: qt_r15b,
                     borderWidth: 1,
-                    backgroundColor: 'rgba(146,167,192, 1)',
+                    backgroundColor: cc.barchart_colors[1],
                     datalabels : usd_datalabels
                   }]
                 },
@@ -385,7 +385,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                     label: 'Percentage',
                     data: qt_r11_labels_perc,
                     borderWidth: 1,
-                    backgroundColor: 'rgba(28,65,111, 1)',
+                    backgroundColor: cc.barchart_colors[0],
                     datalabels : cc.percentage_datalabels
                   }]
                 },
@@ -407,7 +407,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                     label: 'Percentage',
                     data: qt_r12_labels_perc,
                     borderWidth: 1,
-                    backgroundColor: 'rgba(28,65,111, 1)',
+                    backgroundColor: cc.barchart_colors[0],
                     datalabels : cc.percentage_datalabels
                   }]
                 },

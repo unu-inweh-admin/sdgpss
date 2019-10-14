@@ -22,30 +22,42 @@ export const ChartConfig = {
         }
     },
     piechart_colors_blue : [
-        'rgba(24,57,98, 1)',
-        'rgba(29,68,117, 1)',
-        'rgba(110,123,152, 1)',
-        'rgba(175,180,193, 1)'
+        '#ABD9D6',
+        '#0087C0',
+        '#0D3D56',
+        '#E0E169'
+    ],
+    barchart_colors: [
+        '#0D3D56',
+        '#E0E169',
+        '#ABD9D6',
+        '#0087C0'
+    ],
+    stackbarchart_colors: [
+        '#0D3D56',
+        '#E0E169',
+        '#ABD9D6',
+        '#0087C0'
     ],
     piechart_colors_blue3 : [
-        'rgba(24,57,98, 1)',
-        'rgba(29,68,117, 1)',
-        'rgba(175,180,193, 1)'
+        '#ABD9D6',
+        '#0087C0',
+        '#0D3D56',
     ],
     piechart_colors_blue5 : [
-        'rgba(24,57,98, 1)',
-        'rgba(29,68,117, 1)',
-        'rgba(110,123,152, 1)',
-        'rgba(136,145,167, 1)',
-        'rgba(182,187,198, 1)'
+        '#ABD9D6',
+        '#0087C0',
+        '#0D3D56',
+        '#E0E169',
+        '#329D86'
     ],
     piechart_colors_blue6 : [
-        'rgba(22,52,90, 1)',
-        'rgba(27,62,104, 1)',
-        'rgba(32,70,117, 1)',
-        'rgba(96,112,145, 1)',
-        'rgba(152,159,177, 1)',
-        'rgba(189,193,204, 1)'
+        '#ABD9D6',
+        '#0087C0',
+        '#0D3D56',
+        '#E0E169',
+        '#329D86',
+        '#87888A'
     ],
     piechart_colors : [
         'rgba(255, 99, 132, 1)',

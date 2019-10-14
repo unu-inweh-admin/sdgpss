@@ -253,14 +253,14 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                 label: this.translation['Formulation of new policies'],
                 data: formulation_policy.slice(0, 9),
                 borderWidth: 1,
-                backgroundColor: 'rgba(28,65,111, 1)',
+                backgroundColor: cc.barchart_colors[0],
                 datalabels : cc.simple_datalabels
               },
               {
                 label: this.translation['Implementation of existing regulations'],
                 data: regulatory_policy.slice(0, 9),
                 borderWidth: 1,
-                backgroundColor: 'rgba(146,167,192, 1)',
+                backgroundColor: cc.barchart_colors[1],
                 datalabels : cc.simple_datalabels
               }]
             },

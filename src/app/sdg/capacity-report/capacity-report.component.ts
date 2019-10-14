@@ -226,7 +226,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
             datasets: [{
                 data: chart1_sum_type_array.splice(1),
                 borderWidth: 1,
-                backgroundColor: 'rgb(27,64,110)',
+                backgroundColor: cc.barchart_colors[0],
                 datalabels : cc.simple_datalabels
             }]
           },
@@ -248,7 +248,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
                 label: 'Percentage',
                 data: chart2_sum_type_array.splice(1),
                 borderWidth: 1,
-                backgroundColor: 'rgb(27,64,110)',
+                backgroundColor: cc.barchart_colors[0],
                 datalabels : cc.simple_datalabels
             }]
           },
@@ -345,27 +345,27 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
             datasets: [{
                 data: chart7_datasets['Yes'],
                 borderWidth: 1,
-                backgroundColor: 'rgb(27,64,110)',
+                backgroundColor: cc.stackbarchart_colors[0],
                 datalabels : cc.percentage_datalabels_small,
                 label: 'Yes'
             },
             {
               data: chart7_datasets['No'],
               borderWidth: 1,
-              backgroundColor: 'rgba(29,68,117, 1)',
+              backgroundColor: cc.stackbarchart_colors[1],
               datalabels : cc.percentage_datalabels_small,
               label : 'No',
             },
             {
               data: chart7_datasets['Unknown'],
               borderWidth: 1,
-              backgroundColor: 'rgba(110,123,152, 1)',
+              backgroundColor: cc.stackbarchart_colors[2],
               datalabels : cc.percentage_datalabels_small,
               label : 'Unknown',
             },{
               data: chart7_datasets['In development'],
               borderWidth: 1,
-              backgroundColor: 'rgba(175,180,193, 1)',
+              backgroundColor: cc.stackbarchart_colors[3],
               datalabels : cc.percentage_datalabels_small,
               label : 'In-development',
              }]
