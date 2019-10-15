@@ -535,7 +535,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
           datasets: [{
               data: chart1_bar_values,
               borderWidth: 1,
-              backgroundColor: 'rgb(27,64,110)',
+              backgroundColor: cc.barchart_colors[0],
               datalabels : cc.percentage_datalabels
           }]
         },
@@ -572,14 +572,14 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               label: this.translation['Population using improved sanitation services'],
               data: chart2_bar_values1,
               borderWidth: 1,
-              backgroundColor: 'rgb(27,64,110)',
+              backgroundColor: cc.barchart_colors[0],
               datalabels : cc.percentage_datalabels
           },
           {
               label: this.translation['Population using hygiene facility with soap and water at home'],
               data: chart2_bar_values2,
               borderWidth: 1,
-              backgroundColor: 'rgb(136,145,167)',
+              backgroundColor: cc.barchart_colors[1],
               datalabels : cc.percentage_datalabels
           }]
         },
@@ -617,28 +617,28 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               label: this.translation['Commercial establishments'],
               data: chart3_bar_values1,
               borderWidth: 1,
-              backgroundColor: 'rgb(175,180,193)',
+              backgroundColor: cc.barchart_colors[0],
               datalabels : cc.percentage_datalabels
           },
           {
               label: this.translation['Non-hazardous industries'],
               data: chart3_bar_values2,
               borderWidth: 1,
-              backgroundColor: 'rgb(110,123,152)',
+              backgroundColor: cc.barchart_colors[1],
               datalabels : cc.percentage_datalabels
           },
           {
               label: this.translation['Hazardous industries'],
               data: chart3_bar_values3,
               borderWidth: 1,
-              backgroundColor: 'rgb(29,68,117)',
+              backgroundColor: cc.barchart_colors[2],
               datalabels : cc.percentage_datalabels
           },
           {
               label: this.translation['Household sources'],
               data: chart3_bar_values4,
               borderWidth: 1,
-              backgroundColor: 'rgb(24,57,98)',
+              backgroundColor: cc.barchart_colors[3],
               datalabels : cc.percentage_datalabels
           }]
         },
@@ -675,7 +675,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
           datasets: [{
               data: chart4_bar_values,
               borderWidth: 1,
-              backgroundColor: 'rgb(27,64,110)',
+              backgroundColor: cc.barchart_colors[0],
               datalabels : cc.percentage_datalabels
           }]
         },
@@ -711,7 +711,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
           datasets: [{
               data: chart5_bar_values,
               borderWidth: 1,
-              backgroundColor: 'rgb(27,64,110)',
+              backgroundColor: cc.barchart_colors[0],
               datalabels : cc.simple_datalabels
           }]
         },
@@ -747,7 +747,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
           datasets: [{
               data: chart6_bar_values,
               borderWidth: 1,
-              backgroundColor: 'rgb(27,64,110)',
+              backgroundColor: cc.barchart_colors[0],
               datalabels : cc.percentage_datalabels
           }]
         },
@@ -784,21 +784,21 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               label: 'Baseline',
               data: chart7_bar_values1,
               borderWidth: 1,
-              backgroundColor: 'rgb(110,123,152)',
+              backgroundColor: cc.barchart_colors[0],
               datalabels : cc.simple_datalabels
           },
           {
               label: 'Current',
               data: chart7_bar_values2,
               borderWidth: 1,
-              backgroundColor: 'rgb(29,68,117)',
+              backgroundColor: cc.barchart_colors[1],
               datalabels : cc.simple_datalabels
           },
           {
               label: '2030',
               data: chart7_bar_values3,
               borderWidth: 1,
-              backgroundColor: 'rgb(24,57,98)',
+              backgroundColor: cc.barchart_colors[3],
               datalabels : cc.simple_datalabels
           }]
         },
@@ -835,7 +835,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
           datasets: [{
               data: chart8_bar_values,
               borderWidth: 1,
-              backgroundColor: 'rgb(27,64,110)',
+              backgroundColor: cc.barchart_colors[0],
               datalabels : cc.percentage_datalabels
           }]
         },
@@ -872,14 +872,14 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               label: this.translation['Change in the area extent of water-related ecosystems'],
               data: chart9_bar_values1,
               borderWidth: 1,
-              backgroundColor: 'rgb(136,145,167)',
+              backgroundColor: cc.barchart_colors[0],
               datalabels : cc.percentage_datalabels
           },
           {
               label: this.translation['Change in quantity of water contained within these ecosystems'],
               data: chart9_bar_values2,
               borderWidth: 1,
-              backgroundColor: 'rgb(27,64,110)',
+              backgroundColor: cc.barchart_colors[1],
               datalabels : cc.percentage_datalabels
           }]
         },

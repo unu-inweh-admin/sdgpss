@@ -252,12 +252,12 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               chart2_title.text = [...this.translation['Protection plans implemented for critical']];
               chart3_title.text = [...this.translation['Proportion of critical public infrastructure located in']]
               chart4_title.text = [...this.translation['Proportion of critical public infrastructure with hazard, risk and']]
-              chart5_title.text = ['Status of national DRR strategies adopted in line with the Sendai Framework to support the achievement of SDG 6']
-              chart6_title.text = ['Status of integrating climate change adaptation into national strategies for SDG 6']
+              chart5_title.text = ['Status of national DRR strategies adopted in line with the ','Sendai Framework to support the achievement of SDG 6']
+              chart6_title.text = ['Status of integrating climate change adaptation into ','national strategies for SDG 6']
               chart7_title.text = ['Status of national funding mechanisms for DRR in support of SDG 6']
-              chart8_title.text = ['Status of independent reviews of the implementation of DRR strategies for SDG 6']
+              chart8_title.text = ['Status of independent reviews of the implementation of ','DRR strategies for SDG 6']
               chart9_title.text = ['Availability status of multi-hazard national risk assessments for SDG 6']
-              chart10_title.text = ['Status of policies and mechanisms to make hazard and risk data accessible to public for SDG 6']
+              chart10_title.text = ['Status of policies and mechanisms to make hazard and ','risk data accessible to public for SDG 6']
               chart11_title.text = ['Programmes to enhance awareness on water-related disaster risks for SDG 6']
               chart12_title.text = ['Status of funding for post-disaster infrastructure rehabilitation for SDG 6']
 

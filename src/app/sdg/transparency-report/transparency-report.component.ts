@@ -84,8 +84,8 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
 
           let equitable_access_count = [0,0,0,0];
           let equity_access_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
-          let integrity_train_count = [0,0,0,0,0];
-          let integrity_train_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development'], this.translation['not applicable']];
+          let integrity_train_count = [0,0,0,0];
+          let integrity_train_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
 
           //maintain state of value for each subcategory(9) of Formulation of Policy
           let count_yes_fp = [0,0,0,0,0,0,0,0,0],count_non_empty_fp=[0,0,0,0,0,0,0,0,0], count_3_5_fp=[0,0,0,0,0,0,0,0,0];

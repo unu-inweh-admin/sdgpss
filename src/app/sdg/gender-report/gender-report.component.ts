@@ -215,8 +215,8 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         chart2_title.text = [...this.translation['Gender analysis undertaken to inform national policy']];
         chart3_title.text = [...this.translation['Resources allocation by lead ministry to implement']];
         chart4_title.text = [...this.translation['Performance-based mechanisms for staff to pursue gender']];
-        chart5_title.text = ['Status of policies to align and inform on investments to fulfill gender mainstreaming goals for SDG 6'];
-        chart6_title.text = ['Status of resources allocated to implement gender mainstreaming goals for SDG 6'];
+        chart5_title.text = ['Status of policies to align and inform on investments to ','fulfill gender mainstreaming goals for SDG 6'];
+        chart6_title.text = ['Status of resources allocated to implement gender ','mainstreaming goals for SDG 6'];
         chart7_title.text = ['Consultation with national gender specialists in decision-making for SDG 6'];
         chart8_title.text = ['Institutional commitment to promote gender equality for achieving SDG 6'];
         chart9_title.text = ['Staff in lead Ministries/Institutions for each SDG 6 indicator'];
