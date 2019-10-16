@@ -87,8 +87,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           this.subcat_index[data.category[i].sub_category[j].id] = sci;
         }
       }
-      console.log(this.subcategories);
-      console.log(this.subcat_index);
+
       this.subscription2 = this.resultService.getResultData(COMP).subscribe(res => {
 
           if(res.length==0)
@@ -140,26 +139,24 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                 qt_f12_labels_count[weight_index]++;
                 f12_count++;
             }
-            else if( qtp == "f13a" || qtp == "f13b" || qtp == "f13c" || qtp == "f13d"){
+            else if( qtp == "f13a" || qtp == "f13b" || qtp == "f13c"){
               if (res[i].value_weight == 1)
                 accountability_counts[sub_cat_index].count1++;
-              else if (res[i].value_weight == 3)
+              else
                 accountability_counts[sub_cat_index].count3++;
             }
             else if(qtp == "f14" || qtp == "f15" || qtp == "f16" || qtp == "f17" || qtp == "f18"){
               if (res[i].value_weight == 1)
                 funding_sources_counts[sub_cat_index].count1++;
-              else if (res[i].value_weight == 3)
+              else
                 funding_sources_counts[sub_cat_index].count3++;
             }
             else if(qtp == "f19" || qtp == "f20a" || qtp == "f20b" || qtp == "f20c" || qtp == "f20d" ||qtp == "f20e" ||
             qtp == "f20f" || qtp == "f20g" || qtp == "f20h" || qtp == "f20i" || qtp == "f20j" || qtp == "f20k"){
               if (res[i].value_weight == 1)
                 funding_equity_counts[sub_cat_index].count1++;
-              else if (res[i].value_weight == 3 && qtp != "f20k")
+              else
                 funding_equity_counts[sub_cat_index].count3++;
-              else if (res[i].value_weight == 5)
-                funding_equity_counts[sub_cat_index].count5++;
             }
           }
 
@@ -170,20 +167,20 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
             else
               financial_flows_percent[i] = +(((financial_flows[i].count1/8)*100).toFixed(0));
 
-            if(accountability_counts[i].count3==4)
+            if(accountability_counts[i].count3==3)
               accountability[i] = 0;
             else
-              accountability[i] = +(((accountability_counts[i].count1/4)*100).toFixed(0));
+              accountability[i] = +Math.trunc(((accountability_counts[i].count1/3)*100));
 
             if(funding_sources_counts[i].count3==5)
               funding_sources[i] = 0;
             else
-              funding_sources[i] = +(((funding_sources_counts[i].count1/5)*100).toFixed(0));
+              funding_sources[i] = +Math.trunc(((funding_sources_counts[i].count1/5)*100));
 
-            if(funding_equity_counts[i].count3==11)
+            if(funding_equity_counts[i].count3==12)
               funding_equity[i] = 0;
             else
-              funding_equity[i] = +((((funding_equity_counts[i].count1 + funding_equity_counts[i].count5)/12)*100).toFixed(0));
+              funding_equity[i] = +Math.trunc((((funding_equity_counts[i].count1 + funding_equity_counts[i].count5)/12)*100));
 
             available_funds_of_needed[i] = +(((available_funds[i]/funds_needed[i])*100).toFixed(0));
 

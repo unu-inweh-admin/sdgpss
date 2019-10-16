@@ -431,7 +431,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                 ticks: {
                     autoSkip: false,
                     beginAtZero:true,
-                    stepSize: step,
+                    //stepSize: step,
                     min:0,
                     //max:max
                 },
