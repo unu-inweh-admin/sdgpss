@@ -124,7 +124,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
           for (i=0; i<res.length; i++){
             if(res[i].question_type_name=='r14')
               qt_r14[this.subcat_index[res[i].sub_category]] = parseInt(res[i].value);
-            else if (res[i].question_type_name=='r15b')
+            else if (res[i].question_type_name=='r15b_new')
               qt_r15b[this.subcat_index[res[i].sub_category]] = parseInt(res[i].value);
             else if (res[i].question_type_name=='r11')
               qt_r11_labels_perc[this.subcat_index[res[i].sub_category]] = parseFloat(res[i].value);
@@ -172,7 +172,6 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
             }
             else if (res[i].question_category_type_name=='r15')
             {
-              debugger;
             	var weight_index = res[i]['value_weight']-1;
               chart12_labels_count[weight_index]+=1;
             }
@@ -262,7 +261,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               chart12_title.text = ['Status of funding for post-disaster infrastructure rehabilitation for SDG 6']
 
 
-              var usd_datalabels = {
+              var usd_datalabels_white = {
                   display: true,
                   align	: 'end',
                   anchor : 'end',
@@ -280,6 +279,26 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                       return '$' + value.toLocaleString();
                   }
               };
+
+              var usd_datalabels_black = {
+                display: true,
+                align	: 'end',
+                anchor : 'end',
+                borderRadius: 4,
+                color: '#000000',
+                padding: 1,
+                font: {
+                    size:datalabel_fontsize,
+                    weight: 'bold'
+                },
+                backgroundColor: function(context) {
+                    return context.dataset.backgroundColor;
+                },
+                formatter: function(value, context) {
+                    return '$' + value.toLocaleString();
+                }
+            };
+
               this.chart1 = new Chart('canvas1', {
                 type: 'bar',
                 data:{
@@ -289,14 +308,14 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                     data: qt_r14,
                     borderWidth: 1,
                     backgroundColor: cc.barchart_colors[0],
-                    datalabels : usd_datalabels
+                    datalabels : usd_datalabels_white
                   },
                   {
                     label: this.translation['Funds allocated for post-disaster infrastructure reconstruction'],
                     data: qt_r15b,
                     borderWidth: 1,
                     backgroundColor: cc.barchart_colors[1],
-                    datalabels : usd_datalabels
+                    datalabels : usd_datalabels_black
                   }]
                 },
                 options: {
@@ -386,7 +405,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                     data: qt_r11_labels_perc,
                     borderWidth: 1,
                     backgroundColor: cc.barchart_colors[0],
-                    datalabels : cc.percentage_datalabels
+                    datalabels : cc.percentage_datalabels_small_white
                   }]
                 },
                 options: {
@@ -408,7 +427,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                     data: qt_r12_labels_perc,
                     borderWidth: 1,
                     backgroundColor: cc.barchart_colors[0],
-                    datalabels : cc.percentage_datalabels
+                    datalabels : cc.percentage_datalabels_small_white
                   }]
                 },
                 options: {

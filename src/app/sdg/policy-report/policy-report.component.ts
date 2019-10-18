@@ -472,7 +472,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                 data: chart7_datasets['Yes'],
                 borderWidth: 1,
                 backgroundColor: cc.stackbarchart_colors[0],
-                datalabels : cc.percentage_datalabels_small,
+                datalabels : cc.percentage_datalabels_small_white,
                 label: 'Yes'
             },
             {
@@ -508,7 +508,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               data: chart8_datasets['very important'],
               borderWidth: 1,
               backgroundColor: cc.stackbarchart_colors[0],
-              datalabels : cc.percentage_datalabels_small,
+              datalabels : cc.percentage_datalabels_small_white,
               label: 'very important'
           },
           {
@@ -615,7 +615,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                 data: chart11_datasets['Yes'],
                 borderWidth: 1,
                 backgroundColor: cc.stackbarchart_colors[0],
-                datalabels : cc.percentage_datalabels_small,
+                datalabels : cc.percentage_datalabels_small_white,
                 label: 'Yes'
             },
             {

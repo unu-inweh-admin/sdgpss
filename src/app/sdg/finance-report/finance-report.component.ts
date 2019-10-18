@@ -226,13 +226,13 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                   data: available_funds_of_needed,
                   borderWidth: 1,
                   backgroundColor: cc.barchart_colors[0],
-                  datalabels : cc.percentage_datalabels
+                  datalabels : cc.percentage_datalabels_small_white,
               },{
                 label: this.translation['Positive responses for financial flows'],
                 data: financial_flows_percent,
                 borderWidth: 1,
                 backgroundColor: cc.barchart_colors[1],
-                datalabels : cc.percentage_datalabels
+                datalabels : cc.percentage_datalabels_small
             }]
             },
             options: {
@@ -306,7 +306,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                   data: funds_needed,
                   borderWidth: 1,
                   backgroundColor: cc.barchart_colors[1],
-                  datalabels : cc.simple_datalabels
+                  datalabels : cc.simple_datalabels_black
               }]
             },
             options: {
@@ -336,7 +336,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                   data: funding_sources,
                   borderWidth: 1,
                   backgroundColor: cc.barchart_colors[1],
-                  datalabels : cc.simple_datalabels
+                  datalabels : cc.simple_datalabels_black
               },{
                   label: this.translation['Funding for equity'],
                   data: funding_equity,

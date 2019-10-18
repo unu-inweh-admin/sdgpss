@@ -346,7 +346,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
                 data: chart7_datasets['Yes'],
                 borderWidth: 1,
                 backgroundColor: cc.stackbarchart_colors[0],
-                datalabels : cc.percentage_datalabels_small,
+                datalabels : cc.percentage_datalabels_small_white,
                 label: 'Yes'
             },
             {

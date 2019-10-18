@@ -740,6 +740,9 @@ body {
 .chartAreaWrapper {
   overflow-x: scroll;
 }
+.chartAreaWrapper canvas {
+    margin: 0 auto;
+}
 .chartWrapper > canvas {
   position: absolute;
   left: 0;

@@ -149,9 +149,10 @@ export const ChartConfig = {
         align	: 'end',
         anchor : 'end',
         borderRadius: 4,
-        color: '#ffffff',
+        color: ['#000000', '#ffffff', '#ffffff', '#000000', '#000000'],
         font: {
-            weight: 'bold'
+            weight: 'bold',
+            size: 16
         },
         backgroundColor: function(context) {
             return context.dataset.backgroundColor;
@@ -181,12 +182,46 @@ export const ChartConfig = {
             return value + ' %';
         }
     },
+    percentage_datalabels_small_white : {
+        display: true,
+        align	: 'end',
+        anchor : 'end',
+        borderRadius: 4,
+        color: '#ffffff',
+        padding: {
+            top: 1,
+            bottom: 0
+        },
+        font: {
+            size: 10,
+            weight: 'bold'
+        },
+        backgroundColor: function(context) {
+            return context.dataset.backgroundColor;
+        },
+        formatter: function(value, context) {
+            return value + ' %';
+        }
+    },
     simple_datalabels : {
         display: true,
         align	: 'end',
         anchor : 'end',
         borderRadius: 4,
         color: '#ffffff',
+        font: {
+            weight: 'bold'
+        },
+        backgroundColor: function(context) {
+            return context.dataset.backgroundColor;
+        }
+    },
+    simple_datalabels_black : {
+        display: true,
+        align	: 'end',
+        anchor : 'end',
+        borderRadius: 4,
+        color: '#000000',
         font: {
             weight: 'bold'
         },
