@@ -1,7 +1,8 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
-import 'chartjs-plugin-datalabels';
+import {ChartDataLabels} from 'chartjs-plugin-datalabels';
+//import 'chartjs-plugin-datalabels';
 import { error } from 'util';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';
@@ -217,6 +218,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           chart3_title.text = [this.translation['Funds needed and available for each SDG 6 indicator in the current year']];
           chart4_title.text = [this.translation['Progress on accountability, attracting funds and funding for equity']];
           chart5_title.text = [...this.translation['Mechanisms for including civil society in']];
+          
           this.chart1 = new Chart('canvas1', {
             type: 'bar',
             data:{
@@ -309,11 +311,23 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                   datalabels : cc.simple_datalabels_black
               }]
             },
+            // plugins: {ChartDataLabels},
             options: {
                 layout: cc.barchart_layout,
                 responsive: false,
                 title : chart3_title,
                 legend: cc.barchart_legend_bottom,
+                plugins: {
+                  datalabels: {
+                    // formatter: function(value, context) {
+                    //   console.log(context)
+                    //   return 'line1\nline2\n' + value;
+                    // },
+                    display: function (context) {
+                      return context.chart.isDatasetVisible(context.datasetIndex);
+                    }
+                  }
+                },
                 scales: cc.scales_y_usd_x_sdg6
             }
           });
