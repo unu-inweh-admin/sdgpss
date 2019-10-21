@@ -213,9 +213,9 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           var chart3_title = Object.assign({}, cc.chart_title);
           var chart4_title = Object.assign({}, cc.chart_title);
           var chart5_title = Object.assign({}, cc.chart_title);
-          chart1_title.text = [this.translation['Availability of financial flows for each SDG 6 Indicator']];
-          chart2_title.text = [this.translation['Estimated funds to achieve each SDG 6 indicator by 2030']];
-          chart3_title.text = [this.translation['Funds needed and available for each SDG 6 indicator in the current year']];
+          chart1_title.text = [this.translation['Availability of financial flows for each SDG 6 Indicators']];
+          chart2_title.text = [this.translation['Estimated funds to achieve each SDG 6 indicators by 2030']];
+          chart3_title.text = [this.translation['Funds needed and available for each SDG 6 indicators in the current year']];
           chart4_title.text = [this.translation['Progress on accountability, attracting funds and funding for equity']];
           chart5_title.text = [...this.translation['Mechanisms for including civil society in']];
           

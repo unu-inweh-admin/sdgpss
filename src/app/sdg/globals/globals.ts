@@ -385,6 +385,34 @@ export const ChartConfig = {
             }
         }]
     },
+    scales_y_employees_x_sdg6 : {
+        xAxes: [{
+            display: true,
+            stacked: true,
+            ticks: {
+                fontSize: 18,
+                autoSkip: false
+              },
+              scaleLabel: {
+                  fontSize: 20,
+                  display: true,
+                  labelString: 'SDG 6 indicators'
+              },
+        }],
+        yAxes: [{
+            display: true,
+            stacked: true,
+            ticks: {
+                fontSize: 18,
+                autoSkip: false,
+            },
+            scaleLabel: {
+                fontSize: 20,
+                display: true,
+                labelString: 'Number of employees'
+            }
+        }]
+    },
     scales_y_percent_x_sdg6 : {
         xAxes: [{
             display: true,
@@ -556,9 +584,9 @@ var en_to_es = {
 'Development partners collaborating with government for each SDG 6 indicator': 'Development partners collaborating with government for each SDG 6 indicator',
 'Number of partners': 'Number of partners',
 'SDG 6 indicator': 'SDG 6 indicator',
-'Availability of financial flows for each SDG 6 Indicator': 'Availability of financial flows for each SDG 6 Indicator',
-'Estimated funds to achieve each SDG 6 indicator by 2030': 'Estimated funds to achieve each SDG 6 indicator by 2030',
-'Funds needed and available for each SDG 6 indicator in the current year': 'Funds needed and available for each SDG 6 indicator in the current year',
+'Availability of financial flows for each SDG 6 Indicators': 'Availability of financial flows for each SDG 6 Indicators',
+'Estimated funds to achieve each SDG 6 indicators by 2030': 'Estimated funds to achieve each SDG 6 indicator by 2030',
+'Funds needed and available for each SDG 6 indicators in the current year': 'Funds needed and available for each SDG 6 indicator in the current year',
 'Progress on accountability, attracting funds and funding for equity': 'Progress on accountability, attracting funds and funding for equity',
 'Mechanisms for including civil society in': ['Mechanisms for including civil society in', 'the financial planning process for SDG 6'],
 'Available funds as % of funds needed': 'Available funds as % of funds needed',
@@ -577,7 +605,7 @@ var en_to_es = {
 'Performance-based mechanisms for staff to pursue gender':['Performance-based mechanisms for staff to pursue gender',
                              'mainstreaming in their work for SDG 6'],
 'Predicted economic loss and funds allocated to address' :['Predicted economic loss and funds allocated to address',
-                             'infrastructure reconstruction for each indicator'],
+                             'infrastructure reconstruction for each SDG 6 indicator'],
 'Protection plans implemented for critical': ['Protection plans implemented for critical',
                 'infrastructure for achieving SDG 6'],
 'Proportion of critical public infrastructure located in': ['Proportion of critical public infrastructure located in',
@@ -591,7 +619,7 @@ var en_to_es = {
 'Fair and equitable access of stakeholders to the': ['Fair and equitable access of stakeholders to the',
           'development and implementation of policies for SDG 6'],
 'Integrity training promoted at least once a year': ['Integrity training promoted at least once a year',
-          'in lead ministry/institution for SDG 6'],
+          'in lead ministries/institutions for SDG 6'],
 'Formulation of new policies': 'Formulation of new policies',
 'Implementation of existing regulations': 'Implementation of existing regulations', 
 "No evidence": "No evidence",  
@@ -715,7 +743,7 @@ var en_to_fr = {
 'Development partners collaborating with government for each SDG 6 indicator': "Partenaires pour le développement qui collaborent avec le gouvernement pour chaque indicateur de l’ODD 6",
 'Number of partners': 'Nombre de partenaires',
 'SDG 6 indicator': 'Indicateur de l’ODD 6',
-'Availability of financial flows for each SDG 6 Indicator': "Disponibilité des flux financiers pour chaque indicateur de l'ODD 6",
+'Availability of financial flows for each SDG 6 Indicators': "Disponibilité des flux financiers pour chaque indicateur de l'ODD 6",
 'Estimated funds to achieve each SDG 6 indicator by 2030': "Fonds estimés pour atteindre chaque indicateur de l'ODD 6 d'ici 2030",
 'Funds needed and available for each SDG 6 indicator in the current year': "Fonds nécessaires et fonds disponibles pour chaque indicateur de l'ODD 6 dans l'année en cours",
 'Progress on accountability, attracting funds and funding for equity': "Progrès en matière de responsabilité, d'attraction de fonds et de financement pour l'équité",
@@ -874,7 +902,7 @@ var en_to_en = {
 'Development partners collaborating with government for each SDG 6 indicator': 'Development partners collaborating with government for each SDG 6 indicator',
 'Number of partners': 'Number of partners',
 'SDG 6 indicator': 'SDG 6 indicator',
-'Availability of financial flows for each SDG 6 Indicator': 'Availability of financial flows for each SDG 6 Indicator',
+'Availability of financial flows for each SDG 6 Indicators': 'Availability of financial flows for each SDG 6 Indicators',
 'Estimated funds to achieve each SDG 6 indicator by 2030': 'Estimated funds to achieve each SDG 6 indicator by 2030',
 'Funds needed and available for each SDG 6 indicator in the current year': 'Funds needed and available for each SDG 6 indicator in the current year',
 'Progress on accountability, attracting funds and funding for equity': 'Progress on accountability, attracting funds and funding for equity',
@@ -895,7 +923,7 @@ var en_to_en = {
 'Performance-based mechanisms for staff to pursue gender':['Performance-based mechanisms for staff to pursue gender',
                              'mainstreaming in their work for SDG 6'],
 'Predicted economic loss and funds allocated to address' :['Predicted economic loss and funds allocated to address',
-              'infrastructure reconstruction for each indicator'],
+              'infrastructure reconstruction for each SDG 6 indicator'],
 'Protection plans implemented for critical': ['Protection plans implemented for critical',
               'infrastructure for achieving SDG 6'],
 'Proportion of critical public infrastructure located in': ['Proportion of critical public infrastructure located in',
@@ -909,7 +937,7 @@ var en_to_en = {
 'Fair and equitable access of stakeholders to the': ['Fair and equitable access of stakeholders to the',
           'development and implementation of policies for SDG 6'],
 'Integrity training promoted at least once a year': ['Integrity training promoted at least once a year',
-          'in lead ministry/institution for SDG 6'],
+          'in lead ministries/institutions for SDG 6'],
 'Formulation of new policies': 'Formulation of new policies',
 'Implementation of existing regulations': 'Implementation of existing regulations', 
 "No evidence": "No evidence",  

@@ -85,7 +85,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         var chart6_label: string = '';
         var chart6_label_array = ['Low Capacity', 'Partial Capacity', 'Complete Capacity'];
 
-        var chart7_quest_type_array = [['Human resource development ', 'and improvement'],['Access to information ','and knowledge'],
+        var chart7_quest_type_array = [['Human resources development ', 'and improvement'],['Access to information ','and knowledge'],
                                       ['Science, technology ','and innovation'], ['Inclusion, participation, ','equity and empowerment of excluded ','groups, such as minorities']];
         var chart7_datasets = {'Yes': [0,0,0,0],
                                 'No': [0,0,0,0],
@@ -366,8 +366,8 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
               data: chart7_datasets['In development'],
               borderWidth: 1,
               backgroundColor: cc.stackbarchart_colors[3],
-              datalabels : cc.percentage_datalabels_small,
-              label : 'In-development',
+              datalabels : cc.percentage_datalabels_small_white,
+              label : 'In development',
              }]
           },
           options: {

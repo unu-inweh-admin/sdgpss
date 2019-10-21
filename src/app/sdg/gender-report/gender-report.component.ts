@@ -219,8 +219,8 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         chart6_title.text = ['Status of resources allocated to implement gender ','mainstreaming goals for SDG 6'];
         chart7_title.text = ['Consultation with national gender specialists in decision-making for SDG 6'];
         chart8_title.text = ['Institutional commitment to promote gender equality for achieving SDG 6'];
-        chart9_title.text = ['Staff in lead Ministries/Institutions for each SDG 6 indicator'];
-        chart11_title.text = ['Staff responsible for addressing water related gender issues in','lead Ministries/Institutions for each SDG 6 indicator'];
+        chart9_title.text = ['Staff in lead Ministries/Institutions for each SDG 6 indicators'];
+        chart11_title.text = ['Staff responsible for addressing water related gender issues in','lead Ministries/Institutions for each SDG 6 indicators'];
         chart10_title.text = ['Annual status of training to raise awareness on gender ','equality within lead Ministries/Institutions for SDG 6'];
 
 
@@ -403,10 +403,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               responsive: false,
               title : chart9_title,
               legend: {display: true},
-              scales: {
-                xAxes: [{ stacked: true }],
-                yAxes: [{ stacked: true }]
-              },
+              scales: cc.scales_y_employees_x_sdg6,
             }
         });
         this.chart10 = new Chart('canvas10', {
@@ -456,10 +453,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               responsive: false,
               title : chart11_title,
               legend: {display: true},
-              scales: {
-                xAxes: [{ stacked: true }],
-                yAxes: [{ stacked: true }]
-              },
+              scales: cc.scales_y_employees_x_sdg6,
             }
         });
 

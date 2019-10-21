@@ -81,7 +81,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                                 'No': [0,0,0,0,0,0,0,0,0]}
         var chart7_sum_type_array = [0,0,0,0,0,0,0,0,0];
 
-        var chart8_quest_type_array = [['hydrological and ','administrative boundaries'],['Allocation of ','water resources'],
+        var chart8_quest_type_array = [['Hydrological and ','administrative boundaries'],['Allocation of ','water resources'],
                                       ['Local and regional',' government capacity'], ['Enforcement of ','environmental norms'],
                                       'Economic regulation', ['Limited public ','participation']];
         var chart8_datasets = {'very important': [0,0,0,0,0,0],
@@ -97,7 +97,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
 
         var chart11_quest_type_array = ['Minister of Water', 'Line Ministry', ['Central Water ','agency'], 
                                       ['Ad-hoc high ','level structure'], 'Inter-ministerial body',
-                                      'inter-agency programme', ['No specific ','coordination ','mechanism'],'other']
+                                      'inter-agency programme', ['No specific ','coordination ','mechanism'],'Other']
         var chart11_datasets = {'Yes': [0,0,0,0,0,0,0,0],
                                 'No': [0,0,0,0,0,0,0,0]}
         var chart11_sum_type_array = [0,0,0,0,0,0,0,0,0];
@@ -319,7 +319,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         chart7_title.text = ['Status of water related policies for equity at national level for achieving SDG 6 '];
         chart8_title.text = ['Challenges in water policymaking at national level for achieving SDG 6'];
         chart9_title.text = ['Events, meetings and workshops organized by the government for each SDG 6 indicator'];
-        chart10_title.text = ['Status of national policies and implementation plans for achieving SGD 6'];
+        chart10_title.text = ['Status of national policies and implementation plans for achieving SDG 6'];
         chart11_title.text = ['Attribution of roles at the national level for SDG 6'];
 
 
@@ -509,27 +509,27 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               borderWidth: 1,
               backgroundColor: cc.stackbarchart_colors[0],
               datalabels : cc.percentage_datalabels_small_white,
-              label: 'very important'
+              label: 'Very important'
           },
           {
             data: chart8_datasets['somewhat important'],
             borderWidth: 1,
             backgroundColor: cc.stackbarchart_colors[1],
             datalabels : cc.percentage_datalabels_small,
-            label : 'somewhat important',
+            label : 'Somewhat important',
           },
           {
             data: chart8_datasets['not important'],
             borderWidth: 1,
             backgroundColor: cc.stackbarchart_colors[2],
             datalabels : cc.percentage_datalabels_small,
-            label : 'not important',
+            label : 'Not important',
           },{
             data: chart8_datasets['unknown'],
             borderWidth: 1,
             backgroundColor: cc.stackbarchart_colors[3],
-            datalabels : cc.percentage_datalabels_small,
-            label : 'unknown',
+            datalabels : cc.percentage_datalabels_small_white,
+            label : 'Unknown',
            }]
           },
           options: {
