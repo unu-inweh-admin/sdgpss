@@ -172,7 +172,7 @@ export const ChartConfig = {
             bottom: 0
         },
         font: {
-            size: 10,
+            size: 16,
             weight: 'bold'
         },
         backgroundColor: function(context) {
@@ -193,7 +193,7 @@ export const ChartConfig = {
             bottom: 0
         },
         font: {
-            size: 10,
+            size: 16,
             weight: 'bold'
         },
         backgroundColor: function(context) {
@@ -210,7 +210,8 @@ export const ChartConfig = {
         borderRadius: 4,
         color: '#ffffff',
         font: {
-            weight: 'bold'
+            weight: 'bold',
+            size: 16
         },
         backgroundColor: function(context) {
             return context.dataset.backgroundColor;
@@ -223,7 +224,8 @@ export const ChartConfig = {
         borderRadius: 4,
         color: '#000000',
         font: {
-            weight: 'bold'
+            weight: 'bold',
+            size: 16
         },
         backgroundColor: function(context) {
             return context.dataset.backgroundColor;
@@ -242,7 +244,30 @@ export const ChartConfig = {
             right: 1
         },
         font: {
-            size:9,
+            size:16,
+            weight: 'bold'
+        },
+        backgroundColor: function(context) {
+            return context.dataset.backgroundColor;
+        },
+        formatter: function(value, context) {
+            return '$' + value.toLocaleString();
+        }
+    },
+    usd_datalabels_black : {
+        display: true,
+        align	: 'end',
+        anchor : 'end',
+        borderRadius: 4,
+        color: '#000000',
+        padding: {
+            top: 1,
+            bottom: 1,
+            left: 1,
+            right: 1
+        },
+        font: {
+            size:16,
             weight: 'bold'
         },
         backgroundColor: function(context) {

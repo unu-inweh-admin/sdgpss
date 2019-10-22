@@ -261,44 +261,6 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               chart12_title.text = ['Status of funding for post-disaster infrastructure rehabilitation for SDG 6']
 
 
-              var usd_datalabels_white = {
-                  display: true,
-                  align	: 'end',
-                  anchor : 'end',
-                  borderRadius: 4,
-                  color: '#ffffff',
-                  padding: 1,
-                  font: {
-                      size:datalabel_fontsize,
-                      weight: 'bold'
-                  },
-                  backgroundColor: function(context) {
-                      return context.dataset.backgroundColor;
-                  },
-                  formatter: function(value, context) {
-                      return '$' + value.toLocaleString();
-                  }
-              };
-
-              var usd_datalabels_black = {
-                display: true,
-                align	: 'end',
-                anchor : 'end',
-                borderRadius: 4,
-                color: '#000000',
-                padding: 1,
-                font: {
-                    size:datalabel_fontsize,
-                    weight: 'bold'
-                },
-                backgroundColor: function(context) {
-                    return context.dataset.backgroundColor;
-                },
-                formatter: function(value, context) {
-                    return '$' + value.toLocaleString();
-                }
-            };
-
               this.chart1 = new Chart('canvas1', {
                 type: 'bar',
                 data:{
@@ -308,14 +270,14 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                     data: qt_r14,
                     borderWidth: 1,
                     backgroundColor: cc.barchart_colors[0],
-                    datalabels : usd_datalabels_white
+                    datalabels : cc.usd_datalabels
                   },
                   {
                     label: this.translation['Funds allocated for post-disaster infrastructure reconstruction'],
                     data: qt_r15b,
                     borderWidth: 1,
                     backgroundColor: cc.barchart_colors[1],
-                    datalabels : usd_datalabels_black
+                    datalabels : cc.usd_datalabels
                   }]
                 },
                 options: {
