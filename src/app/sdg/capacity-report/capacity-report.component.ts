@@ -83,10 +83,10 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         var chart6_count = 0;
         var chart6_count_array = [0,0,0];
         var chart6_label: string = '';
-        var chart6_label_array = ['Low Capacity', 'Partial Capacity', 'Complete Capacity'];
+        var chart6_label_array = [this.translation['low capacity'], this.translation['partial capacity'], this.translation['complete capacity']];
 
-        var chart7_quest_type_array = [['Human resources development ', 'and improvement'],['Access to information ','and knowledge'],
-                                      ['Science, technology ','and innovation'], ['Inclusion, participation, ','equity and empowerment of excluded ','groups, such as minorities']];
+        var chart7_quest_type_array = [this.translation['Human resources development '],this.translation['Access to information '],
+                                      this.translation['Science, technology '], this.translation['Inclusion, participation, ']];
         var chart7_datasets = {'Yes': [0,0,0,0],
                                 'No': [0,0,0,0],
                                 'Unknown': [0,0,0,0],
@@ -216,8 +216,8 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         chart3_title.text = [this.translation['Importance of human resources development for implementation of SDG 6']];
         chart4_title.text = [this.translation['Importance of knowledge and data in implementation of SDG 6']];
         chart5_title.text = [this.translation['Importance of human capacity to make policy for the implementation of SDG 6']];
-        chart6_title.text = ['Level of available capacity at the national level for achieving SDG 6'];
-        chart7_title.text = ['Long-term policy options and mechanisms for building critical ','capacity at the national level for each SDG 6 indicator'];
+        chart6_title.text = [this.translation['Level of available capacity at the national level for achieving SDG 6']];
+        chart7_title.text = [...this.translation['Long-term policy options and mechanisms for building critical ']];
 
         this.chart1 = new Chart('canvas1', {
           type: 'bar',
@@ -347,27 +347,27 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
                 borderWidth: 1,
                 backgroundColor: cc.stackbarchart_colors[0],
                 datalabels : cc.percentage_datalabels_small_white,
-                label: 'Yes'
+                label: this.translation['yes']
             },
             {
               data: chart7_datasets['No'],
               borderWidth: 1,
               backgroundColor: cc.stackbarchart_colors[1],
               datalabels : cc.percentage_datalabels_small,
-              label : 'No',
+              label : this.translation['no'],
             },
             {
               data: chart7_datasets['Unknown'],
               borderWidth: 1,
               backgroundColor: cc.stackbarchart_colors[2],
               datalabels : cc.percentage_datalabels_small,
-              label : 'Unknown',
+              label : this.translation['unknown'],
             },{
               data: chart7_datasets['In development'],
               borderWidth: 1,
               backgroundColor: cc.stackbarchart_colors[3],
               datalabels : cc.percentage_datalabels_small_white,
-              label : 'In development',
+              label : this.translation['in development'],
              }]
           },
           options: {

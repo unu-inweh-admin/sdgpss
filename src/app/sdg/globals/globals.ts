@@ -651,7 +651,13 @@ var en_to_es = {
 "Whistle-blower Protection": "Whistle-blower Protection",
 "Awareness": "Awareness",
 "Coordination & cooperation": "Coordination & cooperation",
-"Policy for equity": "Policy for equity",            
+"Policy for equity": "Policy for equity",
+"Level of available capacity at the national level for achieving SDG 6": "Level of available capacity at the national level for achieving SDG 6",
+'Long-term policy options and mechanisms for building critical ':['Long-term policy options and mechanisms for building critical ','capacity at the national level for each SDG 6 indicator'],            
+'Human resources development ': ['Human resources development ', 'and improvement'],
+'Access to information ': ['Access to information ','and knowledge'],
+'Science, technology ': ['Science, technology ','and innovation'],
+'Inclusion, participation, ': ['Inclusion, participation, ','equity and empowerment of excluded ','groups, such as minorities'],
 }
 
 var en_to_fr = {
@@ -662,10 +668,10 @@ var en_to_fr = {
 'somewhat critical':'Un peu important',
 'significantly critical':'Significativement important',
 'very critical':'Très important',
-'low capacity':'Faible',
-'partial capacity':'Moyenne',
-'significant capacity':'Importante',
-'complete capacity':'Complète',
+'low capacity':'Capacité Faible',
+'partial capacity':'Capacité Moyenne',
+'significant capacity':'Capacité Importante',
+'complete capacity':'Capacité Complète',
 'yes':'Oui',
 'no':'Non',
 'unknown':'Inconnu',
@@ -810,7 +816,14 @@ var en_to_fr = {
 "Whistle-blower Protection": "Protection des dénonciateurs",
 "Awareness": "Sensibilisation",
 "Coordination & cooperation": "Coordination et coopération",
-"Policy for equity": "Politique d'équité",     
+"Policy for equity": "Politique d'équité",  
+"Level of available capacity at the national level for achieving SDG 6": "Niveau de capacité disponible à l’échelle nationale pour atteindre l'ODD 6",
+'Long-term policy options and mechanisms for building critical ':['Politiques et mécanismes à long terme pour le renforcement ',"des capacités critiques à l’échelle nationale pour l'ODD 6"],
+'Human resources development ': ['Développement et amélioration ', 'des ressources humaines'],
+'Access to information ': ["Accès à l'information ","et au savoir"],
+'Science, technology ': ['Science, technologie ','et innovation'],
+'Inclusion, participation, ': ['Inclusion, participation, équité et ','autonomisation des groupes exclus, ','tels que les minorités'],
+
 }
 
 var en_to_en = {
@@ -970,6 +983,12 @@ var en_to_en = {
 "Awareness": "Awareness",
 "Coordination & cooperation": "Coordination & cooperation",
 "Policy for equity": "Policy for equity",
+"Level of available capacity at the national level for achieving SDG 6": "Level of available capacity at the national level for achieving SDG 6",
+'Long-term policy options and mechanisms for building critical ':['Long-term policy options and mechanisms for building critical ','capacity at the national level for each SDG 6 indicator'],
+'Human resources development ': ['Human resources development ', 'and improvement'],
+'Access to information ': ['Access to information ','and knowledge'],
+'Science, technology ': ['Science, technology ','and innovation'],
+'Inclusion, participation, ': ['Inclusion, participation, ','equity and empowerment of excluded ','groups, such as minorities'],
 
 }
 export const option_translations = [{}, en_to_en, en_to_fr, en_to_es ];
