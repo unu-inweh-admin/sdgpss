@@ -71,33 +71,29 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
 
         var chart9_results = [];
 
-        var chart6_pie_legend_values = [['Excellent'],['Adequate'],['Inadequate'],['None']];
+        var chart6_pie_legend_values = [this.translation['excellent'],this.translation['adequate'],this.translation['inadequate'],this.translation['none']];
         var chart6_pie_values = [0,0,0,0];
 
-        var chart7_quest_type_array = ['Poor populations',['Populations living in',' informal settlements'],['Populations living',' in remote areas'],
-                                      'Indigenous populations',['Internally displaced ','persons and/or refugees'],'Women and girls',
-                                      'Ethnic minorities', 'People with disabilities',['Populations with high',' burden of diseases']];
+        var chart7_quest_type_array = [...this.translation['chart7_label_policy_component']];
         var chart7_datasets = {'Yes': [0,0,0,0,0,0,0,0,0],
                                 'No': [0,0,0,0,0,0,0,0,0]}
         var chart7_sum_type_array = [0,0,0,0,0,0,0,0,0];
 
-        var chart8_quest_type_array = [['Hydrological and ','administrative boundaries'],['Allocation of ','water resources'],
-                                      ['Local and regional',' government capacity'], ['Enforcement of ','environmental norms'],
-                                      'Economic regulation', ['Limited public ','participation']];
+        var chart8_quest_type_array = [...this.translation['chart8_label_policy_component']];
         var chart8_datasets = {'very important': [0,0,0,0,0,0],
                                 'somewhat important': [0,0,0,0,0,0],
                                 'not important': [0,0,0,0,0,0],
                                 'unknown': [0,0,0,0,0,0]}
         var chart8_sum_type_array = [0,0,0,0,0,0];
 
-        var chart10_pie_legend_values = ['No implementation','Partial implementation','Complete implementation'];
+        var chart10_pie_legend_values = [...this.translation['chart10_label_policy_component']];
         var chart10_datasets = {'Yes': [0,0,0],
                               'No': [0,0,0,]}
         var chart10_sum_type_array = [0,0,0,0,0,0];
 
         var chart11_quest_type_array = ['Minister of Water', 'Line Ministry', ['Central Water ','agency'], 
-                                      ['Ad-hoc high ','level structure'], 'Inter-ministerial body',
-                                      'inter-agency programme', ['No specific ','coordination ','mechanism'],'Other']
+        ['Ad-hoc high ','level structure'], 'Inter-ministerial body',
+        'inter-agency programme', ['No specific ','coordination ','mechanism'],'Other'];
         var chart11_datasets = {'Yes': [0,0,0,0,0,0,0,0],
                                 'No': [0,0,0,0,0,0,0,0]}
         var chart11_sum_type_array = [0,0,0,0,0,0,0,0,0];
@@ -315,12 +311,12 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         chart3_title.text = [this.translation['Mechanisms existing for cooperation with private sector to achieve SDG 6']];
         chart4_title.text = [this.translation['Level of cooperation with other countries to achieve SDG 6']];
         chart5_title.text = [this.translation['Development partners collaborating with government for each SDG 6 indicator']];
-        chart6_title.text = ['Public awareness efforts led by the national government for achieving SDG 6'];
-        chart7_title.text = ['Status of water related policies for equity at national level for achieving SDG 6 '];
-        chart8_title.text = ['Challenges in water policymaking at national level for achieving SDG 6'];
-        chart9_title.text = ['Events, meetings and workshops organized by the government for each SDG 6 indicator'];
-        chart10_title.text = ['Status of national policies and implementation plans for achieving SDG 6'];
-        chart11_title.text = ['Attribution of roles at the national level for SDG 6'];
+        chart6_title.text = [...this.translation['Public awareness efforts led by the national government for achieving SDG 6']];
+        chart7_title.text = [...this.translation['Status of water related policies for equity at national level for achieving SDG 6 ']];
+        chart8_title.text = [...this.translation['Challenges in water policymaking at national level for achieving SDG 6']];
+        chart9_title.text = [...this.translation['Events, meetings and workshops organized by the government for each SDG 6 indicator']];
+        chart10_title.text = [...this.translation['Status of national policies and implementation plans for achieving SDG 6']];
+        chart11_title.text = [...this.translation['Attribution of roles at the national level for SDG 6']];
 
 
         this.chart1 = new Chart('canvas1', {
@@ -473,14 +469,14 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                 borderWidth: 1,
                 backgroundColor: cc.stackbarchart_colors[0],
                 datalabels : cc.percentage_datalabels_small_white,
-                label: 'Yes'
+                label: this.translation['yes']
             },
             {
               data: chart7_datasets['No'],
               borderWidth: 1,
               backgroundColor: cc.stackbarchart_colors[1],
               datalabels : cc.percentage_datalabels_small,
-              label : 'No',
+              label : this.translation['no']
             }]
           },
           options: {
@@ -509,27 +505,27 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               borderWidth: 1,
               backgroundColor: cc.stackbarchart_colors[0],
               datalabels : cc.percentage_datalabels_small_white,
-              label: 'Very important'
+              label: this.translation['very important']
           },
           {
             data: chart8_datasets['somewhat important'],
             borderWidth: 1,
             backgroundColor: cc.stackbarchart_colors[1],
             datalabels : cc.percentage_datalabels_small,
-            label : 'Somewhat important',
+            label : this.translation['somewhat important'],
           },
           {
             data: chart8_datasets['not important'],
             borderWidth: 1,
             backgroundColor: cc.stackbarchart_colors[2],
             datalabels : cc.percentage_datalabels_small,
-            label : 'Not important',
+            label : this.translation['not important'],
           },{
             data: chart8_datasets['unknown'],
             borderWidth: 1,
             backgroundColor: cc.stackbarchart_colors[3],
             datalabels : cc.percentage_datalabels_small_white,
-            label : 'Unknown',
+            label : this.translation['unknown'],
            }]
           },
           options: {
@@ -581,7 +577,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                 scaleLabel: {
                   fontSize: 20,
                   display: true,
-                  labelString: 'Number of events'
+                  labelString: this.translation['Number of events']
                 }
               }],
             },
@@ -616,14 +612,14 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                 borderWidth: 1,
                 backgroundColor: cc.stackbarchart_colors[0],
                 datalabels : cc.percentage_datalabels_small_white,
-                label: 'Yes'
+                label: this.translation['yes']
             },
             {
               data: chart11_datasets['No'],
               borderWidth: 1,
               backgroundColor: cc.stackbarchart_colors[1],
               datalabels : cc.percentage_datalabels_small,
-              label : 'No',
+              label : this.translation['no'],
             }]
           },
           options: {

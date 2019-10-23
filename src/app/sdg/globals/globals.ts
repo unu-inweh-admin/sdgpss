@@ -609,6 +609,7 @@ var en_to_es = {
 'Development partners collaborating with government for each SDG 6 indicator': 'Development partners collaborating with government for each SDG 6 indicator',
 'Number of partners': 'Number of partners',
 'Number of employees': 'Number of employees',
+'Number of events': 'Number of events',
 'SDG 6 indicator': 'SDG 6 indicator',
 'Availability of financial flows for each SDG 6 Indicators': 'Availability of financial flows for each SDG 6 Indicators',
 'Estimated funds to achieve each SDG 6 indicators by 2030': 'Estimated funds to achieve each SDG 6 indicator by 2030',
@@ -690,7 +691,21 @@ var en_to_es = {
 'Institutional commitment to promote gender equality for achieving SDG 6': ['Institutional commitment to promote gender equality for achieving SDG 6'],
 'Staff in lead Ministries/Institutions for each SDG 6 indicators': ['Staff in lead Ministries/Institutions for each SDG 6 indicators'],
 'Staff responsible for addressing water related gender issues in': ['Staff responsible for addressing water related gender issues in','lead Ministries/Institutions for each SDG 6 indicators'],
-'Annual status of training to raise awareness on gender ': ['Annual status of training to raise awareness on gender ','equality within lead Ministries/Institutions for SDG 6']
+'Annual status of training to raise awareness on gender ': ['Annual status of training to raise awareness on gender ','equality within lead Ministries/Institutions for SDG 6'],
+'Public awareness efforts led by the national government for achieving SDG 6': ['Public awareness efforts led by the national government for achieving SDG 6'],
+'Status of water related policies for equity at national level for achieving SDG 6 ':['Status of water related policies for equity at national level for achieving SDG 6 '],
+'Challenges in water policymaking at national level for achieving SDG 6': ['Challenges in water policymaking at national level for achieving SDG 6'],
+'Events, meetings and workshops organized by the government for each SDG 6 indicator': ['Events, meetings and workshops organized by the government for each SDG 6 indicator'],
+'Status of national policies and implementation plans for achieving SDG 6': ['Status of national policies and implementation plans for achieving SDG 6'],
+'Attribution of roles at the national level for SDG 6': ['Attribution of roles at the national level for SDG 6'],
+'chart10_label_policy_component': ['No implementation','Partial implementation','Complete implementation'],
+'chart8_label_policy_component': [['Hydrological and ','administrative boundaries'],['Allocation of ','water resources'],
+                                ['Local and regional',' government capacity'], ['Enforcement of ','environmental norms'],
+                                'Economic regulation', ['Limited public ','participation']],
+'chart7_label_policy_component': ['Poor populations',['Populations living in',' informal settlements'],['Populations living',' in remote areas'],
+                                'Indigenous populations',['Internally displaced ','persons and/or refugees'],'Women and girls',
+                                'Ethnic minorities', 'People with disabilities',['Populations with high',' burden of diseases']],
+
 }
 
 var en_to_fr = {
@@ -732,7 +747,7 @@ var en_to_fr = {
 'other (describe)':'Autre (Décrivez)',
 'excellent':'Excellent',
 'adequate':'Adéquat',
-'inadequate':'Inaquéquat',
+'inadequate':'Inadéquat',
 'never':'Jamais',
 'sometimes':'Parfois',
 'often':'Souvent',
@@ -781,6 +796,7 @@ var en_to_fr = {
 'Level of cooperation with other countries to achieve SDG 6': "Niveau de coopération avec les autres pays pour atteindre l'ODD 6",
 'Development partners collaborating with government for each SDG 6 indicator': "Partenaires pour le développement qui collaborent avec le gouvernement pour chaque indicateur de l’ODD 6",
 'Number of partners': 'Nombre de partenaires',
+'Number of events': "Nombre d'événements",
 'Number of employees': 'Nombre d’employé(e)s',
 'SDG 6 indicator': 'Indicateur de l’ODD 6',
 'Availability of financial flows for each SDG 6 Indicators': "Disponibilité des flux financiers pour chaque indicateur de l'ODD 6",
@@ -863,8 +879,21 @@ var en_to_fr = {
 'Institutional commitment to promote gender equality for achieving SDG 6': ["Engagement institutionnel pour l'égalité des genres ","pour la réalisation de l'ODD 6"],
 'Staff in lead Ministries/Institutions for each SDG 6 indicators': ["Personnel dans les principaux Ministères / Institutions pour", "chaque indicateur de l'ODD 6"],
 'Staff responsible for addressing water related gender issues in': ["Personnel chargé de traiter les questions de genre liées à l'eau dans ","les principaux Ministères / Institutions pour chaque indicateur de l'ODD 6"],
-'Annual status of training to raise awareness on gender ': ["Statut des formations pour susciter la prise de conscience sur les questions ","de genre dans les principaux Ministères / Institutions pour l'ODD 6"]
-
+'Annual status of training to raise awareness on gender ': ["Statut des formations pour susciter la prise de conscience sur les questions ","de genre dans les principaux Ministères / Institutions pour l'ODD 6"],
+'Public awareness efforts led by the national government for achieving SDG 6': ["Efforts menés par le gouvernement national pour la sensibilisation"," du public pour la réalisation de l'ODD 6"],
+'Status of water related policies for equity at national level for achieving SDG 6 ':["État des politiques relatives à l'eau pour l'équité ","à l’échelle nationale pour la réalisation de l'ODD 6"],
+'Challenges in water policymaking at national level for achieving SDG 6': ["Défis dans l’élaboration des politiques de l'eau à l’échelle ","nationale pour la réalisation de l'ODD 6"],
+'Events, meetings and workshops organized by the government for each SDG 6 indicator': ["Événements, réunions et ateliers organisés par ","le gouvernement pour chaque indicateur de l'ODD 6"],
+'Status of national policies and implementation plans for achieving SDG 6': ["État d'avancement des politiques nationales et des plans ","de mise en œuvre pour la réalisation de l'ODD 6"],
+'Attribution of roles at the national level for SDG 6': ['Attribution of roles at the national level for SDG 6'],
+'chart10_label_policy_component': ["Pas d'implémentation",'Implémentation partielle','Implémentation complète'],
+'chart8_label_policy_component': [['Inadéquation entre les ','limites hydrologiques ', 'et administratives'],['Allocation des ','ressources en eau'],
+                                ['Capacite des ','gouvernements locaux ', 'et régionaux'], ['Application des normes ','environnementales'],
+                                'Règlementation économique', ['Participation ','citoyenne']],
+'chart7_label_policy_component': ['Populations pauvres',['Populations vivant dans ','des bidonvilles ou ','des lieux informels'],
+                                ['Populations vivant dans ','des régions isolées ou ','difficilement accessibles'],
+                                'Populations autochtones',['Personnes déplacées ','et / ou réfugiées'],'Femmes',
+                                'Minorités ethniques', 'Personnes handicapées',['Populations accablées ','de maladies']],
 }
 
 var en_to_en = {
@@ -955,6 +984,7 @@ var en_to_en = {
 'Level of cooperation with other countries to achieve SDG 6': 'Level of cooperation with other countries to achieve SDG 6',
 'Development partners collaborating with government for each SDG 6 indicator': 'Development partners collaborating with government for each SDG 6 indicator',
 'Number of partners': 'Number of partners',
+'Number of events': 'Number of events',
 'Number of employees': 'Number of employees',
 'SDG 6 indicator': 'SDG 6 indicator',
 'Availability of financial flows for each SDG 6 Indicators': 'Availability of financial flows for each SDG 6 Indicators',
@@ -1037,7 +1067,20 @@ var en_to_en = {
 'Institutional commitment to promote gender equality for achieving SDG 6': ['Institutional commitment to promote gender equality for achieving SDG 6'],
 'Staff in lead Ministries/Institutions for each SDG 6 indicators': ['Staff in lead Ministries/Institutions for each SDG 6 indicators'],
 'Staff responsible for addressing water related gender issues in': ['Staff responsible for addressing water related gender issues in','lead Ministries/Institutions for each SDG 6 indicators'],
-'Annual status of training to raise awareness on gender ': ['Annual status of training to raise awareness on gender ','equality within lead Ministries/Institutions for SDG 6']
+'Annual status of training to raise awareness on gender ': ['Annual status of training to raise awareness on gender ','equality within lead Ministries/Institutions for SDG 6'],
+'Public awareness efforts led by the national government for achieving SDG 6': ['Public awareness efforts led by the national government for achieving SDG 6'],
+'Status of water related policies for equity at national level for achieving SDG 6 ':['Status of water related policies for equity at national level for achieving SDG 6 '],
+'Challenges in water policymaking at national level for achieving SDG 6': ['Challenges in water policymaking at national level for achieving SDG 6'],
+'Events, meetings and workshops organized by the government for each SDG 6 indicator': ['Events, meetings and workshops organized by the government for each SDG 6 indicator'],
+'Status of national policies and implementation plans for achieving SDG 6': ['Status of national policies and implementation plans for achieving SDG 6'],
+'Attribution of roles at the national level for SDG 6': ['Attribution of roles at the national level for SDG 6'],
+'chart10_label_policy_component': ['No implementation','Partial implementation','Complete implementation'],
+'chart8_label_policy_component': [['Hydrological and ','administrative boundaries'],['Allocation of ','water resources'],
+                                ['Local and regional',' government capacity'], ['Enforcement of ','environmental norms'],
+                                'Economic regulation', ['Limited public ','participation']],
+'chart7_label_policy_component': ['Poor populations',['Populations living in',' informal settlements'],['Populations living',' in remote areas'],
+                                'Indigenous populations',['Internally displaced ','persons and/or refugees'],'Women and girls',
+                                'Ethnic minorities', 'People with disabilities',['Populations with high',' burden of diseases']],
 
 }
 export const option_translations = [{}, en_to_en, en_to_fr, en_to_es ];
