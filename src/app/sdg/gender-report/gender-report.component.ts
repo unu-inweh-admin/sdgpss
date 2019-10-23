@@ -215,13 +215,13 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         chart2_title.text = [...this.translation['Gender analysis undertaken to inform national policy']];
         chart3_title.text = [...this.translation['Resources allocation by lead ministry to implement']];
         chart4_title.text = [...this.translation['Performance-based mechanisms for staff to pursue gender']];
-        chart5_title.text = ['Status of policies to align and inform on investments to ','fulfill gender mainstreaming goals for SDG 6'];
-        chart6_title.text = ['Status of resources allocated to implement gender ','mainstreaming goals for SDG 6'];
-        chart7_title.text = ['Consultation with national gender specialists in decision-making for SDG 6'];
-        chart8_title.text = ['Institutional commitment to promote gender equality for achieving SDG 6'];
-        chart9_title.text = ['Staff in lead Ministries/Institutions for each SDG 6 indicators'];
-        chart11_title.text = ['Staff responsible for addressing water related gender issues in','lead Ministries/Institutions for each SDG 6 indicators'];
-        chart10_title.text = ['Annual status of training to raise awareness on gender ','equality within lead Ministries/Institutions for SDG 6'];
+        chart5_title.text = [...this.translation['Status of policies to align and inform on investments to ']];
+        chart6_title.text = [...this.translation['Status of resources allocated to implement gender ']];
+        chart7_title.text = [...this.translation['Consultation with national gender specialists in decision-making for SDG 6']];
+        chart8_title.text = [...this.translation['Institutional commitment to promote gender equality for achieving SDG 6']];
+        chart9_title.text = [...this.translation['Staff in lead Ministries/Institutions for each SDG 6 indicators']];
+        chart11_title.text = [...this.translation['Staff responsible for addressing water related gender issues in']];
+        chart10_title.text = [...this.translation['Annual status of training to raise awareness on gender ']];
 
 
         this.chart1 = new Chart('canvas1', {
@@ -376,6 +376,8 @@ export class GenderReportComponent implements OnInit, OnDestroy {
           }
         });
 
+        cc.scales_y_employees_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation['SDG 6 indicator'];
+        cc.scales_y_employees_x_sdg6.yAxes[0].scaleLabel.labelString = this.translation['Number of employees'];
         this.chart9 = new Chart('canvas9', {
           type: 'bar',
           data:{
@@ -386,14 +388,14 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               borderWidth: 1,
               backgroundColor: cc.stackbarchart_colors[0],
               datalabels : cc.simple_datalabels,
-              label: 'Male'
+              label: this.translation['male']
               },
               {
                 data: chart9_datasets['Female'],
                 borderWidth: 1,
                 backgroundColor: cc.stackbarchart_colors[1],
                 datalabels : cc.simple_datalabels_black,
-                label : 'Female',
+                label : this.translation['female'],
               }
             ],
               },
@@ -436,25 +438,25 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               borderWidth: 1,
               backgroundColor: cc.stackbarchart_colors[0],
               datalabels : cc.simple_datalabels,
-              label: 'Male'
+              label: this.translation['male']
               },
               {
                 data: chart11_datasets['Female'],
                 borderWidth: 1,
                 backgroundColor: cc.stackbarchart_colors[1],
                 datalabels : cc.simple_datalabels_black,
-                label : 'Female',
+                label : this.translation['female'],
               }
             ],
-              },
-            options: {
-              tooltips: cc.barchart_tooltips_simple,
-              layout: cc.barchart_layout,
-              responsive: false,
-              title : chart11_title,
-              legend: {display: true},
-              scales: cc.scales_y_employees_x_sdg6,
-            }
+          },
+          options: {
+            tooltips: cc.barchart_tooltips_simple,
+            layout: cc.barchart_layout,
+            responsive: false,
+            title : chart11_title,
+            legend: {display: true},
+            scales: cc.scales_y_employees_x_sdg6,
+          }
         });
 
         setInterval(() => {

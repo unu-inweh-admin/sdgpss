@@ -608,6 +608,7 @@ var en_to_es = {
 'Level of cooperation with other countries to achieve SDG 6': 'Level of cooperation with other countries to achieve SDG 6',
 'Development partners collaborating with government for each SDG 6 indicator': 'Development partners collaborating with government for each SDG 6 indicator',
 'Number of partners': 'Number of partners',
+'Number of employees': 'Number of employees',
 'SDG 6 indicator': 'SDG 6 indicator',
 'Availability of financial flows for each SDG 6 Indicators': 'Availability of financial flows for each SDG 6 Indicators',
 'Estimated funds to achieve each SDG 6 indicators by 2030': 'Estimated funds to achieve each SDG 6 indicator by 2030',
@@ -683,6 +684,13 @@ var en_to_es = {
 'Access to information ': ['Access to information ','and knowledge'],
 'Science, technology ': ['Science, technology ','and innovation'],
 'Inclusion, participation, ': ['Inclusion, participation, ','equity and empowerment of excluded ','groups, such as minorities'],
+'Status of policies to align and inform on investments to ': ['Status of policies to align and inform on investments to ','fulfill gender mainstreaming goals for SDG 6'],
+'Status of resources allocated to implement gender ': ['Status of resources allocated to implement gender ','mainstreaming goals for SDG 6'],
+'Consultation with national gender specialists in decision-making for SDG 6': ['Consultation with national gender specialists in decision-making for SDG 6'],
+'Institutional commitment to promote gender equality for achieving SDG 6': ['Institutional commitment to promote gender equality for achieving SDG 6'],
+'Staff in lead Ministries/Institutions for each SDG 6 indicators': ['Staff in lead Ministries/Institutions for each SDG 6 indicators'],
+'Staff responsible for addressing water related gender issues in': ['Staff responsible for addressing water related gender issues in','lead Ministries/Institutions for each SDG 6 indicators'],
+'Annual status of training to raise awareness on gender ': ['Annual status of training to raise awareness on gender ','equality within lead Ministries/Institutions for SDG 6']
 }
 
 var en_to_fr = {
@@ -773,6 +781,7 @@ var en_to_fr = {
 'Level of cooperation with other countries to achieve SDG 6': "Niveau de coopération avec les autres pays pour atteindre l'ODD 6",
 'Development partners collaborating with government for each SDG 6 indicator': "Partenaires pour le développement qui collaborent avec le gouvernement pour chaque indicateur de l’ODD 6",
 'Number of partners': 'Nombre de partenaires',
+'Number of employees': 'Nombre d’employé(e)s',
 'SDG 6 indicator': 'Indicateur de l’ODD 6',
 'Availability of financial flows for each SDG 6 Indicators': "Disponibilité des flux financiers pour chaque indicateur de l'ODD 6",
 'Estimated funds to achieve each SDG 6 indicator by 2030': "Fonds estimés pour atteindre chaque indicateur de l'ODD 6 d'ici 2030",
@@ -848,6 +857,13 @@ var en_to_fr = {
 'Access to information ': ["Accès à l'information ","et au savoir"],
 'Science, technology ': ['Science, technologie ','et innovation'],
 'Inclusion, participation, ': ['Inclusion, participation, équité et ','autonomisation des groupes exclus, ','tels que les minorités'],
+'Status of policies to align and inform on investments to ': ["État d'avancement des politiques visant à aligner les investissements destinés ","à atteindre les objectifs d'intégration de la dimension de genre pour l'ODD 6"],
+'Status of resources allocated to implement gender ': ["État des ressources allouées à la mise en œuvre des objectifs d'intégration ","de la dimension de genre dans l'ODD 6"],
+'Consultation with national gender specialists in decision-making for SDG 6': ["Consultation avec des spécialistes nationaux en matière de genre dans","la prise de décision pour l'ODD 6"],
+'Institutional commitment to promote gender equality for achieving SDG 6': ["Engagement institutionnel pour l'égalité des genres ","pour la réalisation de l'ODD 6"],
+'Staff in lead Ministries/Institutions for each SDG 6 indicators': ["Personnel dans les principaux Ministères / Institutions pour", "chaque indicateur de l'ODD 6"],
+'Staff responsible for addressing water related gender issues in': ["Personnel chargé de traiter les questions de genre liées à l'eau dans ","les principaux Ministères / Institutions pour chaque indicateur de l'ODD 6"],
+'Annual status of training to raise awareness on gender ': ["Statut des formations pour susciter la prise de conscience sur les questions ","de genre dans les principaux Ministères / Institutions pour l'ODD 6"]
 
 }
 
@@ -939,6 +955,7 @@ var en_to_en = {
 'Level of cooperation with other countries to achieve SDG 6': 'Level of cooperation with other countries to achieve SDG 6',
 'Development partners collaborating with government for each SDG 6 indicator': 'Development partners collaborating with government for each SDG 6 indicator',
 'Number of partners': 'Number of partners',
+'Number of employees': 'Number of employees',
 'SDG 6 indicator': 'SDG 6 indicator',
 'Availability of financial flows for each SDG 6 Indicators': 'Availability of financial flows for each SDG 6 Indicators',
 'Estimated funds to achieve each SDG 6 indicator by 2030': 'Estimated funds to achieve each SDG 6 indicator by 2030',
@@ -1014,6 +1031,13 @@ var en_to_en = {
 'Access to information ': ['Access to information ','and knowledge'],
 'Science, technology ': ['Science, technology ','and innovation'],
 'Inclusion, participation, ': ['Inclusion, participation, ','equity and empowerment of excluded ','groups, such as minorities'],
+'Status of policies to align and inform on investments to ': ['Status of policies to align and inform on investments to ','fulfill gender mainstreaming goals for SDG 6'],
+'Status of resources allocated to implement gender ': ['Status of resources allocated to implement gender ','mainstreaming goals for SDG 6'],
+'Consultation with national gender specialists in decision-making for SDG 6': ['Consultation with national gender specialists in decision-making for SDG 6'],
+'Institutional commitment to promote gender equality for achieving SDG 6': ['Institutional commitment to promote gender equality for achieving SDG 6'],
+'Staff in lead Ministries/Institutions for each SDG 6 indicators': ['Staff in lead Ministries/Institutions for each SDG 6 indicators'],
+'Staff responsible for addressing water related gender issues in': ['Staff responsible for addressing water related gender issues in','lead Ministries/Institutions for each SDG 6 indicators'],
+'Annual status of training to raise awareness on gender ': ['Annual status of training to raise awareness on gender ','equality within lead Ministries/Institutions for SDG 6']
 
 }
 export const option_translations = [{}, en_to_en, en_to_fr, en_to_es ];
