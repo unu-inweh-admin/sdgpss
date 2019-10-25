@@ -126,7 +126,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             var sci = get_subcat_index(co,sco);
             chart5_results[sci] = r['value'];
           }
-          else if(r['question_type'] == '8f'){
+          else if(r['question_type'] == '8e'){
               chart2_pie_values[r['value_weight']-1]++;
           }
           else if(r['question_type'] == '10 Default'){

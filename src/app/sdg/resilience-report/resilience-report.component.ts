@@ -91,28 +91,28 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
           var qt_r13_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
 
           var chart5_labels_count = [0,0,0,0];
-          var chart5_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+          var chart5_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
 
           var chart6_labels_count = [0,0,0,0];
-          var chart6_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+          var chart6_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
 
           var chart7_labels_count = [0,0,0,0];
-          var chart7_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+          var chart7_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
 
           var chart8_labels_count = [0,0,0,0];
-          var chart8_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+          var chart8_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
 
           var chart9_labels_count = [0,0,0,0];
-          var chart9_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+          var chart9_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
 
           var chart10_labels_count = [0,0,0,0];
-          var chart10_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+          var chart10_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
 
           var chart11_labels_count = [0,0,0,0];
-          var chart11_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+          var chart11_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
 
           var chart12_labels_count = [0,0,0,0];
-          var chart12_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+          var chart12_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
 
 
           //count all labels number of occurence
@@ -170,7 +170,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
             	var weight_index = res[i]['value_weight']-1;
               chart11_labels_count[weight_index]+=1;
             }
-            else if (res[i].question_category_type_name=='r15')
+            else if (res[i].question_category_type_name=='r15' && res[i].question_type_name=='r15a')
             {
             	var weight_index = res[i]['value_weight']-1;
               chart12_labels_count[weight_index]+=1;
@@ -251,14 +251,14 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               chart2_title.text = [...this.translation['Protection plans implemented for critical']];
               chart3_title.text = [...this.translation['Proportion of critical public infrastructure located in']]
               chart4_title.text = [...this.translation['Proportion of critical public infrastructure with hazard, risk and']]
-              chart5_title.text = ['Status of national DRR strategies adopted in line with the ','Sendai Framework to support the achievement of SDG 6']
-              chart6_title.text = ['Status of integrating climate change adaptation into ','national strategies for SDG 6']
-              chart7_title.text = ['Status of national funding mechanisms for DRR in support of SDG 6']
-              chart8_title.text = ['Status of independent reviews of the implementation of ','DRR strategies for SDG 6']
-              chart9_title.text = ['Availability status of multi-hazard national risk assessments for SDG 6']
-              chart10_title.text = ['Status of policies and mechanisms to make hazard and ','risk data accessible to public for SDG 6']
-              chart11_title.text = ['Programmes to enhance awareness on water-related disaster risks for SDG 6']
-              chart12_title.text = ['Status of funding for post-disaster infrastructure rehabilitation for SDG 6']
+              chart5_title.text = [...this.translation['Status of national DRR strategies adopted in line with the ']]
+              chart6_title.text = [...this.translation['Status of integrating climate change adaptation into ']]
+              chart7_title.text = [...this.translation['Status of national funding mechanisms for DRR in support of SDG 6']]
+              chart8_title.text = [...this.translation['Status of independent reviews of the implementation of ']]
+              chart9_title.text = [...this.translation['Availability status of multi-hazard national risk assessments for SDG 6']]
+              chart10_title.text = [...this.translation['Status of policies and mechanisms to make hazard and ']]
+              chart11_title.text = [...this.translation['Programmes to enhance awareness on water-related disaster risks for SDG 6']]
+              chart12_title.text = [...this.translation['Status of funding for post-disaster infrastructure rehabilitation for SDG 6']]
 
 
               this.chart1 = new Chart('canvas1', {

@@ -705,7 +705,14 @@ var en_to_es = {
 'chart7_label_policy_component': ['Poor populations',['Populations living in',' informal settlements'],['Populations living',' in remote areas'],
                                 'Indigenous populations',['Internally displaced ','persons and/or refugees'],'Women and girls',
                                 'Ethnic minorities', 'People with disabilities',['Populations with high',' burden of diseases']],
-
+'Status of national DRR strategies adopted in line with the ': ['Status of national DRR strategies adopted in line with the ','Sendai Framework to support the achievement of SDG 6'],
+'Status of integrating climate change adaptation into ': ['Status of integrating climate change adaptation into ','national strategies for SDG 6'],
+'Status of national funding mechanisms for DRR in support of SDG 6': ['Status of national funding mechanisms for DRR in support of SDG 6'],
+'Status of independent reviews of the implementation of ': ['Status of independent reviews of the implementation of ','DRR strategies for SDG 6'],
+'Availability status of multi-hazard national risk assessments for SDG 6': ['Availability status of multi-hazard national risk assessments for SDG 6'],
+'Status of policies and mechanisms to make hazard and ': ['Status of policies and mechanisms to make hazard and ','risk data accessible to public for SDG 6'],
+'Programmes to enhance awareness on water-related disaster risks for SDG 6': ['Programmes to enhance awareness on water-related disaster risks for SDG 6'],
+'Status of funding for post-disaster infrastructure rehabilitation for SDG 6': ['Status of funding for post-disaster infrastructure rehabilitation for SDG 6'],
 }
 
 var en_to_fr = {
@@ -800,8 +807,8 @@ var en_to_fr = {
 'Number of employees': 'Nombre d’employé(e)s',
 'SDG 6 indicator': 'Indicateur de l’ODD 6',
 'Availability of financial flows for each SDG 6 Indicators': "Disponibilité des flux financiers pour chaque indicateur de l'ODD 6",
-'Estimated funds to achieve each SDG 6 indicator by 2030': "Fonds estimés pour atteindre chaque indicateur de l'ODD 6 d'ici 2030",
-'Funds needed and available for each SDG 6 indicator in the current year': "Fonds nécessaires et fonds disponibles pour chaque indicateur de l'ODD 6 dans l'année en cours",
+'Estimated funds to achieve each SDG 6 indicators by 2030': "Fonds estimés pour atteindre chaque indicateur de l'ODD 6 d'ici 2030",
+'Funds needed and available for each SDG 6 indicators in the current year': "Fonds nécessaires et fonds disponibles pour chaque indicateur de l'ODD 6 dans l'année en cours",
 'Progress on accountability, attracting funds and funding for equity': "Progrès en matière de responsabilité, d'attraction de fonds et de financement pour l'équité",
 'Mechanisms for including civil society in': ["Mécanismes pour inclure la société civile dans le", "processus planification financière pour l'ODD 6"],
 'Available funds as % of funds needed': "Fonds disponibles en % des fonds nécessaires",
@@ -894,6 +901,14 @@ var en_to_fr = {
                                 ['Populations vivant dans ','des régions isolées ou ','difficilement accessibles'],
                                 'Populations autochtones',['Personnes déplacées ','et / ou réfugiées'],'Femmes',
                                 'Minorités ethniques', 'Personnes handicapées',['Populations accablées ','de maladies']],
+'Status of national DRR strategies adopted in line with the ': ['Statut des stratégies nationales de réduction des risques de ','catastrophe adoptées en conformité avec le Cadre de Sendai pour ',"soutenir la réalisation de l'ODD 6"],
+'Status of integrating climate change adaptation into ': ["État d’intégration de l’adaptation aux changements climatiques ","dans les stratégies nationales pour l’ODD 6 "],
+'Status of national funding mechanisms for DRR in support of SDG 6': ["Statut des mécanismes nationaux de financement pour la réduction ","des risques de catastrophe pour soutenir la réalisation de l'ODD 6"],
+'Status of independent reviews of the implementation of ': ["État des révisions indépendantes de la mise en œuvre des ","stratégies de réduction des risques de catastrophe pour l'ODD 6"],
+'Availability status of multi-hazard national risk assessments for SDG 6': ["État de la disponibilité des évaluations multirisques nationales ","pour l'ODD 6"],
+'Status of policies and mechanisms to make hazard and ': ["État des politiques et des mécanismes pour rendre les données sur les ","dangers et les risques disponibles et accessibles au public pour l'ODD 6"],
+'Programmes to enhance awareness on water-related disaster risks for SDG 6': ["État des programmes de sensibilisation aux risques de catastrophe ","liés à l'eau pour l'ODD 6"],
+'Status of funding for post-disaster infrastructure rehabilitation for SDG 6': ["État des fonds pour la remise en état des infrastructures après la ","catastrophe pour l'ODD 6"],
 }
 
 var en_to_en = {
@@ -988,8 +1003,8 @@ var en_to_en = {
 'Number of employees': 'Number of employees',
 'SDG 6 indicator': 'SDG 6 indicator',
 'Availability of financial flows for each SDG 6 Indicators': 'Availability of financial flows for each SDG 6 Indicators',
-'Estimated funds to achieve each SDG 6 indicator by 2030': 'Estimated funds to achieve each SDG 6 indicator by 2030',
-'Funds needed and available for each SDG 6 indicator in the current year': 'Funds needed and available for each SDG 6 indicator in the current year',
+'Estimated funds to achieve each SDG 6 indicators by 2030': 'Estimated funds to achieve each SDG 6 indicator by 2030',
+'Funds needed and available for each SDG 6 indicators in the current year': 'Funds needed and available for each SDG 6 indicator in the current year',
 'Progress on accountability, attracting funds and funding for equity': 'Progress on accountability, attracting funds and funding for equity',
 'Mechanisms for including civil society in': ['Mechanisms for including civil society in', 'the financial planning process for SDG 6'],
 'Available funds as % of funds needed': 'Available funds as % of funds needed',
@@ -1081,6 +1096,14 @@ var en_to_en = {
 'chart7_label_policy_component': ['Poor populations',['Populations living in',' informal settlements'],['Populations living',' in remote areas'],
                                 'Indigenous populations',['Internally displaced ','persons and/or refugees'],'Women and girls',
                                 'Ethnic minorities', 'People with disabilities',['Populations with high',' burden of diseases']],
+'Status of national DRR strategies adopted in line with the ': ['Status of national DRR strategies adopted in line with the ','Sendai Framework to support the achievement of SDG 6'],
+'Status of integrating climate change adaptation into ': ['Status of integrating climate change adaptation into ','national strategies for SDG 6'],
+'Status of national funding mechanisms for DRR in support of SDG 6': ['Status of national funding mechanisms for DRR in support of SDG 6'],
+'Status of independent reviews of the implementation of ': ['Status of independent reviews of the implementation of ','DRR strategies for SDG 6'],
+'Availability status of multi-hazard national risk assessments for SDG 6': ['Availability status of multi-hazard national risk assessments for SDG 6'],
+'Status of policies and mechanisms to make hazard and ': ['Status of policies and mechanisms to make hazard and ','risk data accessible to public for SDG 6'],
+'Programmes to enhance awareness on water-related disaster risks for SDG 6': ['Programmes to enhance awareness on water-related disaster risks for SDG 6'],
+'Status of funding for post-disaster infrastructure rehabilitation for SDG 6': ['Status of funding for post-disaster infrastructure rehabilitation for SDG 6'],
 
 }
 export const option_translations = [{}, en_to_en, en_to_fr, en_to_es ];
