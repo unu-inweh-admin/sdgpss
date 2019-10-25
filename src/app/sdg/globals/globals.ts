@@ -713,6 +713,12 @@ var en_to_es = {
 'Status of policies and mechanisms to make hazard and ': ['Status of policies and mechanisms to make hazard and ','risk data accessible to public for SDG 6'],
 'Programmes to enhance awareness on water-related disaster risks for SDG 6': ['Programmes to enhance awareness on water-related disaster risks for SDG 6'],
 'Status of funding for post-disaster infrastructure rehabilitation for SDG 6': ['Status of funding for post-disaster infrastructure rehabilitation for SDG 6'],
+'Integrity assessment of water related policymaking for each SDG 6': ['Integrity assessment of water related policymaking for each SDG 6'],
+'Integrity assessment of regulatory processes for achieving SDG 6': ['Integrity assessment of regulatory processes for achieving SDG 6'],
+'Integrity assessment of international funding for achieving SDG 6': ['Integrity assessment of international funding for achieving SDG 6'],
+'Public sector integrity assessment for achieving SDG 6': ['Public sector integrity assessment for achieving SDG 6'],
+'Whistle-blower protection assessment for achieving SDG 6': ['Whistle-blower protection assessment for achieving SDG 6'],
+
 }
 
 var en_to_fr = {
@@ -909,6 +915,12 @@ var en_to_fr = {
 'Status of policies and mechanisms to make hazard and ': ["État des politiques et des mécanismes pour rendre les données sur les ","dangers et les risques disponibles et accessibles au public pour l'ODD 6"],
 'Programmes to enhance awareness on water-related disaster risks for SDG 6': ["État des programmes de sensibilisation aux risques de catastrophe ","liés à l'eau pour l'ODD 6"],
 'Status of funding for post-disaster infrastructure rehabilitation for SDG 6': ["État des fonds pour la remise en état des infrastructures après la ","catastrophe pour l'ODD 6"],
+'Integrity assessment of water related policymaking for each SDG 6': ["Évaluation de l'intégrité dans l'élaboration des politiques relatives ","à l'eau pour la réalisation de l'ODD 6"],
+'Integrity assessment of regulatory processes for achieving SDG 6': ["Évaluation de l'intégrité dans les processus réglementaires pour ","atteindre l'ODD 6"],
+'Integrity assessment of international funding for achieving SDG 6': ["Évaluation de l'intégrité dans le financement international pour ","la réalisation de l'ODD 6"],
+'Public sector integrity assessment for achieving SDG 6': ["Évaluation de l'intégrité dans le secteur public pour ","la réalisation de l'ODD 6"],
+'Whistle-blower protection assessment for achieving SDG 6': ["Évaluation de la protection des dénonciateurs pour la réalisation de l'ODD 6"],
+
 }
 
 var en_to_en = {
@@ -1104,6 +1116,11 @@ var en_to_en = {
 'Status of policies and mechanisms to make hazard and ': ['Status of policies and mechanisms to make hazard and ','risk data accessible to public for SDG 6'],
 'Programmes to enhance awareness on water-related disaster risks for SDG 6': ['Programmes to enhance awareness on water-related disaster risks for SDG 6'],
 'Status of funding for post-disaster infrastructure rehabilitation for SDG 6': ['Status of funding for post-disaster infrastructure rehabilitation for SDG 6'],
+'Integrity assessment of water related policymaking for each SDG 6': ['Integrity assessment of water related policymaking for each SDG 6'],
+'Integrity assessment of regulatory processes for achieving SDG 6': ['Integrity assessment of regulatory processes for achieving SDG 6'],
+'Integrity assessment of international funding for achieving SDG 6': ['Integrity assessment of international funding for achieving SDG 6'],
+'Public sector integrity assessment for achieving SDG 6': ['Public sector integrity assessment for achieving SDG 6'],
+'Whistle-blower protection assessment for achieving SDG 6': ['Whistle-blower protection assessment for achieving SDG 6'],
 
 }
 export const option_translations = [{}, en_to_en, en_to_fr, en_to_es ];

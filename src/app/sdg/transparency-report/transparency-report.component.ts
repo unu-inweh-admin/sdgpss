@@ -95,19 +95,19 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           var subcatlabels_small = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
 
           let chart4_labels_count = [0,0,0,0];
-          let chart4_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+          let chart4_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
 
           let chart5_labels_count = [0,0,0,0];
-          let chart5_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+          let chart5_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
 
           let chart6_labels_count = [0,0,0,0];
-          let chart6_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+          let chart6_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
 
           let chart7_labels_count = [0,0,0,0];
-          let chart7_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+          let chart7_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
 
           let chart8_labels_count = [0,0,0,0];
-          let chart8_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+          let chart8_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
 
           //go through each results elements
           for (i=0; i<res.length; i++){
@@ -236,11 +236,11 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           chart1_title.text = [...this.translation['Transparency in formulation of new policies and implementation']];
           chart2_title.text = [...this.translation['Fair and equitable access of stakeholders to the']];
           chart3_title.text = [...this.translation['Integrity training promoted at least once a year']];
-          chart4_title.text = ['Integrity assessment of water related policymaking for each SDG 6'];
-          chart5_title.text = ['Integrity assessment of regulatory processes for achieving SDG 6'];
-          chart6_title.text = ['Integrity assessment of international funding for achieving SDG 6'];
-          chart7_title.text = ['Public sector integrity assessment for achieving SDG 6'];
-          chart8_title.text = ['Whistle-blower protection assessment for achieving SDG 6'];
+          chart4_title.text = [...this.translation['Integrity assessment of water related policymaking for each SDG 6']];
+          chart5_title.text = [...this.translation['Integrity assessment of regulatory processes for achieving SDG 6']];
+          chart6_title.text = [...this.translation['Integrity assessment of international funding for achieving SDG 6']];
+          chart7_title.text = [...this.translation['Public sector integrity assessment for achieving SDG 6']];
+          chart8_title.text = [...this.translation['Whistle-blower protection assessment for achieving SDG 6']];
           
           //translating the legends
           cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString]
