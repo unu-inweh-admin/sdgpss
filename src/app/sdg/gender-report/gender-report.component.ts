@@ -83,7 +83,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         var chart6_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development'],];
 
         var chart7_count_array = [0,0,0,0];
-        var chart7_label_array = [['Always'],['Often'],['Sometimes'],['Never']];
+        var chart7_label_array = [this.translation['always'],this.translation['often'],this.translation['sometimes'],this.translation['never']];
 
         var chart8_count_array = [0,0,0,0];
         var chart8_label_array = [this.translation['yes'], this.translation['no'],this.translation['Unknown'], this.translation['In development']];
@@ -404,7 +404,11 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               layout: cc.barchart_layout,
               responsive: false,
               title : chart9_title,
-              legend: {display: true},
+              legend: {
+                display: true,
+                position: 'right',
+                align: 'start'
+              },
               scales: cc.scales_y_employees_x_sdg6,
             }
         });
@@ -454,7 +458,11 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             layout: cc.barchart_layout,
             responsive: false,
             title : chart11_title,
-            legend: {display: true},
+            legend: {
+              display: true,
+              position: 'right',
+              align: 'start'
+            },
             scales: cc.scales_y_employees_x_sdg6,
           }
         });

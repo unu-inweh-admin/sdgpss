@@ -210,8 +210,8 @@ export const ChartConfig = {
     },
     simple_datalabels : {
         display: true,
-        align	: 'end',
-        anchor : 'end',
+        align	: 'center',
+        anchor : 'center',
         borderRadius: 4,
         color: '#ffffff',
         font: {
@@ -224,8 +224,8 @@ export const ChartConfig = {
     },
     simple_datalabels_black : {
         display: true,
-        align	: 'end',
-        anchor : 'end',
+        align	: 'center',
+        anchor : 'center',
         borderRadius: 4,
         color: '#000000',
         font: {
@@ -832,7 +832,7 @@ var en_to_fr = {
 'Accountability': 'Responsabilité',
 'Attracting funds': 'Attraction de fonds',
 'Funding for equity': "Financement pour l'équité",
-'Gender considerations incorporated by national stakeholders': ["Questions de genre incorporées dans les études faites par les parties prenantes",
+'Gender considerations incorporated by national stakeholders': ["Questions de genre incorporées aux études faites par les parties prenantes",
                              "à l'échelle nationale pour contribuer à l'ODD 6"],
 'Gender analysis undertaken to inform national policy': ["Analyse réalisée pour informer les réponses politiques nationales",
                              "aux questions de genre pour l'ODD 6"],
