@@ -599,7 +599,7 @@ var en_to_es = {
 'to achieve SDG 6 in the country':'to achieve SDG 6 in the country',
 'Capacity available at the national level':'Capacity available at the national level', 
 // 'to achieve SDG 6 in the country': 'to achieve SDG 6 in the country'
-'Importance of human resources development for implementation of SDG 6': 'Importance of human resources development for implementation of SDG 6',
+'Importance of human resources development for implementation of SDG 6': ['Importance of human resources development for implementation of SDG 6'],
 'Importance of knowledge and data in implementation of SDG 6': 'Importance of knowledge and data in implementation of SDG 6',
 'Importance of human capacity to make policy for the implementation of SDG 6': 'Importance of human capacity to make policy for the implementation of SDG 6',
 'Institutions considering structural changes to achieve SDG 6': 'Institutions considering structural changes to achieve SDG 6',
@@ -718,6 +718,9 @@ var en_to_es = {
 'Integrity assessment of international funding for achieving SDG 6': ['Integrity assessment of international funding for achieving SDG 6'],
 'Public sector integrity assessment for achieving SDG 6': ['Public sector integrity assessment for achieving SDG 6'],
 'Whistle-blower protection assessment for achieving SDG 6': ['Whistle-blower protection assessment for achieving SDG 6'],
+'chart1_label_capacity': ['Human skills', 'Knowledge and data', 'Policy', 'Legal', 'Science', 'Partnerships', 'Equity', 'Other'],
+'chart2_label_capacity': ['Private sector collaboration', 'Financial', 'Performance indicators', 'Public participation',
+                         'Civil society organiztions', 'Data', 'Traditional arrangements', 'Workshops', 'Performance monitoring', 'Other'],
 
 }
 
@@ -796,11 +799,11 @@ var en_to_fr = {
 'Financing score': ['Développement des ','infrastructures et ','ressources financières'],
 'Change in the area extent of water-related ecosystems': "Changement dans l'étendue des écosystèmes liés à l'eau",
 'Change in quantity of water contained within these ecosystems': "Changement de la quantité d'eau contenue dans ces écosystèmes",
-'Capacity building needed at the national level': 'Renforcement des capacités nécessaires au niveau', 
-'to achieve SDG 6 in the country':"national pour atteindre l'ODD 6 dans le pays",
-'Capacity available at the national level':'Capacités disponibles au niveau', 
+'Capacity building needed at the national level': "Renforcement des capacités nécessaires à l'échelle nationale ", 
+'to achieve SDG 6 in the country':"pour atteindre l’ODD 6 dans le pays",
+'Capacity available at the national level':"Capacités disponibles à l'échelle nationale", 
 // 'to achieve SDG 6 in the country': 'to achieve SDG 6 in the country'
-'Importance of human resources development for implementation of SDG 6': "Importance du développement des ressources humaines pour l’implémentation de l'ODD 6",
+'Importance of human resources development for implementation of SDG 6': ["Importance du développement des ressources humaines ","pour l’implémentation de l'ODD 6"],
 'Importance of knowledge and data in implementation of SDG 6': "Importance des connaissances et des données pour l’implémentation de l'ODD 6",
 'Importance of human capacity to make policy for the implementation of SDG 6': "Importance de la capacité à élaborer des politiques pour l’implémentation de l'ODD 6",
 'Institutions considering structural changes to achieve SDG 6': 'Institutions qui envisagent des changements structurels pour atteindre l’ODD 6',
@@ -920,6 +923,9 @@ var en_to_fr = {
 'Integrity assessment of international funding for achieving SDG 6': ["Évaluation de l'intégrité dans le financement international pour ","la réalisation de l'ODD 6"],
 'Public sector integrity assessment for achieving SDG 6': ["Évaluation de l'intégrité dans le secteur public pour ","la réalisation de l'ODD 6"],
 'Whistle-blower protection assessment for achieving SDG 6': ["Évaluation de la protection des dénonciateurs pour la réalisation de l'ODD 6"],
+'chart1_label_capacity': ['Capacités humaines', 'Connaissance et données', 'Cadres politiques', 'Cadres juridiques', 'Science', 'Partenariats', 'Équite', 'Autre'],
+'chart2_label_capacity': [['Collaboration avec ','le secteur privé'], 'Incitations financières', ['Indicateurs de ','performance'],['Participation ','des citoyens'],
+                         ['Participation des ','organisations de ', 'la société civile'], 'Données', 'Arrangements traditionnels', 'Formations', ['Monitorage de ','la performance'], 'Autre'],
 
 }
 
@@ -1002,7 +1008,7 @@ var en_to_en = {
 'to achieve SDG 6 in the country':'to achieve SDG 6 in the country',
 'Capacity available at the national level':'Capacity available at the national level', 
 // 'to achieve SDG 6 in the country': 'to achieve SDG 6 in the country'
-'Importance of human resources development for implementation of SDG 6': 'Importance of human resources development for implementation of SDG 6',
+'Importance of human resources development for implementation of SDG 6': ['Importance of human resources development for implementation of SDG 6'],
 'Importance of knowledge and data in implementation of SDG 6': 'Importance of knowledge and data in implementation of SDG 6',
 'Importance of human capacity to make policy for the implementation of SDG 6': 'Importance of human capacity to make policy for the implementation of SDG 6',
 'Institutions considering structural changes to achieve SDG 6': 'Institutions considering structural changes to achieve SDG 6',
@@ -1121,6 +1127,8 @@ var en_to_en = {
 'Integrity assessment of international funding for achieving SDG 6': ['Integrity assessment of international funding for achieving SDG 6'],
 'Public sector integrity assessment for achieving SDG 6': ['Public sector integrity assessment for achieving SDG 6'],
 'Whistle-blower protection assessment for achieving SDG 6': ['Whistle-blower protection assessment for achieving SDG 6'],
-
+'chart1_label_capacity': ['Human skills', 'Knowledge and data', 'Policy', 'Legal', 'Science', 'Partnerships', 'Equity', 'Other'],
+'chart2_label_capacity': ['Private sector collaboration', 'Financial', 'Performance indicators', 'Public participation',
+                         'Civil society organiztions', 'Data', 'Traditional arrangements', 'Workshops', 'Performance monitoring', 'Other'],
 }
 export const option_translations = [{}, en_to_en, en_to_fr, en_to_es ];

@@ -323,9 +323,9 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                     //   console.log(context)
                     //   return 'line1\nline2\n' + value;
                     // },
-                    display: function (context) {
-                      return context.chart.isDatasetVisible(context.datasetIndex);
-                    }
+                    // display: function (context) {
+                    //   return context.chart.isDatasetVisible(context.datasetIndex);
+                    // }
                   }
                 },
                 scales: cc.scales_y_usd_x_sdg6

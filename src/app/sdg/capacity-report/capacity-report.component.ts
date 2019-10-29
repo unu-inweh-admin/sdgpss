@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
-import 'chartjs-plugin-datalabels';
+import {ChartDataLabels} from 'chartjs-plugin-datalabels';
 import { AlertService, ResultService } from '../../_services/index';
 import { environment } from '../../../environments/environment';
 import * as GlobalVariables from '../globals/globals';
@@ -54,13 +54,13 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
     this.result.getAll(COMP)
       .subscribe(res => {
         var chart1_quest_type = '';
-        var chart1_quest_type_array = [];
+        var chart1_quest_type_array = [...this.translation['chart1_label_capacity']];
         var chart1_sum_type: number = 0;
         var chart1_sum_type_array = [];
         var chart1_count = 1;
 
         var chart2_quest_type = '';
-        var chart2_quest_type_array = [];
+        var chart2_quest_type_array = [...this.translation['chart2_label_capacity']]
         var chart2_sum_type: number = 0;
         var chart2_sum_type_array = [];
         var chart2_count = 1;
@@ -122,7 +122,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
 
             chart1_quest_type = res[i]['question_type']
             if(chart1_quest_type != 'Details'){
-              chart1_quest_type_array.push(chart1_quest_type)
+              //chart1_quest_type_array.push(chart1_quest_type)
               chart1_sum_type = parseFloat((((chart1_sum_type/chart1_count)/4) * 100).toFixed(0));
               chart1_sum_type_array.push(chart1_sum_type)
               chart1_sum_type = 0
@@ -140,7 +140,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
           else if(res[i]['question_category_type'] == 'c3' && res[i]['question_type'] != chart2_quest_type){
             chart2_quest_type = res[i]['question_type']
             if(chart2_quest_type != 'Details' && chart2_quest_type != 'None'){
-              chart2_quest_type_array.push(chart2_quest_type)
+              //chart2_quest_type_array.push(chart2_quest_type)
               chart2_sum_type = parseFloat((((chart2_sum_type/chart2_count)/4) * 100).toFixed(0));
               chart2_sum_type_array.push(chart2_sum_type)
               chart2_sum_type = 0
@@ -213,7 +213,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         var chart7_title = Object.assign({}, cc.chart_title);
         chart1_title.text = [this.translation['Capacity building needed at the national level'], this.translation['to achieve SDG 6 in the country']];
         chart2_title.text = [this.translation['Capacity available at the national level'], this.translation['to achieve SDG 6 in the country']];
-        chart3_title.text = [this.translation['Importance of human resources development for implementation of SDG 6']];
+        chart3_title.text = [...this.translation['Importance of human resources development for implementation of SDG 6']];
         chart4_title.text = [this.translation['Importance of knowledge and data in implementation of SDG 6']];
         chart5_title.text = [this.translation['Importance of human capacity to make policy for the implementation of SDG 6']];
         chart6_title.text = [this.translation['Level of available capacity at the national level for achieving SDG 6']];
@@ -370,6 +370,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
               label : this.translation['in development'],
              }]
           },
+          //plugins: ChartDataLabels,
           options: {
             tooltips: cc.barchart_tooltips,
             layout: cc.barchart_layout,
@@ -379,6 +380,17 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
               display: true,
               position: 'right',
               align: 'start'
+            },
+            plugins: {
+              datalabels: {
+                formatter: function(value, context) {
+                  console.log(context);
+                  return 'line1\nline2\n' + value;
+                }
+                // display: function (context) {
+                //   return context.chart.isDatasetVisible(context.datasetIndex);
+                // }
+              }
             },
             scales: {
               xAxes: [{ stacked: true }],
