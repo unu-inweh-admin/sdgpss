@@ -163,8 +163,8 @@ export const ChartConfig = {
     },
     percentage_datalabels_small : {
         display: true,
-        align	: 'end',
-        anchor : 'end',
+        align	: 'center',
+        anchor : 'center',
         borderRadius: 4,
         color: '#001f3f',
         padding: {
@@ -183,9 +183,8 @@ export const ChartConfig = {
         }
     },
     percentage_datalabels_small_white : {
-        display: true,
-        align	: 'end',
-        anchor : 'end',
+        align	: 'center',
+        anchor : 'center',
         borderRadius: 4,
         color: '#ffffff',
         padding: {
@@ -201,7 +200,13 @@ export const ChartConfig = {
         },
         formatter: function(value, context) {
             return value + ' %';
-        }
+        },
+        display: true,
+        // display: function(context) {
+        //     var index = context.dataIndex;
+        //     var value = context.dataset.data[index];
+        //     return value > 0; // display labels with a value greater than 0
+        // }
     },
     simple_datalabels : {
         display: true,

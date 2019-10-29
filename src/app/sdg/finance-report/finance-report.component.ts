@@ -1,8 +1,8 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
-import {ChartDataLabels} from 'chartjs-plugin-datalabels';
-//import 'chartjs-plugin-datalabels';
+//import {ChartDataLabels} from 'chartjs-plugin-datalabels';
+import 'chartjs-plugin-datalabels';
 import { error } from 'util';
 import { SDGComponent, Result, ResultData, QuestionCategoryGroup, QuestionCategoryType, QuestionType } from '../../_models/index';
 import { AlertService, SDGComponentService, ResultService } from '../../_services/index';

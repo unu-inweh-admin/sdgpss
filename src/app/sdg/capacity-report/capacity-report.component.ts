@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
-import {ChartDataLabels} from 'chartjs-plugin-datalabels';
+import 'chartjs-plugin-datalabels';
 import { AlertService, ResultService } from '../../_services/index';
 import { environment } from '../../../environments/environment';
 import * as GlobalVariables from '../globals/globals';
@@ -370,7 +370,6 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
               label : this.translation['in development'],
              }]
           },
-          //plugins: ChartDataLabels,
           options: {
             tooltips: cc.barchart_tooltips,
             layout: cc.barchart_layout,
@@ -380,17 +379,6 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
               display: true,
               position: 'right',
               align: 'start'
-            },
-            plugins: {
-              datalabels: {
-                formatter: function(value, context) {
-                  console.log(context);
-                  return 'line1\nline2\n' + value;
-                }
-                // display: function (context) {
-                //   return context.chart.isDatasetVisible(context.datasetIndex);
-                // }
-              }
             },
             scales: {
               xAxes: [{ stacked: true }],
