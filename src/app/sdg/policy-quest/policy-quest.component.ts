@@ -325,7 +325,6 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
           this.option=[this.option1,this.option2,this.option3,this.option4, this.option5, this.option6];
         }
         this.subscription2 = this.results$.subscribe( data1 => {
-                console.log(this.option)
                 for(var idx=0;idx<data1.length;idx++){
                   var res = data1[idx];
                   if (!this.last_saved){
@@ -333,6 +332,7 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
                   }
                   if (this.option[0][res.question]){
                     this.values[res.question] = this.option[res.value_weight-1][res.question];
+                    this.values[res.question]['display_value'] = res.display_value
                   }else {
                     this.values[res.question] = <ValWt>{'value':res.value, 'wt':1};
                   }
@@ -410,7 +410,6 @@ submitForm(valid){
     }
     this.loading = true;
 
-console.log(this.values);
     for(var i = 0; i< this.values.length; i++){
       if (this.values[i]){
         this.answers[i]={

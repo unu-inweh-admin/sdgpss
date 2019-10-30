@@ -144,7 +144,7 @@ For more information and description of this component, please go to the
                       <mat-radio-group [(ngModel)]="values[ques.id]" [selected]="firstName" (change)="radioChange($event)" [ngModelOptions]="{standalone: true}" class="answers answers-section3">
                         <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                         <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                        <input [(ngModel)]="values[ques.id].detail_value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-12 form-control" maxlength="255"/>
+                        <input [(ngModel)]="values[ques.id].display_value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-12 form-control" maxlength="255"/>
                       </mat-radio-group>
                     </div>
                     <div *ngIf="quecat.question_type=='Radetail2'" class="col-md-6 pl">
@@ -152,7 +152,7 @@ For more information and description of this component, please go to the
                         <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                         <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                         <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                        <input [(ngModel)]="values[ques.id].detail_value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-12 form-control" maxlength="255"/>
+                        <input [(ngModel)]="values[ques.id].display_value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-12 form-control" maxlength="255"/>
                       </mat-radio-group>
                     </div>
                     <div *ngIf="quecat.question_type=='RadioButtons'" class="col-md-6 pl">
@@ -296,7 +296,7 @@ For more information and description of this component, please go to the
                     <mat-radio-group [(ngModel)]="values[ques.id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section3">
                       <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                      <input [(ngModel)]="values[ques.id].detail_value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-12 form-control" maxlength="255"/>
+                      <input [(ngModel)]="values[ques.id].display_value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-12 form-control" maxlength="255"/>
                     </mat-radio-group>
                   </div>
                   <div *ngIf="quecat.question_type=='Radetail2'" class="col-md-6 pl">
@@ -304,7 +304,7 @@ For more information and description of this component, please go to the
                       <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option2[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
                       <mat-radio-button [value]="option3[ques.id]" class="radio-input" style="margin: 0 auto;"></mat-radio-button>
-                      <input [(ngModel)]="values[ques.id].detail_value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-12 form-control" maxlength="255"/>
+                      <input [(ngModel)]="values[ques.id].display_value" [ngModelOptions]="{standalone: true}" type="text" class="col-md-12 form-control" maxlength="255"/>
                     </mat-radio-group>
                   </div>
                   <div *ngIf="quecat.question_type=='RadioButtons'" class="col-md-6 pl">
