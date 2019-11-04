@@ -162,7 +162,6 @@ export const ChartConfig = {
         }
     },
     percentage_datalabels_small : {
-        display: true,
         align	: 'center',
         anchor : 'center',
         borderRadius: 4,
@@ -180,6 +179,11 @@ export const ChartConfig = {
         },
         formatter: function(value, context) {
             return value + ' %';
+        },
+        display: function(context) {
+            var index = context.dataIndex;
+            var value = context.dataset.data[index];
+            return value > 0; // display labels with a value greater than 0
         }
     },
     percentage_datalabels_small_white : {
@@ -201,15 +205,13 @@ export const ChartConfig = {
         formatter: function(value, context) {
             return value + ' %';
         },
-        display: true,
-        // display: function(context) {
-        //     var index = context.dataIndex;
-        //     var value = context.dataset.data[index];
-        //     return value > 0; // display labels with a value greater than 0
-        // }
+        display: function(context) {
+            var index = context.dataIndex;
+            var value = context.dataset.data[index];
+            return value > 0; // display labels with a value greater than 0
+        }
     },
     simple_datalabels : {
-        display: true,
         align	: 'center',
         anchor : 'center',
         borderRadius: 4,
@@ -220,10 +222,14 @@ export const ChartConfig = {
         },
         backgroundColor: function(context) {
             return context.dataset.backgroundColor;
+        },
+        display: function(context) {
+            var index = context.dataIndex;
+            var value = context.dataset.data[index];
+            return value > 0; // display labels with a value greater than 0
         }
     },
     simple_datalabels_black : {
-        display: true,
         align	: 'center',
         anchor : 'center',
         borderRadius: 4,
@@ -234,6 +240,11 @@ export const ChartConfig = {
         },
         backgroundColor: function(context) {
             return context.dataset.backgroundColor;
+        },
+        display: function(context) {
+            var index = context.dataIndex;
+            var value = context.dataset.data[index];
+            return value > 0; // display labels with a value greater than 0
         }
     },
     usd_datalabels : {
@@ -337,9 +348,9 @@ export const ChartConfig = {
         xAxes: [{
             display: true,
             ticks: {
-              fontSize: 18,
+              fontSize: 13,
               autoSkip: false
-            }
+            },
         }],
         yAxes: [{
             display: true,
@@ -609,9 +620,9 @@ var en_to_es = {
 'Importance of human capacity to make policy for the implementation of SDG 6': 'Importance of human capacity to make policy for the implementation of SDG 6',
 'Institutions considering structural changes to achieve SDG 6': 'Institutions considering structural changes to achieve SDG 6',
 'Lack of staff and time as an obstacle to achieve SDG 6': 'Lack of staff and time as an obstacle to achieve SDG 6',
-'Mechanisms existing for cooperation with private sector to achieve SDG 6': 'Mechanisms existing for cooperation with private sector to achieve SDG 6',
+'Mechanisms existing for cooperation with private sector to achieve SDG 6': ['Mechanisms existing for cooperation with private sector to achieve SDG 6'],
 'Level of cooperation with other countries to achieve SDG 6': 'Level of cooperation with other countries to achieve SDG 6',
-'Development partners collaborating with government for each SDG 6 indicator': 'Development partners collaborating with government for each SDG 6 indicator',
+'Development partners collaborating with government for each SDG 6 indicator': ['Development partners collaborating with government for each SDG 6 indicator'],
 'Number of partners': 'Number of partners',
 'Number of employees': 'Number of employees',
 'Number of events': 'Number of events',
@@ -726,7 +737,9 @@ var en_to_es = {
 'chart1_label_capacity': ['Human skills', 'Knowledge and data', 'Policy', 'Legal', 'Science', 'Partnerships', 'Equity', 'Other'],
 'chart2_label_capacity': ['Private sector collaboration', 'Financial', 'Performance indicators', 'Public participation',
                          'Civil society organiztions', 'Data', 'Traditional arrangements', 'Workshops', 'Performance monitoring', 'Other'],
-
+'chart11_label_policy': ['Minister of Water', 'Line Ministry', ['Central Water ','agency'], 
+                         ['Ad-hoc high ','level structure'], 'Inter-ministerial body',
+                         'inter-agency programme', ['No specific ','coordination ','mechanism'],'Other'],
 }
 
 var en_to_fr = {
@@ -813,9 +826,9 @@ var en_to_fr = {
 'Importance of human capacity to make policy for the implementation of SDG 6': "Importance de la capacité à élaborer des politiques pour l’implémentation de l'ODD 6",
 'Institutions considering structural changes to achieve SDG 6': 'Institutions qui envisagent des changements structurels pour atteindre l’ODD 6',
 'Lack of staff and time as an obstacle to achieve SDG 6': "Manque d'employé(e)s et de temps comme obstacle pour atteindre l’ODD 6",
-'Mechanisms existing for cooperation with private sector to achieve SDG 6': "Mécanismes existants pour la coopération avec le secteur privé afin d'atteindre l'ODD 6",
+'Mechanisms existing for cooperation with private sector to achieve SDG 6': ["Mécanismes existants pour la coopération avec le secteur ","privé afin d'atteindre l'ODD 6"],
 'Level of cooperation with other countries to achieve SDG 6': "Niveau de coopération avec les autres pays pour atteindre l'ODD 6",
-'Development partners collaborating with government for each SDG 6 indicator': "Partenaires pour le développement qui collaborent avec le gouvernement pour chaque indicateur de l’ODD 6",
+'Development partners collaborating with government for each SDG 6 indicator': ["Partenaires pour le développement qui collaborent avec le gouvernement ","pour chaque indicateur de l’ODD 6"],
 'Number of partners': 'Nombre de partenaires',
 'Number of events': "Nombre d'événements",
 'Number of employees': 'Nombre d’employé(e)s',
@@ -906,7 +919,7 @@ var en_to_fr = {
 'Challenges in water policymaking at national level for achieving SDG 6': ["Défis dans l’élaboration des politiques de l'eau à l’échelle ","nationale pour la réalisation de l'ODD 6"],
 'Events, meetings and workshops organized by the government for each SDG 6 indicator': ["Événements, réunions et ateliers organisés par ","le gouvernement pour chaque indicateur de l'ODD 6"],
 'Status of national policies and implementation plans for achieving SDG 6': ["État d'avancement des politiques nationales et des plans ","de mise en œuvre pour la réalisation de l'ODD 6"],
-'Attribution of roles at the national level for SDG 6': ['Attribution of roles at the national level for SDG 6'],
+'Attribution of roles at the national level for SDG 6': ["Attribution des rôles à l'échelle nationale pour l'ODD 6"],
 'chart10_label_policy_component': ["Pas d'implémentation",'Implémentation partielle','Implémentation complète'],
 'chart8_label_policy_component': [['Inadéquation entre les ','limites hydrologiques ', 'et administratives'],['Allocation des ','ressources en eau'],
                                 ['Capacite des ','gouvernements locaux ', 'et régionaux'], ['Application des normes ','environnementales'],
@@ -923,15 +936,17 @@ var en_to_fr = {
 'Status of policies and mechanisms to make hazard and ': ["État des politiques et des mécanismes pour rendre les données sur les ","dangers et les risques disponibles et accessibles au public pour l'ODD 6"],
 'Programmes to enhance awareness on water-related disaster risks for SDG 6': ["État des programmes de sensibilisation aux risques de catastrophe ","liés à l'eau pour l'ODD 6"],
 'Status of funding for post-disaster infrastructure rehabilitation for SDG 6': ["État des fonds pour la remise en état des infrastructures après la ","catastrophe pour l'ODD 6"],
-'Integrity assessment of water related policymaking for each SDG 6': ["Évaluation de l'intégrité dans l'élaboration des politiques relatives ","à l'eau pour la réalisation de l'ODD 6"],
+'Integrity assessment of water related policymaking for each SDG 6': ["Évaluation de l'intégrité dans l'élaboration des politiques relatives ","à l'eau pour atteindre l'ODD 6"],
 'Integrity assessment of regulatory processes for achieving SDG 6': ["Évaluation de l'intégrité dans les processus réglementaires pour ","atteindre l'ODD 6"],
-'Integrity assessment of international funding for achieving SDG 6': ["Évaluation de l'intégrité dans le financement international pour ","la réalisation de l'ODD 6"],
-'Public sector integrity assessment for achieving SDG 6': ["Évaluation de l'intégrité dans le secteur public pour ","la réalisation de l'ODD 6"],
-'Whistle-blower protection assessment for achieving SDG 6': ["Évaluation de la protection des dénonciateurs pour la réalisation de l'ODD 6"],
+'Integrity assessment of international funding for achieving SDG 6': ["Évaluation de l'intégrité dans le financement international pour ","atteindre l'ODD 6"],
+'Public sector integrity assessment for achieving SDG 6': ["Évaluation de l'intégrité dans le secteur public pour ","atteindre l'ODD 6"],
+'Whistle-blower protection assessment for achieving SDG 6': ["Évaluation de la protection des dénonciateurs pour atteindre l'ODD 6"],
 'chart1_label_capacity': ['Capacités humaines', 'Connaissance et données', 'Cadres politiques', 'Cadres juridiques', 'Science', 'Partenariats', 'Équite', 'Autre'],
 'chart2_label_capacity': [['Collaboration avec ','le secteur privé'], 'Incitations financières', ['Indicateurs de ','performance'],['Participation ','des citoyens'],
                          ['Participation des ','organisations de ', 'la société civile'], 'Données', 'Arrangements traditionnels', 'Formations', ['Monitorage de ','la performance'], 'Autre'],
-
+'chart11_label_policy': [['Ministère des ','Ressources en Eau'], 'Autre Ministère de tutelle', ["Organismes ","liés à l'eau"], 
+                         ['Structure de haut ','niveau ad-hoc'], 'Structure interministérielle',
+                         'Programme inter-agences', ['Aucun mécanisme ','de coordination','spécifique'],'Autre'],
 }
 
 var en_to_en = {
@@ -1018,9 +1033,9 @@ var en_to_en = {
 'Importance of human capacity to make policy for the implementation of SDG 6': 'Importance of human capacity to make policy for the implementation of SDG 6',
 'Institutions considering structural changes to achieve SDG 6': 'Institutions considering structural changes to achieve SDG 6',
 'Lack of staff and time as an obstacle to achieve SDG 6': 'Lack of staff and time as an obstacle to achieve SDG 6',
-'Mechanisms existing for cooperation with private sector to achieve SDG 6': 'Mechanisms existing for cooperation with private sector to achieve SDG 6',
+'Mechanisms existing for cooperation with private sector to achieve SDG 6': ['Mechanisms existing for cooperation with private sector to achieve SDG 6'],
 'Level of cooperation with other countries to achieve SDG 6': 'Level of cooperation with other countries to achieve SDG 6',
-'Development partners collaborating with government for each SDG 6 indicator': 'Development partners collaborating with government for each SDG 6 indicator',
+'Development partners collaborating with government for each SDG 6 indicator': ['Development partners collaborating with government for each SDG 6 indicator'],
 'Number of partners': 'Number of partners',
 'Number of events': 'Number of events',
 'Number of employees': 'Number of employees',
@@ -1135,5 +1150,8 @@ var en_to_en = {
 'chart1_label_capacity': ['Human skills', 'Knowledge and data', 'Policy', 'Legal', 'Science', 'Partnerships', 'Equity', 'Other'],
 'chart2_label_capacity': ['Private sector collaboration', 'Financial', 'Performance indicators', 'Public participation',
                          'Civil society organiztions', 'Data', 'Traditional arrangements', 'Workshops', 'Performance monitoring', 'Other'],
+'chart11_label_policy': ['Minister of Water', 'Line Ministry', ['Central Water ','agency'], 
+                        ['Ad-hoc high ','level structure'], 'Inter-ministerial body',
+                        'inter-agency programme', ['No specific ','coordination ','mechanism'],'Other'],
 }
 export const option_translations = [{}, en_to_en, en_to_fr, en_to_es ];

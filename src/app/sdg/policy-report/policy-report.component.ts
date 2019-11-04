@@ -91,9 +91,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                               'No': [0,0,0,]}
         var chart10_sum_type_array = [0,0,0,0,0,0];
 
-        var chart11_quest_type_array = ['Minister of Water', 'Line Ministry', ['Central Water ','agency'], 
-        ['Ad-hoc high ','level structure'], 'Inter-ministerial body',
-        'inter-agency programme', ['No specific ','coordination ','mechanism'],'Other'];
+        var chart11_quest_type_array = [...this.translation['chart11_label_policy']];
         var chart11_datasets = {'Yes': [0,0,0,0,0,0,0,0],
                                 'No': [0,0,0,0,0,0,0,0]}
         var chart11_sum_type_array = [0,0,0,0,0,0,0,0,0];
@@ -308,9 +306,9 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
 
         chart1_title.text = [this.translation['Institutions considering structural changes to achieve SDG 6']];
         chart2_title.text = [this.translation['Lack of staff and time as an obstacle to achieve SDG 6']];
-        chart3_title.text = [this.translation['Mechanisms existing for cooperation with private sector to achieve SDG 6']];
+        chart3_title.text = [...this.translation['Mechanisms existing for cooperation with private sector to achieve SDG 6']];
         chart4_title.text = [this.translation['Level of cooperation with other countries to achieve SDG 6']];
-        chart5_title.text = [this.translation['Development partners collaborating with government for each SDG 6 indicator']];
+        chart5_title.text = [...this.translation['Development partners collaborating with government for each SDG 6 indicator']];
         chart6_title.text = [...this.translation['Public awareness efforts led by the national government for achieving SDG 6']];
         chart7_title.text = [...this.translation['Status of water related policies for equity at national level for achieving SDG 6 ']];
         chart8_title.text = [...this.translation['Challenges in water policymaking at national level for achieving SDG 6']];
