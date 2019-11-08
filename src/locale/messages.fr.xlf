@@ -50,6 +50,14 @@
           <context context-type="linenumber">34</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="559d4fcc76496db081849e014954cf9a917557b2" datatype="html">
+        <source>Summary <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>View</source>
+        <target>Résumé</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="584a60567b34f00c7743f3074cf461b1650ae7ee" datatype="html">
         <source>Home (Components)</source>
         <target>Accueil (Aller aux composants)</target>

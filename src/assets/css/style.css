@@ -925,6 +925,14 @@ padding: 6px!important;
 	background:#1f487c;
 }
 
+.home-button p {
+    margin: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    }
+
 .logo2{
 	display: inline;
     height: 160px;

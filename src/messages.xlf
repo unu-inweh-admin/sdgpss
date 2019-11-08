@@ -102,15 +102,11 @@
           <context context-type="linenumber">34</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="feb5d3c00a7df4045e9a59a0314d5a90431ee772" datatype="html">
-        <source>Summary View</source>
+      <trans-unit id="559d4fcc76496db081849e014954cf9a917557b2" datatype="html">
+        <source>Summary <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>View</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">35</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
-          <context context-type="linenumber">5</context>
         </context-group>
       </trans-unit>
       <trans-unit id="register button" datatype="html">
@@ -516,6 +512,13 @@ makers on decision making.
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
           <context context-type="linenumber">141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="feb5d3c00a7df4045e9a59a0314d5a90431ee772" datatype="html">
+        <source>Summary View</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
+          <context context-type="linenumber">5</context>
         </context-group>
       </trans-unit>
       <trans-unit id="fb91a4a1e824329b6f298f28b295720fbe8ef2f6" datatype="html">
