@@ -598,6 +598,25 @@ Corporation (K-eco), and the Ministry of Environment, Republic of Korea as part 
           <context context-type="linenumber">6</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="c6ac710ad4d4daaf401a2873644dba1c66f75803" datatype="html">
+        <source>
+              <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Instituto Costarricense de Acueductos y Alcantarillados (AyA), Costa Rica<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+              <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Ministerio de Ambiente y Energía (MINAE), Costa Rica<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+              <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>National Development Planning Commission (NDPC), Ghana<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+              <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Water Research Institute (WRI), Ghana<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+              <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Pakistan Council of Research in Water Resources (PCRWR), Pakistan<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+              <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Ministry of Planning, Development and Reforms, Pakistan<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+              <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>National Research Institute for Rural Engineering, Water, and Forestry (INRGREF),
+Tunisia<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+              <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Bureau de Planification et des Équilibres Hydrauliques (BPEH), Ministère de
+l&apos;Agriculture, des<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+              <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Ressources Hydrauliques et de la Pêche (MARHP), Tunisia<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+            </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="a10b77f85a744dee018096cc3c8809078c16bef9" datatype="html">
         <source>For more information and description of the SDG-PSS, please go to the​
             <x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>User Guide<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></source>
