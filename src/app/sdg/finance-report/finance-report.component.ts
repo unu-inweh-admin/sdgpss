@@ -216,7 +216,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           chart1_title.text = [this.translation['Availability of financial flows for each SDG 6 Indicators']];
           chart2_title.text = [this.translation['Estimated funds to achieve each SDG 6 indicators by 2030']];
           chart3_title.text = [this.translation['Funds needed and available for each SDG 6 indicators in the current year']];
-          chart4_title.text = [this.translation['Progress on accountability, attracting funds and funding for equity']];
+          chart4_title.text = [...this.translation['Progress on accountability, attracting funds and funding for equity']];
           chart5_title.text = [...this.translation['Mechanisms for including civil society in']];
           
           this.chart1 = new Chart('canvas1', {
@@ -334,7 +334,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
 
           //change the translation of labels
           cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString]
-
+          cc.scales_y_score_x_sdg6.yAxes[0].scaleLabel.labelString = this.translation['Score (0-100)']
           this.chart4 = new Chart('canvas4', {
             type: 'bar',
             data:{

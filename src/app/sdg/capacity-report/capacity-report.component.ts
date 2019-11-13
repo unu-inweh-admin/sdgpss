@@ -215,10 +215,12 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         chart2_title.text = [this.translation['Capacity available at the national level'], this.translation['to achieve SDG 6 in the country']];
         chart3_title.text = [...this.translation['Importance of human resources development for implementation of SDG 6']];
         chart4_title.text = [this.translation['Importance of knowledge and data in implementation of SDG 6']];
-        chart5_title.text = [this.translation['Importance of human capacity to make policy for the implementation of SDG 6']];
+        chart5_title.text = [...this.translation['Importance of human capacity to make policy for the implementation of SDG 6']];
         chart6_title.text = [this.translation['Level of available capacity at the national level for achieving SDG 6']];
         chart7_title.text = [...this.translation['Long-term policy options and mechanisms for building critical ']];
 
+
+        cc.barchart_scales_score_y.yAxes[0].scaleLabel.labelString = this.translation['Score (0-100)']
         this.chart1 = new Chart('canvas1', {
           type: 'bar',
           data:{
