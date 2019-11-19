@@ -10,6 +10,7 @@ import * as $ from 'jquery';
 })
 export class LangChangeComponent implements OnInit {
   url = "";
+  user: any;
 
   constructor(private router: Router) {
     router.events.filter((event: any) => event instanceof NavigationEnd)
@@ -19,6 +20,10 @@ export class LangChangeComponent implements OnInit {
   }
 
   ngOnInit() {
+
+    if (localStorage.getItem('currentUserId')) {
+        this.user = JSON.parse(localStorage.getItem('currentUserId'));
+    }
     this.url = this.router.url;
 
     if (window.location.href.indexOf("/fr/") > -1)
