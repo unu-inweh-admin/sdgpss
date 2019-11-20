@@ -443,10 +443,10 @@ export class StatusReportComponent implements OnInit, OnDestroy {
 //      var chart6_bar_values = [11,66,44];
       var chart6_bar_ytitle = this.translation['Percentage'];
 
-      var chart7_bar_xlabels = [[...this.translation['Enabling'],this.translation['environment score']], 
+      var chart7_bar_xlabels = [[this.translation['Enabling'],this.translation['environment score']], 
         [this.translation['Institutions and'],this.translation['participation score']], 
         [this.translation['Management'], this.translation['instruments score']], 
-        [...this.translation['Financing score']]];
+        this.translation['Financing score']];
       var b1=rows1[28].baseline;
       var c1=rows1[28].current;
       var a1=rows1[28].aspiration;
@@ -462,7 +462,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
       var chart7_bar_values1 = [b1,b2,b3,b4];
       var chart7_bar_values2 = [c1,c2,c3,c4];
       var chart7_bar_values3 = [a1,a2,a3,a4];
-      var chart7_bar_ytitle = 'Score (0-100)';
+      var chart7_bar_ytitle = this.translation['Score (0-100)'];
 
       var chart8_bar_xlabels = [this.translation['baseline'], this.translation['current'], '2030'];
       var b=rows1[34].baseline;
@@ -526,7 +526,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
       chart6_title.text = [this.translation['6.4.2 Level of water stress: freshwater withdrawal'],this.translation['in percentage of available freshwater resources']];
       chart7_title.text = [this.translation['6.5.1 Degree of integrated water resources management']];
       chart8_title.text = [this.translation['6.5.2 Proportion of transboundary basin area with'],this.translation['an operational arrangement for water cooperation']];
-      chart9_title.text = [this.translation['6.6.1 Change in the extent of water-related ecosystems over time']];
+      chart9_title.text = [...this.translation['6.6.1 Change in the extent of water-related ecosystems over time']];
 
       this.chart1 = new Chart('canvas1', {
         type: 'bar',
@@ -536,7 +536,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               data: chart1_bar_values,
               borderWidth: 1,
               backgroundColor: cc.barchart_colors[0],
-              datalabels : cc.percentage_datalabels
+              datalabels : cc.percentage_datalabels_small_white
           }]
         },
         options: {
@@ -573,14 +573,14 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               data: chart2_bar_values1,
               borderWidth: 1,
               backgroundColor: cc.barchart_colors[0],
-              datalabels : cc.percentage_datalabels
+              datalabels : cc.percentage_datalabels_small_white
           },
           {
               label: this.translation['Population using hygiene facility with soap and water at home'],
               data: chart2_bar_values2,
               borderWidth: 1,
               backgroundColor: cc.barchart_colors[1],
-              datalabels : cc.percentage_datalabels
+              datalabels : cc.percentage_datalabels_small
           }]
         },
         options: {
@@ -618,28 +618,28 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               data: chart3_bar_values1,
               borderWidth: 1,
               backgroundColor: cc.barchart_colors[0],
-              datalabels : cc.percentage_datalabels
+              datalabels : cc.percentage_datalabels_small_white
           },
           {
               label: this.translation['Non-hazardous industries'],
               data: chart3_bar_values2,
               borderWidth: 1,
               backgroundColor: cc.barchart_colors[1],
-              datalabels : cc.percentage_datalabels
+              datalabels : cc.percentage_datalabels_small
           },
           {
               label: this.translation['Hazardous industries'],
               data: chart3_bar_values3,
               borderWidth: 1,
               backgroundColor: cc.barchart_colors[2],
-              datalabels : cc.percentage_datalabels
+              datalabels : cc.percentage_datalabels_small
           },
           {
               label: this.translation['Household sources'],
               data: chart3_bar_values4,
               borderWidth: 1,
               backgroundColor: cc.barchart_colors[3],
-              datalabels : cc.percentage_datalabels
+              datalabels : cc.percentage_datalabels_small_white
           }]
         },
         options: {
@@ -660,7 +660,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
             }],
             xAxes: [{
               categoryPercentage: 0.5,
-              barPercentage: 0.7,
+              barPercentage: 0.8,
               display: true,
               ticks: cc.data_ticks
             }],
@@ -676,7 +676,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               data: chart4_bar_values,
               borderWidth: 1,
               backgroundColor: cc.barchart_colors[0],
-              datalabels : cc.percentage_datalabels
+              datalabels : cc.percentage_datalabels_small_white
           }]
         },
         options: {
@@ -748,7 +748,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               data: chart6_bar_values,
               borderWidth: 1,
               backgroundColor: cc.barchart_colors[0],
-              datalabels : cc.percentage_datalabels
+              datalabels : cc.percentage_datalabels_small_white
           }]
         },
         options: {
@@ -781,25 +781,25 @@ export class StatusReportComponent implements OnInit, OnDestroy {
         data:{
           labels: chart7_bar_xlabels,
           datasets: [{
-              label: 'Baseline',
+              label: this.translation['baseline'],
               data: chart7_bar_values1,
               borderWidth: 1,
               backgroundColor: cc.barchart_colors[0],
               datalabels : cc.simple_datalabels
           },
           {
-              label: 'Current',
+              label: this.translation['current'],
               data: chart7_bar_values2,
               borderWidth: 1,
               backgroundColor: cc.barchart_colors[1],
-              datalabels : cc.simple_datalabels
+              datalabels : cc.simple_datalabels_black
           },
           {
               label: '2030',
               data: chart7_bar_values3,
               borderWidth: 1,
               backgroundColor: cc.barchart_colors[3],
-              datalabels : cc.simple_datalabels
+              datalabels : cc.simple_datalabels_black
           }]
         },
         options: {
@@ -836,7 +836,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               data: chart8_bar_values,
               borderWidth: 1,
               backgroundColor: cc.barchart_colors[0],
-              datalabels : cc.percentage_datalabels
+              datalabels : cc.percentage_datalabels_small_white
           }]
         },
         options: {
@@ -873,14 +873,14 @@ export class StatusReportComponent implements OnInit, OnDestroy {
               data: chart9_bar_values1,
               borderWidth: 1,
               backgroundColor: cc.barchart_colors[0],
-              datalabels : cc.percentage_datalabels
+              datalabels : cc.percentage_datalabels_small_white
           },
           {
               label: this.translation['Change in quantity of water contained within these ecosystems'],
               data: chart9_bar_values2,
               borderWidth: 1,
               backgroundColor: cc.barchart_colors[1],
-              datalabels : cc.percentage_datalabels
+              datalabels : cc.percentage_datalabels_small
           }]
         },
         options: {
