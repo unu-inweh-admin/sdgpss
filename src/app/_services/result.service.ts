@@ -56,7 +56,7 @@ export class ResultService {
           params = params.append('team', user.team);
           params = params.append('save_by', 'team');
         }
-        else{
+        else{               //Generic User
           params = params.append('user', user.id);
           params = params.append('save_by', 'user');
         }
@@ -72,7 +72,7 @@ export class ResultService {
           data.team = user.team;
           data.save_by = 'team'
           }
-        else{
+        else{               // Generic User
           data.user = user.id;
           data.save_by = 'user'
           }
