@@ -170,9 +170,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         this.router.navigateByUrl('/manage-team')
     }
   extractColumns(data) {
-      debugger;
-      console.log('this.summaryData');
-      console.log(this.summaryData);
+
       let tsch = data[2].tsch;
       for (let colm of tsch){
         let type, componentName, componentId;
@@ -186,8 +184,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         }
         componentName = type.component.name;
         componentId = type.component.id;
-        console.log(componentName);
-        console.log(componentId);
+
         if(componentName=='Gender Mainstreaming')
           componentName='Gender'
         if(componentName=='National Capacity')
@@ -452,7 +449,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
             }
           }
         }
-        console.log(this.summaryData);
       });
   }
   // ==========================Finance==============================
@@ -611,11 +607,12 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   }
   // ==========================Policy & Institutional==============================
   calculatePolicyResponse(row, curr_qtype_name, obj){
+
     obj.count_non_empty++;
     obj.all_3 = (row.value_weight == 3 && obj.all_3);
     if(row.value_weight == 1)
       obj.count_1++;
-    if(curr_qtype_name == '6j' || curr_qtype_name == '8p' || curr_qtype_name == '9m'){
+    if(curr_qtype_name == '6j'){
       let response_value;
       if(obj.all_3)
         response_value = 9999;
@@ -630,6 +627,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       sub_category = sub_category.substring(1);
       let result = this.generateResult(response_value);
       let qcg = this.qcgToSSC[row.question_category_group]
+      console.log(response_value);
       if(qcg !== undefined)
         this.summaryData["Policy & Institutional"]["subComponents"][qcg][sub_category] = result;
     }
@@ -654,6 +652,32 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         this.summaryData["Policy & Institutional"]["subComponents"][qcg][sub_category] = result;
     }
   }
+
+  calculatePolicyCoordination(row, curr_qtype_name, obj){
+    obj.count_non_empty++;
+    obj.all_3 = (row.value_weight == 3 && obj.all_3);
+    if(row.value_weight == 1)
+      obj.count_1++;
+    if(curr_qtype_name == '10 Default'){
+      let response_value;
+      if(obj.all_3)
+        response_value = 9999;
+      else {
+        response_value = obj.count_1/obj.count_non_empty;
+        response_value *= 100
+      }
+      obj.all_3 = true
+      obj.count_1 = 0
+      obj.count_non_empty = 0;
+      let sub_category = String(row.sub_category)
+      sub_category = sub_category.substring(1);
+      let result = this.generateResult(response_value);
+      let qcg = this.qcgToSSC[row.question_category_group]
+      if(qcg !== undefined)
+        this.summaryData["Policy & Institutional"]["subComponents"][qcg][sub_category] = result;
+    }
+  }
+
   calculatePolicy(){
     let policy_comp = environment.component.policy;
     this.policyResults$ = this.resultService.getSummaryResults(policy_comp);
@@ -664,13 +688,22 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
           "count_1": 0,
           "count_non_empty": 0
         },
+        obj_coc = {
+          "all_3": true,
+          "count_1": 0,
+          "count_non_empty": 0
+        },
         curr_qcat_name = '', curr_qtype_name = '';
         for(let row of data){
           curr_qcat_name = row.question_category_type_name;
           curr_qtype_name = row.question_type_name;
-          if(curr_qcat_name == 'p6' || curr_qcat_name == 'p8' || curr_qcat_name == 'p9'){
+          if(curr_qcat_name == 'p6'){
             this.calculatePolicyResponse(row, curr_qtype_name, count_obj);
-          } else if(curr_qcat_name == 'p14'){
+          } 
+          else if(curr_qcat_name == 'p10'){
+            this.calculatePolicyCoordination(row, curr_qtype_name, obj_coc);
+          }
+          else if(curr_qcat_name == 'p14'){
             this.calculatePolicyAwareness(row, curr_qtype_name)
           }
         }
@@ -819,7 +852,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       this.summaryData["Capacity"]["subComponents"][qcg][sub_category] = result;
   }
   calculateCapacityStrengthening(resobj, curr_qtype_name, obj){
-//    debugger;
+
     if(curr_qtype_name != "Details"){
       obj.count_non_empty++;
       if(resobj.value_weight == 1)
@@ -885,15 +918,12 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
           let curr_qcat_name = row.question_category_type_name;
           let curr_qtype_name = row.question_type_name;
           if(curr_qcat_name == "c2"){
-          console.log('c2');
             this.calculateCapacityOverall(row);
           }
           else if(curr_qcat_name == 'c3'){
-          console.log('c3');
             this.calculateCapacityStrengthening(resobj, curr_qtype_name, value_obj);
           }
           else if(curr_qcat_name == 'c4'){
-          console.log('c4');
             this.calculateCapacityProgress(resobj, curr_qtype_name , value_obj)
           }
         }
@@ -912,7 +942,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
                 let sub_category = row.qcat.slice(0,5);
                 let result_2030 = this.generateStatusResult(row.percent_of_2030);
                 let result_nasiv = this.generateNationalAspirationResult(row.nasiv, sub_category)
-                console.log(result_2030);
                 this.summaryData["Status"]["subComponents"]["% Goal"][sub_category] = result_2030;
                 this.summaryData["National Aspiration"]["subComponents"]["Aspiration"][sub_category] = result_nasiv;
               }
