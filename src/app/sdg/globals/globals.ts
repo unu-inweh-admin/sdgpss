@@ -688,7 +688,7 @@ var en_to_es = {
 "Financing for equity": "Financiación para la equidad",
 "Funding Sources": "Fuentes de financiamiento",
 "Governance": "Gobernabilidad",
-"National policy": "Politique nationale",
+"National policy": "Política nacional",
 "Organisation mainstreaming": "Capacitación en género",
 "Policy and Integrity": "Política e Integridad",
 "Public Sector Integrity": "Integridad del sector público",

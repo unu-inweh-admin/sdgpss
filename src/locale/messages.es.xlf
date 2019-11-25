@@ -855,13 +855,13 @@ United Nations University Institute for Water, Environment and Health (UNU-INWEH
 United Nations Office for Sustainable Development (UNOSD), the Korea Environment
 Corporation (K-eco), and the Ministry of Environment, Republic of Korea as part of the project ‘​Water in the World We Want​’.
           Other key institutions contributing to the development of SDG-PSS are:</source>
-        <target>El Sistema de soporte a las políticas del Objetivo de Desarrollo Sostenible 6 (SSP-ODS) es desarrollado por el Instituto de Agua, Medio Ambiente y Salud de la Universidad de las Naciones Unidas (UNU-INWEH), la Oficina de las Naciones Unidas para el Desarrollo Sostenible (UNOSD), la Corporación de Medio Ambiente de Corea (K -eco) y el Ministerio de Medio Ambiente de la República de Corea como parte del proyecto "El Agua en el Mundo que Queremos"; así como la participación de otras instituciones clave que han contribuido al desarrollo de SSP-ODS, entre ellas:</target>
+        <target>El Sistema de soporte a las políticas del Objetivo de Desarrollo Sostenible 6 (SSP-ODS) es desarrollado por el Instituto de Agua, Medio Ambiente y Salud de la Universidad de las Naciones Unidas (UNU-INWEH), la Oficina de las Naciones Unidas para el Desarrollo Sostenible (UNOSD), la Corporación de Medio Ambiente de Corea (K -eco) y el Ministerio de Medio Ambiente de la República de Corea como parte del proyecto "El Agua en el Mundo que Queremos", así como la participación de otras instituciones clave que han contribuido al desarrollo de SSP-ODS, entre ellas:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
           <context context-type="linenumber">6</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="c6ac710ad4d4daaf401a2873644dba1c66f75803" datatype="html">
+      <trans-unit id="bd16339d40e421751baae71ba03e5af23fee67cf" datatype="html">
         <source>
               <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Instituto Costarricense de Acueductos y Alcantarillados (AyA), Costa Rica<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
               <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Ministerio de Ambiente y Energía (MINAE), Costa Rica<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
@@ -872,9 +872,9 @@ Corporation (K-eco), and the Ministry of Environment, Republic of Korea as part 
               <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>National Research Institute for Rural Engineering, Water, and Forestry (INRGREF),
 Tunisia<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
               <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Bureau de Planification et des Équilibres Hydrauliques (BPEH), Ministère de
-l&apos;Agriculture, des<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+l&apos;Agriculture<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
               <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Ressources Hydrauliques et de la Pêche (MARHP), Tunisia<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
-        </source>
+            </source>
         <target>
               <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Instituto Costarricense de Acueductos y Alcantarillados (AyA), Costa Rica<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
               <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Ministerio de Ambiente y Energía (MINAE), Costa Rica<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
@@ -885,7 +885,7 @@ l&apos;Agriculture, des<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&
               <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>National Research Institute for Rural Engineering, Water, and Forestry (INRGREF),
 Túnez<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
               <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Bureau de Planification et des Équilibres Hydrauliques (BPEH), Ministère de
-l&apos;Agriculture, des<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+l&apos;Agriculture<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
               <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Ressources Hydrauliques et de la Pêche (MARHP), Túnez<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
         </target>
         <context-group purpose="location">
@@ -896,8 +896,8 @@ l&apos;Agriculture, des<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&
       <trans-unit id="a10b77f85a744dee018096cc3c8809078c16bef9" datatype="html">
         <source>For more information and description of the SDG-PSS, please go to the​
             <x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>User Guide<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></source>
-        <target>For more information and description of the SDG-PSS, please go to the​
-            <x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>User Guide<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></target>
+        <target>Para obtener más información y descripción del SSP-ODS, consulte la 
+            <x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Guía del usuario.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
           <context context-type="linenumber">24</context>
@@ -2304,6 +2304,14 @@ cuestionario.
           <context context-type="linenumber">10</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="e5dee82f5b89e6efcf70ff4e60901f3d5c992160" datatype="html">
+        <source>Status - Questionnaire</source>
+        <target>Estado - Cuestionario</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="6561bf76c1a8ce3a1ae25ad367e6c68dd46ed90d" datatype="html">
         <source>Questionnaire - Finance</source>
         <target>Entrada de datos - Financiación</target>
@@ -2661,6 +2669,41 @@ llenar este cuestionario.
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
           <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+            <trans-unit id="86e0ec887e53e74ce312239656ecbb6e91d2c329" datatype="html">
+        <source>The questionnaire for the ‘Status’ component aims to present the data and information that will
+allow assessment of each SDG 6 target and indicator while considering aspiration in 2030. This
+component is expected to present SDG-PSS as a collaboration tool, allowing different government
+partners to visualise all water-related datasets together, run simple scenarios, and different
+aspirational outcomes. The ‘Status’ component can also contribute to setting up national targets
+for SDG 6 and to the international monitoring mechanisms and processes.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+As answering all parts of the questionnaire may take time, a button at the bottom of the
+questionnaire page allows the user to save the answers already entered in the questionnaire.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+For more information and description of this component, please go to the
+              ​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>User Guide<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​.
+          </source>
+         <target>El cuestionario para el componente “Estado” tiene como objetivo presentar los datos y las informaciones que permitirán la evaluación de cada meta e indicador del ODS 6 mientras se considera la aspiración al 2030. Se espera que este componente presente el SSD-ODS como una herramienta de colaboración que permita a diferentes socios gubernamentales, poder visualizar de manera integrada todos los datos relacionados con el agua en una misma herramienta, así como, evaluar distintos escenarios según los diferentes valores aspiracionales. El componente "Estado" también puede contribuir a establecer metas nacionales para el ODS 6 y los mecanismos y procesos de monitoreo.
+         <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Dado que, responder a todas las partes del cuestionario puede llevar tiempo, un botón en la parte inferior de la página del cuestionario le permite al usuario guardar las respuestas ya ingresadas.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Para obtener más información y una descripción de este componente, consulte la 
+              ​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> Guía del usuario<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​.
+          </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1b5f5bc432015f3eff11c80905ed3555d1a65be8" datatype="html">
+        <source>
+                Supporting Information
+              </source>
+        <target>
+                Supporting Information
+              </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">99</context>
         </context-group>
       </trans-unit>
       <trans-unit id="54da20d3b2edef57b1458a11d3bf30e8e8002167" datatype="html">
