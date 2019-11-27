@@ -10,6 +10,7 @@ import * as GlobalVariables from '../sdg/globals/globals';
 import * as html2canvas from 'html2canvas';
 import * as jsPDF from 'jspdf';
 import * as $ from 'jquery';
+import { debug } from 'util';
 
 @Component({
   selector: 'app-view-summary',
@@ -311,93 +312,104 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.drrResults$ = this.resultService.getSummaryResults(drr_comp);
     this.subscription2 = this.drrResults$.subscribe(
       data => {
-        let curr_qcat_name;
-        let count_obj = {
+        console.log(data)
+        let curr_qcat_type_name;
+        let count_obj1 = {
           "count_non_empty": 0,
-          "count_unknown": 0,
-          "count_yes": 0
+          "all_3": 0,
+          "count_1": 0
+        }
+        let count_obj2 = {
+          "count_non_empty": 0,
+          "all_3": 0,
+          "count_1": 0
         }
         let value_obj = {
-          "r11_value": 0,
-          "r12_value": 0
+          "count_non_empty": 0,
+          "all_3": 0,
+          "count_1": 0
         }
         for(let row of data){
-          curr_qcat_name = row.question_category_group;
-          if(curr_qcat_name == 'Disaster Risk Reduction Strategies'){
-            this.calculateDRRStrategies(row, count_obj);
+          curr_qcat_type_name = row.question_category_type_name;
+          if(["r1","r2","r3"].indexOf(curr_qcat_type_name) > -1){
+            this.calculateDRRStrategies(row, count_obj1, curr_qcat_type_name);
           }
-          else if(curr_qcat_name == 'Disaster Risk Information and Assessments'){
-            this.calculateDRRAssessments(row, count_obj);
+          else if(["r4","r8","r9","r10"].indexOf(curr_qcat_type_name) > -1){
+            this.calculateDRRAssessments(row, count_obj2, curr_qcat_type_name);
           }
-          else if(curr_qcat_name == 'Infrastructure'){
-            this.calculateDRRInfrastructure(row, value_obj);
+          else if(["r13","r15"].indexOf(curr_qcat_type_name) > -1){
+            this.calculateDRRInfrastructure(row, value_obj, curr_qcat_type_name);
           }
         }
       });
   }
-  calculateDRRStrategies(row, count_obj){
-    count_obj.count_non_empty++;
-    if(row.value == 'Unknown'){
-      count_obj.count_unknown++;
-    }
-    else if(row.value == 'Yes'){
-      count_obj.count_yes++;
-    }
-    if (row.question_category_type_name == 'r7'){
-      let avg_value;
-      if(count_obj.count_unknown == 7)
-        avg_value = 9999;
-      else{
-        avg_value = count_obj.count_yes/(count_obj.count_non_empty);
-        avg_value *= 100;
-      }
-      count_obj.count_unknown = 0;
-      count_obj.count_yes = 0;
-      count_obj.count_non_empty = 0;
-      let result = this.generateResult(avg_value);
-      let sub_category = row.sub_category.substring(1);
-      let qcg = this.qcgToSSC[row.question_category_group]
-      if(qcg !== undefined)
-        this.summaryData["DRR/Resilience"]["subComponents"][qcg][sub_category] = result;
-    }
-  }
-  calculateDRRAssessments(row, count_obj){
-    count_obj.count_non_empty++;
-    if(row.value=='Unknown'){
-      count_obj.count_unknown++;
-    }
-    else if(row.value=='Yes'){
-      count_obj.count_yes++;
-    }
-    if (row.question_category_type_name == 'r10'){
-      let avg_value;
-      if(count_obj.count_unknown == 3)
-        avg_value = 9999;
+  calculateDRRStrategies(row, obj, curr_qcat_type_name){
+    obj.count_non_empty++;
+    obj.all_3 = (row.value_weight == 3 && obj.all_3);
+    if(row.value_weight == 1)
+      obj.count_1++;
+    if(curr_qcat_type_name == "r3"){
+      let response_value;
+      if(obj.all_3)
+        response_value = 9999;
       else {
-        avg_value = count_obj.count_yes/(count_obj.count_non_empty);
-        avg_value *= 100;
+        response_value = obj.count_1/obj.count_non_empty;
+        response_value *= 100
       }
-      count_obj.count_unknown = 0;
-      count_obj.count_yes = 0;
-      count_obj.count_non_empty = 0;
-      let result = this.generateResult(avg_value);
-      let sub_category = row.sub_category.substring(1);
+      obj.all_3 = true
+      obj.count_1 = 0
+      obj.count_non_empty = 0;
+      let sub_category = String(row.sub_category)
+      sub_category = sub_category.substring(1);
+      let result = this.generateResult(response_value);
       let qcg = this.qcgToSSC[row.question_category_group]
       if(qcg !== undefined)
         this.summaryData["DRR/Resilience"]["subComponents"][qcg][sub_category] = result;
     }
   }
-  calculateDRRInfrastructure(row, value_obj){
-    if(row.question_type_name == 'r11'){
-      value_obj.r11_value = Number(row.value);
+  calculateDRRAssessments(row, obj, curr_qcat_type_name){
+    obj.count_non_empty++;
+    obj.all_3 = (row.value_weight == 3 && obj.all_3);
+    if(row.value_weight == 1)
+      obj.count_1++;
+    if(curr_qcat_type_name == "r10"){
+      let response_value;
+      if(obj.all_3)
+        response_value = 9999;
+      else {
+        response_value = obj.count_1/obj.count_non_empty;
+        response_value *= 100
+      }
+      obj.all_3 = true
+      obj.count_1 = 0
+      obj.count_non_empty = 0;
+      let sub_category = String(row.sub_category)
+      sub_category = sub_category.substring(1);
+      let result = this.generateResult(response_value);
+      let qcg = this.qcgToSSC[row.question_category_group]
+      if(qcg !== undefined)
+        this.summaryData["DRR/Resilience"]["subComponents"][qcg][sub_category] = result;
     }
-    else if(row.question_type_name == 'r12'){
-      value_obj.r12_value = Number(row.value);
-    }
-    if (row.question_category_type_name == 'r15'){
-      let avg_value = ((100-value_obj.r11_value)+value_obj.r12_value)/2;
-      let result = this.generateResult(avg_value);
-      let sub_category = row.sub_category.substring(1);
+  }
+  calculateDRRInfrastructure(row, obj, curr_qcat_type_name){
+    obj.count_non_empty++;
+    obj.all_3 = (row.value_weight == 3 && obj.all_3);
+    if(row.value_weight == 1)
+      obj.count_1++;
+    if(curr_qcat_type_name == "r15"){
+      let response_value;
+      if(obj.all_3)
+        response_value = 9999;
+      else {
+        response_value = obj.count_1/obj.count_non_empty;
+        response_value *= 100
+      }
+      obj.all_3 = true
+      obj.count_1 = 0
+      obj.count_non_empty = 0;
+      let sub_category = String(row.sub_category)
+      sub_category = sub_category.substring(1);
+      let result = this.generateResult(response_value);
       let qcg = this.qcgToSSC[row.question_category_group]
       if(qcg !== undefined)
         this.summaryData["DRR/Resilience"]["subComponents"][qcg][sub_category] = result;
@@ -409,47 +421,114 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.integrityResults$ = this.resultService.getSummaryResults(integrity_comp);
     this.subscription3 = this.integrityResults$.subscribe(
       data => {
-        let curr_qcat_name;
-        let count_obj = {
+        console.log(data)
+        let curr_qcat_type_name, curr_qtype_name;
+        let count_obj1 = {
           "count_non_empty": 0,
-          "count_yes": 0,
-          "count_3_5": 0
+          "all_3": 0,
+          "count_1": 0
+        }
+        let count_obj2 = {
+          "count_non_empty": 0,
+          "all_3": 0,
+          "count_1": 0
+        }
+        let count_obj3 = {
+          "count_non_empty": 0,
+          "all_3": 0,
+          "count_1": 0
         }
         for(let row of data){
-          curr_qcat_name = row.question_category_group;
-          if(curr_qcat_name != ''){
-            count_obj.count_non_empty++;
-            if(row.value=='Yes'){
-              count_obj.count_yes++;
-            }
-            else if (row.value=='Unknown' || row.value=='Not applicable'){
-              count_obj.count_3_5++;
-            }
-            if (row.question_type_name == 't2a' || row.question_type_name == 't3d' ||
-              row.question_type_name == 't4e' || row.question_type_name == 't5h' ||
-              row.question_type_name == 't6e')
-            {
-              let avg_value;
-              if (count_obj.count_non_empty == count_obj.count_3_5){
-                avg_value = 9999;
-              }
-              else {
-                avg_value = count_obj.count_yes/(count_obj.count_non_empty);
-                avg_value *= 100;
-              }
-              let sub_category = String(row.sub_category)
-              sub_category = sub_category.substring(1);
-              let result = this.generateResult(avg_value);
-              let qcg = this.qcgToSSC[row.question_category_group]
-              if(qcg !== undefined)
-                this.summaryData["Integrity"]["subComponents"][qcg][sub_category] = result;
-              count_obj.count_yes = 0;
-              count_obj.count_3_5 = 0;
-              count_obj.count_non_empty = 0;
-            }
+          curr_qcat_type_name = row.question_category_type_name;
+          curr_qtype_name = row.question_type_name
+          if(["t1","t2","t3","t7","t4"].indexOf(curr_qcat_type_name) > -1){
+            this.calculatePolicyIntegrity(row, count_obj1, curr_qcat_type_name);
+          }
+          else if(["t5"].indexOf(curr_qcat_type_name) > -1){
+            this.calculatePublicSector(row, count_obj2, curr_qtype_name);
+          }
+          else if(["t6"].indexOf(curr_qcat_type_name) > -1){
+            this.calculateWBProtection(row, count_obj3, curr_qtype_name);
           }
         }
       });
+  }
+
+  calculatePolicyIntegrity(row, obj, curr_qcat_type_name){
+    obj.count_non_empty++;
+    obj.all_3 = (row.value_weight == 3 && obj.all_3);
+    if(row.value_weight == 1)
+      obj.count_1++;
+    if(curr_qcat_type_name == "t7"){
+      let response_value;
+      if(obj.all_3)
+        response_value = 9999;
+      else {
+        response_value = obj.count_1/obj.count_non_empty;
+        response_value *= 100
+      }
+      obj.all_3 = true
+      obj.count_1 = 0
+      obj.count_non_empty = 0;
+      let sub_category = String(row.sub_category)
+      sub_category = sub_category.substring(1);
+      let result = this.generateResult(response_value);
+      let qcg = this.qcgToSSC[row.question_category_group]
+      if(qcg !== undefined)
+        this.summaryData["Integrity"]["subComponents"][qcg][sub_category] = result;
+    }
+  }
+  calculatePublicSector(row, obj, curr_qtype_name){
+    obj.count_non_empty++;
+    obj.all_3 = (row.value_weight == 3 && obj.all_3);
+    if(row.value_weight == 1)
+      obj.count_1++;
+    if(curr_qtype_name == "t5c"){
+      debugger;
+      let response_value;
+      if(obj.all_3)
+        response_value = 9999;
+      else {
+        response_value = obj.count_1/3;
+        response_value *= 100
+      }
+      obj.all_3 = true
+      obj.count_1 = 0
+      obj.count_non_empty = 0;
+      let sub_category = String(row.sub_category)
+      sub_category = sub_category.substring(1);
+      let result = this.generateResult(response_value);
+      console.log(sub_category)
+      console.log(response_value)
+      let qcg = this.qcgToSSC[row.question_category_group]
+      if(qcg !== undefined)
+        this.summaryData["Integrity"]["subComponents"][qcg][sub_category] = result;
+    }
+  }
+
+  calculateWBProtection(row, obj, curr_qtype_name){
+    obj.count_non_empty++;
+    obj.all_3 = (row.value_weight == 3 && obj.all_3);
+    if(row.value_weight == 1)
+      obj.count_1++;
+    if(curr_qtype_name == "t6c"){
+      let response_value;
+      if(obj.all_3)
+        response_value = 9999;
+      else {
+        response_value = obj.count_1/3;
+        response_value *= 100
+      }
+      obj.all_3 = true
+      obj.count_1 = 0
+      obj.count_non_empty = 0;
+      let sub_category = String(row.sub_category)
+      sub_category = sub_category.substring(1);
+      let result = this.generateResult(response_value);
+      let qcg = this.qcgToSSC[row.question_category_group]
+      if(qcg !== undefined)
+        this.summaryData["Integrity"]["subComponents"][qcg][sub_category] = result;
+    }
   }
   // ==========================Finance==============================
   calculateFinanceAdequacy(curr_qcat_name, row, funds_obj, flows_obj){
@@ -489,10 +568,10 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     if (row.value_weight == 1){
       obj.count_1_accountability++;
     }
-    if (row.question_type_name == "f13d"){
+    if (row.question_type_name == "f13c"){
       let res_val = 9999;
       if (!obj.all_3_accountability){
-        res_val = obj.count_1_accountability/4
+        res_val = obj.count_1_accountability/3
         res_val *= 100
       }
 
@@ -606,13 +685,13 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       });
   }
   // ==========================Policy & Institutional==============================
-  calculatePolicyResponse(row, curr_qtype_name, obj){
+  calculatePolicyEquity(row, curr_qtype_name, obj){
 
     obj.count_non_empty++;
     obj.all_3 = (row.value_weight == 3 && obj.all_3);
     if(row.value_weight == 1)
       obj.count_1++;
-    if(curr_qtype_name == '6j'){
+    if(curr_qtype_name == '6i'){
       let response_value;
       if(obj.all_3)
         response_value = 9999;
@@ -627,7 +706,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       sub_category = sub_category.substring(1);
       let result = this.generateResult(response_value);
       let qcg = this.qcgToSSC[row.question_category_group]
-      console.log(response_value);
       if(qcg !== undefined)
         this.summaryData["Policy & Institutional"]["subComponents"][qcg][sub_category] = result;
     }
@@ -698,7 +776,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
           curr_qcat_name = row.question_category_type_name;
           curr_qtype_name = row.question_type_name;
           if(curr_qcat_name == 'p6'){
-            this.calculatePolicyResponse(row, curr_qtype_name, count_obj);
+            this.calculatePolicyEquity(row, curr_qtype_name, count_obj);
           } 
           else if(curr_qcat_name == 'p10'){
             this.calculatePolicyCoordination(row, curr_qtype_name, obj_coc);
@@ -711,26 +789,17 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   }
   // ==========================Gender Mainstreaming==============================
   calculateGenderPolicy(resobj, curr_qcat_name, curr_qtype_name, obj){
+
+    obj.count_non_empty_national++;
+    obj.all_3_national = (resobj.value_weight == 3 && obj.all_3_national);
+
     if (resobj && curr_qcat_name == "g1"){
       if(resobj.value_weight == 1){
         obj.count_1_national++;
       }
-      obj.count_non_empty_national++;
-    }
-    else if (resobj && curr_qcat_name == "g2"){
-      if(resobj.value_weight == 1){
-        obj.count_1_national++;
-      }
-      obj.all_3_national = (resobj.value_weight == 3 && obj.all_3_national);
-      obj.count_non_empty_national++;
-    }
-    else if (resobj && curr_qcat_name == "g3"){
-      if(resobj.value_weight == 1){
-        obj.count_1_national++;
-      }
-      obj.count_non_empty_national++;
+      //obj.count_non_empty_national++;
 
-      if(curr_qtype_name == "g3b"){
+      if(curr_qtype_name == "g1e"){
         let national_value = 9999;
         if(!obj.all_3_national)
           national_value = obj.count_1_national/obj.count_non_empty_national;
@@ -746,59 +815,45 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       }
     }
   }
-  calculateGenderGovernancy(resobj, curr_qtype_name, obj){
-    if(curr_qtype_name == "g6m2"){
-      obj.count_male_senior = parseInt(resobj.value);
-    } else if (curr_qtype_name == "g6m3"){
-      obj.count_male_director = parseInt(resobj.value);
-    } else if (curr_qtype_name == "g6f2"){
-      obj.count_female_senior = parseInt(resobj.value);
-    } else if (curr_qtype_name == "g6f3"){
-      obj.count_female_director = parseInt(resobj.value);
-      var res_val = 9999;
-      res_val = (obj.count_female_senior + obj.count_female_director) /
-      (obj.count_female_senior + obj.count_female_director + obj.count_male_senior + obj.count_male_director);
-      res_val *= 100
-      let sub_category = String(resobj.sub_category)
+  calculateGenderGovernancy(row, curr_qcat_name, obj){
+    obj.count_non_empty++;
+    obj.all_3 = (row.value_weight == 3 && obj.all_3);
+    if(row.value_weight == 1)
+      obj.count_1++;
+    if(curr_qcat_name == 'g5'){
+      let response_value;
+      if(obj.all_3)
+        response_value = 9999;
+      else {
+        response_value = obj.count_1/obj.count_non_empty;
+        response_value *= 100
+      }
+      obj.all_3 = true
+      obj.count_1 = 0
+      obj.count_non_empty = 0;
+      let sub_category = String(row.sub_category)
       sub_category = sub_category.substring(1);
-      let result = this.generateResult(res_val);
-      let qcg = this.qcgToSSC[resobj.question_category_group]
+      let result = this.generateResult(response_value);
+      let qcg = this.qcgToSSC[row.question_category_group]
       if(qcg !== undefined)
         this.summaryData["Gender"]["subComponents"][qcg][sub_category] = result;
     }
   }
-  calculateGenderMainstreaming(resobj, curr_qcat_name, obj){
-    if(curr_qcat_name == "g9"){
-      if (obj.staff_count == 0){
-        obj.staff_male = parseInt(resobj.value);
-      } else if (obj.staff_count == 1){
-        obj.staff_female = parseInt(resobj.value);
-        obj.staff_per = (obj.staff_female) / (obj.staff_female + obj.staff_male);
-        obj.staff_count = -1;
-      }
-      obj.staff_count++;
-    }
-    if(curr_qcat_name == "g10"){
-      if (obj.rep_count == 0){
-        obj.rep_male = parseInt(resobj.value);
-      } else if (obj.rep_count == 1){
-        obj.rep_female = parseInt(resobj.value);
-        obj.rep_per = (obj.rep_female) / (obj.rep_female + obj.rep_male);
-        obj.rep_count = -1;
-      }
-      obj.rep_count++;
-    }
-    if(curr_qcat_name == "g11"){
-      let res_val = 9999;
-      res_val = (obj.staff_per + obj.rep_per) / 2;
-      res_val *= 100
-      let sub_category = String(resobj.sub_category)
-      sub_category = sub_category.substring(1);
-      let result = this.generateResult(res_val);
-      let qcg = this.qcgToSSC[resobj.question_category_group]
-      if(qcg !== undefined)
-        this.summaryData["Gender"]["subComponents"][qcg][sub_category] = result;
-    }
+  calculateGenderTraining(row){
+    let response_value = 9999;
+    if(row.value_weight == 1)
+      response_value = 0.8;
+    if(row.value_weight == 2)
+      response_value = 0.2;
+    if(row.value_weight == 4)
+      response_value = 0.4;
+    response_value *= 100
+    let sub_category = String(row.sub_category)
+    sub_category = sub_category.substring(1);
+    let result = this.generateResult(response_value);
+    let qcg = this.qcgToSSC[row.question_category_group]
+    if(qcg !== undefined)
+      this.summaryData["Gender"]["subComponents"][qcg][sub_category] = result;
   }
   calculateGender(){
     let gender_comp = environment.component.gender;
@@ -811,25 +866,22 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
           "count_non_empty_national": 0
         },
         count_obj = {
-          "count_male_senior": 0, "count_male_director": 0,
-          "count_female_senior": 0, "count_female_director": 0
-        },
-        staff_rep_object = {
-          "staff_count": 0, "staff_male": 0, "staff_female": 0, "staff_per": 0,
-          "rep_count": 0, "rep_male": 0, "rep_female": 0, "rep_per": 0
-        }
+          "all_3": true,
+          "count_1": 0,
+          "count_non_empty": 0
+        };
         for(let row of data){
           let resobj = row;
           let curr_qcat_name = row.question_category_type_name;
           let curr_qtype_name = row.question_type_name;
-          if(curr_qcat_name == "g1" || curr_qcat_name == "g2" || curr_qcat_name == "g3"){
+          if(curr_qcat_name == "g1" ){
             this.calculateGenderPolicy(resobj, curr_qcat_name, curr_qtype_name, national_obj);
           }
-          if(curr_qcat_name == "g6"){
-            this.calculateGenderGovernancy(resobj, curr_qtype_name, count_obj)
+          else if(["g2","g3","g4_new","g4","g5"].indexOf(curr_qcat_name) > -1 ){
+            this.calculateGenderGovernancy(resobj, curr_qcat_name, count_obj)
           }
-          if (curr_qcat_name == "g9" || curr_qcat_name == "g10" || curr_qcat_name == "g11") {
-            this.calculateGenderMainstreaming(resobj, curr_qcat_name, staff_rep_object)
+          else if (curr_qcat_name == "g11") {
+            this.calculateGenderTraining(resobj)
           }
         }
       });
