@@ -76,7 +76,10 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
 
         var chart7_quest_type_array = [...this.translation['chart7_label_policy_component']];
         var chart7_datasets = {'Yes': [0,0,0,0,0,0,0,0,0],
-                                'No': [0,0,0,0,0,0,0,0,0]}
+                                'No': [0,0,0,0,0,0,0,0,0],
+                                'Unknown': [0,0,0,0,0,0,0,0,0],
+                                'In development': [0,0,0,0,0,0,0,0,0]
+                              }
         var chart7_sum_type_array = [0,0,0,0,0,0,0,0,0];
 
         var chart8_quest_type_array = [...this.translation['chart8_label_policy_component']];
@@ -475,7 +478,22 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               backgroundColor: cc.stackbarchart_colors[1],
               datalabels : cc.percentage_datalabels_small,
               label : this.translation['no']
-            }]
+            },
+            {
+              data: chart7_datasets['Unknown'],
+              borderWidth: 1,
+              backgroundColor: cc.stackbarchart_colors[2],
+              datalabels : cc.percentage_datalabels_small,
+              label : this.translation['Unknown']
+            },
+            {
+              data: chart7_datasets['In development'],
+              borderWidth: 1,
+              backgroundColor: cc.stackbarchart_colors[3],
+              datalabels : cc.percentage_datalabels_small_white,
+              label : this.translation['In development']
+            }
+          ]
           },
           options: {
             tooltips: cc.barchart_tooltips,

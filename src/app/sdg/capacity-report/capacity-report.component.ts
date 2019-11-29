@@ -81,9 +81,9 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         var chart5_label_array = [this.translation['not critical'], this.translation['somewhat critical'], this.translation['significantly critical'], this.translation['very critical']];
 
         var chart6_count = 0;
-        var chart6_count_array = [0,0,0];
+        var chart6_count_array = [0,0,0,0];
         var chart6_label: string = '';
-        var chart6_label_array = [this.translation['low capacity'], this.translation['partial capacity'], this.translation['complete capacity']];
+        var chart6_label_array = [this.translation['low capacity'], this.translation['partial capacity'], this.translation['complete capacity'], this.translation['Unknown']];
 
         var chart7_quest_type_array = [this.translation['Human resources development '],this.translation['Access to information '],
                                       this.translation['Science, technology '], this.translation['Inclusion, participation, ']];
@@ -196,7 +196,6 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         for (let v of chart6_count_array) char6_total += v;
         for (let i in chart6_count_array) chart6_count_array[i] = parseFloat((chart6_count_array[i]/char6_total*100).toFixed(0));
 
-        console.log(chart7_sum_type_array)
 
         Object.keys(chart7_datasets).forEach(function(key) {
           for (let i in chart7_datasets[key]) {
