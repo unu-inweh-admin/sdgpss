@@ -251,6 +251,28 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     }
     return result_obj
   }
+
+  generateResultNew(avg_value_unknown, avg_value_yes, avg_value_dev){
+    let result_obj = {
+      "class":"",
+      "result":""
+    }
+    if (avg_value_unknown === 9999 || avg_value_unknown === 999900){
+      result_obj.class = ""
+      result_obj.result = this.translation["No evidence"]
+    } else if(avg_value_yes > 50 && avg_value_yes <= 100){
+      result_obj.class = "green"
+      result_obj.result = this.translation["Adequate"]
+    } else if(avg_value_yes <= 50 && avg_value_dev < 50){
+      result_obj.class = "red"
+      result_obj.result = this.translation["Inadequate"]
+    } else if(avg_value_dev >= 50){
+      result_obj.class = "lightgreen"
+      result_obj.result = "In progress"
+    }
+    return result_obj
+  }
+
   generateStatusResult(avg_value){
     let result_obj = {
       "class":"",
@@ -484,7 +506,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     if(row.value_weight == 1)
       obj.count_1++;
     if(curr_qtype_name == "t5c"){
-      debugger;
       let response_value;
       if(obj.all_3)
         response_value = 9999;
