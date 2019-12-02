@@ -71,7 +71,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
 
         var chart9_results = [];
 
-        var chart6_pie_legend_values = [this.translation['excellent'],this.translation['adequate'],this.translation['inadequate'],this.translation['none']];
+        var chart6_pie_legend_values = [this.translation['adequate'],this.translation['inadequate'],this.translation['none'], this.translation['In development']];
         var chart6_pie_values = [0,0,0,0];
 
         var chart7_quest_type_array = [...this.translation['chart7_label_policy_component']];
@@ -227,11 +227,11 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             var sci = get_subcat_index(co,sco);
             chart9_results[sci] = r['value'];
           }
-          else if(r['question_category_type'] == 'p14'){
+          else if(r['question_category_type'] == 'p14' && r['question_type'] == '14a'){
               chart6_pie_values[r['value_weight']-1]++;
           }
         }
-        console.log(chart8_datasets)
+
         var chart2_total = 0;
         for (let v of chart2_pie_values) chart2_total += v;
         if(chart2_total==0) chart2_total=1;
