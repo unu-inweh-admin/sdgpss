@@ -257,7 +257,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       "class":"",
       "result":""
     }
-    if (avg_value_unknown === 9999 || avg_value_unknown === 999900){
+    if (avg_value_unknown === 100 ){
       result_obj.class = ""
       result_obj.result = this.translation["No evidence"]
     } else if(avg_value_yes > 50 && avg_value_yes <= 100){
@@ -334,7 +334,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.drrResults$ = this.resultService.getSummaryResults(drr_comp);
     this.subscription2 = this.drrResults$.subscribe(
       data => {
-        console.log(data)
         let curr_qcat_type_name;
         let count_obj1 = {
           "count_non_empty": 0,
@@ -443,7 +442,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.integrityResults$ = this.resultService.getSummaryResults(integrity_comp);
     this.subscription3 = this.integrityResults$.subscribe(
       data => {
-        console.log(data)
         let curr_qcat_type_name, curr_qtype_name;
         let count_obj1 = {
           "count_non_empty": 0,
@@ -519,8 +517,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       let sub_category = String(row.sub_category)
       sub_category = sub_category.substring(1);
       let result = this.generateResult(response_value);
-      console.log(sub_category)
-      console.log(response_value)
       let qcg = this.qcgToSSC[row.question_category_group]
       if(qcg !== undefined)
         this.summaryData["Integrity"]["subComponents"][qcg][sub_category] = result;
@@ -908,18 +904,21 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       });
   }
   // ==========================National Capacity==============================
-  calculateCapacityOverall(row){
-    let response_value = 0;
-    if(row.value_weight == 1)
-      response_value = 0.2;
-    if(row.value_weight == 2 || row.value_weight == 3)
-      response_value = 0.4;
-    if(row.value_weight == 4)
-      response_value = 0.8;
-    response_value *= 100
+  calculateCapacityOverall(row,obj){
+
+    if(row.value_weight == 3)           //yes -> complete capacity
+      obj.perc_yes=100;
+    else if(row.value_weight == 4)           //unknown -> unknown
+      obj.perc_unknown=100;
+    else if(row.value_weight == 2)           //In-development-> partial capacity
+      obj.perc_dev=100;
+    //After terminating condition
     let sub_category = String(row.sub_category)
     sub_category = sub_category.substring(1);
-    let result = this.generateResult(response_value);
+    let result = this.generateResultNew(obj.perc_unknown,obj.perc_yes,obj.perc_dev);
+    obj.perc_unknown=0;
+    obj.perc_yes=0;
+    obj.perc_dev=0;
     let qcg = this.qcgToSSC[row.question_category_group]
     if(qcg !== undefined)
       this.summaryData["Capacity"]["subComponents"][qcg][sub_category] = result;
@@ -984,14 +983,15 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.subscription6 = this.genderResults$.subscribe( data => {
         let value_obj = {
           "count_non_empty": 0, "count_1": 0, "all_3": true,  "none_1": false
-        }
+        }, value_obj1 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0};
+
 
         for(let row of data){
           let resobj = row;
           let curr_qcat_name = row.question_category_type_name;
           let curr_qtype_name = row.question_type_name;
           if(curr_qcat_name == "c2"){
-            this.calculateCapacityOverall(row);
+            this.calculateCapacityOverall(row,value_obj1);
           }
           else if(curr_qcat_name == 'c3'){
             this.calculateCapacityStrengthening(resobj, curr_qtype_name, value_obj);
