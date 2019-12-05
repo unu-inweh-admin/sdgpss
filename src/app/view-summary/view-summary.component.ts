@@ -273,6 +273,30 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     return result_obj
   }
 
+  generateResultRevised(per_value_yes, per_value_no, per_value_dev, per_value_unknown){
+    let result_obj = {
+      "class":"",
+      "result":""
+    }
+    var arr = [per_value_yes,per_value_no,per_value_dev,per_value_unknown]
+    var indexOfMaxValue = arr.indexOf(Math.max(...arr));
+
+    if (indexOfMaxValue == 0 ){                         //1. Yes, -> 0
+      result_obj.class = "green"
+      result_obj.result = this.translation["Adequate"]
+    } else if(indexOfMaxValue == 1){                    //2. No, -> 1
+      result_obj.class = "red"
+      result_obj.result = this.translation["Inadequate"]
+    } else if(indexOfMaxValue == 2){                    //3. In development, -> 2
+      result_obj.class = "lightgreen"
+      result_obj.result = "In progress"
+    } else if(indexOfMaxValue == 3){                    //4. Unknown -> 3
+      result_obj.class = ""
+      result_obj.result = this.translation["No evidence"]
+    }
+    return result_obj
+  }
+
   generateStatusResult(avg_value){
     let result_obj = {
       "class":"",
