@@ -751,46 +751,78 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         this.summaryData["Policy & Institutional"]["subComponents"][qcg][sub_category] = result;
     }
   }
-  calculatePolicyAwareness(row, curr_qtype_name){
-    let response_value;
+  calculatePolicyAwareness(row, curr_qtype_name, perc_ans){
+    // let response_value;
     if (curr_qtype_name == '14a'){
-      if(row.value_weight == 1)
-        response_value = 1;
-      if(row.value_weight == 2)
-        response_value = 0.75;
-      if(row.value_weight == 3)
-        response_value = 0.5;
-      if(row.value_weight == 4)
-        response_value = 0;
-      response_value *= 100
+      // if(row.value_weight == 1)
+      //   response_value = 1;
+      // if(row.value_weight == 2)
+      //   response_value = 0.75;
+      // if(row.value_weight == 3)
+      //   response_value = 0.5;
+      // if(row.value_weight == 4)
+      //   response_value = 0;
+      // response_value *= 100
+    if(row.value_weight == 1)           //Adequate > Yes
+      perc_ans.perc_yes=100;
+    else if(row.value_weight == 2)      //In-Adequate > No
+      perc_ans.perc_no=100;
+    else if(row.value_weight == 3)      //None > Unknown
+      perc_ans.perc_unknown=100;
+    else if(row.value_weight == 4)      //In development > In development
+      perc_ans.perc_dev=100;
       let sub_category = String(row.sub_category)
       sub_category = sub_category.substring(1);
-      let result = this.generateResult(response_value);
+      let result = this.generateResultRevised(perc_ans.perc_yes,perc_ans.perc_no,perc_ans.perc_dev,perc_ans.perc_unknown);
+      perc_ans.perc_unknown=0;
+      perc_ans.perc_yes=0;
+      perc_ans.perc_dev=0;
+      perc_ans.perc_no=0;
       let qcg = this.qcgToSSC[row.question_category_group]
       if(qcg !== undefined)
         this.summaryData["Policy & Institutional"]["subComponents"][qcg][sub_category] = result;
     }
   }
 
-  calculatePolicyCoordination(row, curr_qtype_name, obj){
-    obj.count_non_empty++;
-    obj.all_3 = (row.value_weight == 3 && obj.all_3);
-    if(row.value_weight == 1)
-      obj.count_1++;
+  calculatePolicyCoordination(row, curr_qtype_name, obj, perc_ans){
+    // obj.count_non_empty++;
+    // obj.all_3 = (row.value_weight == 3 && obj.all_3);
+    // if(row.value_weight == 1)
+    //   obj.count_1++;
+    // if(curr_qtype_name == '10 Default'){
+    //   let response_value;
+    //   if(obj.all_3)
+    //     response_value = 9999;
+    //   else {
+    //     response_value = obj.count_1/obj.count_non_empty;
+    //     response_value *= 100
+    //   }
+    //   obj.all_3 = true
+    //   obj.count_1 = 0
+    //   obj.count_non_empty = 0;
+    //   let sub_category = String(row.sub_category)
+    //   sub_category = sub_category.substring(1);
+    //   let result = this.generateResult(response_value);
+    //   let qcg = this.qcgToSSC[row.question_category_group]
+    //   if(qcg !== undefined)
+    //     this.summaryData["Policy & Institutional"]["subComponents"][qcg][sub_category] = result;
+    // }
     if(curr_qtype_name == '10 Default'){
-      let response_value;
-      if(obj.all_3)
-        response_value = 9999;
-      else {
-        response_value = obj.count_1/obj.count_non_empty;
-        response_value *= 100
-      }
-      obj.all_3 = true
-      obj.count_1 = 0
-      obj.count_non_empty = 0;
+      if(row.value_weight == 1)           //Yes
+        perc_ans.perc_yes=100;
+      else if(row.value_weight == 2)      //No
+        perc_ans.perc_no=100;
+      else if(row.value_weight == 3)      //Unknown
+        perc_ans.perc_unknown=100;
+      else if(row.value_weight == 4)      //In development
+        perc_ans.perc_dev=100;
       let sub_category = String(row.sub_category)
       sub_category = sub_category.substring(1);
-      let result = this.generateResult(response_value);
+      let result = this.generateResultRevised(perc_ans.perc_yes,perc_ans.perc_no,perc_ans.perc_dev,perc_ans.perc_unknown);
+      perc_ans.perc_unknown=0;
+      perc_ans.perc_yes=0;
+      perc_ans.perc_dev=0;
+      perc_ans.perc_no=0;
       let qcg = this.qcgToSSC[row.question_category_group]
       if(qcg !== undefined)
         this.summaryData["Policy & Institutional"]["subComponents"][qcg][sub_category] = result;
@@ -812,6 +844,18 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
           "count_1": 0,
           "count_non_empty": 0
         },
+        perc_ans = {
+          "perc_yes":0,
+          "perc_no":0,
+          "perc_unknown":0,
+          "perc_dev":0
+        },
+        perc_ans1 = {
+          "perc_yes":0,
+          "perc_no":0,
+          "perc_unknown":0,
+          "perc_dev":0
+        },
         curr_qcat_name = '', curr_qtype_name = '';
         for(let row of data){
           curr_qcat_name = row.question_category_type_name;
@@ -820,10 +864,10 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
             this.calculatePolicyEquity(row, curr_qtype_name, count_obj);
           } 
           else if(curr_qcat_name == 'p10'){
-            this.calculatePolicyCoordination(row, curr_qtype_name, obj_coc);
+            this.calculatePolicyCoordination(row, curr_qtype_name, obj_coc, perc_ans);
           }
           else if(curr_qcat_name == 'p14'){
-            this.calculatePolicyAwareness(row, curr_qtype_name)
+            this.calculatePolicyAwareness(row, curr_qtype_name, perc_ans1)
           }
         }
       });
@@ -945,6 +989,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     obj.perc_unknown=0;
     obj.perc_yes=0;
     obj.perc_dev=0;
+    obj.perc_no=0;
     let qcg = this.qcgToSSC[row.question_category_group]
     if(qcg !== undefined)
       this.summaryData["Capacity"]["subComponents"][qcg][sub_category] = result;
