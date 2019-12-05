@@ -555,6 +555,7 @@ table#summaryTable tbody td
 .content-section .answers {
     padding: 2px 12px;
     color: #000;
+    width: 585px;
 }
 .content-section .input-answers {
     padding: 1px 15px 1px 0;

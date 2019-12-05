@@ -61,8 +61,8 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         var chart1_pie_values = [0,0,0];
         var chart2_pie_legend_values = [this.translation['very important'], this.translation['somewhat important'], this.translation['not important'], this.translation['Unknown']];
         var chart2_pie_values = [0,0,0,0];
-        var chart3_pie_legend_values = [this.translation['yes'], this.translation['no'], this.translation['Unknown']];
-        var chart3_pie_values = [0,0,0];
+        var chart3_pie_legend_values = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+        var chart3_pie_values = [0,0,0,0];
         var chart4_pie_legend_values = [this.translation['very high'], this.translation['significant'], this.translation['low'], this.translation['none'],
          this.translation['informal only']];
         var chart4_pie_values = [0,0,0,0,0];
@@ -71,7 +71,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
 
         var chart9_results = [];
 
-        var chart6_pie_legend_values = [this.translation['adequate'],this.translation['inadequate'],this.translation['none'], this.translation['In development']];
+        var chart6_pie_legend_values = [this.translation['adequate'],this.translation['inadequate'], this.translation['In development'],this.translation['none']];
         var chart6_pie_values = [0,0,0,0];
 
         var chart7_quest_type_array = [...this.translation['chart7_label_policy_component']];
