@@ -936,10 +936,12 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       obj.perc_unknown=100;
     else if(row.value_weight == 2)           //In-development-> partial capacity
       obj.perc_dev=100;
+    else if(row.value_weight == 1)
+      obj.perc_no=100;
     //After terminating condition
     let sub_category = String(row.sub_category)
     sub_category = sub_category.substring(1);
-    let result = this.generateResultNew(obj.perc_unknown,obj.perc_yes,obj.perc_dev);
+    let result = this.generateResultRevised(obj.perc_yes, obj.perc_no, obj.perc_dev, obj.perc_unknown);
     obj.perc_unknown=0;
     obj.perc_yes=0;
     obj.perc_dev=0;
@@ -1007,7 +1009,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.subscription6 = this.genderResults$.subscribe( data => {
         let value_obj = {
           "count_non_empty": 0, "count_1": 0, "all_3": true,  "none_1": false
-        }, value_obj1 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0};
+        }, value_obj1 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0};
 
 
         for(let row of data){
