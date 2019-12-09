@@ -572,103 +572,122 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     }
   }
   // ==========================Finance==============================
-  calculateFinanceAdequacy(curr_qcat_name, row, funds_obj, flows_obj){
-    if(curr_qcat_name == "f2"){
-      funds_obj.available_funds = parseInt(row.value);
-    } else if(curr_qcat_name == "f3"){
-      funds_obj.needed_funds = parseInt(row.value);
-      funds_obj.total_available_funds = funds_obj.available_funds / funds_obj.needed_funds
-    } else if(curr_qcat_name == "f4" || curr_qcat_name == "f5" || curr_qcat_name == "f6" ||
-      curr_qcat_name == "f7" || curr_qcat_name == "f8" || curr_qcat_name == "f9" ||
-      curr_qcat_name == "f10" || curr_qcat_name == "f11"){
-      flows_obj.all_3_flows = (row.value_weight == 3 && flows_obj.all_3_flows);
-      if (row.value_weight == 1){
-        flows_obj.count_1_flows++;
-      }
-      if (curr_qcat_name == "f11"){
-        let res_val = 9999;
-        if (!flows_obj.all_3_flows){
-          res_val = flows_obj.count_1_flows/8
-          res_val = (res_val + funds_obj.total_available_funds) / 2
-          res_val *= 100
-        }
-        flows_obj.all_3_flows = true
-        flows_obj.count_1_flows = 0;
-        let sub_category = String(row.sub_category)
-        sub_category = sub_category.substring(1);
-        let result = this.generateResult(res_val);
+  calculateFinanceAdequacy(resobj, curr_qcat_name, obj){
+    if(resobj.value_weight == 1)           //yes 
+      obj.perc_yes++;
+    else if(resobj.value_weight == 2)           //no
+      obj.perc_no++;
+    else if(resobj.value_weight == 3)           //Unknown
+      obj.perc_unknown++;
+    else if(resobj.value_weight == 4)           //Indevelopment
+      obj.perc_dev++;
 
-        let qcg = this.qcgToSSC[row.question_category_group]
-        if(qcg !== undefined)
-          this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
-      }
-    }
-  }
-  calculateFinanceAccountability(row, obj){
-    obj.all_3_accountability = (row.value_weight == 3 && obj.all_3_accountability);
-    if (row.value_weight == 1){
-      obj.count_1_accountability++;
-    }
-    if (row.question_type_name == "f13c"){
-      let res_val = 9999;
-      if (!obj.all_3_accountability){
-        res_val = obj.count_1_accountability/3
-        res_val *= 100
-      }
+    //terminating condition
+    if (curr_qcat_name == 'f11'){
 
-      obj.all_3_accountability = true
-      obj.count_1_accountability = 0
-      let sub_category = String(row.sub_category)
+
+      let sub_category = String(resobj.sub_category)
       sub_category = sub_category.substring(1);
-      let result = this.generateResult(res_val);
-
-      let qcg = this.qcgToSSC[row.question_category_group]
+      Object.keys(obj).forEach(function(key) {
+        obj[key]=obj[key]/8;
+      });
+      let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);
+      obj.perc_dev=0;
+      obj.perc_no=0;
+      obj.perc_unknown=0;
+      obj.perc_yes=0;
+      obj.total=0;
+      let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
         this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
     }
   }
-  calculateFinanceSources(row, curr_qcat_name, obj){
-    obj.all_3_sources = (row.value_weight == 3 && obj.all_3_sources);
-    if (row.value_weight == 1){
-      obj.count_1_sources++;
-    }
-    if (curr_qcat_name == "f18"){
-      let res_val = 9999;
-      if (!obj.all_3_sources){
-        res_val = obj.count_1_sources/5
-        res_val *= 100
-      }
+  calculateFinanceAccountability(resobj, obj){
 
-      obj.all_3_sources = true
-      obj.count_1_sources = 0
-      let sub_category = String(row.sub_category)
+    if(resobj.value_weight == 1)           //yes 
+      obj.perc_yes++;
+    else if(resobj.value_weight == 2)           //no
+      obj.perc_no++;
+    else if(resobj.value_weight == 3)           //Unknown
+      obj.perc_unknown++;
+    else if(resobj.value_weight == 4)           //Indevelopment
+      obj.perc_dev++;
+
+    //terminating condition
+    if (resobj.question_type_name == 'f13c'){
+
+      let sub_category = String(resobj.sub_category)
       sub_category = sub_category.substring(1);
-      let result = this.generateResult(res_val);
-
-      let qcg = this.qcgToSSC[row.question_category_group]
+      Object.keys(obj).forEach(function(key) {
+        obj[key]=obj[key]/3;
+      });
+      let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);
+      obj.perc_dev=0;
+      obj.perc_no=0;
+      obj.perc_unknown=0;
+      obj.perc_yes=0;
+      obj.total=0;
+      let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
         this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
     }
   }
-  calculateFinanceEquity(row, obj){
-    obj.all_3_equity = (row.value_weight == 3 && obj.all_3_equity);
-    if (row.value_weight == 1){
-      obj.count_1_equity++;
-    }
-    if (row.question_type_name == "f20k"){
-      var res_val = 9999;
-      if (!obj.all_3_equity){
-        res_val = obj.count_1_equity/12
-        res_val *= 100
-      }
+  calculateFinanceSources(resobj, curr_qcat_name, obj){
 
-      obj.all_3_equity = true
-      obj.count_1_equity = 0
-      let sub_category = String(row.sub_category)
+    if(resobj.value_weight == 1)           //yes 
+      obj.perc_yes++;
+    else if(resobj.value_weight == 2)           //no
+      obj.perc_no++;
+    else if(resobj.value_weight == 3)           //Unknown
+      obj.perc_unknown++;
+    else if(resobj.value_weight == 4)           //Indevelopment
+      obj.perc_dev++;
+
+    //terminating condition
+    if (curr_qcat_name == 'f18'){
+
+      let sub_category = String(resobj.sub_category)
       sub_category = sub_category.substring(1);
-      let result = this.generateResult(res_val);
+      Object.keys(obj).forEach(function(key) {
+        obj[key]=obj[key]/5;
+      });
+      let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);
+      obj.perc_dev=0;
+      obj.perc_no=0;
+      obj.perc_unknown=0;
+      obj.perc_yes=0;
+      obj.total=0;
+      let qcg = this.qcgToSSC[resobj.question_category_group]
+      if(qcg !== undefined)
+        this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
+    }
+  }
+  calculateFinanceEquity(resobj, obj){
 
-      let qcg = this.qcgToSSC[row.question_category_group]
+    if(resobj.value_weight == 1)                //yes 
+      obj.perc_yes++;
+    else if(resobj.value_weight == 2)           //no
+      obj.perc_no++;
+    else if(resobj.value_weight == 3)           //Unknown
+      obj.perc_unknown++;
+    else if(resobj.value_weight == 4)           //Indevelopment
+      obj.perc_dev++;
+
+    //terminating condition
+    if (resobj.question_type_name == 'f20k'){
+
+      let sub_category = String(resobj.sub_category)
+      sub_category = sub_category.substring(1);
+      Object.keys(obj).forEach(function(key) {
+        obj[key]=obj[key]/12;
+      });
+      let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);
+      obj.perc_dev=0;
+      obj.perc_no=0;
+      obj.perc_unknown=0;
+      obj.perc_yes=0;
+      obj.total=0;
+      let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
         this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
     }
@@ -679,48 +698,37 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.subscription4 = this.financeResults$.subscribe(
       data => {
         let curr_qcat_name = "",
-        funds_obj = {
-          "available_funds" : 0,
-          "needed_funds" : 0,
-          "total_available_funds" : 0
-        },
-        flows_obj = {
-          "all_3_flows" : true,
-          "count_1_flows" : 0
-        },
-        accountability_obj = {
-          "all_3_accountability" : true,
-          "count_1_accountability" : 0
-        },
-        sources_obj = {
-          "all_3_sources" : true,
-          "count_1_sources" : 0
-        },
-        equity_obj = {
-          "all_3_equity": true,
-          "count_1_equity": 0
-        }
+        curr_qtype_name ="",
+        obj = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0},
+        obj1 = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0},
+        obj2 = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0},
+        obj3 = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0};
 
         for(let row of data){
           curr_qcat_name = row.question_category_type_name;
+          curr_qtype_name = row.question_type_name;
 
           if(curr_qcat_name == "f2" || curr_qcat_name == "f3" || curr_qcat_name == "f4" ||
             curr_qcat_name == "f5" || curr_qcat_name == "f6" || curr_qcat_name == "f7" ||
             curr_qcat_name == "f8" || curr_qcat_name == "f9" || curr_qcat_name == "f10" ||
             curr_qcat_name == "f11")
           {
-            this.calculateFinanceAdequacy(curr_qcat_name, row, funds_obj, flows_obj);
+            this.calculateFinanceAdequacy(row, curr_qcat_name, obj);
           }
           else if(curr_qcat_name == "f13"){
-            this.calculateFinanceAccountability(row, accountability_obj);
+            let valid_qtypes = ['f13a','f13b','f13c'];
+            debugger;
+            if (valid_qtypes.indexOf(curr_qtype_name) >= 0){
+              this.calculateFinanceAccountability(row, obj1);
+            }
           }
           else if(curr_qcat_name == "f14" || curr_qcat_name == "f15" || curr_qcat_name == "f16" ||
             curr_qcat_name == "f17" || curr_qcat_name == "f18")
           {
-            this.calculateFinanceSources(row, curr_qcat_name, sources_obj)
+            this.calculateFinanceSources(row, curr_qcat_name, obj2)
           }
           else if(curr_qcat_name == "f19" || curr_qcat_name == "f20"){
-            this.calculateFinanceEquity(row, equity_obj)
+            this.calculateFinanceEquity(row, obj3)
           }
         }
       });
@@ -754,15 +762,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   calculatePolicyAwareness(row, curr_qtype_name, perc_ans){
     // let response_value;
     if (curr_qtype_name == '14a'){
-      // if(row.value_weight == 1)
-      //   response_value = 1;
-      // if(row.value_weight == 2)
-      //   response_value = 0.75;
-      // if(row.value_weight == 3)
-      //   response_value = 0.5;
-      // if(row.value_weight == 4)
-      //   response_value = 0;
-      // response_value *= 100
     if(row.value_weight == 1)           //Adequate > Yes
       perc_ans.perc_yes=100;
     else if(row.value_weight == 2)      //In-Adequate > No
@@ -785,28 +784,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   }
 
   calculatePolicyCoordination(row, curr_qtype_name, obj, perc_ans){
-    // obj.count_non_empty++;
-    // obj.all_3 = (row.value_weight == 3 && obj.all_3);
-    // if(row.value_weight == 1)
-    //   obj.count_1++;
-    // if(curr_qtype_name == '10 Default'){
-    //   let response_value;
-    //   if(obj.all_3)
-    //     response_value = 9999;
-    //   else {
-    //     response_value = obj.count_1/obj.count_non_empty;
-    //     response_value *= 100
-    //   }
-    //   obj.all_3 = true
-    //   obj.count_1 = 0
-    //   obj.count_non_empty = 0;
-    //   let sub_category = String(row.sub_category)
-    //   sub_category = sub_category.substring(1);
-    //   let result = this.generateResult(response_value);
-    //   let qcg = this.qcgToSSC[row.question_category_group]
-    //   if(qcg !== undefined)
-    //     this.summaryData["Policy & Institutional"]["subComponents"][qcg][sub_category] = result;
-    // }
     if(curr_qtype_name == '10 Default'){
       if(row.value_weight == 1)           //Yes
         perc_ans.perc_yes=100;
