@@ -573,6 +573,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   }
   // ==========================Finance==============================
   calculateFinanceAdequacy(resobj, curr_qcat_name, obj){
+
     if(resobj.value_weight == 1)           //yes 
       obj.perc_yes++;
     else if(resobj.value_weight == 2)           //no
@@ -583,13 +584,13 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       obj.perc_dev++;
 
     //terminating condition
-    if (curr_qcat_name == 'f11'){
+    if (curr_qcat_name == 'f12'){
 
 
       let sub_category = String(resobj.sub_category)
       sub_category = sub_category.substring(1);
       Object.keys(obj).forEach(function(key) {
-        obj[key]=obj[key]/8;
+        obj[key]=obj[key]/9;
       });
       let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);
       obj.perc_dev=0;
@@ -600,6 +601,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
         this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
+        debugger;
     }
   }
   calculateFinanceAccountability(resobj, obj){
@@ -708,16 +710,15 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
           curr_qcat_name = row.question_category_type_name;
           curr_qtype_name = row.question_type_name;
 
-          if(curr_qcat_name == "f2" || curr_qcat_name == "f3" || curr_qcat_name == "f4" ||
+          if(curr_qcat_name == "f4" ||
             curr_qcat_name == "f5" || curr_qcat_name == "f6" || curr_qcat_name == "f7" ||
             curr_qcat_name == "f8" || curr_qcat_name == "f9" || curr_qcat_name == "f10" ||
-            curr_qcat_name == "f11")
+            curr_qcat_name == "f11" || curr_qcat_name == "f12")
           {
             this.calculateFinanceAdequacy(row, curr_qcat_name, obj);
           }
           else if(curr_qcat_name == "f13"){
             let valid_qtypes = ['f13a','f13b','f13c'];
-            debugger;
             if (valid_qtypes.indexOf(curr_qtype_name) >= 0){
               this.calculateFinanceAccountability(row, obj1);
             }
