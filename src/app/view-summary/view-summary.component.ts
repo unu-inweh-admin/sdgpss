@@ -601,7 +601,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
         this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
-        debugger;
     }
   }
   calculateFinanceAccountability(resobj, obj){
@@ -735,31 +734,37 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       });
   }
   // ==========================Policy & Institutional==============================
-  calculatePolicyEquity(row, curr_qtype_name, obj){
+  calculatePolicyEquity(resobj, curr_qtype_name, obj){
 
-    obj.count_non_empty++;
-    obj.all_3 = (row.value_weight == 3 && obj.all_3);
-    if(row.value_weight == 1)
-      obj.count_1++;
-    if(curr_qtype_name == '6i'){
-      let response_value;
-      if(obj.all_3)
-        response_value = 9999;
-      else {
-        response_value = obj.count_1/obj.count_non_empty;
-        response_value *= 100
-      }
-      obj.all_3 = true
-      obj.count_1 = 0
-      obj.count_non_empty = 0;
-      let sub_category = String(row.sub_category)
+
+    if(resobj.value_weight == 1)                //yes 
+      obj.perc_yes++;
+    else if(resobj.value_weight == 2)           //no
+      obj.perc_no++;
+    else if(resobj.value_weight == 3)           //Unknown
+      obj.perc_unknown++;
+    else if(resobj.value_weight == 4)           //Indevelopment
+      obj.perc_dev++;
+
+    //terminating condition
+    if (resobj.question_type_name == '6i'){ 
+      debugger;
+      let sub_category = String(resobj.sub_category)
       sub_category = sub_category.substring(1);
-      let result = this.generateResult(response_value);
-      let qcg = this.qcgToSSC[row.question_category_group]
+      Object.keys(obj).forEach(function(key) {
+        obj[key]=obj[key]/9;
+      });
+      let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);
+      obj.perc_dev=0;
+      obj.perc_no=0;
+      obj.perc_unknown=0;
+      obj.perc_yes=0;
+      let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
         this.summaryData["Policy & Institutional"]["subComponents"][qcg][sub_category] = result;
     }
   }
+
   calculatePolicyAwareness(row, curr_qtype_name, perc_ans){
     // let response_value;
     if (curr_qtype_name == '14a'){
@@ -767,10 +772,10 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       perc_ans.perc_yes=100;
     else if(row.value_weight == 2)      //In-Adequate > No
       perc_ans.perc_no=100;
-    else if(row.value_weight == 3)      //None > Unknown
-      perc_ans.perc_unknown=100;
-    else if(row.value_weight == 4)      //In development > In development
+    else if(row.value_weight == 3)      //In development > In development
       perc_ans.perc_dev=100;
+    else if(row.value_weight == 4)      //None > Unknown
+      perc_ans.perc_unknown=100;
       let sub_category = String(row.sub_category)
       sub_category = sub_category.substring(1);
       let result = this.generateResultRevised(perc_ans.perc_yes,perc_ans.perc_no,perc_ans.perc_dev,perc_ans.perc_unknown);
@@ -784,7 +789,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     }
   }
 
-  calculatePolicyCoordination(row, curr_qtype_name, obj, perc_ans){
+  calculatePolicyCoordination(row, curr_qtype_name, perc_ans){
     if(curr_qtype_name == '10 Default'){
       if(row.value_weight == 1)           //Yes
         perc_ans.perc_yes=100;
@@ -812,15 +817,11 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.policyResults$ = this.resultService.getSummaryResults(policy_comp);
     this.subscription5 = this.policyResults$.subscribe(
       data => {
-        let count_obj = {
-          "all_3": true,
-          "count_1": 0,
-          "count_non_empty": 0
-        },
-        obj_coc = {
-          "all_3": true,
-          "count_1": 0,
-          "count_non_empty": 0
+        let perc_ans2 = {
+          "perc_yes":0,
+          "perc_no":0,
+          "perc_unknown":0,
+          "perc_dev":0
         },
         perc_ans = {
           "perc_yes":0,
@@ -839,15 +840,16 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
           curr_qcat_name = row.question_category_type_name;
           curr_qtype_name = row.question_type_name;
           if(curr_qcat_name == 'p6'){
-            this.calculatePolicyEquity(row, curr_qtype_name, count_obj);
+            if (['6j'].indexOf(curr_qtype_name) == -1)
+              this.calculatePolicyEquity(row, curr_qtype_name, perc_ans2);
           } 
           else if(curr_qcat_name == 'p10'){
-            this.calculatePolicyCoordination(row, curr_qtype_name, obj_coc, perc_ans);
+            this.calculatePolicyCoordination(row, curr_qtype_name, perc_ans);
           }
           else if(curr_qcat_name == 'p14'){
             this.calculatePolicyAwareness(row, curr_qtype_name, perc_ans1)
           }
-        }
+        }``
       });
   }
   // ==========================Gender Mainstreaming==============================
@@ -974,29 +976,27 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
   }
   calculateCapacityStrengthening(resobj, curr_qtype_name, obj){
 
-    if(curr_qtype_name != "Details"){
-      obj.count_non_empty++;
-      if(resobj.value_weight == 1)
-        obj.count_1++;
-    }
-    if( ['None', 'Other','Details'].indexOf(curr_qtype_name) < 0)
-      obj.all_3 = (resobj.value_weight == 3 && obj.all_3);
-    else if (curr_qtype_name == "None")
-      obj.none_1 = (resobj.value_weight == 1);
+
+    if(resobj.value_weight == 1)           //yes 
+      obj.perc_yes++;
+    else if(resobj.value_weight == 2)           //no
+      obj.perc_no++;
+    else if(resobj.value_weight == 3)           //Unknown
+      obj.perc_unknown++;
+    else if(resobj.value_weight == 4)           //Indevelopment
+      obj.perc_dev++;
+    //terminating condition
     if (curr_qtype_name == 'Other'){
-      var v,response_value;
-      if(obj.all_3)
-        v = 9999;
-      else if (obj.none_1)
-        v = 0;
-      else
-        v = obj.count_1/obj.count_non_empty;
-      response_value = v;
-      obj.all_3 = true, obj.none_1 = false, obj.count_1 = 0, obj.count_non_empty = 0;
-      response_value *= 100
       let sub_category = String(resobj.sub_category)
       sub_category = sub_category.substring(1);
-      let result = this.generateResult(response_value);
+      Object.keys(obj).forEach(function(key) {
+        obj[key]=obj[key]/10;
+      });
+      let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);
+      obj.perc_dev=0;
+      obj.perc_no=0;
+      obj.perc_unknown=0;
+      obj.perc_yes=0;
       let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
         this.summaryData["Capacity"]["subComponents"][qcg][sub_category] = result;
@@ -1027,7 +1027,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       obj.perc_no=0;
       obj.perc_unknown=0;
       obj.perc_yes=0;
-      obj.total=0;
       let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
         this.summaryData["Capacity"]["subComponents"][qcg][sub_category] = result;
@@ -1040,6 +1039,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         let value_obj = {
           "count_non_empty": 0, "count_1": 0, "all_3": true,  "none_1": false
         }, value_obj1 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0},
+        value_obj2 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0},
         value_obj3 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0};
 
 
@@ -1051,11 +1051,11 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
             this.calculateCapacityOverall(row,value_obj1);
           }
           else if(curr_qcat_name == 'c3'){
-            this.calculateCapacityStrengthening(resobj, curr_qtype_name, value_obj);
+            if (['Details','None'].indexOf(curr_qtype_name) == -1)
+              this.calculateCapacityStrengthening(resobj, curr_qtype_name, value_obj2);
           }
           else if(curr_qcat_name == 'c4'){
             let valid_qtypes = ['Human Policy','Human enforced','Knowledge policy','Knowledge enforced'];
-            let valid_qtypes_number = [1,2,3,4];
             if (valid_qtypes.indexOf(curr_qtype_name) >= 0){
             this.calculateCapacityProgress(resobj, curr_qtype_name , value_obj3)
             }
