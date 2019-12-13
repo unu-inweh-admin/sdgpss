@@ -748,7 +748,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
 
     //terminating condition
     if (resobj.question_type_name == '6i'){ 
-      debugger;
       let sub_category = String(resobj.sub_category)
       sub_category = sub_category.substring(1);
       Object.keys(obj).forEach(function(key) {
@@ -849,73 +848,82 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
           else if(curr_qcat_name == 'p14'){
             this.calculatePolicyAwareness(row, curr_qtype_name, perc_ans1)
           }
-        }``
+        }
       });
   }
   // ==========================Gender Mainstreaming==============================
-  calculateGenderPolicy(resobj, curr_qcat_name, curr_qtype_name, obj){
+  calculateGenderPolicy(resobj, obj){
 
-    obj.count_non_empty_national++;
-    obj.all_3_national = (resobj.value_weight == 3 && obj.all_3_national);
-
-    if (resobj && curr_qcat_name == "g1"){
-      if(resobj.value_weight == 1){
-        obj.count_1_national++;
-      }
-      //obj.count_non_empty_national++;
-
-      if(curr_qtype_name == "g1e"){
-        let national_value = 9999;
-        if(!obj.all_3_national)
-          national_value = obj.count_1_national/obj.count_non_empty_national;
-
-        obj.count_1_national = 0, obj.count_non_empty_national =0;
-        national_value *= 100
-        let sub_category = String(resobj.sub_category)
-        sub_category = sub_category.substring(1);
-        let result = this.generateResult(national_value);
-        let qcg = this.qcgToSSC[resobj.question_category_group]
-        if(qcg !== undefined)
+    if(resobj.value_weight == 1)           //yes 
+      obj.perc_yes++;
+    else if(resobj.value_weight == 2)           //no
+      obj.perc_no++;
+    else if(resobj.value_weight == 3)           //Unknown
+      obj.perc_unknown++;
+    else if(resobj.value_weight == 4)           //Indevelopment
+      obj.perc_dev++;
+    //terminating condition
+    if (resobj.question_type_name == 'g1e'){
+      let sub_category = String(resobj.sub_category)
+      sub_category = sub_category.substring(1);
+      Object.keys(obj).forEach(function(key) {
+        obj[key]=obj[key]/5;
+      });
+      let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);
+      obj.perc_dev=0;
+      obj.perc_no=0;
+      obj.perc_unknown=0;
+      obj.perc_yes=0;
+      let qcg = this.qcgToSSC[resobj.question_category_group]
+      if(qcg !== undefined)
           this.summaryData["Gender"]["subComponents"][qcg][sub_category] = result;
       }
     }
-  }
-  calculateGenderGovernancy(row, curr_qcat_name, obj){
-    obj.count_non_empty++;
-    obj.all_3 = (row.value_weight == 3 && obj.all_3);
-    if(row.value_weight == 1)
-      obj.count_1++;
-    if(curr_qcat_name == 'g5'){
-      let response_value;
-      if(obj.all_3)
-        response_value = 9999;
-      else {
-        response_value = obj.count_1/obj.count_non_empty;
-        response_value *= 100
-      }
-      obj.all_3 = true
-      obj.count_1 = 0
-      obj.count_non_empty = 0;
-      let sub_category = String(row.sub_category)
+  
+  calculateGenderGovernancy(resobj, obj){
+    debugger;
+    if(resobj.value_weight == 1)           //yes 
+      obj.perc_yes++;
+    else if(resobj.value_weight == 2)           //no
+      obj.perc_no++;
+    else if(resobj.value_weight == 3)           //Unknown
+      obj.perc_unknown++;
+    else if(resobj.value_weight == 4)           //Indevelopment
+      obj.perc_dev++;
+    //terminating condition
+    if (resobj.question_category_type_name == 'g4_new'){
+      let sub_category = String(resobj.sub_category)
       sub_category = sub_category.substring(1);
-      let result = this.generateResult(response_value);
-      let qcg = this.qcgToSSC[row.question_category_group]
+      Object.keys(obj).forEach(function(key) {
+        obj[key]=obj[key]/5;
+      });
+      let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);
+      obj.perc_dev=0;
+      obj.perc_no=0;
+      obj.perc_unknown=0;
+      obj.perc_yes=0;
+      let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
-        this.summaryData["Gender"]["subComponents"][qcg][sub_category] = result;
-    }
+          this.summaryData["Gender"]["subComponents"][qcg][sub_category] = result;
+      }
   }
-  calculateGenderTraining(row){
-    let response_value = 9999;
-    if(row.value_weight == 1)
-      response_value = 0.8;
-    if(row.value_weight == 2)
-      response_value = 0.2;
-    if(row.value_weight == 4)
-      response_value = 0.4;
-    response_value *= 100
+  calculateGenderTraining(row,obj){
+    if(row.value_weight == 1)                //yes
+      obj.perc_yes=100;
+    else if(row.value_weight == 3)           //unknown
+      obj.perc_unknown=100;
+    else if(row.value_weight == 4)           //In-development
+      obj.perc_dev=100;
+    else if(row.value_weight == 2)           // No
+      obj.perc_no=100;
+    //After terminating condition
     let sub_category = String(row.sub_category)
     sub_category = sub_category.substring(1);
-    let result = this.generateResult(response_value);
+    let result = this.generateResultRevised(obj.perc_yes, obj.perc_no, obj.perc_dev, obj.perc_unknown);
+    obj.perc_unknown=0;
+    obj.perc_yes=0;
+    obj.perc_dev=0;
+    obj.perc_no=0;
     let qcg = this.qcgToSSC[row.question_category_group]
     if(qcg !== undefined)
       this.summaryData["Gender"]["subComponents"][qcg][sub_category] = result;
@@ -925,28 +933,22 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.genderResults$ = this.resultService.getSummaryResults(gender_comp);
     this.subscription5 = this.genderResults$.subscribe(
       data => {
-        let national_obj = {
-          "all_3_national": true,
-          "count_1_national": 0,
-          "count_non_empty_national": 0
-        },
-        count_obj = {
-          "all_3": true,
-          "count_1": 0,
-          "count_non_empty": 0
-        };
+        console.log(data)
+        let value_obj1 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0},
+        value_obj2 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0},
+        value_obj3 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0};
         for(let row of data){
           let resobj = row;
           let curr_qcat_name = row.question_category_type_name;
           let curr_qtype_name = row.question_type_name;
           if(curr_qcat_name == "g1" ){
-            this.calculateGenderPolicy(resobj, curr_qcat_name, curr_qtype_name, national_obj);
+            this.calculateGenderPolicy(resobj, value_obj1);
           }
           else if(["g2","g3","g4_new","g4","g5"].indexOf(curr_qcat_name) > -1 ){
-            this.calculateGenderGovernancy(resobj, curr_qcat_name, count_obj)
+            this.calculateGenderGovernancy(resobj, value_obj2)
           }
           else if (curr_qcat_name == "g11") {
-            this.calculateGenderTraining(resobj)
+            this.calculateGenderTraining(resobj,value_obj3);
           }
         }
       });
