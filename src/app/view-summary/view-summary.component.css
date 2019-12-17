@@ -19,16 +19,20 @@
   color: #1f497d;
 }
 .content-section table tbody tr td.lightgreen {
-  background: #cff3e5;
+  background: #ABD9D6;
 }
 .content-section table tbody tr td.green {
-  background: #46c389;
+  background: #239561;
   color: white;
 }
 .content-section table tbody tr td.red {
- background: #CC4E49;
+ background: #CB331F;
  color: white;
 }
+.content-section table tbody tr td.noevidence {
+  background: #3B3D3E;
+  color: white;
+ }
 .content-section table tbody tr td.lightblue {
  background: #d9eefd;
 }

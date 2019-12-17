@@ -231,47 +231,47 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.rowHeadings = targets_ordered;
   }
 
-  generateResult(avg_value){
-    let result_obj = {
-      "class":"",
-      "result":""
-    }
-    if (avg_value === 9999 || avg_value === 999900){
-      result_obj.class = ""
-      result_obj.result = this.translation["No evidence"]
-    } else if(avg_value > 66){
-      result_obj.class = "green"
-      result_obj.result = this.translation["Significant"]
-    } else if(avg_value > 33){
-      result_obj.class = "lightgreen"
-      result_obj.result = this.translation["Adequate"]
-    } else if(avg_value >= 0){
-      result_obj.class = "red"
-      result_obj.result = this.translation["Inadequate"]
-    }
-    return result_obj
-  }
+  // generateResult(avg_value){
+  //   let result_obj = {
+  //     "class":"",
+  //     "result":""
+  //   }
+  //   if (avg_value === 9999 || avg_value === 999900){
+  //     result_obj.class = ""
+  //     result_obj.result = this.translation["No evidence"]
+  //   } else if(avg_value > 66){
+  //     result_obj.class = "green"
+  //     result_obj.result = this.translation["Significant"]
+  //   } else if(avg_value > 33){
+  //     result_obj.class = "lightgreen"
+  //     result_obj.result = this.translation["Adequate"]
+  //   } else if(avg_value >= 0){
+  //     result_obj.class = "red"
+  //     result_obj.result = this.translation["Inadequate"]
+  //   }
+  //   return result_obj
+  // }
 
-  generateResultNew(avg_value_unknown, avg_value_yes, avg_value_dev){
-    let result_obj = {
-      "class":"",
-      "result":""
-    }
-    if (avg_value_unknown === 100 ){
-      result_obj.class = ""
-      result_obj.result = this.translation["No evidence"]
-    } else if(avg_value_yes > 50 && avg_value_yes <= 100){
-      result_obj.class = "green"
-      result_obj.result = this.translation["Adequate"]
-    } else if(avg_value_yes <= 50 && avg_value_dev < 50){
-      result_obj.class = "red"
-      result_obj.result = this.translation["Inadequate"]
-    } else if(avg_value_dev >= 50){
-      result_obj.class = "lightgreen"
-      result_obj.result = "In progress"
-    }
-    return result_obj
-  }
+  // generateResultNew(avg_value_unknown, avg_value_yes, avg_value_dev){
+  //   let result_obj = {
+  //     "class":"",
+  //     "result":""
+  //   }
+  //   if (avg_value_unknown === 100 ){
+  //     result_obj.class = "noevidence"
+  //     result_obj.result = this.translation["No evidence"]
+  //   } else if(avg_value_yes > 50 && avg_value_yes <= 100){
+  //     result_obj.class = "green"
+  //     result_obj.result = this.translation["Adequate"]
+  //   } else if(avg_value_yes <= 50 && avg_value_dev < 50){
+  //     result_obj.class = "red"
+  //     result_obj.result = this.translation["Inadequate"]
+  //   } else if(avg_value_dev >= 50){
+  //     result_obj.class = "lightgreen"
+  //     result_obj.result = "In progress"
+  //   }
+  //   return result_obj
+  // }
 
   generateResultRevised(per_value_yes, per_value_no, per_value_dev, per_value_unknown){
     let result_obj = {
@@ -291,7 +291,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       result_obj.class = "lightgreen"
       result_obj.result = "In progress"
     } else if(indexOfMaxValue == 3){                    //4. Unknown -> 3
-      result_obj.class = ""
+      result_obj.class = "noevidence"
       result_obj.result = this.translation["No evidence"]
     }
     return result_obj
@@ -359,22 +359,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.subscription2 = this.drrResults$.subscribe(
       data => {
         let curr_qcat_type_name;
-        let count_obj1 = {
-          "count_non_empty": 0,
-          "all_3": 0,
-          "count_1": 0
-        }
-        let count_obj2 = {
-          "count_non_empty": 0,
-          "all_3": 0,
-          "count_1": 0
-        }
-        let value_obj = {
-          "count_non_empty": 0,
-          "all_3": 0,
-          "count_1": 0
-        },
-        obj = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0},
+        let obj = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0},
         obj1 = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0},
         obj2 = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0};
         for(let row of data){
@@ -481,6 +466,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.integrityResults$ = this.resultService.getSummaryResults(integrity_comp);
     this.subscription3 = this.integrityResults$.subscribe(
       data => {
+        console.log(data)
         let curr_qcat_type_name, curr_qtype_name;
         let count_obj1 = {
           "count_non_empty": 0,
@@ -496,92 +482,109 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
           "count_non_empty": 0,
           "all_3": 0,
           "count_1": 0
-        }
+        };
+
+        let obj = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0},
+        obj1 = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0},
+        obj2 = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0};
+
         for(let row of data){
           curr_qcat_type_name = row.question_category_type_name;
           curr_qtype_name = row.question_type_name
-          if(["t1","t2","t3","t7","t4"].indexOf(curr_qcat_type_name) > -1){
-            this.calculatePolicyIntegrity(row, count_obj1, curr_qcat_type_name);
+          if(["t1a","t2a","t3a","t7a","t4a","t4b","t4c"].indexOf(curr_qtype_name) > -1){
+            this.calculatePolicyIntegrity(row, obj);
           }
-          else if(["t5"].indexOf(curr_qcat_type_name) > -1){
-            this.calculatePublicSector(row, count_obj2, curr_qtype_name);
+          else if(["t5a","t5b","t5c"].indexOf(curr_qtype_name) > -1){
+            this.calculatePublicSector(row, obj1);
           }
-          else if(["t6"].indexOf(curr_qcat_type_name) > -1){
-            this.calculateWBProtection(row, count_obj3, curr_qtype_name);
+          else if(["t6a","t6b","t6c"].indexOf(curr_qtype_name) > -1){
+            this.calculateWBProtection(row, obj2);
           }
         }
       });
   }
 
-  calculatePolicyIntegrity(row, obj, curr_qcat_type_name){
-    obj.count_non_empty++;
-    obj.all_3 = (row.value_weight == 3 && obj.all_3);
-    if(row.value_weight == 1)
-      obj.count_1++;
-    if(curr_qcat_type_name == "t7"){
-      let response_value;
-      if(obj.all_3)
-        response_value = 9999;
-      else {
-        response_value = obj.count_1/obj.count_non_empty;
-        response_value *= 100
-      }
-      obj.all_3 = true
-      obj.count_1 = 0
-      obj.count_non_empty = 0;
-      let sub_category = String(row.sub_category)
+  calculatePolicyIntegrity(resobj, obj){
+ 
+    if(resobj.value_weight == 1)                //yes 
+      obj.perc_yes++;
+    else if(resobj.value_weight == 2)           //no
+      obj.perc_no++;
+    else if(resobj.value_weight == 3)           //Unknown
+      obj.perc_unknown++;
+    else if(resobj.value_weight == 4)           //Indevelopment
+      obj.perc_dev++;
+
+    //terminating condition
+    if (resobj.question_type_name == 't7a'){ 
+      let sub_category = String(resobj.sub_category)
       sub_category = sub_category.substring(1);
-      let result = this.generateResult(response_value);
-      let qcg = this.qcgToSSC[row.question_category_group]
+      Object.keys(obj).forEach(function(key) {
+        obj[key]=obj[key]/7;
+      });
+      let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);
+      obj.perc_dev=0;
+      obj.perc_no=0;
+      obj.perc_unknown=0;
+      obj.perc_yes=0;
+      let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
         this.summaryData["Integrity"]["subComponents"][qcg][sub_category] = result;
     }
   }
-  calculatePublicSector(row, obj, curr_qtype_name){
-    obj.count_non_empty++;
-    obj.all_3 = (row.value_weight == 3 && obj.all_3);
-    if(row.value_weight == 1)
-      obj.count_1++;
-    if(curr_qtype_name == "t5c"){
-      let response_value;
-      if(obj.all_3)
-        response_value = 9999;
-      else {
-        response_value = obj.count_1/3;
-        response_value *= 100
-      }
-      obj.all_3 = true
-      obj.count_1 = 0
-      obj.count_non_empty = 0;
-      let sub_category = String(row.sub_category)
+  calculatePublicSector(resobj, obj){
+    if(resobj.value_weight == 1)                //yes 
+      obj.perc_yes++;
+    else if(resobj.value_weight == 2)           //no
+      obj.perc_no++;
+    else if(resobj.value_weight == 3)           //Unknown
+      obj.perc_unknown++;
+    else if(resobj.value_weight == 4)           //Indevelopment
+      obj.perc_dev++;
+
+    //terminating condition
+    if (resobj.question_type_name == 't5c'){ 
+      debugger;
+      let sub_category = String(resobj.sub_category)
       sub_category = sub_category.substring(1);
-      let result = this.generateResult(response_value);
-      let qcg = this.qcgToSSC[row.question_category_group]
+      Object.keys(obj).forEach(function(key) {
+        obj[key]=obj[key]/3;
+      });
+      let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);
+      obj.perc_dev=0;
+      obj.perc_no=0;
+      obj.perc_unknown=0;
+      obj.perc_yes=0;
+      let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
         this.summaryData["Integrity"]["subComponents"][qcg][sub_category] = result;
     }
   }
 
-  calculateWBProtection(row, obj, curr_qtype_name){
-    obj.count_non_empty++;
-    obj.all_3 = (row.value_weight == 3 && obj.all_3);
-    if(row.value_weight == 1)
-      obj.count_1++;
-    if(curr_qtype_name == "t6c"){
-      let response_value;
-      if(obj.all_3)
-        response_value = 9999;
-      else {
-        response_value = obj.count_1/3;
-        response_value *= 100
-      }
-      obj.all_3 = true
-      obj.count_1 = 0
-      obj.count_non_empty = 0;
-      let sub_category = String(row.sub_category)
+  calculateWBProtection(resobj, obj){
+
+    if(resobj.value_weight == 1)                //yes 
+      obj.perc_yes++;
+    else if(resobj.value_weight == 2)           //no
+      obj.perc_no++;
+    else if(resobj.value_weight == 3)           //Unknown
+      obj.perc_unknown++;
+    else if(resobj.value_weight == 4)           //Indevelopment
+      obj.perc_dev++;
+
+    //terminating condition
+    if (resobj.question_type_name == 't6c'){ 
+      let sub_category = String(resobj.sub_category)
       sub_category = sub_category.substring(1);
-      let result = this.generateResult(response_value);
-      let qcg = this.qcgToSSC[row.question_category_group]
+      Object.keys(obj).forEach(function(key) {
+        obj[key]=obj[key]/3;
+      });
+      let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);
+      obj.perc_dev=0;
+      obj.perc_no=0;
+      obj.perc_unknown=0;
+      obj.perc_yes=0;
+      let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
         this.summaryData["Integrity"]["subComponents"][qcg][sub_category] = result;
     }
@@ -896,7 +899,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     }
   
   calculateGenderGovernancy(resobj, obj){
-    debugger;
+
     if(resobj.value_weight == 1)           //yes 
       obj.perc_yes++;
     else if(resobj.value_weight == 2)           //no
