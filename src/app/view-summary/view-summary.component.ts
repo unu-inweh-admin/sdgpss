@@ -373,89 +373,104 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
           "count_non_empty": 0,
           "all_3": 0,
           "count_1": 0
-        }
+        },
+        obj = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0},
+        obj1 = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0},
+        obj2 = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0};
         for(let row of data){
           curr_qcat_type_name = row.question_category_type_name;
           if(["r1","r2","r3"].indexOf(curr_qcat_type_name) > -1){
-            this.calculateDRRStrategies(row, count_obj1, curr_qcat_type_name);
+            this.calculateDRRStrategies(row, obj);
           }
           else if(["r4","r8","r9","r10"].indexOf(curr_qcat_type_name) > -1){
-            this.calculateDRRAssessments(row, count_obj2, curr_qcat_type_name);
+            this.calculateDRRAssessments(row, obj1);
           }
           else if(["r13","r15"].indexOf(curr_qcat_type_name) > -1){
-            this.calculateDRRInfrastructure(row, value_obj, curr_qcat_type_name);
+            this.calculateDRRInfrastructure(row, obj2);
           }
         }
       });
   }
-  calculateDRRStrategies(row, obj, curr_qcat_type_name){
-    obj.count_non_empty++;
-    obj.all_3 = (row.value_weight == 3 && obj.all_3);
-    if(row.value_weight == 1)
-      obj.count_1++;
-    if(curr_qcat_type_name == "r3"){
-      let response_value;
-      if(obj.all_3)
-        response_value = 9999;
-      else {
-        response_value = obj.count_1/obj.count_non_empty;
-        response_value *= 100
-      }
-      obj.all_3 = true
-      obj.count_1 = 0
-      obj.count_non_empty = 0;
-      let sub_category = String(row.sub_category)
+  calculateDRRStrategies(resobj, obj){
+ 
+    if(resobj.value_weight == 1)                //yes 
+      obj.perc_yes++;
+    else if(resobj.value_weight == 2)           //no
+      obj.perc_no++;
+    else if(resobj.value_weight == 3)           //Unknown
+      obj.perc_unknown++;
+    else if(resobj.value_weight == 4)           //Indevelopment
+      obj.perc_dev++;
+
+    //terminating condition
+    if (resobj.question_category_type_name == 'r3'){ 
+      let sub_category = String(resobj.sub_category)
       sub_category = sub_category.substring(1);
-      let result = this.generateResult(response_value);
-      let qcg = this.qcgToSSC[row.question_category_group]
+      Object.keys(obj).forEach(function(key) {
+        obj[key]=obj[key]/3;
+      });
+      let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);
+      obj.perc_dev=0;
+      obj.perc_no=0;
+      obj.perc_unknown=0;
+      obj.perc_yes=0;
+      let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
         this.summaryData["DRR/Resilience"]["subComponents"][qcg][sub_category] = result;
     }
   }
-  calculateDRRAssessments(row, obj, curr_qcat_type_name){
-    obj.count_non_empty++;
-    obj.all_3 = (row.value_weight == 3 && obj.all_3);
-    if(row.value_weight == 1)
-      obj.count_1++;
-    if(curr_qcat_type_name == "r10"){
-      let response_value;
-      if(obj.all_3)
-        response_value = 9999;
-      else {
-        response_value = obj.count_1/obj.count_non_empty;
-        response_value *= 100
-      }
-      obj.all_3 = true
-      obj.count_1 = 0
-      obj.count_non_empty = 0;
-      let sub_category = String(row.sub_category)
+  calculateDRRAssessments(resobj, obj){
+ 
+    if(resobj.value_weight == 1)                //yes 
+      obj.perc_yes++;
+    else if(resobj.value_weight == 2)           //no
+      obj.perc_no++;
+    else if(resobj.value_weight == 3)           //Unknown
+      obj.perc_unknown++;
+    else if(resobj.value_weight == 4)           //Indevelopment
+      obj.perc_dev++;
+
+    //terminating condition
+    if (resobj.question_category_type_name == 'r10'){ 
+      let sub_category = String(resobj.sub_category)
       sub_category = sub_category.substring(1);
-      let result = this.generateResult(response_value);
-      let qcg = this.qcgToSSC[row.question_category_group]
+      Object.keys(obj).forEach(function(key) {
+        obj[key]=obj[key]/4;
+      });
+      let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);
+      obj.perc_dev=0;
+      obj.perc_no=0;
+      obj.perc_unknown=0;
+      obj.perc_yes=0;
+      let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
         this.summaryData["DRR/Resilience"]["subComponents"][qcg][sub_category] = result;
     }
   }
-  calculateDRRInfrastructure(row, obj, curr_qcat_type_name){
-    obj.count_non_empty++;
-    obj.all_3 = (row.value_weight == 3 && obj.all_3);
-    if(row.value_weight == 1)
-      obj.count_1++;
-    if(curr_qcat_type_name == "r15"){
-      let response_value;
-      if(obj.all_3)
-        response_value = 9999;
-      else {
-        response_value = obj.count_1/obj.count_non_empty;
-        response_value *= 100
-      }
-      obj.all_3 = true
-      obj.count_1 = 0
-      obj.count_non_empty = 0;
-      let sub_category = String(row.sub_category)
+  calculateDRRInfrastructure(resobj, obj){
+ 
+    if(resobj.value_weight == 1)                //yes 
+      obj.perc_yes++;
+    else if(resobj.value_weight == 2)           //no
+      obj.perc_no++;
+    else if(resobj.value_weight == 3)           //Unknown
+      obj.perc_unknown++;
+    else if(resobj.value_weight == 4)           //Indevelopment
+      obj.perc_dev++;
+
+    //terminating condition
+    if (resobj.question_category_type_name == 'r15'){ 
+      let sub_category = String(resobj.sub_category)
       sub_category = sub_category.substring(1);
-      let result = this.generateResult(response_value);
-      let qcg = this.qcgToSSC[row.question_category_group]
+      Object.keys(obj).forEach(function(key) {
+        obj[key]=obj[key]/2;
+      });
+      let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);
+      obj.perc_dev=0;
+      obj.perc_no=0;
+      obj.perc_unknown=0;
+      obj.perc_yes=0;
+      let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
         this.summaryData["DRR/Resilience"]["subComponents"][qcg][sub_category] = result;
     }
