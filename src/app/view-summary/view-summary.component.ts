@@ -231,48 +231,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.rowHeadings = targets_ordered;
   }
 
-  // generateResult(avg_value){
-  //   let result_obj = {
-  //     "class":"",
-  //     "result":""
-  //   }
-  //   if (avg_value === 9999 || avg_value === 999900){
-  //     result_obj.class = ""
-  //     result_obj.result = this.translation["No evidence"]
-  //   } else if(avg_value > 66){
-  //     result_obj.class = "green"
-  //     result_obj.result = this.translation["Significant"]
-  //   } else if(avg_value > 33){
-  //     result_obj.class = "lightgreen"
-  //     result_obj.result = this.translation["Adequate"]
-  //   } else if(avg_value >= 0){
-  //     result_obj.class = "red"
-  //     result_obj.result = this.translation["Inadequate"]
-  //   }
-  //   return result_obj
-  // }
-
-  // generateResultNew(avg_value_unknown, avg_value_yes, avg_value_dev){
-  //   let result_obj = {
-  //     "class":"",
-  //     "result":""
-  //   }
-  //   if (avg_value_unknown === 100 ){
-  //     result_obj.class = "noevidence"
-  //     result_obj.result = this.translation["No evidence"]
-  //   } else if(avg_value_yes > 50 && avg_value_yes <= 100){
-  //     result_obj.class = "green"
-  //     result_obj.result = this.translation["Adequate"]
-  //   } else if(avg_value_yes <= 50 && avg_value_dev < 50){
-  //     result_obj.class = "red"
-  //     result_obj.result = this.translation["Inadequate"]
-  //   } else if(avg_value_dev >= 50){
-  //     result_obj.class = "lightgreen"
-  //     result_obj.result = "In progress"
-  //   }
-  //   return result_obj
-  // }
-
   generateResultRevised(per_value_yes, per_value_no, per_value_dev, per_value_unknown){
     let result_obj = {
       "class":"",
@@ -466,24 +424,9 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.integrityResults$ = this.resultService.getSummaryResults(integrity_comp);
     this.subscription3 = this.integrityResults$.subscribe(
       data => {
-        console.log(data)
         let curr_qcat_type_name, curr_qtype_name;
-        let count_obj1 = {
-          "count_non_empty": 0,
-          "all_3": 0,
-          "count_1": 0
-        }
-        let count_obj2 = {
-          "count_non_empty": 0,
-          "all_3": 0,
-          "count_1": 0
-        }
-        let count_obj3 = {
-          "count_non_empty": 0,
-          "all_3": 0,
-          "count_1": 0
-        };
-
+        
+        //Memorization
         let obj = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0},
         obj1 = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0},
         obj2 = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0};
@@ -718,6 +661,8 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       data => {
         let curr_qcat_name = "",
         curr_qtype_name ="",
+
+        //Memorization
         obj = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0},
         obj1 = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0},
         obj2 = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0},
@@ -834,6 +779,8 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.policyResults$ = this.resultService.getSummaryResults(policy_comp);
     this.subscription5 = this.policyResults$.subscribe(
       data => {
+
+        //Memorization variables
         let perc_ans2 = {
           "perc_yes":0,
           "perc_no":0,
@@ -951,7 +898,8 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.genderResults$ = this.resultService.getSummaryResults(gender_comp);
     this.subscription5 = this.genderResults$.subscribe(
       data => {
-        console.log(data)
+        
+        //Memorization
         let value_obj1 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0},
         value_obj2 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0},
         value_obj3 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0};
@@ -1056,9 +1004,9 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     let capacity_comp = environment.component.capacity;
     this.genderResults$ = this.resultService.getSummaryResults(capacity_comp);
     this.subscription6 = this.genderResults$.subscribe( data => {
-        let value_obj = {
-          "count_non_empty": 0, "count_1": 0, "all_3": true,  "none_1": false
-        }, value_obj1 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0},
+
+        //Memorization
+        let value_obj1 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0},
         value_obj2 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0},
         value_obj3 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0};
 
