@@ -23,7 +23,8 @@ export class RegisterComponent {
         private alertService: AlertService) { }
 
     ngOnInit() {
-      this.rolelist = [{id:1,name:'National Team Member'},{id:2,name:'Generic User'}];
+      //this.rolelist = [{id:1,name:'National Team Member'},{id:2,name:'Generic User'}];
+      this.rolelist = [{id:2,name:'Generic User'}];
       this.teams$ = this.userService.getTeams();
       this.teams$
       .subscribe(
@@ -35,8 +36,8 @@ export class RegisterComponent {
 
     register() {
         this.loading = true;
-        if(this.model.role == 2)
-        delete this.model.team;
+        // if(this.model.role == 2)
+        // delete this.model.team;
         this.userService.create(this.model).subscribe( data => {
             this.alertService.success('Registration successful', true);
             this.router.navigate(['/login']);

@@ -2034,7 +2034,7 @@ cuestionario.
       </trans-unit>
       <trans-unit id="34557152cff7bc7db72a2a8706794d7fba4bac86" datatype="html">
         <source>Reset Password</source>
-        <target>Restablecer la contraseña</target>
+        <target>Restablecer contraseña</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
           <context context-type="linenumber">3</context>
@@ -2042,7 +2042,7 @@ cuestionario.
       </trans-unit>
       <trans-unit id="06c663bf1474713f57551123a46b34318543b67d" datatype="html">
         <source>Reset</source>
-        <target>Reiniciar</target>
+        <target>Enviar nueva contraseña</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
           <context context-type="linenumber">11</context>

@@ -83,7 +83,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         var chart6_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development'],];
 
         var chart7_count_array = [0,0,0,0];
-        var chart7_label_array = [this.translation['always'],this.translation['often'],this.translation['sometimes'],this.translation['never']];
+        var chart7_label_array = [this.translation['yes'], this.translation['no'],this.translation['Unknown'], this.translation['In development']];
 
         var chart8_count_array = [0,0,0,0];
         var chart8_label_array = [this.translation['yes'], this.translation['no'],this.translation['Unknown'], this.translation['In development']];
