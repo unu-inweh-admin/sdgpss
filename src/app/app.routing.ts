@@ -56,6 +56,7 @@ import { ProfileComponent } from './profile/profile.component';
 import { FeedbackComponent } from './feedback/feedback.component';
 import { UserApprovalComponent } from './user-approval/user-approval.component';
 import { ManageTeamComponent } from './manage-team/manage-team.component';
+import { OnlineCourseComponent } from './online-course/online-course.component';
 
 const appRoutes: Routes = [
     { path: 'admin', component: AdminComponent },
@@ -219,6 +220,7 @@ const appRoutes: Routes = [
     { path: 'profile', component: ProfileComponent },
     { path: 'feedback', component: FeedbackComponent },
     { path: 'manage-team', component: ManageTeamComponent},
+    { path: 'online-course', component: OnlineCourseComponent},
     // otherwise redirect to home
 
     { path: '**', redirectTo: '' }

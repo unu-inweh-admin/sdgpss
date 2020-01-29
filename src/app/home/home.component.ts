@@ -45,6 +45,9 @@ export class HomeComponent implements OnInit {
         this.router.navigateByUrl('/view-summary')
     }
 
+    onlineCourseBtnClick(){
+        this.router.navigateByUrl('/online-course')
+    }
     logoutClick(){
         localStorage.setItem('editmode', '0');
         this.router.navigateByUrl('/login')

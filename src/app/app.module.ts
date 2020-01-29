@@ -81,6 +81,8 @@ import { SaveDiscardDialogComponent } from './sdg/save-discard-dialog/save-disca
 import { LandingComponent } from './landing/landing.component';
 import { EcourseComponent } from './introduction/ecourse/ecourse.component';
 import { SafePipe } from './_pipes/safe.pipe';
+import { OnlineCourseComponent } from './online-course/online-course.component';
+import { OnlineCourseHeaderComponent } from './online-course-header/online-course-header.component';
 @NgModule({
     imports: [
         BrowserModule,
@@ -155,6 +157,8 @@ import { SafePipe } from './_pipes/safe.pipe';
         LandingComponent,
         EcourseComponent,
         SafePipe,
+        OnlineCourseComponent,
+        OnlineCourseHeaderComponent,
 //        IntegrityQuestComponent,
 //        IntegrityDataComponent,
 //        IntegrityReportComponent,
