@@ -1258,7 +1258,7 @@ Pour une description complète de ces éléments, veuillez consulter le ​​<x
       </trans-unit>
       <trans-unit id="34557152cff7bc7db72a2a8706794d7fba4bac86" datatype="html">
         <source>Reset Password</source>
-        <target>réinitialiser le mot de passe</target>
+        <target>Réinitialiser le mot de passe</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
           <context context-type="linenumber">3</context>
@@ -1306,7 +1306,7 @@ dans les parties «état» du système en appui à la décision pour remplir ce 
       </trans-unit>
       <trans-unit id="06c663bf1474713f57551123a46b34318543b67d" datatype="html">
         <source>Reset</source>
-        <target>Réinitialiser</target>
+        <target>Envoyer nouveau mot de passe</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
           <context context-type="linenumber">11</context>
