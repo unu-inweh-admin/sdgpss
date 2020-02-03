@@ -181,7 +181,7 @@ a:hover, a:focus {
 }
 .intro .intro-body .brand-heading {
     text-align: center;
-    font-size:60px
+    font-size:46px
 } /* This is for home page heading font size.*/
 
 .intro .intro-body .intro-text {
@@ -661,7 +661,7 @@ table#summaryTable tbody td
   border-radius:90px !important;
   width:150px; height:150px;
   line-height:125px;
-  margin-left:50px;
+  margin-left:45px;
   margin-right:0 !important;
   background:#ccc;
   font-weight:900;
@@ -984,8 +984,20 @@ font-weight: bold;
  font-weight:700;
 }
 
-.line:before{position:absolute; content:''; border-top:1px solid #333; width:130px; margin:10px 0 0 -150px;}
-.line:after{position:absolute; content:''; border-top:1px solid #333; width:130px; margin:10px 0 0 20px;}
+.line:before{
+    position: absolute;
+    content: '';
+    border-top: 1px solid #333;
+    width: 150px;
+    margin: 10px 0 0 -150px;
+}
+.line:after{
+    position: absolute;
+    content: '';
+    border-top: 1px solid #333;
+    width: 150px;
+    margin: 10px 0 0 0px;
+}
 .logo1{
 margin: 15px auto !important;
 }
@@ -1075,4 +1087,25 @@ background: #1f487c;
             background: #214c7f;
         }
     .reduce-height {height:300px !important}
+    }
+
+.content-section p {
+    font-size: 18px;
+    }
+    #introduction ul {
+    margin-top: 20px;
+    }
+    #introduction ul li {
+    font-size: 18px;
+    }
+    button.btn.btn-default.btn-radius.btn-block a {
+        padding: 0px;
+    }
+    .course_online ol li {
+    font-size: 18px;
+    line-height: 1.5;
+    }
+    
+    .course_online ol {
+    margin-top: 15px;
     }
