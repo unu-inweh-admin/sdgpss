@@ -661,12 +661,17 @@ table#summaryTable tbody td
   border-radius:90px !important;
   width:150px; height:150px;
   line-height:125px;
-  margin-left:70px;
+  margin-left:50px;
   margin-right:0 !important;
   background:#ccc;
   font-weight:900;
 } /* This is for home page (3) buttons now convert in circle, this will update.*/
-
+.btn-radius.home-button:first-child{
+    margin-left:0px;
+}
+.btn-radius.home-button:last-child{
+    margin-right:0px;
+}
 
 .btn-primary {
     background-color: #49a8c4;
