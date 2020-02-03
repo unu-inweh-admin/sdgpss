@@ -832,7 +832,7 @@ body {
 ul.four-steps{display: inline-block; width: 100%; list-style: none; margin: 50px 0 100px; padding: 0}
 ul.four-steps li{display: inline-block; /*width: 155px;*/ text-align: center; float: left; min-height: 210px}
 .btn-circle-4{float: none; margin: 0; padding: 0; line-height: 190px; width:200px; height:200px; font-size:26px !important; display: inline-block;}
-p.circle-arrow{font-size: 80px; padding: 15px 0 0; color: #1f487c; display: inline-block; line-height: 160px; text-align: center; width: 100%}
+p.circle-arrow{font-size: 80px !important; padding: 15px 0 0; color: #1f487c; display: inline-block; line-height: 160px; text-align: center; width: 100%}
 ul.four-steps li:nth-child(odd){width:220px}
 ul.four-steps li:nth-child(even){width:80px}
 
