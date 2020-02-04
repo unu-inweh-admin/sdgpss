@@ -16,7 +16,7 @@ export class LandingComponent implements OnInit {
     if (window.location.href.indexOf("/fr/") > -1)
       this.url="https://www.youtube.com/embed/9SHx3abT8ro";
     else if (window.location.href.indexOf("/es/") > -1)
-      this.url="https://www.youtube.com/embed/zoHYo4QBztg";
+      this.url="https://www.youtube.com/embed/tm-RmTs_yiA";
     else
       this.url="https://www.youtube.com/embed/zoHYo4QBztg";
   }
