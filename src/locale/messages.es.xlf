@@ -2902,6 +2902,14 @@ Para obtener más información y una descripción de este componente, consulte l
           <context context-type="linenumber">6</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="83620dd051ef26eaeed803430e959207ae857677" datatype="html">
+        <source>Online <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>course</source>
+        <target>Curso en <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>línea</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="register button" datatype="html">
         <source>Register</source>
         <target>Registro</target>
