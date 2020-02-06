@@ -19,6 +19,17 @@ export class OnlineCourseHeaderComponent implements OnInit {
   homeButtonClick(){
   	this.router.navigateByUrl('/home')
   }
+  introBtnClick(){
+    this.router.navigateByUrl('/introduction/intro-home')
+  }
+  compBtnClick(){
+      this.router.navigateByUrl('/sdg/sdg-home')
+      $(".header_active").removeClass("header_active")
+      $(".home-click").addClass("header_active")
+  }
+  viewSummaryBtnClick(){
+      this.router.navigateByUrl('/view-summary')
+  }
   logoutClick(){
     localStorage.setItem('editmode', '0');
     this.router.navigateByUrl('/login')
