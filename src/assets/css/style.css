@@ -1109,3 +1109,6 @@ background: #1f487c;
     .course_online ol {
     margin-top: 15px;
     }
+    .course_online .btn-default.btn-radius.home-button {
+        margin-left: 25px;
+    }

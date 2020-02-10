@@ -247,7 +247,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       result_obj.result = this.translation["Inadequate"]
     } else if(indexOfMaxValue == 2){                    //3. In development, -> 2
       result_obj.class = "lightgreen"
-      result_obj.result = "In progress"
+      result_obj.result = this.translation["In progress"]
     } else if(indexOfMaxValue == 3){                    //4. Unknown -> 3
       result_obj.class = "noevidence"
       result_obj.result = this.translation["No evidence"]

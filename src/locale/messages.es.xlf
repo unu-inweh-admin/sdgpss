@@ -2870,6 +2870,41 @@ Para obtener más información y una descripción de este componente, consulte l
           <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="07a57c350f10be515ba6186999f1d408c953165a" datatype="html">
+        <source>SDG-PSS online course</source>
+        <target>Curso en línea del SSD-ODS</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="0ee7bb2c15c17e968e98be2621bfc1a08100cf19" datatype="html">
+        <source>The SDG-PSS is designed as a web-based user-friendly system and users are expected to learn quickly
+                how the system operates. However, filling the SDG-PSS with data and information may be
+                time-consuming and complex. Therefore, a free web-based course was created to provide training on
+                how to use the system systematically and effectively. You can access the content by clicking on
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>Online Course<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                This course usually takes about one hour and generates a certificate of course completion. The
+                participants of this self-paced course should be able to: access the SDG-PSS online; navigate through the
+                SDG-PSS pages and its critical components; and use the SDG-PSS to generate and analyze the progress
+                on the achievement of SDG 6 at the national level.
+              </source>
+        <target>El SSD-ODS fue diseñado como un sistema en línea, fácil de usar y se espera que los usuarios aprendan
+         rápidamente el funcionamiento del sistema. Sin embargo, introducir los datos en el SSD-ODS puede llevar mucho 
+         tiempo. Por lo tanto, se creó un curso gratuito en línea para el desarrollo de capacidades y el uso sistemático 
+         y efectivo del SSD-ODS. Puede acceder al contenido haciendo clic en 
+         <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>Curso en línea<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
+         <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+         Al finalizar este curso en línea, los participantes podrán: acceder al SSD-OPS en línea; navegar a través de las 
+         páginas del SSD-ODS y sus componentes críticos; y usar el SSD-ODS para generar y analizar evidencia sobre el progreso 
+         nacional y el ambiente propicio para el logro del ODS 6.
+        </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="580dd3cb0f8184fa0fb1ba31229e7523c9aed576" datatype="html">
         <source>SDG-PSS E-course</source>
         <target>Curso en línea del SSD-ODS</target>
