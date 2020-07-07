@@ -10,7 +10,7 @@ import * as $ from 'jquery';
 })
 export class LangChangeComponent implements OnInit {
   url = "";
-  user: any;
+  username = "";
 
   constructor(private router: Router) {
     router.events.filter((event: any) => event instanceof NavigationEnd)
@@ -22,7 +22,7 @@ export class LangChangeComponent implements OnInit {
   ngOnInit() {
 
     if (localStorage.getItem('currentUserId')) {
-        this.user = JSON.parse(localStorage.getItem('currentUserId'));
+        this.username = JSON.parse(localStorage.getItem('currentUserId')).username;
     }
     this.url = this.router.url;
 
@@ -32,6 +32,9 @@ export class LangChangeComponent implements OnInit {
     else if (window.location.href.indexOf("/es/") > -1)
       {$(".lang_active").removeClass("lang_active")
       $(".es-click").addClass("lang_active")}
+    else if (window.location.href.indexOf("/ko/") > -1)
+      {$(".lang_active").removeClass("lang_active")
+      $(".ko-click").addClass("lang_active")}
     else
       {$(".lang_active").removeClass("lang_active")
       $(".eng-click").addClass("lang_active")}
