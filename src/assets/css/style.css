@@ -1112,3 +1112,26 @@ background: #1f487c;
     .course_online .btn-default.btn-radius.home-button {
         margin-left: 25px;
     }
+
+    .col-lg-8.col-md-8.col-sm-12.col-xs-12.login-buttons p {
+        font-size: 22px;
+    }
+    .content-section h1.heading {
+    color: #1f497d;
+    margin-bottom: 10px;
+    }
+    .content-section h2.heading {
+    font-size: 22px;
+    }
+    .three_btn a:first-child div {
+    margin-left: 0px !important;
+    }
+    .three_btn {
+    text-align: center !important;
+    }
+    .three_btn .btn-default.btn-radius.home-button {
+    float: none;
+    }
+    section.content-section.course_online .container div {
+        text-align: justify;
+    }

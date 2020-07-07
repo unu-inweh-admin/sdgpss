@@ -43,26 +43,24 @@ export class RegisterComponent {
             this.router.navigate(['/login']);
         },
         error => {
-            var msg='', svc = this.alertService;
+          debugger;
+            var msg='Something went wrong, please try again.', svc = this.alertService;
             if (error.error['username']){
-              var msgcount = error.error['username'].length;
+              // var msgcount = error.error['username'].length;
               error.error['username'].forEach(function(err){
-                msg = msg + err + '\n'; msgcount--;
-                if(msgcount==0)
-                  svc.error(msg);
+                msg = msg + err + '\n'; 
+                // msgcount--;
+              //   if(msgcount==0)
+              //     svc.error(msg);
               });
             }
             else if (error.error['password']){
-              var msgcount = error.error['password'].length;
               error.error['password'].forEach(function(err){
-                msg = msg + err + '\n'; msgcount--;
-                if(msgcount==0)
-                  svc.error(msg);
+                msg = msg + err + '\n';
               });
             }
-            else{
-                this.alertService.error('Something went wrong, please try again.');
-            }
+
+            svc.error(msg);
             this.loading = false;
         });
     }
