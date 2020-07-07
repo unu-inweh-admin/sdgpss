@@ -963,6 +963,30 @@
 					critical component presents a perspective of related priorities, needs and gaps to assist policy
 					makers on decision making.
 				</source>
+				<target>
+					The SDG-PSS is designed to enable government actors and stakeholders to collaborate and create
+					an agreed, authoritative national-level evidence around Sustainable Development Goal (SDG) 6.
+					The evidence base is critically needed for policy level water-related issues as driven by the 2030
+					Agenda on Sustainable Development and, more specifically, SDG 6 to ensure access to water and
+					sanitation for all.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					The SDG-PSS builds upon several years of work around water and sanitation issues and draws on
+					already well-established tools, frameworks, and resources that are commonly used for
+					water-related management at the national and international levels. In this way, the countries that
+					are used to report data while using such international tools should be able to easily adopt and
+					adapt the SDG-PSS for their national reporting on SDG 6.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					The SDG-PSS has a generic ‘Status’ component to present data and information related to each
+					SDG 6 target and indicator while considering aspiration in 2030. This generic component can be
+					used to set up national targets for SDG 6 for international monitoring mechanisms.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					There are six critical components of SDG-PSS designed around an Evidence Framework. Each
+					critical component presents a perspective of related priorities, needs and gaps to assist policy
+					makers on decision making.
+				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/introduction/overview/overview.component.ts
@@ -1207,6 +1231,24 @@
 					target; light green colour shows an area of adequate progress that needs to be maintained; and white colour
 					shows no data available for the specific target or indicator.
 				</source>
+				<target>
+					The summary view is the highest-level overview of all components of SDG-PSS where data and
+					information provided into different components becomes useable evidence. In the summary view, the
+					datasets are synthesised and analysed to present key evidence that best presents the progress against
+					each SDG 6 target and indicator at the national level.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					In the summary view, the six critical components are presented in the following sequence: Capacity
+					Assessment; Finance Assessment; Policy and Institutional Assessment; Gender Mainstreaming; Disaster
+					Risk Reduction (DRR)/Resilience Mainstreaming; and Integrity.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					Reading across the summary view, each component is summarised under sub-components where red
+					colour represents inadequate progress that needs attention towards achieving the specific target; dark green
+					colour represents significant progress suggesting good progress towards the achievement of the specific
+					target; light green colour shows an area of adequate progress that needs to be maintained; and white colour
+					shows no data available for the specific target or indicator.
+				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/introduction/summary/summary.component.ts
@@ -1336,6 +1378,13 @@
 					Corporation (K-eco), and the Ministry of Environment, Republic of Korea as part of the project ‘​Water in the World We Want​’.
 					Other key institutions contributing to the development of SDG-PSS are:
 				</source>
+				<target>
+					The Sustainable Development Goal 6 Policy Support System (SDG-PSS) is developed by the
+					United Nations University Institute for Water, Environment and Health (UNU-INWEH), the
+					United Nations Office for Sustainable Development (UNOSD), the Korea Environment
+					Corporation (K-eco), and the Ministry of Environment, Republic of Korea as part of the project ‘​Water in the World We Want​’.
+					Other key institutions contributing to the development of SDG-PSS are:
+				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/introduction/intro-home/intro-home.component.ts
@@ -1377,6 +1426,37 @@
 					Ressources Hydrauliques et de la Pêche (MARHP), Tunisia
 					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
 				</source>
+				<target>
+					<x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />
+					Instituto Costarricense de Acueductos y Alcantarillados (AyA), Costa Rica
+					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+					<x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />
+					Ministerio de Ambiente y Energía (MINAE), Costa Rica
+					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+					<x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />
+					National Development Planning Commission (NDPC), Ghana
+					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+					<x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />
+					Water Research Institute (WRI), Ghana
+					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+					<x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />
+					Pakistan Council of Research in Water Resources (PCRWR), Pakistan
+					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+					<x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />
+					Ministry of Planning, Development and Reforms, Pakistan
+					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+					<x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />
+					National Research Institute for Rural Engineering, Water, and Forestry (INRGREF),
+					Tunisia
+					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+					<x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />
+					Bureau de Planification et des Équilibres Hydrauliques (BPEH), Ministère de
+					l&apos;Agriculture
+					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+					<x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />
+					Ressources Hydrauliques et de la Pêche (MARHP), Tunisia
+					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/introduction/intro-home/intro-home.component.ts
@@ -1395,6 +1475,14 @@
 					<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />
 					<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />
 				</source>
+				<target>
+					For more information and description of the SDG-PSS, please go to the​
+					<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />
+					<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />
+					User Guide
+					<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />
+					<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />
+				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/introduction/intro-home/intro-home.component.ts
@@ -1409,6 +1497,10 @@
 					Click &apos;​Next​&apos; to continue to the overview page with general information about SDG-PSS or click
 					&apos;​Home​&apos; to navigate directly through different components of SDG-PSS.
 				</source>
+				<target>
+					Click &apos;​Next​&apos; to continue to the overview page with general information about SDG-PSS or click
+					&apos;​Home​&apos; to navigate directly through different components of SDG-PSS.
+				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/introduction/intro-home/intro-home.component.ts
@@ -1419,12 +1511,8 @@
 				</context-group>
 			</trans-unit>
 			<trans-unit id="92eee6be6de0b11c924e3ab27db30257159c0a7c" datatype="html">
-				<source>
-					Home
-				</source>
-				<target>
-					Home
-				</target>
+				<source>Home</source>
+				<target>Home</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/introduction/intro-home/intro-home.component.ts
@@ -1477,6 +1565,16 @@
 					<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />
 					​
 				</source>
+			    <target>
+					Each component of the SDG-PSS is organised around two elements: Questionnaire and Reporting.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					Click on the buttons below to see a short description of each element. For more information and
+					description of these elements, please go to the ​​
+					<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />
+					&apos;User Guide&apos;
+					<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />
+					​
+				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/introduction/four-element/four-element.component.ts
@@ -1490,6 +1588,9 @@
 				<source>
 					Questionnaire
 				</source>
+				<target>
+					Questionnaire
+				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/introduction/four-element/four-element.component.ts
@@ -1503,6 +1604,9 @@
 				<source>
 					Reporting
 				</source>
+				<target>
+					Reporting
+				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/introduction/four-element/four-element.component.ts
@@ -1523,6 +1627,16 @@
 					considered for each component of the SDG-PSS. This is based on specific criteria to decide
 					whether an indicator or measure would be included in SDG-PSS.
 				</source>
+				<target>
+					The SDG-PSS builds upon several years of work around water and sanitation issues and draws on
+					the already well-established tools, frameworks, and resources that are commonly used for
+					water-related management at the national and international levels.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					The resource element lists the critical information about all the tools, frameworks, and resources
+					considered for each component of the SDG-PSS. This is based on specific criteria to decide
+					whether an indicator or measure would be included in SDG-PSS.
+				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/introduction/four-element/four-element.component.ts
@@ -1566,6 +1680,39 @@
 					indicator. The aspirational or projected value is the measure of an indicator that is nationally agreed to
 					be achievable and desirable by 2030.
 				</source>
+				<target>
+					A key aim of the SDG-PSS is to bring together resources such as data, information, and trends that are
+					part of different tools, frameworks, and resources. However, data entry can be prone to error,
+					time-consuming and difficult for professionals not used to the task. Therefore, the SDG-PSS uses
+					questionnaires to make data entry easier, systematic, and more accurate.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					The questionnaires are quite repetitive as the same questions are asked for each SDG 6 target and
+					indicator. However, because the SDG 6 targets and indicators cover different water related aspects,
+					professionals from different agencies and institutions will answer to a range of questions based on a
+					specific SDG 6 target or indicator. In other cases, one person tasked with filling in the questionnaire for a
+					specific component may need to collaborate with some water professionals in the country to enter the
+					response to the questionnaires. The approach and process need to be discussed and decided between
+					all partners interested in using the SDG-PSS components at the national level.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					It is anticipated that some questions might be easily answered, while others might take some time and
+					discussions with specific professionals. Questionnaires should be answered annually to create an
+					increasing evidence base for progress on SDG 6 targets and indicators during the SDG era. Nevertheless,
+					it is possible to use the SDG-PSS without having all the data available – the answer to a specific question
+					can be left blank when the answer is unknown, or there is missing data and information to report.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					There is a specific note for questionnaire related to ‘Status’ component of SDG-PSS. For each question in
+					this component, three answers are required: baseline value, current value, and aspirational or projected
+					value. The baseline value has been set at 2016, the start of the SDG era where countries were expected
+					to set baselines for SDGs. However, discussions at the international and national levels may have causedsome delays, which may mean that a different year is chosen for the baseline of some SDG 6 targets and
+					indicators. The user can change the baseline year from 2016 to a different year. Moreover, baseline
+					figures for many indicators may not be known yet. In such cases, they should be left blank, and when a
+					baseline value is known in a specific year, that year would become the baseline year for that target or
+					indicator. The aspirational or projected value is the measure of an indicator that is nationally agreed to
+					be achievable and desirable by 2030.
+				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/introduction/four-element/four-element.component.ts
@@ -1586,6 +1733,16 @@
 					component. Therefore, to change a value in the data element, the user must go back to the
 					questionnaire and revise the specific value there.
 				</source>
+				<target>
+					The ‘Data’ element consists of a table that holds all the data, information, trends – the measures,
+					values, and responses – that were entered into the questionnaire for each component of the
+					SDG-PSS. There is one table for each component of the system.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					The data element is automatically created as the users answer the questionnaire for each
+					component. Therefore, to change a value in the data element, the user must go back to the
+					questionnaire and revise the specific value there.
+				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/introduction/four-element/four-element.component.ts
@@ -1607,6 +1764,17 @@
 					can be copied and pasted for reporting purposes. In addition, the system can generate PDFs of these
 					graphs and charts.
 				</source>
+				<target>
+					The SDG-PSS aims to empower policymakers, scientists and development actors with critical
+					information, evidence and data (where available) to define and develop national policies around SDG 6.
+					Each component of SDG-PSS provides the users with a reporting page.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					The reporting page consists of a series of graphs or charts developed by the system while using the data,
+					information, trends entered by the users for all targets and indicators of SDG 6. These graphs and charts
+					can be copied and pasted for reporting purposes. In addition, the system can generate PDFs of these
+					graphs and charts.
+				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/introduction/four-element/four-element.component.ts
@@ -2762,6 +2930,31 @@
 					<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />
 					​​.
 				</source>
+				<target>
+					The answers to this questionnaire will allow the SDG-PSS to present an overarching perspective of the
+					critical priorities, needs and gaps concerning water-related policies across national government systems.
+					The key to answer this questionnaire is a high-level discussion and agreement on the answers given.
+					Moreover, since the SDG 6 targets and indicators cover different water-related aspects, professionals
+					from different agencies and institutions may answer these questions differently based on a specific SDG
+					6 target or indicator. In other cases, one person tasked with filling in this questionnaire might need to
+					collaborate with many water professionals in the country to find and enter the response. The approach
+					and process need to be discussed and decided on between all partners interested in using all or some
+					components of the SDG-PSS at the national level.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					This questionnaire is organised systematically. However, entering data, information, and trends can be
+					time-consuming and complex. At the bottom of the page, a button allows the user to save the answers
+					already entered in the questionnaire.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					For more information and description of this component, please go to the
+					<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />
+					<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />
+					User Guide
+					<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />
+					<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />
+					​​.
+				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/sdg/capacity-quest/capacity-quest.component.ts
@@ -3670,6 +3863,28 @@
 					<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />
 					​.
 				</source>
+				<target>
+					The questionnaire for the ‘Status’ component aims to present the data and information that will
+					allow assessment of each SDG 6 target and indicator while considering aspiration in 2030. This
+					component is expected to present SDG-PSS as a collaboration tool, allowing different government
+					partners to visualise all water-related datasets together, run simple scenarios, and different
+					aspirational outcomes. The ‘Status’ component can also contribute to setting up national targets
+					for SDG 6 and to the international monitoring mechanisms and processes.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					As answering all parts of the questionnaire may take time, a button at the bottom of the
+					questionnaire page allows the user to save the answers already entered in the questionnaire.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					For more information and description of this component, please go to the
+					​
+					<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />
+					<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />
+					User Guide
+					<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />
+					<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />
+					​.
+				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/sdg/status-quest/status-quest.component.ts
@@ -3683,6 +3898,9 @@
 				<source>
 					Supporting Information
 				</source>
+				<target>
+					Supporting Information
+				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/sdg/status-quest/status-quest.component.ts
@@ -3991,6 +4209,24 @@
 					SDG-PSS pages and its critical components; and use the SDG-PSS to generate and analyze the progress
 					on the achievement of SDG 6 at the national level.
 				</source>
+				<target>
+					The SDG-PSS is designed as a web-based user-friendly system and users are expected to learn quickly
+					how the system operates. However, filling the SDG-PSS with data and information may be
+					time-consuming and complex. Therefore, a free web-based course was created to provide training on
+					how to use the system systematically and effectively. You can access the content by clicking on
+					<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />
+					<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />
+					Online Course
+					<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />
+					<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />
+					.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					This course usually takes about one hour and generates a certificate of course completion. The
+					participants of this self-paced course should be able to: access the SDG-PSS online; navigate through the
+					SDG-PSS pages and its critical components; and use the SDG-PSS to generate and analyze the progress
+					on the achievement of SDG 6 at the national level.
+				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/introduction/ecourse/ecourse.component.ts
