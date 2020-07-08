@@ -167,7 +167,7 @@
 					SDG 6 Policy Support System (SDG-PSS)
 				</source>
 				<target>
-					SDG 6 Policy Support System (SDG-PSS)
+					SDG 6 이행지원시스템(SDG-PSS)
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -195,11 +195,11 @@
 					to enable government actors and stakeholders to better collaborate to create national-level evidence around SDG 6, its targets and indicators.
 				</source>
 				<target>
-					SDG-PSS is designed as part of the project
+					SDG-PSS는 정부 관계자 및 이해관계자가 협력하여 SDG 6의 목표와 지표에 대한 국가 수준의 근거를 얻기 위해 ‘우리가 원하는 
 					<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />
-					‘​Water in the World We Want​’
+					‘세계의 물’
 					<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />
-					to enable government actors and stakeholders to better collaborate to create national-level evidence around SDG 6, its targets and indicators.
+					이라는 프로젝트의 부분으로써 고안되었습니다.
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -255,7 +255,7 @@
 					Components
 				</source>
 				<target>
-					Components
+					평가항목
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -319,7 +319,7 @@
 					Register
 				</source>
 				<target>
-					Register
+					회원가입
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -335,7 +335,7 @@
 					Username
 				</source>
 				<target>
-					Username
+					사용자 이름
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -375,7 +375,7 @@
 					Password
 				</source>
 				<target>
-					Password
+					비밀번호
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -399,7 +399,7 @@
 					Login
 				</source>
 				<target>
-					Login
+					로그인
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -415,7 +415,7 @@
 					Forgot Password?
 				</source>
 				<target>
-					Forgot Password?
+					비밀번호를 잊어버리셨습니까?
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -431,7 +431,7 @@
 					Register
 				</source>
 				<target>
-					Register
+					회원가입
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -447,7 +447,7 @@
 					First Name
 				</source>
 				<target>
-					First Name
+					이름
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -487,7 +487,7 @@
 					First Name is required
 				</source>
 				<target>
-					First Name is required
+					이름 is required
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -527,7 +527,7 @@
 					Last Name
 				</source>
 				<target>
-					Last Name
+					성
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -607,7 +607,7 @@
 					Email
 				</source>
 				<target>
-					Email
+					이메일
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -671,7 +671,7 @@
 					Role
 				</source>
 				<target>
-					Role
+					사용자 구분
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -719,7 +719,7 @@
 					Country (Team)
 				</source>
 				<target>
-					Country (Team)
+					국가 (Team)
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -767,7 +767,7 @@
 					Organization
 				</source>
 				<target>
-					Organization
+					조직
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -863,7 +863,7 @@
 					Register
 				</source>
 				<target>
-					Register
+					회원가입
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -895,7 +895,7 @@
 					Cancel
 				</source>
 				<target>
-					Cancel
+					취소
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1193,7 +1193,7 @@
 					Summary View
 				</source>
 				<target>
-					Summary View
+					요약 보기
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1287,7 +1287,7 @@
 					Introduction
 				</source>
 				<target>
-					Introduction
+					소개
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1335,7 +1335,7 @@
 					Summary View
 				</source>
 				<target>
-					Summary View
+					요약 보기
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1359,7 +1359,7 @@
 					Online course
 				</source>
 				<target>
-					Online course
+					온라인 코스
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -3009,7 +3009,7 @@
 					Reset Password
 				</source>
 				<target>
-					Reset Password
+					비밀번호 재설정
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -3057,7 +3057,7 @@
 					Reset
 				</source>
 				<target>
-					Reset
+					재설정
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -3073,7 +3073,7 @@
 					Login
 				</source>
 				<target>
-					Login
+					로그인
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -3931,7 +3931,7 @@
 					| ENGLISH
 				</source>
 				<target>
-					| ENGLISH
+					| 영어
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -3947,7 +3947,7 @@
 					| FRENCH |
 				</source>
 				<target>
-					| FRENCH |
+					| 프랑스어 |
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -3963,7 +3963,7 @@
 					SPANISH |
 				</source>
 				<target>
-					SPANISH |
+					스페인어 |
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -4115,7 +4115,7 @@
 					REGISTER |
 				</source>
 				<target>
-					REGISTER |
+					회원가입 |
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -4131,7 +4131,7 @@
 					SIGN IN
 				</source>
 				<target>
-					SIGN IN
+					로그인
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -4147,7 +4147,7 @@
 					Sign in
 				</source>
 				<target>
-					Sign in
+					로그인
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -4241,7 +4241,7 @@
 					English
 				</source>
 				<target>
-					English
+					영어
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -4257,7 +4257,7 @@
 					French
 				</source>
 				<target>
-					French
+					프랑스어
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -4273,7 +4273,7 @@
 					Spanish
 				</source>
 				<target>
-					Spanish
+					스페인어
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
