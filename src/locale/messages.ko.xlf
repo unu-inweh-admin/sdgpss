@@ -223,7 +223,7 @@
 					Introduction
 				</source>
 				<target>
-					Introduction
+					소개
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -281,9 +281,7 @@
 					View
 				</source>
 				<target>
-					Summary
-					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-					View
+					요약 보기
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -301,9 +299,7 @@
 					course
 				</source>
 				<target>
-					Online
-					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-					course
+					온라인 코스
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -927,7 +923,7 @@
 					Overview: General Information
 				</source>
 				<target>
-					Overview: General Information
+					개요: 일반 정보
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -964,28 +960,16 @@
 					makers on decision making.
 				</source>
 				<target>
-					The SDG-PSS is designed to enable government actors and stakeholders to collaborate and create
-					an agreed, authoritative national-level evidence around Sustainable Development Goal (SDG) 6.
-					The evidence base is critically needed for policy level water-related issues as driven by the 2030
-					Agenda on Sustainable Development and, more specifically, SDG 6 to ensure access to water and
-					sanitation for all.
+					SDG-PSS는 정부 관계자 및 이해관계자가 더 좋은 협력으로 SDG 6의 목표와 지표에 대한 국가 차원의 근거를 얻기 위해 고안되었습니다. 2030년 SDG의제, 특히 SDG 6 (모두의 물 접근성과 위생)에 의해 주도되는 정책 수준의 물 관련 이슈에는 근거 기반이 반드시 필요합니다.
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-					The SDG-PSS builds upon several years of work around water and sanitation issues and draws on
-					already well-established tools, frameworks, and resources that are commonly used for
-					water-related management at the national and international levels. In this way, the countries that
-					are used to report data while using such international tools should be able to easily adopt and
-					adapt the SDG-PSS for their national reporting on SDG 6.
+					SDG-PSS는 물과 위생 문제 관련 수년간의 사례를 기반으로 국가 및 국제적인 수준의 물 관리에 주로 이용되는 이미 잘 구축된 도구, 프레임워크, 그리고 정보를 활용합니다. 그리하여 국제 수준의 도구를 사용하여 동안 데이터를 보고하는데 익숙한 국가들은 해당 국가의 SDG 6 이행 보고를 위해 SDG-PSS를 쉽게 채택하고, 적용할 수 있습니다. 
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-					The SDG-PSS has a generic ‘Status’ component to present data and information related to each
-					SDG 6 target and indicator while considering aspiration in 2030. This generic component can be
-					used to set up national targets for SDG 6 for international monitoring mechanisms.
+					 SDG-PSS는 2030년 목표를 고려하여 각 SDG 6 목표 및 지표와 관련된 데이터와 정보를 나타내는 포괄적인 ‘현황’ 구성 요소가 있습니다. 이 구성요소는 국제 모니터링 메커니즘으로 SDG 6에 대한 국가 목표를 설정하는데 사용될 수 있습니다.
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-					There are six critical components of SDG-PSS designed around an Evidence Framework. Each
-					critical component presents a perspective of related priorities, needs and gaps to assist policy
-					makers on decision making.
+					근거 기반을 중심으로 설계된 SDG정책지원시스템에는  6가지 주요구성요소가 있습니다. 각 주요 구성요소는 정책입안자의 의사결정에 도움이 되는 관련 우선순위, 요구 및 격차에 대한 관점을 제시합니다. 
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1001,7 +985,7 @@
 					Capacity Assessment
 				</source>
 				<target>
-					Capacity Assessment
+					역량 평가
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1017,7 +1001,7 @@
 					Finance Assessment
 				</source>
 				<target>
-					Finance Assessment
+					재정 평가
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1033,7 +1017,7 @@
 					Policy and Institutional Assessment
 				</source>
 				<target>
-					Policy and Institutional Assessment
+					정책 및 제도 평가
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1049,7 +1033,7 @@
 					Gender Mainstreaming
 				</source>
 				<target>
-					Gender Mainstreaming
+					양성평등 주류화 
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1065,7 +1049,7 @@
 					Disaster Risk Reduction (DRR)/Resilience Mainstreaming
 				</source>
 				<target>
-					Disaster Risk Reduction (DRR)/Resilience Mainstreaming
+					재해위험경감 / 대응 주류화
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1081,7 +1065,7 @@
 					Integrity
 				</source>
 				<target>
-					Integrity
+					윤리성
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1113,7 +1097,7 @@
 					Back
 				</source>
 				<target>
-					Back
+					뒤로
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1153,7 +1137,7 @@
 					Next
 				</source>
 				<target>
-					Next
+					다음
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1263,7 +1247,7 @@
 					Home
 				</source>
 				<target>
-					Home
+					홈
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1303,7 +1287,7 @@
 					Overview
 				</source>
 				<target>
-					Overview
+					개요
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1319,7 +1303,7 @@
 					Two Elements
 				</source>
 				<target>
-					Two Elements
+					구성요소
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1512,7 +1496,7 @@
 			</trans-unit>
 			<trans-unit id="92eee6be6de0b11c924e3ab27db30257159c0a7c" datatype="html">
 				<source>Home</source>
-				<target>Home</target>
+				<target>홈</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
 						app/introduction/intro-home/intro-home.component.ts
@@ -1789,7 +1773,7 @@
 					Status
 				</source>
 				<target>
-					Status
+					현황
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1821,7 +1805,7 @@
 					Capacity
 				</source>
 				<target>
-					Capacity
+					역량
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1845,7 +1829,7 @@
 					Finance
 				</source>
 				<target>
-					Finance
+					재정
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1869,7 +1853,7 @@
 					Policy &amp; Institutional
 				</source>
 				<target>
-					Policy &amp; Institutional
+					정책 및 제도
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1885,7 +1869,7 @@
 					Gender
 				</source>
 				<target>
-					Gender
+					양성 평등
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1909,7 +1893,7 @@
 					DRR/Resilience
 				</source>
 				<target>
-					DRR/Resilience
+					재해위험경감 / 대응
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1933,7 +1917,7 @@
 					SDG 6 Policy Support System
 				</source>
 				<target>
-					SDG 6 Policy Support System
+					SDG 6 이행지원시스템(SDG-PSS)
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1949,7 +1933,7 @@
 					Policy &amp; Institutional
 				</source>
 				<target>
-					Policy &amp; Institutional
+					정책 및 제도
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
