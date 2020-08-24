@@ -1097,7 +1097,7 @@
 					Back
 				</source>
 				<target>
-					뒤로
+					돌아가기
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1363,11 +1363,9 @@
 					Other key institutions contributing to the development of SDG-PSS are:
 				</source>
 				<target>
-					The Sustainable Development Goal 6 Policy Support System (SDG-PSS) is developed by the
-					United Nations University Institute for Water, Environment and Health (UNU-INWEH), the
-					United Nations Office for Sustainable Development (UNOSD), the Korea Environment
-					Corporation (K-eco), and the Ministry of Environment, Republic of Korea as part of the project ‘​Water in the World We Want​’.
-					Other key institutions contributing to the development of SDG-PSS are:
+					SDG-PSS는 UNU-INWEH, UNOSD, 한국환경공단(K-eco)과 한국 환경부에서 
+					‘우리가 원하는 세계의 물’프로젝트의 일환으로 개발되었으며, 개발에 도움을 
+					준 다른 주요 기관은 다음과 같습니다.
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1412,33 +1410,31 @@
 				</source>
 				<target>
 					<x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />
-					Instituto Costarricense de Acueductos y Alcantarillados (AyA), Costa Rica
+					Instituto Costarricense de Acueductos y Alcantarillados (AyA), 코스타리카
 					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
 					<x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />
-					Ministerio de Ambiente y Energía (MINAE), Costa Rica
+					Ministerio de Ambiente y Energia (MINAE), 코스타리카
 					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
 					<x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />
-					National Development Planning Commission (NDPC), Ghana
+					National Development Planning Commission (NDPC), 가나
 					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
 					<x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />
-					Water Research Institute (WRI), Ghana
+					Water Research Institute (WRI), 가나
 					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
 					<x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />
-					Pakistan Council of Research in Water Resources (PCRWR), Pakistan
+					Pakistan Council of Research in Water Resources (PCRWR), 파키스탄
 					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
 					<x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />
-					Ministry of Planning, Development and Reforms, Pakistan
+					Ministry of Planning, Development and Reforms, 파키스탄
 					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
 					<x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />
-					National Research Institute for Rural Engineering, Water, and Forestry (INRGREF),
-					Tunisia
+					National Research Institute for Rural Engineering, Water, and Forestry (INRGREF), 튀니지
 					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
 					<x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />
-					Bureau de Planification et des Équilibres Hydrauliques (BPEH), Ministère de
-					l&apos;Agriculture
+					Bureau de Planification et des Equilibres Hydrauliques (BPEH)
 					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
 					<x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />
-					Ressources Hydrauliques et de la Pêche (MARHP), Tunisia
+					Ministere de l’Agriculture Ressources Hydrauliques et de la Peche( MARHP), 튀니지
 					<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
 				</target>
 				<context-group purpose="location">
@@ -1460,12 +1456,13 @@
 					<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />
 				</source>
 				<target>
-					For more information and description of the SDG-PSS, please go to the​
+					자세한 내용 및 SDG-PSS의 설명은
 					<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />
 					<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />
-					User Guide
+					사용설명서
 					<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />
 					<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />
+					로 이동하십시오.
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1482,8 +1479,7 @@
 					&apos;​Home​&apos; to navigate directly through different components of SDG-PSS.
 				</source>
 				<target>
-					Click &apos;​Next​&apos; to continue to the overview page with general information about SDG-PSS or click
-					&apos;​Home​&apos; to navigate directly through different components of SDG-PSS.
+					SDG-PSS에 대한 기본 정보가 있는 개요 페이지로 이동하려면 ‘다음’을 클릭하고 SDG-PSS의 다른 구성요소를 직접 탐색하려면 ‘홈’을 클릭하십시오.
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1527,7 +1523,7 @@
 					Key elements within each SDG-PSS component
 				</source>
 				<target>
-					Key elements within each SDG-PSS component
+					SDG-PSS 평가항목의 주요요소
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1550,13 +1546,13 @@
 					​
 				</source>
 			    <target>
-					Each component of the SDG-PSS is organised around two elements: Questionnaire and Reporting.
+					SDG-PSS의 각 평가항목은 ‘설문’과 ‘보고’의 두 가지 요소로 구성됩니다.
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-					Click on the buttons below to see a short description of each element. For more information and
-					description of these elements, please go to the ​​
+					각 요소에 대한 간단한 설명을 보려면 아래 버튼을 클릭하십시오. 이러한 요소들에 대한 자세한 설명을 보려면 ​​
 					<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />
-					&apos;User Guide&apos;
+					&apos;사용 설명서&apos;
 					<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />
+					로 이동하십시오.
 					​
 				</target>
 				<context-group purpose="location">
@@ -1573,7 +1569,7 @@
 					Questionnaire
 				</source>
 				<target>
-					Questionnaire
+					설문
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1589,7 +1585,7 @@
 					Reporting
 				</source>
 				<target>
-					Reporting
+					보고
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1665,37 +1661,32 @@
 					be achievable and desirable by 2030.
 				</source>
 				<target>
-					A key aim of the SDG-PSS is to bring together resources such as data, information, and trends that are
-					part of different tools, frameworks, and resources. However, data entry can be prone to error,
-					time-consuming and difficult for professionals not used to the task. Therefore, the SDG-PSS uses
-					questionnaires to make data entry easier, systematic, and more accurate.
+					SDG-PSS의 주요 목표는 다양한 리소스(데이터, 정보, 다른 도구들의 추세, 
+					프레임워크 등)를 하나로 통합하는 것입니다. 그러나 데이터 입력은 오류가 발생하기 쉽고 시간이 
+					많이 걸리며 작업에 익숙하지 않은 전문가에게는 어려울 수 있습니다. 
+					따라서 SDG-PSS는 설문지를 사용하여 보다 쉽고 체계적이며 정확한 데이터 입력을 가능하게 합니다.
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-					The questionnaires are quite repetitive as the same questions are asked for each SDG 6 target and
-					indicator. However, because the SDG 6 targets and indicators cover different water related aspects,
-					professionals from different agencies and institutions will answer to a range of questions based on a
-					specific SDG 6 target or indicator. In other cases, one person tasked with filling in the questionnaire for a
-					specific component may need to collaborate with some water professionals in the country to enter the
-					response to the questionnaires. The approach and process need to be discussed and decided between
-					all partners interested in using the SDG-PSS components at the national level.
+					설문은 각 SDG6 목표 및 지표에 대해 동일한 질문이 요청되므로 상당히 반복적입니다. 
+					그러나 SDG6의 목표와 지표가 물 관련 전 분야를 다루기 때문에 다양한 기관의 전문가들이 특정 SDG6의 목표와 지표를 기반으로 다양한 질문에 답변해야 합니다.
+					만약, 한 사람이 특정 항목에 대한 답변을 입력한다면 해당 국가 물 관련 전문들과 협조해야 합니다. 
+					설문에 응답하는 과정에서 SDG-PSS를 국가적 차원에서 사용하는 데 관심 있는 모든 관계자들의 충분한 의논과 협의가 필요합니다.
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-					It is anticipated that some questions might be easily answered, while others might take some time and
-					discussions with specific professionals. Questionnaires should be answered annually to create an
-					increasing evidence base for progress on SDG 6 targets and indicators during the SDG era. Nevertheless,
-					it is possible to use the SDG-PSS without having all the data available – the answer to a specific question
-					can be left blank when the answer is unknown, or there is missing data and information to report.
+					일부 질문은 쉽게 대답할 수 있는 반면 몇몇 질문은 특정 전문가와의 논의와 시간이 필요할 수 있습니다. 
+					SDG 시대의 SDG 6 목표 및 지표에 대한 진행 근거 기반을 강화하기 위해 설문은 매년 작성되어야 합니다. 
+					이용할 수 있는 데이터가 부족한 경우에도 SDG-PSS를 사용할 수 있고, 보고할 데이터와 정보가 누락되거나 
+					답변을 알 수 없는 경우 특정 질문에 대한 답변을 공란으로 남겨둘 수 있습니다.
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-					There is a specific note for questionnaire related to ‘Status’ component of SDG-PSS. For each question in
-					this component, three answers are required: baseline value, current value, and aspirational or projected
-					value. The baseline value has been set at 2016, the start of the SDG era where countries were expected
-					to set baselines for SDGs. However, discussions at the international and national levels may have causedsome delays, which may mean that a different year is chosen for the baseline of some SDG 6 targets and
-					indicators. The user can change the baseline year from 2016 to a different year. Moreover, baseline
-					figures for many indicators may not be known yet. In such cases, they should be left blank, and when a
-					baseline value is known in a specific year, that year would become the baseline year for that target or
-					indicator. The aspirational or projected value is the measure of an indicator that is nationally agreed to
-					be achievable and desirable by 2030.
+					SDG-PSS의 ‘상태’평가항목과 관련된 설문에 대한 특정 참고 사항이 있습니다. 
+					이 평가항목의 각 질문에 대해 기준 값, 현재 값, 목표 값의 세 가지 답변이 필요합니다. 
+					기준 값은 국가가 SDG에 대한 기준을 설정해야하는 SDG시대의 시작 연도인 2016년으로 설정되어 있습니다. 
+					그러나 국제 및 국가 차원에서의 논의로 인해 약간의 지연이 발생했을 수 있으며, 이는 일부 SDG6목표 및 지표의 기준으로 다른 연도가 선택될 수 있음을 의미합니다. 
+					때문에 사용자는 기준 연도를 2016년에서 다른 연도로 변경할 수 있습니다. 
+					또한 많은 지표에 대한 기준 값을 아직 알 수 없는 경우 해당 칸을 비워두어야 합니다. 
+					특정 연도에 기준 값을 알면 해당 연도는 해당 목표 또는 지표의 기준 연도가 됩니다. 
+					목표 값은 2030년까지 달성 가능하고 바람직한 국가적으로 합의 된 지표의 척도입니다.
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
