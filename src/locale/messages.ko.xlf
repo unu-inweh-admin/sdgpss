@@ -1216,22 +1216,21 @@
 					shows no data available for the specific target or indicator.
 				</source>
 				<target>
-					The summary view is the highest-level overview of all components of SDG-PSS where data and
-					information provided into different components becomes useable evidence. In the summary view, the
-					datasets are synthesised and analysed to present key evidence that best presents the progress against
-					each SDG 6 target and indicator at the national level.
+					요약보기는 서로 다른 평가항목에 제공된 데이터 및 정보가 유용한 근거가 되는 SDG-PSS의 
+					모든 구성 요소에 대한 전반적인 개요입니다. 요약보기에서, 데이터 세트는 국가수준에서 각 
+					SDG6 목표 및 지표에 대한 진행 상황을 가장 잘 나타내는 주요 근거를 제시하기 위해 종합 
+					및 분석 됩니다.
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-					In the summary view, the six critical components are presented in the following sequence: Capacity
-					Assessment; Finance Assessment; Policy and Institutional Assessment; Gender Mainstreaming; Disaster
-					Risk Reduction (DRR)/Resilience Mainstreaming; and Integrity.
+					요약보기에서 6가지 중요 평가항목은 다음 순서로 표시됩니다. 역량 평가; 재정 평가; 
+					정책 및 제도 평가; 양성평등; 재해위험경감 및 대응(DRR); 윤리성.
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-					Reading across the summary view, each component is summarised under sub-components where red
-					colour represents inadequate progress that needs attention towards achieving the specific target; dark green
-					colour represents significant progress suggesting good progress towards the achievement of the specific
-					target; light green colour shows an area of adequate progress that needs to be maintained; and white colour
-					shows no data available for the specific target or indicator.
+					요약보기에서 각 평가항목은 다음의 하위 요소로 요약되며, 여기서 빨간색은 
+					특정 목표 달성에 주의를 기울여야하는 부적절한 진행 상태를 나타내고 진한 
+					녹색은 특정 목표 달성을 향한 양호한 진전을 시사하는 상당한 진척을 나타내며 
+					연한 녹색은 유지해야 할 적절한 진행 영역을 나타냅니다. 그리고 흰색은 특정 대상 
+					또는 지표에 사용할 수 있는 데이터가 없음을 나타냅니다.
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1740,15 +1739,15 @@
 					graphs and charts.
 				</source>
 				<target>
-					The SDG-PSS aims to empower policymakers, scientists and development actors with critical
-					information, evidence and data (where available) to define and develop national policies around SDG 6.
-					Each component of SDG-PSS provides the users with a reporting page.
+					SDG-PSS는 정책 입안자, 과학자 등에게 중요한 정보, 근거 및 데이터(사용 가능한)를 
+					제공하여 SDG6에 대한 국가 정책을 정의하고 개발할 수 있도록 합니다. 
+					SDG-PSS의 각 평가항목은 사용자에게 보고페이지를 제공합니다.
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-					The reporting page consists of a series of graphs or charts developed by the system while using the data,
-					information, trends entered by the users for all targets and indicators of SDG 6. These graphs and charts
-					can be copied and pasted for reporting purposes. In addition, the system can generate PDFs of these
-					graphs and charts.
+					보고페이지는 SDG6의 모든 목표 및 지표에 대해 사용자가 입력한 데이터, 정보, 트렌드를 
+					사용하면서 시스템이 개발한 일련의 그래프 또는 차트로 구성됩니다. 
+					이 그래프 및 차트는 보고목적으로 복사하여 붙여 넣을 수 있습니다. 
+					또한 시스템은 이러한 그래프와 차트의 PDF를 생성할 수 있습니다.
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -2004,7 +2003,7 @@
 					Water-Related Sustainable Development Goals
 				</source>
 				<target>
-					Water-Related Sustainable Development Goals
+					물 관련 지속가능개발 목표
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -2284,7 +2283,7 @@
 					Questionnaire
 				</source>
 				<target>
-					Questionnaire
+					설문
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -2636,7 +2635,7 @@
 					Reporting
 				</source>
 				<target>
-					Reporting
+					보고
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -2868,7 +2867,7 @@
 					Capacity - Questionnaire
 				</source>
 				<target>
-					Capacity - Questionnaire
+					역량 – 설문
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -2906,29 +2905,25 @@
 					​​.
 				</source>
 				<target>
-					The answers to this questionnaire will allow the SDG-PSS to present an overarching perspective of the
-					critical priorities, needs and gaps concerning water-related policies across national government systems.
-					The key to answer this questionnaire is a high-level discussion and agreement on the answers given.
-					Moreover, since the SDG 6 targets and indicators cover different water-related aspects, professionals
-					from different agencies and institutions may answer these questions differently based on a specific SDG
-					6 target or indicator. In other cases, one person tasked with filling in this questionnaire might need to
-					collaborate with many water professionals in the country to find and enter the response. The approach
-					and process need to be discussed and decided on between all partners interested in using all or some
-					components of the SDG-PSS at the national level.
+					이 설문에 대한 답변을 통해 SDG-PSS는 국가정부시스템 전반에 걸친 물 관련 정책에 대한 주요 우선 
+					순위, 요구 및 격차에 대한 전반적인 관점을 제시합니다. 주어진 답변에 대한 높은 수준의 토론과 합의가 
+					이 설문 응답에서 가장 중요한 점입니다. 또한 SDG 6 목표와 지표가 물 관련 전 분야를 다루기 때문에 
+					다양한 기관의 전문가는 특정 SDG 6 목표 또는 지표에 따라 다르게 응답할 수 있습니다. 설문에 응답하기 
+					위해 해당 국가의 많은 물 관련 전문가와 협력해야 할 수도 있습니다. 설문에 응답하는 과정에서 SDG-PSS를 
+					국가적 차원에서 사용하는데 관심 있는 모든 관계자들의 충분한 논의와 협의가 필요합니다.
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-					This questionnaire is organised systematically. However, entering data, information, and trends can be
-					time-consuming and complex. At the bottom of the page, a button allows the user to save the answers
-					already entered in the questionnaire.
+					이 설문지는 체계적으로 구성되어 있습니다. 그러나 데이터, 정보 및 트렌드를 입력하는 것은 시간이 많이 
+					소요되고 복잡할 수 있습니다. 페이지 맨 아래에 있는 버튼을 통해 이미 입력한 답변을 저장할 수 있습니다.
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-					For more information and description of this component, please go to the
+					이 요소에 대한 자세한 내용과 설명은
 					<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />
 					<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />
-					User Guide
+					사용 설명서
 					<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />
 					<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />
-					​​.
+					​​로 참고하십시오.
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -3420,7 +3415,7 @@
 					Finance - Questionnaire
 				</source>
 				<target>
-					Finance - Questionnaire
+					재정 – 설문
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -3468,7 +3463,7 @@
 					Policy &amp; Institutional - Questionnaire
 				</source>
 				<target>
-					Policy &amp; Institutional - Questionnaire
+					정책 및 제도 – 설문
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -3516,7 +3511,7 @@
 					Gender - Questionnaire
 				</source>
 				<target>
-					Gender - Questionnaire
+					양성평등 – 설문
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -3564,7 +3559,7 @@
 					DRR/Resilience - Questionnaire
 				</source>
 				<target>
-					DRR/Resilience - Questionnaire
+					재해위험경감/대응 – 설문
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -3612,7 +3607,7 @@
 					Integrity - Questionnaire
 				</source>
 				<target>
-					Integrity - Questionnaire
+					윤리성 – 설문
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -3804,7 +3799,7 @@
 					Status - Questionnaire
 				</source>
 				<target>
-					Status - Questionnaire
+					현황 – 설문
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -3839,26 +3834,25 @@
 					​.
 				</source>
 				<target>
-					The questionnaire for the ‘Status’ component aims to present the data and information that will
-					allow assessment of each SDG 6 target and indicator while considering aspiration in 2030. This
-					component is expected to present SDG-PSS as a collaboration tool, allowing different government
-					partners to visualise all water-related datasets together, run simple scenarios, and different
-					aspirational outcomes. The ‘Status’ component can also contribute to setting up national targets
-					for SDG 6 and to the international monitoring mechanisms and processes.
+					‘현황’에 대한 설문은 2030년 예상치를 고려하여 각 SDG 6 목표 및 지표를 평가할 수 
+					있는 데이터와 정보를 제시하는 것을 목적으로 합니다. 이는 다양한 정부 파트너가 모든 물 
+					관련 데이터를 함께 시각화 하고, 간단한 시나리오와 다양한 예상 결과들을 실행하는 협업도구로서 
+					SDG-PSS를 나타낼 것으로 예상됩니다. ‘현황’ 항목은 또한 SDG 6에 대한 국가 목표 설정과 국제 
+					모니터링 메커니즘 및 프로세스에 기여할 수 있습니다.
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-					As answering all parts of the questionnaire may take time, a button at the bottom of the
-					questionnaire page allows the user to save the answers already entered in the questionnaire.
+					설문의 모든 항목에 답변하는 데 시간이 걸릴 수 있으므로 설문 페이지 하단에 있는 버튼을 
+					사용하면 이미 입력한 답변을 저장할 수 있습니다.
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-					For more information and description of this component, please go to the
+					이 요소에 대한 자세한 내용과 설명은
 					​
 					<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />
 					<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />
-					User Guide
+					사용 설명서
 					<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />
 					<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />
-					​.
+					​로 참고하십시오. 
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -4154,7 +4148,7 @@
 					SDG-PSS online course
 				</source>
 				<target>
-					SDG-PSS online course
+					SDG-PSS온라인 코스
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -4185,22 +4179,21 @@
 					on the achievement of SDG 6 at the national level.
 				</source>
 				<target>
-					The SDG-PSS is designed as a web-based user-friendly system and users are expected to learn quickly
-					how the system operates. However, filling the SDG-PSS with data and information may be
-					time-consuming and complex. Therefore, a free web-based course was created to provide training on
-					how to use the system systematically and effectively. You can access the content by clicking on
+					SDG-PSS는 웹 기반의 사용자 친화적인 시스템으로 설계되었으며 사용자는 시스템 작동 방식을 빠르게 
+					배울 수 있을 것으로 예상됩니다. 그러나 SDG-PSS에 데이터 및 정보를 채우는 데 시간이 걸리고 복잡 
+					할 수도 있습니다. 따라서 시스템을 체계적이고 효과적으로 사용하는 방법에 대한 교육을 제공하기 위해 
+					무료 웹 과정이 만들어졌습니다.
 					<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />
 					<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />
-					Online Course
+					온라인 코스
 					<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />
 					<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />
-					.
+					를 클릭하여 컨텐츠를 이용 할 수 있습니다.
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-					This course usually takes about one hour and generates a certificate of course completion. The
-					participants of this self-paced course should be able to: access the SDG-PSS online; navigate through the
-					SDG-PSS pages and its critical components; and use the SDG-PSS to generate and analyze the progress
-					on the achievement of SDG 6 at the national level.
+					이 과정은 일반적으로 약 1시간이 걸리며 수료 증명서를 발급합니다. 이자율 학습 과정의 
+					수료자는 다음을 수행 할 수 있어야 합니다. SDG-PSS 온라인 사이트 접속; SDG-PSS 페이지와 
+					주요 평가항목 탐색; SDG-PSS를 사용하여 국가차원에서 SDG6성과에 대한 진행 상황 생성 및 분석.
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
