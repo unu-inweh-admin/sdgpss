@@ -111,14 +111,14 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".policy-click").addClass("header_active")
+    
+    this.lang = GlobalVariables.findTranslationOptionsIndex(window);
+
     if (window.location.href.indexOf("/fr/") > -1) {
-      this.lang=2;
       this.src_pdf="../../assets/SDG-PSS-guidelines-2019-FR.pdf";}
     else if (window.location.href.indexOf("/es/") > -1){
-      this.lang=3;
       this.src_pdf="../../assets/SDG-PSS-guidelines-2019-V3.pdf";}
     else {
-      this.lang=1;
       this.src_pdf="../../assets/SDG-PSS-guidelines-2019-V3.pdf";}
 
     this.results$ = this.resultService.getResultData(COMP);

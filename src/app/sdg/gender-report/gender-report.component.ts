@@ -51,12 +51,8 @@ export class GenderReportComponent implements OnInit, OnDestroy {
     this._compiler.clearCache();
     $(".header_active").removeClass("header_active")
     $(".gender-click").addClass("header_active")
-    if (window.location.href.indexOf("/fr/") > -1)
-     this.lang=2;
-    else if (window.location.href.indexOf("/es/") > -1)
-      this.lang=3;
-    else
-      this.lang=1;
+    
+    this.lang = GlobalVariables.findTranslationOptionsIndex(window);
     
     this.translation = GlobalVariables.option_translations[this.lang];
 

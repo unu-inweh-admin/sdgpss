@@ -1,3 +1,5 @@
+import en_to_ko from "./en_to_ko";
+
 export const ChartConfig = {
     chart_title : {
       padding:30,
@@ -613,9 +615,9 @@ var en_to_es = {
 'Change in the area extent of water-related ecosystems': 'Cambio en la extensión del área de ecosistemas relacionados con el agua',
 'Change in quantity of water contained within these ecosystems': 'Cambio en la cantidad de agua contenida dentro de estos ecosistemas',
 'Capacity building needed at the national level': 'Desarrollo de capacidad de capacidad necesaria a nivel nacional ', 
-'to achieve SDG 6 in the country':'para lograr el ODS 6 en el país',
+'to achieve SDG 6 in the country-building':'para lograr el ODS 6 en el país',
 'Capacity available at the national level':'Capacidad disponible a nivel nacional ', 
-// 'to achieve SDG 6 in the country': 'to achieve SDG 6 in the country'
+'to achieve SDG 6 in the country-available': 'para lograr el ODS 6 en el país',
 'Importance of human resources development for implementation of SDG 6': ['Importancia del desarrollo de recursos humanos para la ','implementación del ODS 6'],
 'Importance of knowledge and data in implementation of SDG 6': 'Importancia del conocimiento y los datos en la implementación del ODS 6',
 'Importance of human capacity to make policy for the implementation of SDG 6': ['Importancia de la capacidad humana para formular políticas ','para la implementación del ODS 6'],
@@ -821,9 +823,9 @@ var en_to_fr = {
 'Change in the area extent of water-related ecosystems': "Changement dans l'étendue des écosystèmes liés à l'eau",
 'Change in quantity of water contained within these ecosystems': "Changement de la quantité d'eau contenue dans ces écosystèmes",
 'Capacity building needed at the national level': "Renforcement des capacités nécessaires à l'échelle nationale ", 
-'to achieve SDG 6 in the country':"pour atteindre l’ODD 6 dans le pays",
+'to achieve SDG 6 in the country-building':"pour atteindre l’ODD 6 dans le pays",
 'Capacity available at the national level':"Capacités disponibles à l'échelle nationale", 
-// 'to achieve SDG 6 in the country': 'to achieve SDG 6 in the country'
+'to achieve SDG 6 in the country-available': 'pour atteindre l’ODD 6 dans le pays',
 'Importance of human resources development for implementation of SDG 6': ["Importance du développement des ressources humaines ","pour l’implémentation de l'ODD 6"],
 'Importance of knowledge and data in implementation of SDG 6': "Importance des connaissances et des données pour l’implémentation de l'ODD 6",
 'Importance of human capacity to make policy for the implementation of SDG 6': ["Importance de la capacité à élaborer des politiques pour l’implémentation de l'ODD 6"],
@@ -1030,9 +1032,9 @@ var en_to_en = {
 'Change in the area extent of water-related ecosystems': 'Change in the area extent of water-related ecosystems',
 'Change in quantity of water contained within these ecosystems': 'Change in quantity of water contained within these ecosystems',
 'Capacity building needed at the national level': 'Capacity building needed at the national level', 
-'to achieve SDG 6 in the country':'to achieve SDG 6 in the country',
+'to achieve SDG 6 in the country-building':'to achieve SDG 6 in the country',
 'Capacity available at the national level':'Capacity available at the national level', 
-// 'to achieve SDG 6 in the country': 'to achieve SDG 6 in the country'
+'to achieve SDG 6 in the country-available': 'to achieve SDG 6 in the country',
 'Importance of human resources development for implementation of SDG 6': ['Importance of human resources development for implementation of SDG 6'],
 'Importance of knowledge and data in implementation of SDG 6': 'Importance of knowledge and data in implementation of SDG 6',
 'Importance of human capacity to make policy for the implementation of SDG 6': ['Importance of human capacity to make policy for the implementation of SDG 6'],
@@ -1159,5 +1161,22 @@ var en_to_en = {
 'chart11_label_policy': ['Minister of Water', 'Line Ministry', ['Central Water ','agency'], 
                         ['Ad-hoc high ','level structure'], 'Inter-ministerial body',
                         'inter-agency programme', ['No specific ','coordination ','mechanism'],'Other'],
+};
+
+export function findTranslationOptionsIndex(window: Window) {
+  const href = window.location.href;
+  if (href.indexOf("/fr/") > -1) {
+    return 2;
+  }
+  else if (href.indexOf("/es/") > -1) {
+    return 3;
+  }
+  else if (href.indexOf("/ko/")) {
+    return 4;
+  }
+  else {
+    return 1;
+  }
 }
-export const option_translations = [{}, en_to_en, en_to_fr, en_to_es ];
+
+export const option_translations = [{}, en_to_en, en_to_fr, en_to_es, en_to_ko ];
