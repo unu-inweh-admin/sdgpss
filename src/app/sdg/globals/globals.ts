@@ -1171,7 +1171,7 @@ export function findTranslationOptionsIndex(window: Window) {
   else if (href.indexOf("/es/") > -1) {
     return 3;
   }
-  else if (href.indexOf("/ko/")) {
+  else if (href.indexOf("/ko/") > -1) {
     return 4;
   }
   else {
