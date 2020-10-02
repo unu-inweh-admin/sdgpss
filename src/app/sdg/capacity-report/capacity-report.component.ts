@@ -42,12 +42,8 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".capacity-click").addClass("header_active")
-    if (window.location.href.indexOf("/fr/") > -1)
-      this.lang=2;
-    else if (window.location.href.indexOf("/es/") > -1)
-      this.lang=3;
-    else
-      this.lang=1;
+
+    this.lang = GlobalVariables.findTranslationOptionsIndex(window);
     
     this.translation = GlobalVariables.option_translations[this.lang];
 
@@ -210,8 +206,8 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         var chart5_title = Object.assign({}, cc.chart_title);
         var chart6_title = Object.assign({}, cc.chart_title);
         var chart7_title = Object.assign({}, cc.chart_title);
-        chart1_title.text = [this.translation['Capacity building needed at the national level'], this.translation['to achieve SDG 6 in the country']];
-        chart2_title.text = [this.translation['Capacity available at the national level'], this.translation['to achieve SDG 6 in the country']];
+        chart1_title.text = [this.translation['Capacity building needed at the national level'], this.translation['to achieve SDG 6 in the country-building']];
+        chart2_title.text = [this.translation['Capacity available at the national level'], this.translation['to achieve SDG 6 in the country-available']];
         chart3_title.text = [...this.translation['Importance of human resources development for implementation of SDG 6']];
         chart4_title.text = [this.translation['Importance of knowledge and data in implementation of SDG 6']];
         chart5_title.text = [...this.translation['Importance of human capacity to make policy for the implementation of SDG 6']];

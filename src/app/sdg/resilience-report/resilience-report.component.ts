@@ -53,12 +53,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
     $(".header_active").removeClass("header_active")
     $(".resilience-click").addClass("header_active")
 
-    if (window.location.href.indexOf("/fr/") > -1)
-      this.lang=2;
-    else if (window.location.href.indexOf("/es/") > -1)
-      this.lang=3;
-    else
-      this.lang=1;
+    this.lang = GlobalVariables.findTranslationOptionsIndex(window);
     
     this.translation = GlobalVariables.option_translations[this.lang];
     this.subscription1 = this.sdgComponentService.getAll(COMP).subscribe(data => {

@@ -47,12 +47,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
     $(".header_active").removeClass("header_active")
     $(".finance-click").addClass("header_active")
 
-    if (window.location.href.indexOf("/fr/") > -1)
-      this.lang=2;
-    else if (window.location.href.indexOf("/es/") > -1)
-      this.lang=3;
-    else
-      this.lang=1;
+    this.lang = GlobalVariables.findTranslationOptionsIndex(window);
     
     this.translation = GlobalVariables.option_translations[this.lang];
 

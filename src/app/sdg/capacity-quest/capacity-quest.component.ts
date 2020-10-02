@@ -100,16 +100,14 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".capacity-click").addClass("header_active")
-//    if (window.location.href.indexOf("?fr") > -1){
-    console.log(window.location.href);
+
+    this.lang = GlobalVariables.findTranslationOptionsIndex(window);
+
     if (window.location.href.indexOf("/fr/") > -1) {
-        this.lang=2;
         this.src_pdf="../../assets/SDG-PSS-guidelines-2019-FR.pdf";}
     else if (window.location.href.indexOf("/es/") > -1){
-      this.lang=3;
       this.src_pdf="../../assets/SDG-PSS-guidelines-2019-V3.pdf";}
     else {
-      this.lang=1;
       this.src_pdf="../../assets/SDG-PSS-guidelines-2019-V3.pdf";}
 
     this.results$ = this.resultService.getResultData(COMP);

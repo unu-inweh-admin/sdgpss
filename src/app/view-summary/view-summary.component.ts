@@ -99,12 +99,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         if(currentUserId)
         this.is_country_fp = currentUserId.country_focal_point;
     
-    if (window.location.href.indexOf("/fr/") > -1)
-      this.lang=2;
-    else if (window.location.href.indexOf("/es/") > -1)
-      this.lang=3;
-    else
-      this.lang=1;
+    this.lang = GlobalVariables.findTranslationOptionsIndex(window);
     this.translation = GlobalVariables.option_translations[this.lang];
     
     //this.no_evidence = this.translation["No evidence"]
