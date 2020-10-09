@@ -1065,7 +1065,7 @@
 					Integrity
 				</source>
 				<target>
-					윤리성
+					투명성
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1859,7 +1859,7 @@
 					Gender
 				</source>
 				<target>
-					양성 평등
+					양성평등
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -1883,7 +1883,7 @@
 					DRR/Resilience
 				</source>
 				<target>
-					재해위험경감 / 대응
+					재해위험경감/회복력
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -3687,7 +3687,7 @@
 					Target
 				</source>
 				<target>
-					Target
+					목표
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -3703,7 +3703,7 @@
 					Indicator
 				</source>
 				<target>
-					Indicator
+					지표
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
@@ -3884,7 +3884,7 @@
 					Generate PDF
 				</source>
 				<target>
-					Generate PDF
+					PDF 생성
 				</target>
 				<context-group purpose="location">
 					<context context-type="sourcefile">
