@@ -135,7 +135,7 @@ For more information and description of this component, please go to the
                 <div class="col-md-6 pr">
                   <div class="questions-alt" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
                       <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-                      {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other {{{ques.question_text}}} }
+                      {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} =4 {{{ques.question_text_ko}}} other {{{ques.question_text}}} }
                   </div>
                 </div>
                 <div *ngIf="ques.question_type_name!='Details' && quecat.itself_question==false" class="col-md-6 pl">
@@ -177,7 +177,7 @@ For more information and description of this component, please go to the
                 <div class="col-md-6 pr">
                   <div class="questions-alt single_que" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
                       <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-                      {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} other {{{ques.question_text}}} }
+                      {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} =4 {{{ques.question_text_ko}}} other {{{ques.question_text}}} }
                   </div>
                 </div>
                 <div *ngIf="ques.question_options!='1'" class="col-md-6 pl">
