@@ -54,7 +54,7 @@ For more information and description of this component, please go to the
         <div class="col-md-12">
           <div class="table-h1 text-center">
             <a href="{{admin_url}}admin/pss_app/category/{{cat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-            {lang, plural, =2 {{{cat.name_fr}}} =3 {{{cat.name_es}}} other {{{cat.name}}} }
+            {lang, plural, =2 {{{cat.name_fr}}} =3 {{{cat.name_es}}} =4 {{{cat.name_ko}}} other {{{cat.name}}} }
           </div>
         </div>
       </div>
@@ -66,7 +66,7 @@ For more information and description of this component, please go to the
         <div class="col-md-12">
           <div class="table-h2 text-center">
           <a href="{{admin_url}}admin/pss_app/subcategory/{{subcat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-          	{lang, plural, =2 {{{subcat.name_fr}}} =3 {{{subcat.name_es}}} other {{{subcat.name}}} }
+          	{lang, plural, =2 {{{subcat.name_fr}}} =3 {{{subcat.name_es}}} =4 {{{subcat.name_ko}}} other {{{subcat.name}}} }
           </div>
         </div>
       </div>
@@ -82,7 +82,7 @@ For more information and description of this component, please go to the
             <div class="col-md-6 pr">
               <div class="questions-section-alt" [class.light_blue]="quecat.k%2==1" [class.dark_blue]="quecat.k%2==0" [class.single_que]="quecat.itself_question">
               <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-                {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} other {{{quecat.name}}} }
+                {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_ko}}} other {{{quecat.name}}} }
               </div>
             </div>
             <!--Question Category Options-->
@@ -370,7 +370,7 @@ For more information and description of this component, please go to the
           <div class="col-md-6 pr">
             <div class="questions-section-alt" [class.light_blue]="quecat.k%2==1" [class.dark_blue]="quecat.k%2==0">
               <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-              {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} other {{{quecat.name}}} }
+              {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_ko}}} other {{{quecat.name}}} }
             </div>
           </div>
           <div class="col-md-6 pl">

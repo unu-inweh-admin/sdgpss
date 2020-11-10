@@ -41,9 +41,9 @@
               <!-- Water-related SDG Targets -->
               <td class="border-none"></td>
               <td class="blue" *ngIf="i == 0" [attr.rowspan]="target.indicator.length">{{target.label_id}}</td>
-              <td *ngIf="i == 0" [attr.rowspan]="target.indicator.length" style="min-width: 300px;align:left;">{lang, plural, =2 {{{target.name_fr}}} =3 {{{target.name_es}}} other {{{target.name}}} }</td>
+              <td *ngIf="i == 0" [attr.rowspan]="target.indicator.length" style="min-width: 300px;align:left;">{lang, plural, =2 {{{target.name_fr}}} =3 {{{target.name_es}}} =4 {{{target.name_ko}}} other {{{target.name}}} }</td>
               <td class="blue" >{{indicator.label_id}}</td>
-              <td style="min-width: 300px;align:left;">{lang, plural, =2 {{{indicator.name_fr}}} =3 {{{indicator.name_es}}} other {{{indicator.name}}} }</td>
+              <td style="min-width: 300px;align:left;">{lang, plural, =2 {{{indicator.name_fr}}} =3 {{{indicator.name_es}}} =4 {{{indicator.name_ko}}} other {{{indicator.name}}} }</td>
               <!-- Dynamic results -->
               <ng-container *ngFor="let component of columnHeading; let i = index">
                 <ng-container *ngIf="i >= 2">
