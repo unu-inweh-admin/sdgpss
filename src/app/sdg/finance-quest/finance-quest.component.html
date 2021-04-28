@@ -62,17 +62,19 @@ For more information and description of this component, please go to the
       <div *ngFor="let subcat of cat.sub_category; let j = index">
 
         <div class="row">
-          <div class="col-md-12">
+          <div class="col-md-12"> 
             <div class="table-h2 text-center">
           <a href="{{admin_url}}admin/pss_app/subcategory/{{subcat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
               {lang, plural, =2 {{{subcat.name_fr}}} =3 {{{subcat.name_es}}} =4 {{{subcat.name_ko}}} other {{{subcat.name}}} }
             </div>
-          </div>
+          </div> 
+
         </div>
 
         <div *ngFor="let quecat of subcat.question_category; let k = index">
           <!-- If not a  pool question -->
           <div *ngIf="quecat.question_type!='Empty'">
+            <div *ngIf="quecat.visible">
             <div *ngIf="quecat.itself_question">
               <div class="row">
                 <div class="col-md-6 pr" *ngIf="quecat.question_type=='TextField' || quecat.question_type=='NumberField'">
@@ -144,6 +146,7 @@ For more information and description of this component, please go to the
               </div>
 
               <div *ngFor="let ques of quecat.question; let l = index">
+                
                 <ng-container *ngIf="ques.visible">
                 <div *ngIf="quecat.question_type!='Tabular'">
                   <div class="row" *ngIf="quecat.itself_question && ques.question_text!='Default'">
@@ -245,6 +248,7 @@ For more information and description of this component, please go to the
                 </div>
               </ng-container>
               </div>
+            </div>
             </div>
           </div>
           <!-- If a pool question -->

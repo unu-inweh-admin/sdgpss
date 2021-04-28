@@ -79,6 +79,7 @@ For more information and description of this component, please go to the
         <div *ngFor="let quecat of subcat.question_category; let k = index">
           <!-- If not a  pool question -->
           <div *ngIf="quecat.question_type!='Empty'">
+            <div *ngIf="quecat.visible">
             <div class="row" *ngIf="quecat.itself_question">
               <div class="col-md-6 pr">
                 <div class="questions-section-alt single_que" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
@@ -125,6 +126,7 @@ For more information and description of this component, please go to the
             </div>
             <div *ngFor="let ques of quecat.question; let l = index">
               <ng-container *ngIf="ques.visible">
+               
               <div class="row" *ngIf="quecat.itself_question && ques.question_text!='Default'">
                 <div class="col-md-6 pr">
                   <div class="questions-alt" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
@@ -179,8 +181,10 @@ For more information and description of this component, please go to the
               </div>
             </div>
             <div *ngFor="let ques of quecat.question; let l = index">
+              
               <div class="row" *ngIf="!quecat.itself_question">
                 <ng-container *ngIf="ques.visible">
+                 
                 <div class="col-md-6 pr">
                   <div class="questions-alt" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
                       <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode"
@@ -190,6 +194,7 @@ For more information and description of this component, please go to the
                   </div>
                 </div>
                 <div *ngIf="ques.question_type_name!='Details'" class="col-md-6 pl">
+            
                   <mat-radio-group [(ngModel)]="values[ques.id]" (change)="radioChange($event)" [selected]="firstName"
                                    [ngModelOptions]="{standalone: true}" class="answers answers-section5">
                     <mat-radio-button #firstName [checked]="true" [value]="option1[ques.id]" class="radio-input"
@@ -213,6 +218,7 @@ For more information and description of this component, please go to the
                 </div>
               </ng-container>
               </div>
+            </div>
             </div>
           </div>
           <!-- If a pool question -->
