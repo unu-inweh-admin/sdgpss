@@ -127,7 +127,7 @@ For more information and description of this component, please go to the
               </div>
             </div>
           </div>
-        </div>
+      
 
           <div *ngFor="let ques of quecat.question; let l = index">
             <div *ngIf="ques.question_text!='Default'">
@@ -165,6 +165,8 @@ For more information and description of this component, please go to the
             </div>
           </div>
     </div>
+    </div>
+    
 
       <!-- If a pool question -->
       <div *ngIf="quecat.question_type=='Empty'">
