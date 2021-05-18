@@ -103,10 +103,10 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.translation = GlobalVariables.option_translations[this.lang];
     
     //this.no_evidence = this.translation["No evidence"]
-
     this.objectKeys = Object.keys;
     this.summaryColumns$ = this.summaryService.getAll();
     this.subscription1 = this.summaryColumns$.subscribe( data => {
+     
       console.log('data');
       console.log(data);
         this.extractColumns(data);
@@ -118,8 +118,13 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         this.calculateGender();
         this.calculateCapacity();
 //        this.calculateStatus();
+      //  this.summaryData['Finance']['subComponents']
+ this.summaryData['Finance']['subComponents']
+ delete this.summaryData['Finance']['subComponents']['Financing for equity'];
+//  console.log(this.summaryData['Finance']['subComponents']['Financing for equity']);
         console.log('this.summaryData');
         console.log(this.summaryData);
+        
 
       });
   }
@@ -191,6 +196,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         else
           this.summaryData[componentName]["span"] += 1;
         if (this.summaryData[componentName]["subComponents"] === undefined) {
+          
           this.summaryData[componentName]["subComponents"] = {}
           this.summaryData[componentName]["subComponents"][colm.display_text] = {
           "6.1.1": {}, "6.2.1": {}, "6.3.1": {}, "6.3.2": {}, "6.4.1": {},
@@ -205,6 +211,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         }
       }
       this.columnHeading = Object.keys(this.summaryData);
+      console.log("=-=-=-",this.columnHeading)
   }
 
   extractRows(data){
@@ -317,10 +324,10 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         obj2 = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0};
         for(let row of data){
           curr_qcat_type_name = row.question_category_type_name;
-          if(["r1","r2","r3"].indexOf(curr_qcat_type_name) > -1){
+          if(["r1","r2","r3","r4"].indexOf(curr_qcat_type_name) > -1){
             this.calculateDRRStrategies(row, obj);
           }
-          else if(["r4","r8","r9","r10"].indexOf(curr_qcat_type_name) > -1){
+          else if(["r8"].indexOf(curr_qcat_type_name) > -1){
             this.calculateDRRAssessments(row, obj1);
           }
           else if(["r13","r15"].indexOf(curr_qcat_type_name) > -1){
@@ -333,6 +340,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
  
     if(resobj.value_weight == 1)                //yes 
       obj.perc_yes++;
+      
     else if(resobj.value_weight == 2)           //no
       obj.perc_no++;
     else if(resobj.value_weight == 3)           //Unknown
@@ -343,6 +351,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     //terminating condition
     if (resobj.question_category_type_name == 'r3'){ 
       let sub_category = String(resobj.sub_category)
+      
       sub_category = sub_category.substring(1);
       Object.keys(obj).forEach(function(key) {
         obj[key]=obj[key]/3;
@@ -369,26 +378,31 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       obj.perc_dev++;
 
     //terminating condition
-    if (resobj.question_category_type_name == 'r10'){ 
+    if (resobj.question_category_type_name == 'r8'){ 
       let sub_category = String(resobj.sub_category)
       sub_category = sub_category.substring(1);
       Object.keys(obj).forEach(function(key) {
         obj[key]=obj[key]/4;
       });
       let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);
+      console.log('-=-=-=',result);   
       obj.perc_dev=0;
       obj.perc_no=0;
       obj.perc_unknown=0;
       obj.perc_yes=0;
       let qcg = this.qcgToSSC[resobj.question_category_group]
+      console.log(qcg);
       if(qcg !== undefined)
         this.summaryData["DRR/Resilience"]["subComponents"][qcg][sub_category] = result;
+      
     }
   }
   calculateDRRInfrastructure(resobj, obj){
  
-    if(resobj.value_weight == 1)                //yes 
+    if(resobj.value_weight == 1)
+                    //yes 
       obj.perc_yes++;
+      
     else if(resobj.value_weight == 2)           //no
       obj.perc_no++;
     else if(resobj.value_weight == 3)           //Unknown
@@ -410,7 +424,9 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       obj.perc_yes=0;
       let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
-        this.summaryData["DRR/Resilience"]["subComponents"][qcg][sub_category] = result;
+        this.summaryData["DRR/Resilience"]["subComponents"][qcg][sub_category] = result; 
+       
+
     }
   }
   // ==========================Integrity==============================
@@ -482,7 +498,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
 
     //terminating condition
     if (resobj.question_type_name == 't5c'){ 
-      debugger;
+      
       let sub_category = String(resobj.sub_category)
       sub_category = sub_category.substring(1);
       Object.keys(obj).forEach(function(key) {
@@ -525,11 +541,13 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
         this.summaryData["Integrity"]["subComponents"][qcg][sub_category] = result;
+       
     }
   }
   // ==========================Finance==============================
-  calculateFinanceAdequacy(resobj, curr_qcat_name, obj){
 
+  calculateFinanceAdequacy(resobj, curr_qcat_name, obj){
+debugger;
     if(resobj.value_weight == 1)           //yes 
       obj.perc_yes++;
     else if(resobj.value_weight == 2)           //no
@@ -556,6 +574,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       obj.total=0;
       let qcg = this.qcgToSSC[resobj.question_category_group]
       if(qcg !== undefined)
+       
         this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
     }
   }
@@ -664,9 +683,10 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         obj3 = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0};
 
         for(let row of data){
-          curr_qcat_name = row.question_category_type_name;
-          curr_qtype_name = row.question_type_name;
 
+      
+          curr_qcat_name = row.question_category_type_name;
+         curr_qtype_name = row.question_type_name;
           if(curr_qcat_name == "f4" ||
             curr_qcat_name == "f5" || curr_qcat_name == "f6" || curr_qcat_name == "f7" ||
             curr_qcat_name == "f8" || curr_qcat_name == "f9" || curr_qcat_name == "f10" ||
@@ -1041,6 +1061,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
                 let result_nasiv = this.generateNationalAspirationResult(row.nasiv, sub_category)
                 this.summaryData["Status"]["subComponents"]["% Goal"][sub_category] = result_2030;
                 this.summaryData["National Aspiration"]["subComponents"]["Aspiration"][sub_category] = result_nasiv;
+                
               }
             }
           });
