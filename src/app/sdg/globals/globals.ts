@@ -35,6 +35,14 @@ export const ChartConfig = {
         '#ABD9D6',
         '#0087C0'
     ],
+    barchart_colors1: [
+'#0D3D56',
+'#0D3D56',
+'#0D3D56',
+'#0D3D56',
+'#0D3D56',
+
+    ],
     stackbarchart_colors: [
         '#0D3D56',
         '#E0E169',
@@ -61,6 +69,17 @@ export const ChartConfig = {
         '#329D86',
         '#87888A'
     ],
+    polarArea_colors_col1:[
+        '#3b3d3e',
+        '#cb331f',        
+        '#abd9d6',
+        '#239561',
+        
+       
+
+    ]
+    
+    ,
     piechart_colors : [
         'rgba(255, 99, 132, 1)',
         'rgba(54, 162, 235, 1)',
@@ -83,6 +102,10 @@ export const ChartConfig = {
     piechart_legend : {
         display: true,
         position: 'right'
+    },
+    polarAreaChart_legend:{
+        display:true,
+        position:'right'
     },
     barchart_legend : {
         display: false
@@ -142,7 +165,10 @@ export const ChartConfig = {
         mode: 'single',
         callbacks: {
             label: function(tooltipItems, data) {
-                return data.labels[tooltipItems.index] + ': ' + data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                //original one
+                //return data.labels[tooltipItems.index] + ': ' + data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
+                //edit by os
+                return data.labels[tooltipItems.index] + ': ' + data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '.';
             }
         }
     },
@@ -154,14 +180,17 @@ export const ChartConfig = {
         color: ['#000000', '#ffffff', '#ffffff', '#000000', '#000000'],
         font: {
             weight: 'bold',
-            size: 16
+            size: 10
         },
         backgroundColor: function(context) {
             return context.dataset.backgroundColor;
         },
         formatter: function(value, context) {
-            return value + '%';
-        }
+            //original
+            //return value + '%';
+            //edit by os
+            return value + '.';
+        }   
     },
     percentage_datalabels_small : {
         align	: 'center',
@@ -967,6 +996,8 @@ var en_to_en = {
 'partial capacity':'Partial Capacity',
 'significant capacity':'Significant Capacity',
 'complete capacity':'Complete Capacity',
+'Adequate':'Adequate',
+'Inadequate':'Inadequate',
 'yes':'Yes',
 'no':'No',
 'unknown':'Unknown',
@@ -975,6 +1006,7 @@ var en_to_en = {
 'not applicable':'Not Applicable',
 'in development':'In development',
 'In development': 'In development',
+'Unknown/No Data':'Unknown/No Data',
 'lead ministry/ institution 1':'Lead Ministry/ Institution 1',
 'lead ministry/ institution 2':'Lead Ministry/ Institution 2',
 'lead ministry/ institution 3':'Lead Ministry/ Institution 3',
@@ -1031,10 +1063,11 @@ var en_to_en = {
 'Financing score': 'Financing score',
 'Change in the area extent of water-related ecosystems': 'Change in the area extent of water-related ecosystems',
 'Change in quantity of water contained within these ecosystems': 'Change in quantity of water contained within these ecosystems',
-'Capacity building needed at the national level': 'Capacity building needed at the national level', 
+'Mechanisms addressing capacity building at the national': 'Mechanisms addressing capacity building at the national', 
 'to achieve SDG 6 in the country-building':'to achieve SDG 6 in the country',
 'Capacity available at the national level':'Capacity available at the national level', 
 'to achieve SDG 6 in the country-available': 'to achieve SDG 6 in the country',
+'level for SDG 6 indicators':'level for SDG 6 indicators',
 'Importance of human resources development for implementation of SDG 6': ['Importance of human resources development for implementation of SDG 6'],
 'Importance of knowledge and data in implementation of SDG 6': 'Importance of knowledge and data in implementation of SDG 6',
 'Importance of human capacity to make policy for the implementation of SDG 6': ['Importance of human capacity to make policy for the implementation of SDG 6'],
@@ -1056,7 +1089,8 @@ var en_to_en = {
 'Positive responses for financial flows': 'Positive responses for financial flows',
 'Funds available (\'000,000 USD)': 'Funds available (\'000,000 USD)',
 'Funds needed (\'000,000 USD)': 'Funds needed (\'000,000 USD)',
-'Accountability': 'Financial accountability',
+//'Accountability': 'Financial accountability',
+'Accountability': 'Accountability',
 'Attracting funds': 'Attracting funds',
 'Funding for equity': 'Funding for equity',
 'Gender considerations incorporated by national stakeholders': ['Gender considerations incorporated by national stakeholders',
@@ -1077,18 +1111,16 @@ var en_to_en = {
               'vulnerability analysis already completed for each SDG 6 indicator'],
 'Predicted economic loss': 'Predicted economic loss',
 'Funds allocated for post-disaster infrastructure reconstruction': 'Funds allocated for post-disaster infrastructure reconstruction',
-'Transparency in formulation of new policies and implementation': ['Transparency in formulation of new policies and implementation',
-          'of existing regulations/policies for each SDG 6 indicator'],
+'Mechanism of accountability to prevent and detect': ['Mechanism of accountability to prevent and detect',
+          'corruption of SDG 6 indicators'],
 'Fair and equitable access of stakeholders to the': ['Fair and equitable access of stakeholders to the',
-          'development and implementation of policies for SDG 6'],
-'Integrity training promoted at least once a year': ['Integrity training promoted at least once a year',
-          'in lead ministries/institutions for SDG 6'],
+          'development and implementation of policies for SDG 6 indicators'],
+'Regulatory process are simple and transparent': ['Regulatory process are simple and transparent',
+          'for SDG 6 indicators'],
 'Formulation of new policies': 'Formulation of new policies',
 'Implementation of existing regulations': 'Implementation of existing regulations', 
 "No evidence": "No evidence",  
 "Significant": "Significant",
-"Adequate": "Adequate",
-"Inadequate": "Inadequate",
 "In progress": "In progress",
 "Capacity": "Capacity",
 "DRR/Resilience": "DRR/Resilience",
@@ -1099,23 +1131,64 @@ var en_to_en = {
 "Policy & Institutional": "Policy & Institutional",
 "Target": "Target",
 "Overall Progress": "Overall Progress",
-"Overall current capacity": "Overall current capacity",
+//old
+//"Overall current capacity": "Overall current capacity",
+//sdgpss part2
+"Overall current capacity": "Current capacity",
+
 "Strengthening mechanisms": "Strengthening mechanisms",
-"Information and Assessments": "Information and Assessments",
-"Infrastructure": "Infrastructures",
-"Strategies": "Strategies",
-"Adequacy of financial flows": "Adequacy of financial flows",
-"Financing for equity": "Financing for equity",
-"Funding Sources": "Funding Sources",
-"Governance": "Governance",
-"National policy": "National policy",
-"Organisation mainstreaming": "Gender training",                   //Renamed it
-"Policy and Integrity": "Policy and Integrity",
-"Public Sector Integrity": "Public Sector Integrity",
-"Whistle-blower Protection": "Whistleblower Protection",
+//commented old one 
+//"Information and Assessments": "Information and Assessments",
+//new according to pss part2
+"Information and Assessments": "Funding Mechanisms",
+
+"Funding Mechanisms":"Funding Mechanisms",
+
+//"Infrastructure": "Infrastructures",
+
+"Infrastructure": "Data accessiblilty",
+
+
+"Strategies": "Strategical Planning",
+//"Adequacy of financial flows": "Adequacy of financial flows",
+
+"Adequacy of financial flows": "Financial Planning",
+
+
+//"Financing for equity": "Financing for equity",
+//"Funding Sources": "Funding Sources",
+
+"Funding Sources": "Public Incentives",
+
+//"Governance": "Governance",
+
+"Governance": "Participation Of Women",
+
+//"National policy": "National policy",
+"National policy": "Gender analysis",
+//"Organisation mainstreaming": "Gender training",                   //Renamed it
+
+"Organisation mainstreaming": "Training and Resources",
+
+//"Policy and Integrity": "Policy and Integrity",
+
+"Policy and Integrity": "Accountability and Transparency",
+
+
+//"Public Sector Integrity": "Public Sector Integrity",
+
+"Public Sector Integrity": "Fairness and equity",
+
+
+//"Whistle-blower Protection": "Whistleblower Protection",
+
+"Whistle-blower Protection": "Regulatory process",
+
+
 "Awareness": "Public awareness",
 "Coordination & cooperation": "Coordination & cooperation",
-"Policy for equity": "Policy for equity",
+//"Policy for equity": "Policy for equity",
+"Policy for equity": "Policy Planning and Equity",
 "Level of available capacity at the national level for achieving SDG 6": "Level of available capacity at the national level for achieving SDG 6",
 'Long-term policy options and mechanisms for building critical ':['Long-term policy options and mechanisms for building critical ','capacity at the national level for each SDG 6 indicator'],
 'Human resources development ': ['Human resources development ', 'and improvement'],
@@ -1150,8 +1223,8 @@ var en_to_en = {
 'Status of policies and mechanisms to make hazard and ': ['Status of policies and mechanisms to make hazard and ','risk data accessible to public for SDG 6'],
 'Programmes to enhance awareness on water-related disaster risks for SDG 6': ['Programmes to enhance awareness on water-related disaster risks for SDG 6'],
 'Status of funding for post-disaster infrastructure rehabilitation for SDG 6': ['Status of funding for post-disaster infrastructure rehabilitation for SDG 6'],
-'Integrity assessment of water related policymaking for each SDG 6': ['Integrity assessment of water related policymaking for each SDG 6'],
-'Integrity assessment of regulatory processes for achieving SDG 6': ['Integrity assessment of regulatory processes for achieving SDG 6'],
+'Anti-Corruption action plans shared between government': ['Anti-Corruption action plans shared between government','and donors for SDG 6 Indicator'],
+'Public financial management and procurement used to': ['Public financial management and procurement used to',' prevent and detect corruption for SDG 6 indicators'],
 'Integrity assessment of international funding for achieving SDG 6': ['Integrity assessment of international funding for achieving SDG 6'],
 'Public sector integrity assessment for achieving SDG 6': ['Public sector integrity assessment for achieving SDG 6'],
 'Whistle-blower protection assessment for achieving SDG 6': ['Whistle-blower protection assessment for achieving SDG 6'],
