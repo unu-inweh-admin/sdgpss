@@ -107,8 +107,8 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.summaryColumns$ = this.summaryService.getAll();
     this.subscription1 = this.summaryColumns$.subscribe( data => {
      
-      console.log('data');
-      console.log(data);
+        console.log('data');
+        console.log(data);
         this.extractColumns(data);
         this.extractRows(data);
         this.calculateDRR();
@@ -122,8 +122,8 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
  this.summaryData['Finance']['subComponents']
  delete this.summaryData['Finance']['subComponents']['Financing for equity'];
 //  console.log(this.summaryData['Finance']['subComponents']['Financing for equity']);
-        console.log('this.summaryData');
-        console.log(this.summaryData);
+      console.log('this.summaryData');
+      console.log(this.summaryData);
         
 
       });
@@ -211,7 +211,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
         }
       }
       this.columnHeading = Object.keys(this.summaryData);
-      console.log("=-=-=-",this.columnHeading)
+   
   }
 
   extractRows(data){
@@ -330,7 +330,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
           else if(["r8"].indexOf(curr_qcat_type_name) > -1){
             this.calculateDRRAssessments(row, obj1);
           }
-          else if(["r13","r15"].indexOf(curr_qcat_type_name) > -1){
+          else if(["r14","r15"].indexOf(curr_qcat_type_name) > -1){
             this.calculateDRRInfrastructure(row, obj2);
           }
         }
@@ -350,9 +350,8 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
 
     //terminating condition
     if (resobj.question_category_type_name == 'r3'){ 
-      let sub_category = String(resobj.sub_category)
-      
-      sub_category = sub_category.substring(1);
+      let sub_category = String(resobj.sub_category)     
+      sub_category = sub_category.substring(1);    
       Object.keys(obj).forEach(function(key) {
         obj[key]=obj[key]/3;
       });
@@ -384,14 +383,12 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       Object.keys(obj).forEach(function(key) {
         obj[key]=obj[key]/4;
       });
-      let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);
-      console.log('-=-=-=',result);   
+      let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);   
       obj.perc_dev=0;
       obj.perc_no=0;
       obj.perc_unknown=0;
       obj.perc_yes=0;
       let qcg = this.qcgToSSC[resobj.question_category_group]
-      console.log(qcg);
       if(qcg !== undefined)
         this.summaryData["DRR/Resilience"]["subComponents"][qcg][sub_category] = result;
       
@@ -435,23 +432,20 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.integrityResults$ = this.resultService.getSummaryResults(integrity_comp);
     this.subscription3 = this.integrityResults$.subscribe(
       data => {
-        let curr_qcat_type_name, curr_qtype_name;
-        
         //Memorization
+        let curr_q_type_name;
         let obj = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0},
         obj1 = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0},
         obj2 = {"perc_yes": 0, "perc_no": 0, "perc_unknown": 0, "perc_dev": 0};
-
         for(let row of data){
-          curr_qcat_type_name = row.question_category_type_name;
-          curr_qtype_name = row.question_type_name
-          if(["t1a","t2a","t3a","t7a","t4a","t4b","t4c"].indexOf(curr_qtype_name) > -1){
+          curr_q_type_name = row.question_type_name;
+          if(["t1a","t2a","t3a","t7a","t4a"].indexOf(curr_q_type_name) > -1){
             this.calculatePolicyIntegrity(row, obj);
           }
-          else if(["t5a","t5b","t5c"].indexOf(curr_qtype_name) > -1){
+          else if([""].indexOf(curr_q_type_name) > -1){
             this.calculatePublicSector(row, obj1);
           }
-          else if(["t6a","t6b","t6c"].indexOf(curr_qtype_name) > -1){
+          else if([""].indexOf(curr_q_type_name) > -1){
             this.calculateWBProtection(row, obj2);
           }
         }
@@ -470,7 +464,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       obj.perc_dev++;
 
     //terminating condition
-    if (resobj.question_type_name == 't7a'){ 
+    if (resobj.question_type_name == 't7a'){
       let sub_category = String(resobj.sub_category)
       sub_category = sub_category.substring(1);
       Object.keys(obj).forEach(function(key) {
