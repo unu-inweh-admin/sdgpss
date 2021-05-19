@@ -743,9 +743,16 @@ body {
 .chartWrapper {
  position: relative;
 }
-.chartAreaWrapper {
-  overflow-x: scroll;
+/* .chartAreaWrapper {
+   overflow-x: scroll; 
+} */
+
+
+.chart-cont {
+    display: flex;
+    align-items: center;
 }
+
 .chartAreaWrapper canvas {
     margin: 0 auto;
 }
