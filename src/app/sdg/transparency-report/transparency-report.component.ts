@@ -416,11 +416,11 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           chart1_title.text = [...this.translation['Mechanism of accountability to prevent and detect']];
           chart2_title.text = [...this.translation['Fair and equitable access of stakeholders to the']];
           chart3_title.text = [...this.translation['Regulatory process are simple and transparent']];
-          chart4_title.text = [...this.translation['Anti-Corruption action plans shared between government']];
-          chart5_title.text = [...this.translation['Public financial management and procurement used to']];
-          chart6_title.text = [...this.translation['Integrity assessment of international funding for achieving SDG 6']];
-          chart7_title.text = [...this.translation['Public sector integrity assessment for achieving SDG 6']];
-          chart8_title.text = [...this.translation['Whistle-blower protection assessment for achieving SDG 6']];
+          chart4_title.text = [...this.translation['Mechanism Of accountability to prevent and detect']];
+          chart5_title.text = [...this.translation['Fair and equitable access to the development and implementation']];
+          chart6_title.text = [...this.translation['Regulatory process are simple and transparent ']];
+          chart7_title.text = [...this.translation['Anti-corruption action plans shared between government and ']];
+          chart8_title.text = [...this.translation['Public financial Management and procurement used to prevent']];
           
           //translating the legends
           cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString]
@@ -456,34 +456,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           console.log(formulation_policy.slice(0, 9));
 
 
-          // this.chart1 = new Chart('canvas1', {
-          //   type: 'polarArea',
-          //   data:{
-          //     labels: equity_access_labels,
-          //     datasets: [{
-          //       data: equitable_access_count,
-          //       backgroundColor: cc.polarArea_colors_col1,
-          //      datalabels : cc.percentage_datalabels
-          //     }],
-          //   },
-          //   options: {
-          //     scale:{
-          //       ticks:{
-          //         beginAtZero:true,
-          //         min:0,
-          //         max:70,
-          //         stepSize:10
-                  
-          //       }
-
-          //     },
-          //     tooltips: cc.piechart_tooltips,
-          //     layout: cc.piechart_layout,
-          //     responsive: false,
-          //     title : chart2_title,
-          //     legend: cc.piechart_legend
-          //   }
-          // });
+          
           this.chart2 = new Chart('canvas2', {
             type: 'polarArea',
             data:{
@@ -504,7 +477,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           });
           console.log("chart2==============\n"+equitable_access_count)
 
-          this.chart3 = new Chart('canvas3', {
+        this.chart3 = new Chart('canvas3', {
             type: 'polarArea',
             data:{
               labels: integrity_train_labels,
@@ -524,6 +497,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           });
 
           let arr=[4,3,2,1];
+
           chart4_labels_count_test=chart4_labels_count_test.map(item=>arr[item-1]);
           this.chart4 = new Chart('canvas4', {
             type: 'radar',
@@ -560,7 +534,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               },
               layout: cc.piechart_layout,
               responsive: false,
-              title : chart6_title,
+              title : chart4_title,
               legend:{
                 display:false
               },
@@ -603,7 +577,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               },
               layout: cc.piechart_layout,
               responsive: false,
-              title : chart6_title,
+              title : chart5_title,
               legend:{
                 display:false
               },
