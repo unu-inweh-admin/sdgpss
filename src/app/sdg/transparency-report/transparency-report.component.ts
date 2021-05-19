@@ -69,6 +69,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           let xlabel= data.category[i].sub_category[j].name;
           this.subcategories[sci]=xlabel;
           this.subcat_index[data.category[i].sub_category[j].id] = sci;
+     //     console.log( ["data.category[i].sub_category[j].id]"+data.category[i].sub_category[j].id]);
         }
       }
 
@@ -77,7 +78,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           let regulatory_policy : Number[]=[];
 
           let equitable_access_count = [0,0,0,0];
-          let equity_access_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+          let equity_access_labels = [this.translation['Adequate'], this.translation['In development'], this.translation['Unknown'], this.translation['Inadequate']];
           let integrity_train_count = [0,0,0,0];
           let integrity_train_labels = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
 
@@ -90,88 +91,264 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
 
           let chart4_labels_count = [0,0,0,0];
           let chart4_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
-
+          let chart4_labels_count_test = [];
           let chart5_labels_count = [0,0,0,0];
           let chart5_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
+          let chart5_labels_count_test = [];
 
           let chart6_labels_count = [0,0,0,0];
           let chart6_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
-
+          let chart6_labels_count_test = [];
           let chart7_labels_count = [0,0,0,0];
           let chart7_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
+          let chart7_labels_count_test = [];
+
 
           let chart8_labels_count = [0,0,0,0];
           let chart8_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
+          let chart8_labels_count_test = [];
+
 
           //go through each results elements
           for (i=0; i<res.length; i++){
-            if(res[i].question_category_group == 'Formulation of Policies'){
+            //console.log(res);
+            // if(res[i].question_category_group == 'Formulation of Policies'){
               
-              //chart 4 contains values of t1a & t1b
-              if (res[i].question_type_name=='t1a' || res[i].question_type_name=='t2a'){
-                let weight_index = res[i]['value_weight']-1;
-                chart4_labels_count[weight_index]+=1;
-              }
-              //maintains the array of equitable access
-              if(res[i].question_type_name=='t2a'){
-                var weight_index = res[i]['value_weight']-1;
-                equitable_access_count[weight_index]+=1;
-              }
-              //Count the total column in a group
-              count_non_empty_fp[this.subcat_index[res[i].sub_category]]++;
-              if(res[i] && res[i].value=='Yes'){//if qtype is none of these
-                count_yes_fp[this.subcat_index[res[i].sub_category]]++;
-              }
-              else if (res[i] && (res[i].value=='Unknown' || res[i].value=='Not applicable') ){
-                count_3_5_fp[this.subcat_index[res[i].sub_category]]++;
-              }
-            }
-            else if(res[i].question_category_group == 'Regulatory Policy'){
+            //   //chart 4 contains values of t1a & t1b
+            //   if (res[i].question_type_name=='t1a' || res[i].question_type_name=='t2a'){
+            //     // let weight_index = res[i]['value_weight']-1;
+            //     // console.log("chart4-->"+weight_index);
 
-              //chart 5 contains values of t3a & t7a
-              if (res[i].question_type_name=='t3a' || res[i].question_type_name=='t7a'){
-                let weight_index = res[i]['value_weight']-1;
-                chart5_labels_count[weight_index]+=1;
-              }
+            //     // chart4_labels_count[weight_index]+=1;
+            //     // console.log("chart4_labels_count"+chart4_labels_count)
+                
+            //   }
+            //   //maintains the array of equitable access
+            //   if(res[i].question_type_name=='t2a'){
+            //     console.log("res[i].question_type_name-->"+res[i].question_type_name)
+            //     var weight_index = res[i]['value_weight']-1;
+            //     console.log("maintain the array"+weight_index);
+            //     equitable_access_count[weight_index]+=1;
+            //     console.log("equitable_access_count--->"+equitable_access_count);
+            //   }
+            //   //Count the total column in a group
+            //   count_non_empty_fp[this.subcat_index[res[i].sub_category]]++;
+            //   if(res[i] && res[i].value=='Yes'){//if qtype is none of these
+            //     count_yes_fp[this.subcat_index[res[i].sub_category]]++;
+            //   }
+            //   else if (res[i] && (res[i].value=='Unknown' || res[i].value=='Not applicable') ){
+            //     count_3_5_fp[this.subcat_index[res[i].sub_category]]++;
+            //   }
+            // }
+             if (res[i].question_category_type_name=='t1')
+            {
+              if(res[i].value==="Yes"){
+                
+                chart4_labels_count_test.push(res[i]['value_weight']);
 
-              count_non_empty_rp[this.subcat_index[res[i].sub_category]]++;
-              if(res[i] && res[i].value=='Yes'){//if qtype is none of these
-                count_yes_rp[this.subcat_index[res[i].sub_category]]++;
-              }
-              else if (res[i] && (res[i].value=='Unknown' || res[i].value=='Not applicable') ){
-                count_3_5_rp[this.subcat_index[res[i].sub_category]]++;
-              }
-            }
-            else if(res[i].question_category_group == 'Development Cooperation'){
-              if(res[i].question_type_name=='t4a' || res[i].question_type_name=='t4b' || res[i].question_type_name=='t4c'){
-                var weight_index = res[i]['value_weight']-1;
-                chart6_labels_count[weight_index]+=1;
-              }
-            }
-            else if(res[i].question_category_group == 'Public Sector Integrity'){
 
-              if(res[i].question_type_name=='t5a' || res[i].question_type_name=='t5b' || res[i].question_type_name=='t5c'){
-                var weight_index = res[i]['value_weight']-1;
-                chart7_labels_count[weight_index]+=1;
               }
+              else if(res[i].value==="No"){
+                chart4_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+              else if(res[i].value==="Unknown"){
+                chart4_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+              else if(res[i].value==="In development"){
+                chart4_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+            //	var weight_index = res[i]['value_weight']-1;
+             // qt_r13_labels_count[weight_index]+=1;
+            
+             //array splice because it is showing 18 values
+             chart4_labels_count_test.splice(9);
 
-              if(res[i].question_type_name=='t5a'){
-                var weight_index = res[i]['value_weight']-1;
-                integrity_train_count[weight_index]+=1;
-              }
-            }
-            else if(res[i].question_category_group == 'Whistle-blower Protection'){
 
-              if(res[i].question_type_name=='t6a' || res[i].question_type_name=='t6b' || res[i].question_type_name=='t6c'){
-                var weight_index = res[i]['value_weight']-1;
-                chart8_labels_count[weight_index]+=1;
-              }
+             console.log("======>"+chart4_labels_count_test);
+             
+
             }
+            else  if (res[i].question_category_type_name=='t2')
+            {
+              if(res[i].value==="Yes"){
+                
+                chart5_labels_count_test.push(res[i]['value_weight']);
+
+
+              }
+              else if(res[i].value==="No"){
+                chart5_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+              else if(res[i].value==="Unknown"){
+                chart5_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+              else if(res[i].value==="In development"){
+                chart5_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+            //	var weight_index = res[i]['value_weight']-1;
+             // qt_r13_labels_count[weight_index]+=1;
+            
+             //array splice because it is showing 18 values
+             
+
+
+             //console.log("======>"+chart4_labels_count_test);
+             
+
+            }
+            else  if (res[i].question_category_type_name=='t3')
+            {
+              if(res[i].value==="Yes"){
+                
+                chart6_labels_count_test.push(res[i]['value_weight']);
+
+
+              }
+              else if(res[i].value==="No"){
+                chart6_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+              else if(res[i].value==="Unknown"){
+                chart6_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+              else if(res[i].value==="In development"){
+                chart6_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+              chart6_labels_count_test.splice(9);
+            //	var weight_index = res[i]['value_weight']-1;
+             // qt_r13_labels_count[weight_index]+=1;
+            
+             //array splice because it is showing 18 values
+             
+
+
+             console.log("-=-=-=-"+chart6_labels_count_test);
+             
+
+            }
+            else  if (res[i].question_category_type_name=='t7')
+            {
+              if(res[i].value==="Yes"){
+                
+                chart7_labels_count_test.push(res[i]['value_weight']);
+
+
+              }
+              else if(res[i].value==="No"){
+                chart7_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+              else if(res[i].value==="Unknown"){
+                chart7_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+              else if(res[i].value==="In development"){
+                chart7_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+              
+            //	var weight_index = res[i]['value_weight']-1;
+             // qt_r13_labels_count[weight_index]+=1;
+            
+             //array splice because it is showing 18 values
+             
+
+
+             console.log("-=-=-=-"+chart7_labels_count_test);
+             
+
+            }
+            else  if (res[i].question_category_type_name=='t4')
+            {
+              if(res[i].value==="Yes"){
+                
+                chart8_labels_count_test.push(res[i]['value_weight']);
+
+
+              }
+              else if(res[i].value==="No"){
+                chart8_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+              else if(res[i].value==="Unknown"){
+                chart8_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+              else if(res[i].value==="In development"){
+                chart8_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+              
+            //	var weight_index = res[i]['value_weight']-1;
+             // qt_r13_labels_count[weight_index]+=1;
+            
+             //array splice because it is showing 18 values
+             
+             chart8_labels_count_test.splice(9);
+
+
+             console.log("-=-=-=-"+chart8_labels_count_test);
+             
+
+            }
+            
+        
+            // else if(res[i].question_category_group == 'Regulatory Policy'){
+
+            //   //chart 5 contains values of t3a & t7a
+            //   if (res[i].question_type_name=='t3a' || res[i].question_type_name=='t7a'){
+            //     let weight_index = res[i]['value_weight']-1;
+            //     chart5_labels_count[weight_index]+=1;
+                
+            //   }
+
+            //   count_non_empty_rp[this.subcat_index[res[i].sub_category]]++;
+            //   if(res[i] && res[i].value=='Yes'){//if qtype is none of these
+            //     count_yes_rp[this.subcat_index[res[i].sub_category]]++;
+            //   }
+            //   else if (res[i] && (res[i].value=='Unknown' || res[i].value=='Not applicable') ){
+            //     count_3_5_rp[this.subcat_index[res[i].sub_category]]++;
+            //   }
+            // }
+            // else if(res[i].question_category_group == 'Development Cooperation'){
+            //   if(res[i].question_type_name=='t4a' || res[i].question_type_name=='t4b' || res[i].question_type_name=='t4c'){
+            //     var weight_index = res[i]['value_weight']-1;
+            //     chart6_labels_count[weight_index]+=1;
+            //   }
+            // }
+            // else if(res[i].question_category_group == 'Public Sector Integrity'){
+
+            //   if(res[i].question_type_name=='t5a' || res[i].question_type_name=='t5b' || res[i].question_type_name=='t5c'){
+            //     var weight_index = res[i]['value_weight']-1;
+            //     chart7_labels_count[weight_index]+=1;
+            //   }
+
+            //   if(res[i].question_type_name=='t5a'){
+            //     var weight_index = res[i]['value_weight']-1;
+            //     integrity_train_count[weight_index]+=1;
+            //   }
+            // }
+            // else if(res[i].question_category_group == 'Whistle-blower Protection'){
+
+            //   if(res[i].question_type_name=='t6a' || res[i].question_type_name=='t6b' || res[i].question_type_name=='t6c'){
+            //     var weight_index = res[i]['value_weight']-1;
+            //     chart8_labels_count[weight_index]+=1;
+            //   }
+            // }
           }
-          console.log(chart4_labels_count)
+       // console.log("chart4_labels_count"+chart4_labels_count)
 
           //Calculation of Proportion using above array of values
           for (var i=0; i< this.subcat_index.length; i++){
+            console.log("this.subcat_index"+this.subcat_index);
 
             let avg_value_fp, avg_value_rp;
             //calculate proportion of response of formulation policy
@@ -180,11 +357,16 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
             }
             else {
               avg_value_fp = count_yes_fp[i]/(count_non_empty_fp[i]);
+              // console.log("else avg_value===="+avg_value_fp);
+              // console.log("count_yes_fp[i]============"+count_yes_fp[i]);
+              // console.log(("count_non_empty_fp[i]========"+count_non_empty_fp[i]));
+
               avg_value_fp*=100;
             }
             formulation_policy[i]=avg_value_fp.toFixed(0);
-
-            //calcualte proportion of response of regulatory policy
+            // console.log(avg_value_fp.toFixed(0)+"avg_value_fp.toFixed(0)");
+            // console.log("avg_value_fp"+avg_value_fp)
+            // //calcualte proportion of response of regulatory policy
             if (count_non_empty_rp[i]==count_3_5_rp[i]){
               avg_value_rp=0;
             }
@@ -197,7 +379,11 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
 
             //convert this count array into percentage array to show in pie chart
           for (var i=0; i< equitable_access_count.length; i++)
+          //[2,5,1,1]
+          //4
             equitable_access_count[i]= +((equitable_access_count[i]/9)*100).toFixed(0);
+            //2=+2/9*100
+           
 
             //convert this count array into percentage array to show in pie chart
           for (var i=0; i< integrity_train_count.length; i++)
@@ -222,32 +408,32 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           var chart2_title = Object.assign({}, cc.chart_title);
           var chart3_title = Object.assign({}, cc.chart_title);
           var chart4_title = Object.assign({}, cc.chart_title);
-          var chart5_title = Object.assign({}, cc.chart_title);
+            var chart5_title = Object.assign({}, cc.chart_title);
           var chart6_title = Object.assign({}, cc.chart_title);
           var chart7_title = Object.assign({}, cc.chart_title);
           var chart8_title = Object.assign({}, cc.chart_title);
 
-          chart1_title.text = [...this.translation['Transparency in formulation of new policies and implementation']];
+          chart1_title.text = [...this.translation['Mechanism of accountability to prevent and detect']];
           chart2_title.text = [...this.translation['Fair and equitable access of stakeholders to the']];
-          chart3_title.text = [...this.translation['Integrity training promoted at least once a year']];
-          chart4_title.text = [...this.translation['Integrity assessment of water related policymaking for each SDG 6']];
-          chart5_title.text = [...this.translation['Integrity assessment of regulatory processes for achieving SDG 6']];
+          chart3_title.text = [...this.translation['Regulatory process are simple and transparent']];
+          chart4_title.text = [...this.translation['Anti-Corruption action plans shared between government']];
+          chart5_title.text = [...this.translation['Public financial management and procurement used to']];
           chart6_title.text = [...this.translation['Integrity assessment of international funding for achieving SDG 6']];
           chart7_title.text = [...this.translation['Public sector integrity assessment for achieving SDG 6']];
           chart8_title.text = [...this.translation['Whistle-blower protection assessment for achieving SDG 6']];
           
           //translating the legends
           cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString]
-                        
+          
           this.chart1 = new Chart('canvas1', {
-            type: 'bar',
+            type: 'polarArea',
             data:{
-              labels: subcatlabels_small,
+              labels: equity_access_labels,
               datasets: [{
                 label: this.translation['Formulation of new policies'],
                 data: formulation_policy.slice(0, 9),
                 borderWidth: 1,
-                backgroundColor: cc.barchart_colors[0],
+                backgroundColor: cc.polarArea_colors_col1,
                 datalabels : cc.simple_datalabels
               },
               {
@@ -260,22 +446,52 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
             },
             options: {
               tooltips: cc.barchart_tooltips,
-              layout: cc.barchart_layout,
+              //layout: cc.barchart_layout,
               responsive: false,
               title : chart1_title,
-              legend: cc.barchart_legend_bottom,
-              scales: cc.scales_y_score_x_sdg6
+              // legend: cc.barchart_legend_bottom,
+              // scales: cc.scales_y_score_x_sdg6
             }
           });
+          console.log(formulation_policy.slice(0, 9));
 
+
+          // this.chart1 = new Chart('canvas1', {
+          //   type: 'polarArea',
+          //   data:{
+          //     labels: equity_access_labels,
+          //     datasets: [{
+          //       data: equitable_access_count,
+          //       backgroundColor: cc.polarArea_colors_col1,
+          //      datalabels : cc.percentage_datalabels
+          //     }],
+          //   },
+          //   options: {
+          //     scale:{
+          //       ticks:{
+          //         beginAtZero:true,
+          //         min:0,
+          //         max:70,
+          //         stepSize:10
+                  
+          //       }
+
+          //     },
+          //     tooltips: cc.piechart_tooltips,
+          //     layout: cc.piechart_layout,
+          //     responsive: false,
+          //     title : chart2_title,
+          //     legend: cc.piechart_legend
+          //   }
+          // });
           this.chart2 = new Chart('canvas2', {
-            type: 'pie',
+            type: 'polarArea',
             data:{
               labels: equity_access_labels,
               datasets: [{
                 data: equitable_access_count,
-                backgroundColor: cc.piechart_colors_blue,
-                datalabels : cc.percentage_datalabels
+                backgroundColor: cc.polarArea_colors_col1,
+               datalabels : cc.percentage_datalabels
               }],
             },
             options: {
@@ -286,9 +502,10 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               legend: cc.piechart_legend
             }
           });
+          console.log("chart2==============\n"+equitable_access_count)
 
           this.chart3 = new Chart('canvas3', {
-            type: 'pie',
+            type: 'polarArea',
             data:{
               labels: integrity_train_labels,
               datasets: [{
@@ -306,100 +523,220 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
             }
           });
 
+          let arr=[4,3,2,1];
+          chart4_labels_count_test=chart4_labels_count_test.map(item=>arr[item-1]);
           this.chart4 = new Chart('canvas4', {
-            type: 'pie',
+            type: 'radar',
             data:{
-              labels: chart4_labels,
+              
+              labels:subcatlabels_small,
               datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart4_labels_count,
-                backgroundColor: cc.piechart_colors_blue
+              //  datalabels : chart5_labels_test,
+               labels : subcatlabels_small,
+               type:'polarArea',
+                data: chart4_labels_count_test,
+                backgroundColor: chart4_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
               }],
             },
             options: {
-              tooltips: cc.piechart_tooltips,
-              layout: cc.piechart_layout,
-              responsive: false,
-              title : chart4_title,
-              legend: cc.piechart_legend
-            }
-          });
-
-          this.chart5 = new Chart('canvas5', {
-            type: 'pie',
-            data:{
-              labels: chart5_labels,
-              datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart5_labels_count,
-                backgroundColor: cc.piechart_colors_blue
-              }],
+              
+           
+            scale:{
+              ticks:{
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+    
+              }
             },
-            options: {
-              tooltips: cc.piechart_tooltips,
-              layout: cc.piechart_layout,
-              responsive: false,
-              title : chart5_title,
-              legend: cc.piechart_legend
-            }
-          });
-
-          this.chart6 = new Chart('canvas6', {
-            type: 'pie',
-            data:{
-              labels: chart6_labels,
-              datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart6_labels_count,
-                backgroundColor: cc.piechart_colors_blue
-              }],
-            },
-            options: {
-              tooltips: cc.piechart_tooltips,
+              plugins: {
+                datalabels: {
+                  display: false
+                }
+              },
+             
+              tooltips: {
+                enabled:false
+              },
               layout: cc.piechart_layout,
               responsive: false,
               title : chart6_title,
-              legend: cc.piechart_legend
+              legend:{
+                display:false
+              },
             }
           });
 
-          this.chart7 = new Chart('canvas7', {
-            type: 'pie',
+          chart5_labels_count_test=chart5_labels_count_test.map(item=>arr[item-1]);
+          this.chart5 = new Chart('canvas5', {
+            type: 'radar',
             data:{
-              labels: chart7_labels,
+              
+              labels:subcatlabels_small,
               datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart7_labels_count,
-                backgroundColor: cc.piechart_colors_blue
+              //  datalabels : chart5_labels_test,
+               labels : subcatlabels_small,
+               type:'polarArea',
+                data: chart5_labels_count_test,
+                backgroundColor: chart5_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
               }],
             },
             options: {
-              tooltips: cc.piechart_tooltips,
+              
+           
+            scale:{
+              ticks:{
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+    
+              }
+            },
+              plugins: {
+                datalabels: {
+                  display: false
+                }
+              },
+             
+              tooltips: {
+                enabled:false
+              },
+              layout: cc.piechart_layout,
+              responsive: false,
+              title : chart6_title,
+              legend:{
+                display:false
+              },
+            }
+          });
+          
+          chart6_labels_count_test=chart6_labels_count_test.map(item=>arr[item-1]);
+          this.chart6 = new Chart('canvas6', {
+            type: 'radar',
+            data:{
+              
+              labels:subcatlabels_small,
+              datasets: [{
+              //  datalabels : chart5_labels_test,
+               labels : subcatlabels_small,
+               type:'polarArea',
+                data: chart6_labels_count_test,
+                backgroundColor: chart6_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
+              }],
+            },
+            options: {
+              
+           
+            scale:{
+              ticks:{
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+    
+              }
+            },
+              plugins: {
+                datalabels: {
+                  display: false
+                }
+              },
+             
+              tooltips: {
+                enabled:false
+              },
+              layout: cc.piechart_layout,
+              responsive: false,
+              title : chart6_title,
+              legend:{
+                display:false
+              },
+            }
+          });
+
+          chart7_labels_count_test=chart7_labels_count_test.map(item=>arr[item-1]);
+          this.chart7 = new Chart('canvas7', {
+            type: 'radar',
+            data:{
+              
+              labels:subcatlabels_small,
+              datasets: [{
+              //  datalabels : chart5_labels_test,
+               labels : subcatlabels_small,
+               type:'polarArea',
+                data: chart7_labels_count_test,
+                backgroundColor: chart7_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
+              }],
+            },
+            options: {
+              
+              
+            scale:{
+              ticks:{
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+    
+              }
+            },
+              plugins: {
+                datalabels: {
+                  display: false
+                }
+              },
+             
+              tooltips: {
+                enabled:false
+              },
               layout: cc.piechart_layout,
               responsive: false,
               title : chart7_title,
-              legend: cc.piechart_legend
+              legend:{
+                display:false
+              },
             }
           });
-
-          this.chart8 = new Chart('canvas8', {
-            type: 'pie',
-            data:{
-              labels: chart8_labels,
-              datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart8_labels_count,
-                backgroundColor: cc.piechart_colors_blue
-              }],
-            },
-            options: {
-              tooltips: cc.piechart_tooltips,
-              layout: cc.piechart_layout,
-              responsive: false,
-              title : chart8_title,
-              legend: cc.piechart_legend
-            }
-          });
+          chart8_labels_count_test=chart8_labels_count_test.map(item=>arr[item-1]);
+              this.chart8 = new Chart('canvas8', {
+                type: 'radar',
+                data:{
+                  
+                  labels:subcatlabels_small,
+                  datasets: [{
+                  //  datalabels : chart5_labels_test,
+                   labels : subcatlabels_small,
+                   type:'polarArea',
+                    data: chart8_labels_count_test,
+                    backgroundColor: chart8_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
+                  }],
+                },
+                options: {
+                  
+               
+                scale:{
+                  ticks:{
+                    display:false,
+                    beginAtZero:true,
+                    stepSize:1
+        
+                  }
+                },
+                  plugins: {
+                    datalabels: {
+                      display: false
+                    }
+                  },
+                 
+                  tooltips: {
+                    enabled:false
+                  },
+                  layout: cc.piechart_layout,
+                  responsive: false,
+                  title : chart8_title,
+                  legend:{
+                    display:false
+                  },
+                }
+              });
 
           setInterval(() => {
             this.loading = false;
