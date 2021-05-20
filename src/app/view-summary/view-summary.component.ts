@@ -826,16 +826,41 @@ debugger;
       });
   }
   // ==========================Gender Mainstreaming==============================
+  calculateGender(){
+    let gender_comp = environment.component.gender;
+    this.genderResults$ = this.resultService.getSummaryResults(gender_comp);
+    this.subscription5 = this.genderResults$.subscribe(
+      data => {
+        //Memorization
+        let value_obj1 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0},
+        value_obj2 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0},
+        value_obj3 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0};
+        for(let row of data){
+          let resobj = row;
+          let curr_qcat_name = row.question_category_type_name;
+          let curr_qtype_name = row.question_type_name;
+          if(curr_qcat_name == "g1" ){
+            this.calculateGenderPolicy(resobj, value_obj1);
+          }
+          else if(["g2","g3","g4_new","g4","g5"].indexOf(curr_qcat_name) > -1 ){
+            this.calculateGenderGovernancy(resobj, value_obj2)
+          }
+          else if (curr_qcat_name == "") {
+            this.calculateGenderTraining(resobj,value_obj3);
+          }
+        }
+      });
+  }
   calculateGenderPolicy(resobj, obj){
 
-    if(resobj.value_weight == 1)           //yes 
-      obj.perc_yes++;
-    else if(resobj.value_weight == 2)           //no
-      obj.perc_no++;
-    else if(resobj.value_weight == 3)           //Unknown
-      obj.perc_unknown++;
-    else if(resobj.value_weight == 4)           //Indevelopment
-      obj.perc_dev++;
+    if(resobj.value_weight == 1)                //yes
+      obj.perc_yes=100;
+    else if(resobj.value_weight == 3)           //unknown
+      obj.perc_unknown=100;
+    else if(resobj.value_weight == 4)           //In-development
+      obj.perc_dev=100;
+    else if(resobj.value_weight == 2)           // No
+      obj.perc_no=100;
     //terminating condition
     if (resobj.question_type_name == 'g1e'){
       let sub_category = String(resobj.sub_category)
@@ -902,32 +927,7 @@ debugger;
     if(qcg !== undefined)
       this.summaryData["Gender"]["subComponents"][qcg][sub_category] = result;
   }
-  calculateGender(){
-    let gender_comp = environment.component.gender;
-    this.genderResults$ = this.resultService.getSummaryResults(gender_comp);
-    this.subscription5 = this.genderResults$.subscribe(
-      data => {
-        
-        //Memorization
-        let value_obj1 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0},
-        value_obj2 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0},
-        value_obj3 = {"perc_yes":0, "perc_unknown": 0, "perc_dev": 0, "perc_no":0};
-        for(let row of data){
-          let resobj = row;
-          let curr_qcat_name = row.question_category_type_name;
-          let curr_qtype_name = row.question_type_name;
-          if(curr_qcat_name == "g1" ){
-            this.calculateGenderPolicy(resobj, value_obj1);
-          }
-          else if(["g2","g3","g4_new","g4","g5"].indexOf(curr_qcat_name) > -1 ){
-            this.calculateGenderGovernancy(resobj, value_obj2)
-          }
-          else if (curr_qcat_name == "g11") {
-            this.calculateGenderTraining(resobj,value_obj3);
-          }
-        }
-      });
-  }
+ 
   // ==========================National Capacity==============================
   calculateCapacityOverall(row,obj){
 

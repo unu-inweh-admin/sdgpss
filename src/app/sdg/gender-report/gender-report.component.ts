@@ -62,36 +62,38 @@ export class GenderReportComponent implements OnInit, OnDestroy {
 
         var chart1_count_array = [0,0,0,0];
         var chart1_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
-
+        var chart1_count_array_test = [];
         var chart2_count_array = [0,0,0,0];
         var chart2_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
+        var chart2_count_array_test = [];
+        
 
         var chart3_count_array = [0,0,0,0];
         var chart3_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
-
+        var chart3_count_array_test = [];
         var chart4_count_array = [0,0,0,0];
         var chart4_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
-
+        var chart4_count_array_test = [];
         var chart5_count_array = [0,0,0,0];
         var chart5_label_array = [this.translation['yes'], this.translation['no'],this.translation['Unknown'], this.translation['In development']];
-
+        var chart5_count_array_test = [];
         var chart6_count_array = [0,0,0,0];
         var chart6_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development'],];
-
+        var chart6_count_array_test = [];
         var chart7_count_array = [0,0,0,0];
         var chart7_label_array = [this.translation['yes'], this.translation['no'],this.translation['Unknown'], this.translation['In development']];
-
+        var chart7_count_array_test = [];
         var chart8_count_array = [0,0,0,0];
         var chart8_label_array = [this.translation['yes'], this.translation['no'],this.translation['Unknown'], this.translation['In development']];
-
+        var chart8_count_array_test = [];
         var chart9_label_array = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
         var chart9_subcategory = { 47 : 0, 49: 1, 54: 2, 55: 3, 48: 4, 50: 5, 52: 6, 53: 7, 51: 8}
         var chart9_datasets = {'Male': [0,0,0,0,0,0,0,0,0],
                                 'Female': [0,0,0,0,0,0,0,0,0]}
-
+                                var subcatlabels_small = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
         var chart10_count_array = [0,0,0,0];
         var chart10_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
-
+        var chart10_count_array_test = [];
 
         var chart11_subcategory = { 47 : 0, 49: 1, 54: 2, 55: 3, 48: 4, 50: 5, 52: 6, 53: 7, 51: 8}
         var chart11_datasets = {'Male': [0,0,0,0,0,0,0,0,0],
@@ -100,39 +102,114 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         for(var i = 0; i< res.length; i++){
           //For chart1
           if(res[i]['question_category_type'] == 'g2'){
-			  	    var weight_index = res[i]['value_weight']-1;
-              chart1_count_array[weight_index]+=1;
+
+              if(res[i].value==="Yes"){
+                chart1_count_array_test.push(res[i]['value_weight']);
+                
+              }
+              else if(res[i].value==="No"){
+                chart1_count_array_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="Unknown"){
+                chart1_count_array_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="In development"){
+                chart1_count_array_test.push(res[i]['value_weight']);
+                            }
+             
           }
           // For chart2 & chart3
           else if(res[i]['question_category_type'] == 'g1'){
-            if(res[i]['question_type'] == 'g1b'){
-			  	    var weight_index = res[i]['value_weight']-1;
-              chart2_count_array[weight_index]+=1;
-	          }
-	          else if(res[i]['question_type'] == 'g1e'){
-			  	    var weight_index = res[i]['value_weight']-1;
-              chart3_count_array[weight_index]+=1;
-	          }
+
+            if(res[i].value==="Yes"){
+              chart2_count_array_test.push(res[i]['value_weight']);
+              
+            }
+            else if(res[i].value==="No"){
+              chart2_count_array_test.push(res[i]['value_weight']);
+            }
+            else if(res[i].value==="Unknown"){
+              chart2_count_array_test.push(res[i]['value_weight']);
+            }
+            else if(res[i].value==="In development"){
+              chart2_count_array_test.push(res[i]['value_weight']);
+                          }
+
+              chart2_count_array_test.splice(9);
           }
+          
           else if(res[i]['question_category_type'] == 'g8'){
               var weight_index = res[i]['value_weight']-1;
               chart4_count_array[weight_index]+=1;
           }
-          else if(res[i]['question_category_type'] == 'g3' && res[i]['question_type'] == 'g3a'){
-              var weight_index = res[i]['value_weight']-1;
-              chart5_count_array[weight_index]+=1;
+          // else if(res[i]['question_category_type'] == 'g3' && res[i]['question_type'] == 'g3a'){
+            else if(res[i]['question_category_type'] == 'g3'){
+
+              if(res[i].value==="Yes"){
+                chart3_count_array_test.push(res[i]['value_weight']);
+                
+              }
+              else if(res[i].value==="No"){
+                chart3_count_array_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="Unknown"){
+                chart3_count_array_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="In development"){
+                chart3_count_array_test.push(res[i]['value_weight']);
+                            }
+  
+              
           }
-          else if(res[i]['question_category_type'] == 'g4_new' && res[i]['question_type'] == 'g4_new'){
-              var weight_index = res[i]['value_weight']-1;
-              chart6_count_array[weight_index]+=1;
+          // else if(res[i]['question_category_type'] == 'g4_new' && res[i]['question_type'] == 'g4_new'){
+            else if(res[i]['question_category_type'] == 'g4_new'){
+               if(res[i].value==="Yes"){
+                chart6_count_array_test.push(res[i]['value_weight']);
+                
+              }
+              else if(res[i].value==="No"){
+                chart6_count_array_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="Unknown"){
+                chart6_count_array_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="In development"){
+                chart6_count_array_test.push(res[i]['value_weight']);
+                            }
+  
           }
           else if(res[i]['question_category_type'] == 'g4'){
-              var weight_index = res[i]['value_weight']-1;
-              chart7_count_array[weight_index]+=1;
+              // 
+              if(res[i].value==="Yes"){
+                chart7_count_array_test.push(res[i]['value_weight']);
+                
+              }
+              else if(res[i].value==="No"){
+                chart7_count_array_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="Unknown"){
+                chart7_count_array_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="In development"){
+                chart7_count_array_test.push(res[i]['value_weight']);
+                            }
+  
           }
           else if(res[i]['question_category_type'] == 'g5'){
-              var weight_index = res[i]['value_weight']-1;
-              chart8_count_array[weight_index]+=1;
+              if(res[i].value==="Yes"){
+                chart8_count_array_test.push(res[i]['value_weight']);
+                
+              }
+              else if(res[i].value==="No"){
+                chart8_count_array_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="Unknown"){
+                chart8_count_array_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="In development"){
+                chart8_count_array_test.push(res[i]['value_weight']);
+                            }
+  
           }
           else if(res[i]['question_category_type'] == 'g6'){
             if (res[i]['question_type'] == 'g6m1'){
@@ -151,8 +228,20 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             }
           }
           else if(res[i]['question_category_type'] == 'g11'){
-              var weight_index = res[i]['value_weight']-1;
-              chart10_count_array[weight_index]+=1;
+              if(res[i].value==="Yes"){
+                chart10_count_array_test.push(res[i]['value_weight']);
+                
+              }
+              else if(res[i].value==="No"){
+                chart10_count_array_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="Unknown"){
+                chart10_count_array_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="In development"){
+                chart10_count_array_test.push(res[i]['value_weight']);
+                            }
+  
           }
         }
 
@@ -207,74 +296,146 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         var chart11_title = Object.assign({}, cc.chart_title);
 
 
-        chart1_title.text = [...this.translation['Gender considerations incorporated by national stakeholders']];
-        chart2_title.text = [...this.translation['Gender analysis undertaken to inform national policy']];
-        chart3_title.text = [...this.translation['Resources allocation by lead ministry to implement']];
+        chart1_title.text = [...this.translation['Gender analysis undertaken to inform national policies ']];
+        chart2_title.text = [...this.translation['Gender mainstreaming objectives considered for']];
+        chart3_title.text = [...this.translation['Gender Dimension incorporated by national stakeholders ']];
         chart4_title.text = [...this.translation['Performance-based mechanisms for staff to pursue gender']];
         chart5_title.text = [...this.translation['Status of policies to align and inform on investments to ']];
-        chart6_title.text = [...this.translation['Status of resources allocated to implement gender ']];
-        chart7_title.text = [...this.translation['Consultation with national gender specialists in decision-making for SDG 6']];
-        chart8_title.text = [...this.translation['Institutional commitment to promote gender equality for achieving SDG 6']];
+        chart6_title.text = [...this.translation['Adequate resources allocated to implement gender ']];
+        chart7_title.text = [...this.translation['Inclusion of gender specialist in decison-making processes']];
+        chart8_title.text = [...this.translation['Training to raise awareness on gender equality within lead']];
         chart9_title.text = [...this.translation['Staff in lead Ministries/Institutions for each SDG 6 indicators']];
         chart11_title.text = [...this.translation['Staff responsible for addressing water related gender issues in']];
         chart10_title.text = [...this.translation['Annual status of training to raise awareness on gender ']];
 
+        let arr=[4,3,2,1];
 
+        chart1_count_array_test=chart1_count_array_test.map(item=>arr[item-1]);
         this.chart1 = new Chart('canvas1', {
-          type: 'pie',
+          type: 'radar',
           data:{
-            labels: chart1_label_array,
+            
+            labels:subcatlabels_small,
             datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart1_count_array,
-                backgroundColor: cc.piechart_colors_blue
+            //  datalabels : chart5_labels_test,
+             labels : subcatlabels_small,
+             type:'polarArea',
+              data: chart1_count_array_test,
+              backgroundColor: chart1_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
             }],
           },
           options: {
+            
+         
+          scale:{
+            ticks:{
+              display:false,
+              beginAtZero:true,
+              stepSize:1
+  
+            }
+          },
+            plugins: {
+              datalabels: {
+                display: false
+              }
+            },
+           
+            tooltips: {
+              enabled:false
+            },
             layout: cc.piechart_layout,
             responsive: false,
             title : chart1_title,
-            legend: cc.piechart_legend,
-            tooltips: cc.piechart_tooltips
+            legend:{
+              display:false
+            },
           }
         });
 
+        chart2_count_array_test=chart2_count_array_test.map(item=>arr[item-1]);
         this.chart2 = new Chart('canvas2', {
-          type: 'pie',
+          type: 'radar',
           data:{
-            labels: chart2_label_array,
+            
+            labels:subcatlabels_small,
             datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart2_count_array,
-                backgroundColor: cc.piechart_colors_blue
+            //  datalabels : chart5_labels_test,
+             labels : subcatlabels_small,
+             type:'polarArea',
+              data: chart2_count_array_test,
+              backgroundColor: chart2_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
             }],
           },
           options: {
+            
+         
+          scale:{
+            ticks:{
+              display:false,
+              beginAtZero:true,
+              stepSize:1
+  
+            }
+          },
+            plugins: {
+              datalabels: {
+                display: false
+              }
+            },
+           
+            tooltips: {
+              enabled:false
+            },
             layout: cc.piechart_layout,
             responsive: false,
             title : chart2_title,
-            legend: cc.piechart_legend,
-            tooltips: cc.piechart_tooltips
-            }
+            legend:{
+              display:false
+            },
+          }
         });
-
+        chart3_count_array_test=chart3_count_array_test.map(item=>arr[item-1]);
         this.chart3 = new Chart('canvas3', {
-          type: 'pie',
+          type: 'radar',
           data:{
-            labels: chart3_label_array,
+            
+            labels:subcatlabels_small,
             datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart3_count_array,
-                backgroundColor: cc.piechart_colors_blue
+            //  datalabels : chart5_labels_test,
+             labels : subcatlabels_small,
+             type:'polarArea',
+              data: chart3_count_array_test,
+              backgroundColor: chart3_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
             }],
           },
           options: {
+            
+         
+          scale:{
+            ticks:{
+              display:false,
+              beginAtZero:true,
+              stepSize:1
+  
+            }
+          },
+            plugins: {
+              datalabels: {
+                display: false
+              }
+            },
+           
+            tooltips: {
+              enabled:false
+            },
             layout: cc.piechart_layout,
             responsive: false,
             title : chart3_title,
-            legend: cc.piechart_legend,
-            tooltips: cc.piechart_tooltips
-            }
+            legend:{
+              display:false
+            },
+          }
         });
 
         this.chart4 = new Chart('canvas4', {
@@ -314,63 +475,136 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             tooltips: cc.piechart_tooltips
           }
         });
+        
+        chart6_count_array_test=chart6_count_array_test.map(item=>arr[item-1]);
+              this.chart6 = new Chart('canvas6', {
+                type: 'radar',
+                data:{
+                  
+                  labels:subcatlabels_small,
+                  datasets: [{
+                  //  datalabels : chart5_labels_test,
+                   labels : subcatlabels_small,
+                   type:'polarArea',
+                    data: chart6_count_array_test,
+                    backgroundColor: chart6_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
+                  }],
+                },
+                options: {
+                  
+               
+                scale:{
+                  ticks:{
+                    display:false,
+                    beginAtZero:true,
+                    stepSize:1
+        
+                  }
+                },
+                  plugins: {
+                    datalabels: {
+                      display: false
+                    }
+                  },
+                 
+                  tooltips: {
+                    enabled:false
+                  },
+                  layout: cc.piechart_layout,
+                  responsive: false,
+                  title : chart6_title,
+                  legend:{
+                    display:false
+                  },
+                }
+              });
 
-        this.chart6 = new Chart('canvas6', {
-          type: 'pie',
-          data:{
-            labels: chart6_label_array,
-            datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart6_count_array,
-                backgroundColor: cc.piechart_colors_blue
-            }],
-          },
-          options: {
-            layout: cc.piechart_layout,
-            responsive: false,
-            title : chart6_title,
-            legend: cc.piechart_legend,
-            tooltips: cc.piechart_tooltips
-          }
-        });
+        chart7_count_array_test=chart7_count_array_test.map(item=>arr[item-1]);
+              this.chart7 = new Chart('canvas7', {
+                type: 'radar',
+                data:{
+                  
+                  labels:subcatlabels_small,
+                  datasets: [{
+                  //  datalabels : chart5_labels_test,
+                   labels : subcatlabels_small,
+                   type:'polarArea',
+                    data: chart7_count_array_test,
+                    backgroundColor: chart7_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
+                  }],
+                },
+                options: {
+                  
+               
+                scale:{
+                  ticks:{
+                    display:false,
+                    beginAtZero:true,
+                    stepSize:1
+        
+                  }
+                },
+                  plugins: {
+                    datalabels: {
+                      display: false
+                    }
+                  },
+                 
+                  tooltips: {
+                    enabled:false
+                  },
+                  layout: cc.piechart_layout,
+                  responsive: false,
+                  title : chart7_title,
+                  legend:{
+                    display:false
+                  },
+                }
+              });
+        
 
-        this.chart7 = new Chart('canvas7', {
-          type: 'pie',
-          data:{
-            labels: chart7_label_array,
-            datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart7_count_array,
-                backgroundColor: cc.piechart_colors_blue
-            }],
-          },
-          options: {
-            layout: cc.piechart_layout,
-            responsive: false,
-            title : chart7_title,
-            legend: cc.piechart_legend,
-            tooltips: cc.piechart_tooltips
-          }
-        });
-
-        this.chart8 = new Chart('canvas8', {
-          type: 'pie',
-          data:{
-            labels: chart8_label_array,
-            datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart8_count_array,
-                backgroundColor: cc.piechart_colors_blue
-            }],
-          },
-          options: {
-            layout: cc.piechart_layout,
-            responsive: false,
-            title : chart8_title,
-            legend: cc.piechart_legend,
-            tooltips: cc.piechart_tooltips
-          }
-        });
+        chart8_count_array_test=chart8_count_array_test.map(item=>arr[item-1]);
+              this.chart8 = new Chart('canvas8', {
+                type: 'radar',
+                data:{
+                  
+                  labels:subcatlabels_small,
+                  datasets: [{
+                  //  datalabels : chart5_labels_test,
+                   labels : subcatlabels_small,
+                   type:'polarArea',
+                    data: chart8_count_array_test,
+                    backgroundColor: chart8_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
+                  }],
+                },
+                options: {
+                  
+               
+                scale:{
+                  ticks:{
+                    display:false,
+                    beginAtZero:true,
+                    stepSize:1
+        
+                  }
+                },
+                  plugins: {
+                    datalabels: {
+                      display: false
+                    }
+                  },
+                 
+                  tooltips: {
+                    enabled:false
+                  },
+                  layout: cc.piechart_layout,
+                  responsive: false,
+                  title : chart8_title,
+                  legend:{
+                    display:false
+                  },
+                }
+              });
 
         cc.scales_y_employees_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation['SDG 6 indicator'];
         cc.scales_y_employees_x_sdg6.yAxes[0].scaleLabel.labelString = this.translation['Number of employees'];
@@ -414,7 +648,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             labels: chart10_label_array,
             datasets: [{
                 datalabels : cc.percentage_datalabels,
-                data: chart10_count_array,
+                data: chart10_count_array_test,
                 backgroundColor: cc.piechart_colors_blue
             }],
           },
@@ -426,6 +660,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             tooltips: cc.piechart_tooltips
           }
         });
+
 
 
         this.chart11 = new Chart('canvas11', {
