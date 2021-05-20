@@ -392,11 +392,11 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               chart2_title.text = [...this.translation['Protection plans implemented for critical']];
               chart3_title.text = [...this.translation['Proportion of critical public infrastructure located in']]
               chart4_title.text = [...this.translation['Proportion of critical public infrastructure with hazard, risk and']]
-              chart5_title.text = [...this.translation['Status of national DRR strategies adopted in line with the ']]
-              chart6_title.text = [...this.translation['Status of integrating climate change adaptation into ']]
-              chart7_title.text = [...this.translation['Status of national funding mechanisms for DRR in support of SDG 6']]
-              chart8_title.text = [...this.translation['Status of independent reviews of the implementation of ']]
-              chart9_title.text = [...this.translation['Availability status of multi-hazard national risk assessments for SDG 6']]
+              chart5_title.text = [...this.translation['National DRR strategies adopted in line ']]
+              chart6_title.text = [...this.translation['Integration of climate change adaptation into ']]
+              chart7_title.text = [...this.translation['National Funding Mechanism for DRR strategies']]
+              chart8_title.text = [...this.translation['Indedpendent reviews of the implementation of DRR']]
+              chart9_title.text = [...this.translation['Hazard and Risk data accessible to the public']]
               chart10_title.text = [...this.translation['Status of policies and mechanisms to make hazard and ']]
               chart11_title.text = [...this.translation['Programmes to enhance awareness on water-related disaster risks for SDG 6']]
               chart12_title.text = [...this.translation['Status of funding for post-disaster infrastructure rehabilitation for SDG 6']]
@@ -651,7 +651,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   },
                   layout: cc.piechart_layout,
                   responsive: false,
-                  title : chart6_title,
+                  title : chart5_title,
                   legend:{
                     display:false
                   },
