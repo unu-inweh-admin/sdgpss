@@ -70,9 +70,9 @@ export const ChartConfig = {
         '#87888A'
     ],
     polarArea_colors_col1:[
-        '#3b3d3e',
-        '#cb331f',        
         '#abd9d6',
+        '#cb331f',
+        '#3b3d3e',        
         '#239561',
         
        
@@ -1067,10 +1067,13 @@ var en_to_en = {
 'Change in quantity of water contained within these ecosystems': 'Change in quantity of water contained within these ecosystems',
 'Mechanisms addressing capacity building at the national': 'Mechanisms addressing capacity building at the national', 
 'to achieve SDG 6 in the country-building':'to achieve SDG 6 in the country',
-'Capacity available at the national level':'Capacity available at the national level', 
+'Capacity available at the national level':'Capacity available at the national level',
+'Level of available capacity at the national level':'Level of available capacity at the national level', 
 'to achieve SDG 6 in the country-available': 'to achieve SDG 6 in the country',
+'for acheiving SDG 6 indicator':'for acheiving SDG 6 indicator',
 'level for SDG 6 indicators':'level for SDG 6 indicators',
 'Importance of human resources development for implementation of SDG 6': ['Importance of human resources development for implementation of SDG 6'],
+'Lead Ministries/Institutions on track to build critical':['Lead Ministries/Institutions on track to build critical','capacity to support action plans for SDG 6 indicators'],
 'Importance of knowledge and data in implementation of SDG 6': 'Importance of knowledge and data in implementation of SDG 6',
 'Importance of human capacity to make policy for the implementation of SDG 6': ['Importance of human capacity to make policy for the implementation of SDG 6'],
 'Institutions considering structural changes to achieve SDG 6': 'Institutions considering structural changes to achieve SDG 6',
