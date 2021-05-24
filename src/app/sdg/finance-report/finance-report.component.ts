@@ -30,6 +30,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
   chart3 = [];
   chart4 = [];
   chart5 = [];
+  chart6=[];
   loading = true;
   subcategories: String[] = [];
   subcat_index : Array<number>=[];
@@ -109,6 +110,12 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           let qt_r12_labels_perc : Number[]=[];
 
           let all_3_flows = true, count_1_flows = 0;
+        
+          let chart1_count_array_test=[];
+          let chart2_count_array_test=[];
+          let chart3_count_array_test=[];
+          let chart4_count_array_test=[];
+          let chart5_count_array_test=[];
 
           //go through each results elements
           for (i=0; i<res.length; i++){
@@ -124,16 +131,49 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           	else if(qtp == 'f3'){
           		funds_needed[sub_cat_index]= Number(res[i].value);
           	}
-          	else if(qtp == "f4" || qtp == "f5" || qtp == "f6" || qtp == "f7" || qtp == "f8" || qtp == "f9" || qtp == "f10" || qtp == "f11"){
-              if (res[i].value_weight == 1)
-                financial_flows[sub_cat_index].count1++;
-              else if (res[i].value_weight == 3)
-                financial_flows[sub_cat_index].count3++;
-            }
+            else if(qtp == 'f5'){
+              if(res[i].value==="Yes"){
+                chart1_count_array_test.push(res[i]['value_weight']);
+                
+              }
+              else if(res[i].value==="No"){
+                chart1_count_array_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="Unknown"){
+                chart1_count_array_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="In development"){
+                chart1_count_array_test.push(res[i]['value_weight']);
+                            }
+                            console.log('chart1_count_array_test',chart1_count_array_test);
+
+          	}
+            
+          	// else if(qtp == "f4" || qtp == "f5" || qtp == "f6" || qtp == "f7" || qtp == "f8" || qtp == "f9" || qtp == "f10" || qtp == "f11"){
+            //   if (res[i].value_weight == 1)
+            //     financial_flows[sub_cat_index].count1++;
+            //   else if (res[i].value_weight == 3)
+            //     financial_flows[sub_cat_index].count3++;
+            // }
             else if(qtp == "f12"){
-                var weight_index=res[i].value_weight-1;
-                qt_f12_labels_count[weight_index]++;
-                f12_count++;
+                // var weight_index=res[i].value_weight-1;
+                // qt_f12_labels_count[weight_index]++;
+                // f12_count++;
+                if(res[i].value==="Yes"){
+                  chart2_count_array_test.push(res[i]['value_weight']);
+                  
+                }
+                else if(res[i].value==="No"){
+                  chart2_count_array_test.push(res[i]['value_weight']);
+                }
+                else if(res[i].value==="Unknown"){
+                  chart2_count_array_test.push(res[i]['value_weight']);
+                }
+                else if(res[i].value==="In development"){
+                  chart2_count_array_test.push(res[i]['value_weight']);
+                              }
+                              console.log('chart2_count_array_test',chart2_count_array_test);
+                
             }
             else if( qtp == "f13a" || qtp == "f13b" || qtp == "f13c"){
               if (res[i].value_weight == 1)
@@ -141,20 +181,79 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               else
                 accountability_counts[sub_cat_index].count3++;
             }
-            else if(qtp == "f14" || qtp == "f15" || qtp == "f16" || qtp == "f17" || qtp == "f18"){
-              if (res[i].value_weight == 1)
-                funding_sources_counts[sub_cat_index].count1++;
-              else
-                funding_sources_counts[sub_cat_index].count3++;
-            }
-            else if(qtp == "f19" || qtp == "f20a" || qtp == "f20b" || qtp == "f20c" || qtp == "f20d" ||qtp == "f20e" ||
-            qtp == "f20f" || qtp == "f20g" || qtp == "f20h" || qtp == "f20i" || qtp == "f20j" || qtp == "f20k"){
-              if (res[i].value_weight == 1)
-                funding_equity_counts[sub_cat_index].count1++;
-              else
-                funding_equity_counts[sub_cat_index].count3++;
-            }
-          }
+            // else if(qtp == "f14" || qtp == "f15" || qtp == "f16" || qtp == "f17" || qtp == "f18"){
+            //   if (res[i].value_weight == 1)
+            //     funding_sources_counts[sub_cat_index].count1++;
+            //   else
+            //     funding_sources_counts[sub_cat_index].count3++;
+            // }
+            else if(qtp == "f17"){
+              // var weight_index=res[i].value_weight-1;
+              // qt_f12_labels_count[weight_index]++;
+              // f12_count++;
+              if(res[i].value==="Yes"){
+                chart3_count_array_test.push(res[i]['value_weight']);
+                
+              }
+              else if(res[i].value==="No"){
+                chart3_count_array_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="Unknown"){
+                chart3_count_array_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="In development"){
+                chart3_count_array_test.push(res[i]['value_weight']);
+                            }
+                            console.log('chart3_count_array_test',chart3_count_array_test);
+                  }
+            else if(qtp == "f18"){
+                    // var weight_index=res[i].value_weight-1;
+                    // qt_f12_labels_count[weight_index]++;
+                    // f12_count++;
+                    if(res[i].value==="Yes"){
+                      chart4_count_array_test.push(res[i]['value_weight']);
+                    }
+                    else if(res[i].value==="No"){
+                      chart4_count_array_test.push(res[i]['value_weight']);
+                    }
+                    else if(res[i].value==="Unknown"){
+                      chart4_count_array_test.push(res[i]['value_weight']);
+                    }
+                    else if(res[i].value==="In development"){
+                      chart4_count_array_test.push(res[i]['value_weight']);
+                      }
+                                  console.log('chart4_count_array_test',chart4_count_array_test);
+                        }
+
+                        else if(qtp == "f19"){
+                          // var weight_index=res[i].value_weight-1;
+                          // qt_f12_labels_count[weight_index]++;
+                          // f12_count++;
+                          if(res[i].value==="Yes"){
+                            chart5_count_array_test.push(res[i]['value_weight']);
+                          }
+                          else if(res[i].value==="No"){
+                            chart5_count_array_test.push(res[i]['value_weight']);
+                          }
+                          else if(res[i].value==="Unknown"){
+                            chart5_count_array_test.push(res[i]['value_weight']);
+                          }
+                          else if(res[i].value==="In development"){
+                            chart5_count_array_test.push(res[i]['value_weight']);
+                            }
+                            
+                              }
+                              console.log('chart5_count_array_test',chart5_count_array_test);           
+                            }
+          //   else if(qtp == "f19" || qtp == "f20a" || qtp == "f20b" || qtp == "f20c" || qtp == "f20d" ||qtp == "f20e" ||
+          //   qtp == "f20f" || qtp == "f20g" || qtp == "f20h" || qtp == "f20i" || qtp == "f20j" || qtp == "f20k"){
+          //     if (res[i].value_weight == 1)
+          //       funding_equity_counts[sub_cat_index].count1++;
+          //     else
+          //       funding_equity_counts[sub_cat_index].count3++;
+          //   }
+          // }
+
 
           for (var i=0;i<9;i++){
 
@@ -199,7 +298,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
             qt_f12_labels_count[i]= +((qt_f12_labels_count[i]/9)*100).toFixed(0);
 
           var subcatlabels = [];
-          var subcatlabels_small = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
+          var subcatlabels_small = ['6.5.1', '6.5.2', '6.6.1', '6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2'];
           for(let cr of this.subcategories){
               subcatlabels.push(this.formatLabel(cr,80));
           }
@@ -213,62 +312,106 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           chart3_title.text = [this.translation['Funds needed and available for each SDG 6 indicators in the current year']];
           chart4_title.text = [...this.translation['Progress on accountability, attracting funds and funding for equity']];
           chart5_title.text = [...this.translation['Mechanisms for including civil society in']];
-          
+          let arr=[4,3,2,1];
+
+          chart1_count_array_test=chart1_count_array_test.map(item=>arr[item-1]);
           this.chart1 = new Chart('canvas1', {
-            type: 'bar',
+            type: 'radar',
             data:{
-              labels: subcatlabels_small,
+              
+              labels:subcatlabels_small,
               datasets: [{
-                  label: this.translation['Available funds as % of funds needed'],
-                  data: available_funds_of_needed,
-                  borderWidth: 1,
-                  backgroundColor: cc.barchart_colors[0],
-                  datalabels : cc.percentage_datalabels_small_white,
-              },{
-                label: this.translation['Positive responses for financial flows'],
-                data: financial_flows_percent,
-                borderWidth: 1,
-                backgroundColor: cc.barchart_colors[1],
-                datalabels : cc.percentage_datalabels_small
-            }]
+              //  datalabels : chart5_labels_test,
+               labels : subcatlabels_small,
+               type:'polarArea',
+                data: chart1_count_array_test,
+                backgroundColor: chart1_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
+              }],
             },
             options: {
-              legend: cc.barchart_legend_bottom,
-              tooltips: cc.barchart_tooltips,
-              layout: cc.barchart_layout,
+              
+           
+            scale:{
+              ticks:{
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+    
+              }
+            },
+              plugins: {
+                datalabels: {
+                  display: false
+                }
+              },
+             
+              tooltips: {
+                enabled:false
+              },
+              layout: cc.piechart_layout,
               responsive: false,
               title : chart1_title,
-              scales: {
-                yAxes: [{
-                  display: true,
-                  ticks: {
-                      fontSize: 18,
-                      beginAtZero:true,
-                      stepSize: 20,
-                      min:0,
-                      max:chart1_max,
-                      callback: function(value, index, values) {
-                          return value + '%';
-                      }
-                  }
-                }],
-                xAxes: [{
-                  categoryPercentage: 0.5,
-                  barPercentage: 0.7,
-                  display: true,
-                  ticks: cc.data_ticks
-                }],
-              }
+              legend:{
+                display:false
+              },
             }
           });
+          // this.chart1 = new Chart('canvas1', {
+          //   type: 'bar',
+          //   data:{
+          //     labels: subcatlabels_small,
+          //     datasets: [{
+          //         label: this.translation['Available funds as % of funds needed'],
+          //         data: available_funds_of_needed,
+          //         borderWidth: 1,
+          //         backgroundColor: cc.barchart_colors[0],
+          //         datalabels : cc.percentage_datalabels_small_white,
+          //     },{
+          //       label: this.translation['Positive responses for financial flows'],
+          //       data: financial_flows_percent,
+          //       borderWidth: 1,
+          //       backgroundColor: cc.barchart_colors[1],
+          //       datalabels : cc.percentage_datalabels_small
+          //   }]
+          //   },
+          //   options: {
+          //     legend: cc.barchart_legend_bottom,
+          //     tooltips: cc.barchart_tooltips,
+          //     layout: cc.barchart_layout,
+          //     responsive: false,
+          //     title : chart1_title,
+          //     scales: {
+          //       yAxes: [{
+          //         display: true,
+          //         ticks: {
+          //             fontSize: 18,
+          //             beginAtZero:true,
+          //             stepSize: 20,
+          //             min:0,
+          //             max:chart1_max,
+          //             callback: function(value, index, values) {
+          //                 return value + '%';
+          //             }
+          //         }
+          //       }],
+          //       xAxes: [{
+          //         categoryPercentage: 0.5,
+          //         barPercentage: 0.7,
+          //         display: true,
+          //         ticks: cc.data_ticks
+          //       }],
+          //     }
+          //   }
+          // });
 
           //change the translation of labels
+          var labels1=['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
           cc.scales_y_usd_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_usd_x_sdg6.xAxes[0].scaleLabel.labelString]
 
           this.chart2 = new Chart('canvas2', {
             type: 'bar',
             data:{
-              labels: subcatlabels_small,
+              labels: labels1,
               datasets: [{
                   label: '\'000,000 USD',
                   data: total_expense,
@@ -287,101 +430,276 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
             }
           });
 
+          chart3_count_array_test=chart3_count_array_test.map(item=>arr[item-1]);
           this.chart3 = new Chart('canvas3', {
-            type: 'bar',
+            type: 'radar',
             data:{
-              labels: subcatlabels_small,
+              
+              labels:subcatlabels_small,
               datasets: [{
-                  label: [this.translation['Funds available (\'000,000 USD)']],
-                  data: available_funds,
-                  borderWidth: 1,
-                  backgroundColor: cc.barchart_colors[0],
-                  datalabels : cc.simple_datalabels
-              },
-              {
-                  label: [this.translation['Funds needed (\'000,000 USD)']],
-                  data: funds_needed,
-                  borderWidth: 1,
-                  backgroundColor: cc.barchart_colors[1],
-                  datalabels : cc.simple_datalabels_black
-              }]
+              //  datalabels : chart5_labels_test,
+               labels : subcatlabels_small,
+               type:'polarArea',
+                data: chart3_count_array_test,
+                backgroundColor: chart3_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
+              }],
             },
-            // plugins: {ChartDataLabels},
             options: {
-                layout: cc.barchart_layout,
-                responsive: false,
-                title : chart3_title,
-                legend: cc.barchart_legend_bottom,
-                plugins: {
-                  datalabels: {
-                    // formatter: function(value, context) {
-                    //   console.log(context)
-                    //   return 'line1\nline2\n' + value;
-                    // },
-                    // display: function (context) {
-                    //   return context.chart.isDatasetVisible(context.datasetIndex);
-                    // }
-                  }
-                },
-                scales: cc.scales_y_usd_x_sdg6
+              
+           
+            scale:{
+              ticks:{
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+    
+              }
+            },
+              plugins: {
+                datalabels: {
+                  display: false
+                }
+              },
+             
+              tooltips: {
+                enabled:false
+              },
+              layout: cc.piechart_layout,
+              responsive: false,
+              title : chart3_title,
+              legend:{
+                display:false
+              },
             }
           });
+
+          // this.chart3 = new Chart('canvas3', {
+          //   type: 'bar',
+          //   data:{
+          //     labels: subcatlabels_small,
+          //     datasets: [{
+          //         label: [this.translation['Funds available (\'000,000 USD)']],
+          //         data: available_funds,
+          //         borderWidth: 1,
+          //         backgroundColor: cc.barchart_colors[0],
+          //         datalabels : cc.simple_datalabels
+          //     },
+          //     {
+          //         label: [this.translation['Funds needed (\'000,000 USD)']],
+          //         data: funds_needed,
+          //         borderWidth: 1,
+          //         backgroundColor: cc.barchart_colors[1],
+          //         datalabels : cc.simple_datalabels_black
+          //     }]
+          //   },
+          //   // plugins: {ChartDataLabels},
+          //   options: {
+          //       layout: cc.barchart_layout,
+          //       responsive: false,
+          //       title : chart3_title,
+          //       legend: cc.barchart_legend_bottom,
+          //       plugins: {
+          //         datalabels: {
+          //           // formatter: function(value, context) {
+          //           //   console.log(context)
+          //           //   return 'line1\nline2\n' + value;
+          //           // },
+          //           // display: function (context) {
+          //           //   return context.chart.isDatasetVisible(context.datasetIndex);
+          //           // }
+          //         }
+          //       },
+          //       scales: cc.scales_y_usd_x_sdg6
+          //   }
+          // });
 
           //change the translation of labels
           cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString]
           cc.scales_y_score_x_sdg6.yAxes[0].scaleLabel.labelString = this.translation['Score (0-100)']
+          // this.chart4 = new Chart('canvas4', {
+          //   type: 'bar',
+          //   data:{
+          //     labels: subcatlabels_small,
+          //     datasets: [{
+          //         label: this.translation['Accountability'],
+          //         data: accountability,
+          //         borderWidth: 1,
+          //         backgroundColor: cc.barchart_colors[0],
+          //         datalabels : cc.simple_datalabels
+          //     },{
+          //         label: this.translation['Attracting funds'],
+          //         data: funding_sources,
+          //         borderWidth: 1,
+          //         backgroundColor: cc.barchart_colors[1],
+          //         datalabels : cc.simple_datalabels_black
+          //     },{
+          //         label: this.translation['Funding for equity'],
+          //         data: funding_equity,
+          //         borderWidth: 1,
+          //         backgroundColor: cc.barchart_colors[3],
+          //         datalabels : cc.simple_datalabels
+          //     }]
+          //   },
+          //   options: {
+          //     tooltips: cc.barchart_tooltips_labels,
+          //     layout: cc.barchart_layout,
+          //     responsive: false,
+          //     title : chart4_title,
+          //     legend: cc.barchart_legend_bottom,
+          //     scales: cc.scales_y_score_x_sdg6
+          //   }
+          // });
+          chart4_count_array_test=chart4_count_array_test.map(item=>arr[item-1]);
           this.chart4 = new Chart('canvas4', {
-            type: 'bar',
+            type: 'radar',
             data:{
-              labels: subcatlabels_small,
+              
+              labels:subcatlabels_small,
               datasets: [{
-                  label: this.translation['Accountability'],
-                  data: accountability,
-                  borderWidth: 1,
-                  backgroundColor: cc.barchart_colors[0],
-                  datalabels : cc.simple_datalabels
-              },{
-                  label: this.translation['Attracting funds'],
-                  data: funding_sources,
-                  borderWidth: 1,
-                  backgroundColor: cc.barchart_colors[1],
-                  datalabels : cc.simple_datalabels_black
-              },{
-                  label: this.translation['Funding for equity'],
-                  data: funding_equity,
-                  borderWidth: 1,
-                  backgroundColor: cc.barchart_colors[3],
-                  datalabels : cc.simple_datalabels
-              }]
-            },
-            options: {
-              tooltips: cc.barchart_tooltips_labels,
-              layout: cc.barchart_layout,
-              responsive: false,
-              title : chart4_title,
-              legend: cc.barchart_legend_bottom,
-              scales: cc.scales_y_score_x_sdg6
-            }
-          });
-
-          this.chart5 = new Chart('canvas5', {
-            type: 'pie',
-            data:{
-              labels: qt_f12_labels,
-              datasets: [{
-                  datalabels : cc.percentage_datalabels,
-                  data: qt_f12_labels_count,
-                  backgroundColor: cc.piechart_colors_blue
+              //  datalabels : chart5_labels_test,
+               labels : subcatlabels_small,
+               type:'polarArea',
+                data: chart4_count_array_test,
+                backgroundColor: chart4_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
               }],
             },
             options: {
-              tooltips: cc.piechart_tooltips,
+              
+           
+            scale:{
+              ticks:{
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+    
+              }
+            },
+              plugins: {
+                datalabels: {
+                  display: false
+                }
+              },
+             
+              tooltips: {
+                enabled:false
+              },
+              layout: cc.piechart_layout,
+              responsive: false,
+              title : chart4_title,
+              legend:{
+                display:false
+              },
+            }
+          });
+
+
+
+          chart2_count_array_test=chart2_count_array_test.map(item=>arr[item-1]);
+          this.chart5 = new Chart('canvas5', {
+            type: 'radar',
+            data:{
+              
+              labels:subcatlabels_small,
+              datasets: [{
+              //  datalabels : chart5_labels_test,
+               labels : subcatlabels_small,
+               type:'polarArea',
+                data: chart2_count_array_test,
+                backgroundColor: chart2_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
+              }],
+            },
+            options: {
+              
+           
+            scale:{
+              ticks:{
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+    
+              }
+            },
+              plugins: {
+                datalabels: {
+                  display: false
+                }
+              },
+             
+              tooltips: {
+                enabled:false
+              },
               layout: cc.piechart_layout,
               responsive: false,
               title : chart5_title,
-              legend: cc.piechart_legend
+              legend:{
+                display:false
+              },
             }
           });
+
+          chart5_count_array_test=chart5_count_array_test.map(item=>arr[item-1]);
+          this.chart6 = new Chart('canvas6', {
+            type: 'radar',
+            data:{
+              
+              labels:subcatlabels_small,
+              datasets: [{
+              //  datalabels : chart5_labels_test,
+               labels : subcatlabels_small,
+               type:'polarArea',
+                data: chart5_count_array_test,
+                backgroundColor: chart5_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
+              }],
+            },
+            options: {
+              
+           
+            scale:{
+              ticks:{
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+    
+              }
+            },
+              plugins: {
+                datalabels: {
+                  display: false
+                }
+              },
+             
+              tooltips: {
+                enabled:false
+              },
+              layout: cc.piechart_layout,
+              responsive: false,
+              title : chart5_title,
+              legend:{
+                display:false
+              },
+            }
+          });
+
+
+
+          // this.chart5 = new Chart('canvas5', {
+          //   type: 'pie',
+          //   data:{
+          //     labels: qt_f12_labels,
+          //     datasets: [{
+          //         datalabels : cc.percentage_datalabels,
+          //         data: qt_f12_labels_count,
+          //         backgroundColor: cc.piechart_colors_blue
+          //     }],
+          //   },
+          //   options: {
+          //     tooltips: cc.piechart_tooltips,
+          //     layout: cc.piechart_layout,
+          //     responsive: false,
+          //     title : chart5_title,
+          //     legend: cc.piechart_legend
+          //   }
+          // });
 
         setInterval(() => {
           this.loading = false;
@@ -418,6 +736,7 @@ ngOnDestroy() {
   this.chart3 = null;
   this.chart4 = null;
   this.chart5 = null;
+  this.chart6 = null;
   this.subcat_index = null;
 
   if(this.subscription1)
