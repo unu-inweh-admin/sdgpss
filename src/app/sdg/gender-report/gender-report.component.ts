@@ -90,7 +90,8 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         var chart9_subcategory = { 47 : 0, 49: 1, 54: 2, 55: 3, 48: 4, 50: 5, 52: 6, 53: 7, 51: 8}
         var chart9_datasets = {'Male': [0,0,0,0,0,0,0,0,0],
                                 'Female': [0,0,0,0,0,0,0,0,0]}
-                                var subcatlabels_small = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
+        var subcatlabels_small = ['6.5.1', '6.5.2', '6.6.1', '6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2'];
+
         var chart10_count_array = [0,0,0,0];
         var chart10_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
         var chart10_count_array_test = [];
@@ -608,10 +609,11 @@ export class GenderReportComponent implements OnInit, OnDestroy {
 
         cc.scales_y_employees_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation['SDG 6 indicator'];
         cc.scales_y_employees_x_sdg6.yAxes[0].scaleLabel.labelString = this.translation['Number of employees'];
+        var labels1=['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
         this.chart9 = new Chart('canvas9', {
           type: 'bar',
           data:{
-            labels: chart9_label_array,
+            labels: labels1,
             datasets: [
               {
               data: chart9_datasets['Male'],
