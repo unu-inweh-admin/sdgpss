@@ -87,7 +87,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
            //maintain state of value for each subcategory(9) of Formulation of Policy
            let count_yes_rp = [0,0,0,0,0,0,0,0,0],count_non_empty_rp=[0,0,0,0,0,0,0,0,0], count_3_5_rp=[0,0,0,0,0,0,0,0,0];
 
-          var subcatlabels_small = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
+          var subcatlabels_small = ['6.5.1', '6.5.2', '6.6.1', '6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2'];
 
           let chart4_labels_count = [0,0,0,0];
           let chart4_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
@@ -111,35 +111,6 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
 
           //go through each results elements
           for (i=0; i<res.length; i++){
-            //console.log(res);
-            // if(res[i].question_category_group == 'Formulation of Policies'){
-              
-            //   //chart 4 contains values of t1a & t1b
-            //   if (res[i].question_type_name=='t1a' || res[i].question_type_name=='t2a'){
-            //     // let weight_index = res[i]['value_weight']-1;
-            //     // console.log("chart4-->"+weight_index);
-
-            //     // chart4_labels_count[weight_index]+=1;
-            //     // console.log("chart4_labels_count"+chart4_labels_count)
-                
-            //   }
-            //   //maintains the array of equitable access
-            //   if(res[i].question_type_name=='t2a'){
-            //     console.log("res[i].question_type_name-->"+res[i].question_type_name)
-            //     var weight_index = res[i]['value_weight']-1;
-            //     console.log("maintain the array"+weight_index);
-            //     equitable_access_count[weight_index]+=1;
-            //     console.log("equitable_access_count--->"+equitable_access_count);
-            //   }
-            //   //Count the total column in a group
-            //   count_non_empty_fp[this.subcat_index[res[i].sub_category]]++;
-            //   if(res[i] && res[i].value=='Yes'){//if qtype is none of these
-            //     count_yes_fp[this.subcat_index[res[i].sub_category]]++;
-            //   }
-            //   else if (res[i] && (res[i].value=='Unknown' || res[i].value=='Not applicable') ){
-            //     count_3_5_fp[this.subcat_index[res[i].sub_category]]++;
-            //   }
-            // }
              if (res[i].question_category_type_name=='t1')
             {
               if(res[i].value==="Yes"){
@@ -160,16 +131,10 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                 chart4_labels_count_test.push(res[i]['value_weight']);
   
               }
-            //	var weight_index = res[i]['value_weight']-1;
-             // qt_r13_labels_count[weight_index]+=1;
-            
-             //array splice because it is showing 18 values
-             chart4_labels_count_test.splice(9);
-
-
-             console.log("======>"+chart4_labels_count_test);
-             
-
+             var myIndices = [1,3,5,7,9,10,12,14,17];
+             var result = [];
+             myIndices.forEach(i => result.push(chart4_labels_count_test[i]));
+             console.log("result==>",result);
             }
             else  if (res[i].question_category_type_name=='t2')
             {
@@ -191,15 +156,6 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                 chart5_labels_count_test.push(res[i]['value_weight']);
   
               }
-            //	var weight_index = res[i]['value_weight']-1;
-             // qt_r13_labels_count[weight_index]+=1;
-            
-             //array splice because it is showing 18 values
-             
-
-
-             //console.log("======>"+chart4_labels_count_test);
-             
 
             }
             else  if (res[i].question_category_type_name=='t3')
@@ -222,47 +178,29 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                 chart6_labels_count_test.push(res[i]['value_weight']);
   
               }
-              chart6_labels_count_test.splice(9);
-            //	var weight_index = res[i]['value_weight']-1;
-             // qt_r13_labels_count[weight_index]+=1;
-            
-             //array splice because it is showing 18 values
+
+              var myIndices1=[3,7,11,15,19,23,27,31,35];
+              var result1=[];
+              myIndices1.forEach(i=>result1.push(chart6_labels_count_test[i]));
+              console.log(result1);
              
-
-
-             console.log("-=-=-=-"+chart6_labels_count_test);
-             
-
             }
             else  if (res[i].question_category_type_name=='t7')
             {
               if(res[i].value==="Yes"){
-                
-                chart7_labels_count_test.push(res[i]['value_weight']);
-
-
+              chart7_labels_count_test.push(res[i]['value_weight']);
               }
               else if(res[i].value==="No"){
                 chart7_labels_count_test.push(res[i]['value_weight']);
-  
               }
               else if(res[i].value==="Unknown"){
                 chart7_labels_count_test.push(res[i]['value_weight']);
-  
               }
               else if(res[i].value==="In development"){
                 chart7_labels_count_test.push(res[i]['value_weight']);
   
               }
-              
-            //	var weight_index = res[i]['value_weight']-1;
-             // qt_r13_labels_count[weight_index]+=1;
-            
-             //array splice because it is showing 18 values
-             
-
-
-             console.log("-=-=-=-"+chart7_labels_count_test);
+             console.log('chart7_labels_count_test',chart7_labels_count_test);
              
 
             }
@@ -286,66 +224,16 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                 chart8_labels_count_test.push(res[i]['value_weight']);
   
               }
-              
-            //	var weight_index = res[i]['value_weight']-1;
-             // qt_r13_labels_count[weight_index]+=1;
-            
-             //array splice because it is showing 18 values
-             
-             chart8_labels_count_test.splice(9);
+             var myIndices2=[4,9,14,19,24,29,34,39,44];
+             var result2=[];
+             myIndices2.forEach(i=>result2.push(chart8_labels_count_test[i]));
 
 
-             console.log("-=-=-=-"+chart8_labels_count_test);
+             console.log("chart8_labels_count_test",chart8_labels_count_test);
              
 
             }
-            
-        
-            // else if(res[i].question_category_group == 'Regulatory Policy'){
-
-            //   //chart 5 contains values of t3a & t7a
-            //   if (res[i].question_type_name=='t3a' || res[i].question_type_name=='t7a'){
-            //     let weight_index = res[i]['value_weight']-1;
-            //     chart5_labels_count[weight_index]+=1;
-                
-            //   }
-
-            //   count_non_empty_rp[this.subcat_index[res[i].sub_category]]++;
-            //   if(res[i] && res[i].value=='Yes'){//if qtype is none of these
-            //     count_yes_rp[this.subcat_index[res[i].sub_category]]++;
-            //   }
-            //   else if (res[i] && (res[i].value=='Unknown' || res[i].value=='Not applicable') ){
-            //     count_3_5_rp[this.subcat_index[res[i].sub_category]]++;
-            //   }
-            // }
-            // else if(res[i].question_category_group == 'Development Cooperation'){
-            //   if(res[i].question_type_name=='t4a' || res[i].question_type_name=='t4b' || res[i].question_type_name=='t4c'){
-            //     var weight_index = res[i]['value_weight']-1;
-            //     chart6_labels_count[weight_index]+=1;
-            //   }
-            // }
-            // else if(res[i].question_category_group == 'Public Sector Integrity'){
-
-            //   if(res[i].question_type_name=='t5a' || res[i].question_type_name=='t5b' || res[i].question_type_name=='t5c'){
-            //     var weight_index = res[i]['value_weight']-1;
-            //     chart7_labels_count[weight_index]+=1;
-            //   }
-
-            //   if(res[i].question_type_name=='t5a'){
-            //     var weight_index = res[i]['value_weight']-1;
-            //     integrity_train_count[weight_index]+=1;
-            //   }
-            // }
-            // else if(res[i].question_category_group == 'Whistle-blower Protection'){
-
-            //   if(res[i].question_type_name=='t6a' || res[i].question_type_name=='t6b' || res[i].question_type_name=='t6c'){
-            //     var weight_index = res[i]['value_weight']-1;
-            //     chart8_labels_count[weight_index]+=1;
-            //   }
-            // }
           }
-       // console.log("chart4_labels_count"+chart4_labels_count)
-
           //Calculation of Proportion using above array of values
           for (var i=0; i< this.subcat_index.length; i++){
             console.log("this.subcat_index"+this.subcat_index);
@@ -455,8 +343,6 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           });
           console.log(formulation_policy.slice(0, 9));
 
-
-          
           this.chart2 = new Chart('canvas2', {
             type: 'polarArea',
             data:{
@@ -495,10 +381,8 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               legend: cc.piechart_legend
             }
           });
-
-          let arr=[4,3,2,1];
-
-          chart4_labels_count_test=chart4_labels_count_test.map(item=>arr[item-1]);
+          let arr=[4,3,2,1]; 
+          result=result.map(item=>arr[item-1]);
           this.chart4 = new Chart('canvas4', {
             type: 'radar',
             data:{
@@ -508,8 +392,8 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               //  datalabels : chart5_labels_test,
                labels : subcatlabels_small,
                type:'polarArea',
-                data: chart4_labels_count_test,
-                backgroundColor: chart4_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
+                data: result,
+                backgroundColor: result.map(item => cc.polarArea_colors_col1[item-1])
               }],
             },
             options: {
@@ -563,7 +447,6 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                 display:false,
                 beginAtZero:true,
                 stepSize:1
-    
               }
             },
               plugins: {
@@ -584,7 +467,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
             }
           });
           
-          chart6_labels_count_test=chart6_labels_count_test.map(item=>arr[item-1]);
+          result1=result1.map(item=>arr[item-1]);
           this.chart6 = new Chart('canvas6', {
             type: 'radar',
             data:{
@@ -594,8 +477,8 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               //  datalabels : chart5_labels_test,
                labels : subcatlabels_small,
                type:'polarArea',
-                data: chart6_labels_count_test,
-                backgroundColor: chart6_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
+                data: result1,
+                backgroundColor: result1.map(item => cc.polarArea_colors_col1[item-1])
               }],
             },
             options: {
@@ -626,7 +509,6 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               },
             }
           });
-
           chart7_labels_count_test=chart7_labels_count_test.map(item=>arr[item-1]);
           this.chart7 = new Chart('canvas7', {
             type: 'radar',
@@ -669,7 +551,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               },
             }
           });
-          chart8_labels_count_test=chart8_labels_count_test.map(item=>arr[item-1]);
+          result2=result2.map(item=>arr[item-1]);
               this.chart8 = new Chart('canvas8', {
                 type: 'radar',
                 data:{
@@ -679,8 +561,8 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                   //  datalabels : chart5_labels_test,
                    labels : subcatlabels_small,
                    type:'polarArea',
-                    data: chart8_labels_count_test,
-                    backgroundColor: chart8_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
+                    data: result2,
+                    backgroundColor: result2.map(item => cc.polarArea_colors_col1[item-1])
                   }],
                 },
                 options: {
