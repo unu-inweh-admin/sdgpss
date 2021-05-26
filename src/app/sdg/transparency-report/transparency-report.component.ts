@@ -31,9 +31,6 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
   chart3 = [];
   chart4 = [];
   chart5 = [];
-  chart6 = [];
-  chart7 = [];
-  chart8 = [];
   subcategories: String[] = [];
   subcat_index : Array<number>=[];
 
@@ -89,54 +86,111 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
 
           var subcatlabels_small = ['6.5.1', '6.5.2', '6.6.1', '6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2'];
 
+          let chart1_labels_count = [0,0,0,0];
+          let chart1_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
+          let chart1_labels_count_test = [];
+          let chart2_labels_count = [0,0,0,0];
+          let chart2_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
+          let chart2_labels_count_test = [];
+
+          let chart3_labels_count = [0,0,0,0];
+          let chart3_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
+          let chart3_labels_count_test = [];
           let chart4_labels_count = [0,0,0,0];
           let chart4_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
           let chart4_labels_count_test = [];
+
+
           let chart5_labels_count = [0,0,0,0];
           let chart5_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
           let chart5_labels_count_test = [];
 
-          let chart6_labels_count = [0,0,0,0];
-          let chart6_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
-          let chart6_labels_count_test = [];
-          let chart7_labels_count = [0,0,0,0];
-          let chart7_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
-          let chart7_labels_count_test = [];
-
-
-          let chart8_labels_count = [0,0,0,0];
-          let chart8_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
-          let chart8_labels_count_test = [];
-
 
           //go through each results elements
           for (i=0; i<res.length; i++){
-             if (res[i].question_category_type_name=='t1')
+             if (res[i].question_type_name=='t1a')
             {
               if(res[i].value==="Yes"){
                 
-                chart4_labels_count_test.push(res[i]['value_weight']);
+                chart1_labels_count_test.push(res[i]['value_weight']);
 
 
               }
               else if(res[i].value==="No"){
-                chart4_labels_count_test.push(res[i]['value_weight']);
+                chart1_labels_count_test.push(res[i]['value_weight']);
   
               }
               else if(res[i].value==="Unknown"){
-                chart4_labels_count_test.push(res[i]['value_weight']);
+                chart1_labels_count_test.push(res[i]['value_weight']);
   
+              }
+              else if(res[i].value==="In development"){
+                chart1_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+            }
+            else  if (res[i].question_type_name=='t2a')
+            {
+              if(res[i].value==="Yes"){
+                
+                chart2_labels_count_test.push(res[i]['value_weight']);
+
+
+              }
+              else if(res[i].value==="No"){
+                chart2_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+              else if(res[i].value==="Unknown"){
+                chart2_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+              else if(res[i].value==="In development"){
+                chart2_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+
+            }
+            else  if (res[i].question_type_name=='t3a')
+            {
+              if(res[i].value==="Yes"){
+                
+                chart3_labels_count_test.push(res[i]['value_weight']);
+
+
+              }
+              else if(res[i].value==="No"){
+                chart3_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+              else if(res[i].value==="Unknown"){
+                chart3_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+              else if(res[i].value==="In development"){
+                chart3_labels_count_test.push(res[i]['value_weight']);
+  
+              }
+
+            }
+            else  if (res[i].question_type_name=='t7a')
+            {
+              if(res[i].value==="Yes"){
+              chart4_labels_count_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="No"){
+                chart4_labels_count_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="Unknown"){
+                chart4_labels_count_test.push(res[i]['value_weight']);
               }
               else if(res[i].value==="In development"){
                 chart4_labels_count_test.push(res[i]['value_weight']);
   
               }
-             var myIndices = [1,3,5,7,9,10,12,14,17];
-             var result = [];
-             myIndices.forEach(i => result.push(chart4_labels_count_test[i]));
-             console.log("result==>",result);
+             console.log('chart4_labels_count_test',chart4_labels_count_test);             
             }
-            else  if (res[i].question_category_type_name=='t2')
+            else  if (res[i].question_type_name=='t4a')
             {
               if(res[i].value==="Yes"){
                 
@@ -156,82 +210,6 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                 chart5_labels_count_test.push(res[i]['value_weight']);
   
               }
-
-            }
-            else  if (res[i].question_category_type_name=='t3')
-            {
-              if(res[i].value==="Yes"){
-                
-                chart6_labels_count_test.push(res[i]['value_weight']);
-
-
-              }
-              else if(res[i].value==="No"){
-                chart6_labels_count_test.push(res[i]['value_weight']);
-  
-              }
-              else if(res[i].value==="Unknown"){
-                chart6_labels_count_test.push(res[i]['value_weight']);
-  
-              }
-              else if(res[i].value==="In development"){
-                chart6_labels_count_test.push(res[i]['value_weight']);
-  
-              }
-
-              var myIndices1=[3,7,11,15,19,23,27,31,35];
-              var result1=[];
-              myIndices1.forEach(i=>result1.push(chart6_labels_count_test[i]));
-              console.log(result1);
-             
-            }
-            else  if (res[i].question_category_type_name=='t7')
-            {
-              if(res[i].value==="Yes"){
-              chart7_labels_count_test.push(res[i]['value_weight']);
-              }
-              else if(res[i].value==="No"){
-                chart7_labels_count_test.push(res[i]['value_weight']);
-              }
-              else if(res[i].value==="Unknown"){
-                chart7_labels_count_test.push(res[i]['value_weight']);
-              }
-              else if(res[i].value==="In development"){
-                chart7_labels_count_test.push(res[i]['value_weight']);
-  
-              }
-             console.log('chart7_labels_count_test',chart7_labels_count_test);
-             
-
-            }
-            else  if (res[i].question_category_type_name=='t4')
-            {
-              if(res[i].value==="Yes"){
-                
-                chart8_labels_count_test.push(res[i]['value_weight']);
-
-
-              }
-              else if(res[i].value==="No"){
-                chart8_labels_count_test.push(res[i]['value_weight']);
-  
-              }
-              else if(res[i].value==="Unknown"){
-                chart8_labels_count_test.push(res[i]['value_weight']);
-  
-              }
-              else if(res[i].value==="In development"){
-                chart8_labels_count_test.push(res[i]['value_weight']);
-  
-              }
-             var myIndices2=[4,9,14,19,24,29,34,39,44];
-             var result2=[];
-             myIndices2.forEach(i=>result2.push(chart8_labels_count_test[i]));
-
-
-             console.log("chart8_labels_count_test",chart8_labels_count_test);
-             
-
             }
           }
           //Calculation of Proportion using above array of values
@@ -277,128 +255,181 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           for (var i=0; i< integrity_train_count.length; i++)
             integrity_train_count[i]= +((integrity_train_count[i]/9)*100).toFixed(0);
 
-          for (var i=0; i< chart4_labels_count.length; i++)
-            chart4_labels_count[i]= +Math.trunc((chart4_labels_count[i]/18)*100);
+          for (var i=0; i< chart1_labels_count.length; i++)
+            chart1_labels_count[i]= +Math.trunc((chart1_labels_count[i]/18)*100);
           
-          for (var i=0; i< chart5_labels_count.length; i++)
-            chart5_labels_count[i]= +Math.trunc((chart5_labels_count[i]/18)*100);
+          for (var i=0; i< chart2_labels_count.length; i++)
+            chart2_labels_count[i]= +Math.trunc((chart2_labels_count[i]/18)*100);
                       
-          for (var i=0; i< chart6_labels_count.length; i++)
-            chart6_labels_count[i]= +Math.trunc((chart6_labels_count[i]/27)*100);
+          for (var i=0; i< chart3_labels_count.length; i++)
+            chart3_labels_count[i]= +Math.trunc((chart3_labels_count[i]/27)*100);
           
-          for (var i=0; i< chart7_labels_count.length; i++)
-            chart7_labels_count[i]= +Math.trunc((chart7_labels_count[i]/27)*100);
+          for (var i=0; i< chart4_labels_count.length; i++)
+            chart4_labels_count[i]= +Math.trunc((chart4_labels_count[i]/27)*100);
 
-          for (var i=0; i< chart8_labels_count.length; i++)
-            chart8_labels_count[i]= +Math.trunc((chart8_labels_count[i]/27)*100);
+          for (var i=0; i< chart5_labels_count.length; i++)
+            chart5_labels_count[i]= +Math.trunc((chart5_labels_count[i]/27)*100);
 
           var chart1_title = Object.assign({}, cc.chart_title);
-          var chart2_title = Object.assign({}, cc.chart_title);
+            var chart2_title = Object.assign({}, cc.chart_title);
           var chart3_title = Object.assign({}, cc.chart_title);
           var chart4_title = Object.assign({}, cc.chart_title);
-            var chart5_title = Object.assign({}, cc.chart_title);
-          var chart6_title = Object.assign({}, cc.chart_title);
-          var chart7_title = Object.assign({}, cc.chart_title);
-          var chart8_title = Object.assign({}, cc.chart_title);
+          var chart5_title = Object.assign({}, cc.chart_title);
 
-          chart1_title.text = [...this.translation['Mechanism of accountability to prevent and detect']];
-          chart2_title.text = [...this.translation['Fair and equitable access of stakeholders to the']];
-          chart3_title.text = [...this.translation['Regulatory process are simple and transparent']];
-          chart4_title.text = [...this.translation['Mechanism Of accountability to prevent and detect']];
-          chart5_title.text = [...this.translation['Fair and equitable access to the development and implementation']];
-          chart6_title.text = [...this.translation['Regulatory process are simple and transparent ']];
-          chart7_title.text = [...this.translation['Anti-corruption action plans shared between government and ']];
-          chart8_title.text = [...this.translation['Public financial Management and procurement used to prevent']];
+          chart1_title.text = [...this.translation['Mechanism Of accountability to prevent and detect']];
+          chart2_title.text = [...this.translation['Fair and equitable access to the development and implementation']];
+          chart3_title.text = [...this.translation['Regulatory process are simple and transparent ']];
+          chart4_title.text = [...this.translation['Anti-corruption action plans shared between government and ']];
+          chart5_title.text = [...this.translation['Public financial Management and procurement used to prevent']];
           
           //translating the legends
           cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString]
           
+          let arr=[4,3,2,1]; 
+          chart1_labels_count_test = chart1_labels_count_test.map(item=>arr[item-1]);
           this.chart1 = new Chart('canvas1', {
-            type: 'polarArea',
+            type: 'radar',
             data:{
-              labels: equity_access_labels,
+              
+              labels:subcatlabels_small,
               datasets: [{
-                label: this.translation['Formulation of new policies'],
-                data: formulation_policy.slice(0, 9),
-                borderWidth: 1,
-                backgroundColor: cc.polarArea_colors_col1,
-                datalabels : cc.simple_datalabels
-              },
-              {
-                label: this.translation['Implementation of existing regulations'],
-                data: regulatory_policy.slice(0, 9),
-                borderWidth: 1,
-                backgroundColor: cc.barchart_colors[1],
-                datalabels : cc.simple_datalabels
-              }]
-            },
-            options: {
-              tooltips: cc.barchart_tooltips,
-              //layout: cc.barchart_layout,
-              responsive: false,
-              title : chart1_title,
-              // legend: cc.barchart_legend_bottom,
-              // scales: cc.scales_y_score_x_sdg6
-            }
-          });
-          console.log(formulation_policy.slice(0, 9));
-
-          this.chart2 = new Chart('canvas2', {
-            type: 'polarArea',
-            data:{
-              labels: equity_access_labels,
-              datasets: [{
-                data: equitable_access_count,
-                backgroundColor: cc.polarArea_colors_col1,
-               datalabels : cc.percentage_datalabels
+              //  datalabels : chart2_labels_test,
+               labels : subcatlabels_small,
+               type:'polarArea',
+                data: chart1_labels_count_test,
+                backgroundColor: chart1_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
               }],
             },
             options: {
-              tooltips: cc.piechart_tooltips,
+              
+           
+            scale:{
+              ticks:{
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+    
+              }
+            },
+              plugins: {
+                datalabels: {
+                  display: false
+                }
+              },
+             
+              tooltips: {
+                enabled:false
+              },
+              layout: cc.piechart_layout,
+              responsive: false,
+              title : chart1_title,
+              legend:{
+                display:false
+              },
+            }
+          });
+
+          chart2_labels_count_test=chart2_labels_count_test.map(item=>arr[item-1]);
+          this.chart2 = new Chart('canvas2', {
+            type: 'radar',
+            data:{
+              
+              labels:subcatlabels_small,
+              datasets: [{
+              //  datalabels : chart2_labels_test,
+               labels : subcatlabels_small,
+               type:'polarArea',
+                data: chart2_labels_count_test,
+                backgroundColor: chart2_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
+              }],
+            },
+            options: {
+              
+           
+            scale:{
+              ticks:{
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+              }
+            },
+              plugins: {
+                datalabels: {
+                  display: false
+                }
+              },
+             
+              tooltips: {
+                enabled:false
+              },
               layout: cc.piechart_layout,
               responsive: false,
               title : chart2_title,
-              legend: cc.piechart_legend
+              legend:{
+                display:false
+              },
             }
           });
-          console.log("chart2==============\n"+equitable_access_count)
-
-        this.chart3 = new Chart('canvas3', {
-            type: 'polarArea',
+          
+          chart3_labels_count_test = chart3_labels_count_test.map(item=>arr[item-1]);
+          this.chart3 = new Chart('canvas3', {
+            type: 'radar',
             data:{
-              labels: integrity_train_labels,
+              
+              labels:subcatlabels_small,
               datasets: [{
-                data: integrity_train_count,
-                backgroundColor: cc.piechart_colors_blue5,
-                datalabels : cc.percentage_datalabels
+              //  datalabels : chart2_labels_test,
+               labels : subcatlabels_small,
+               type:'polarArea',
+                data: chart3_labels_count_test,
+                backgroundColor: chart3_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
               }],
             },
             options: {
-              tooltips: cc.piechart_tooltips,
+              
+           
+            scale:{
+              ticks:{
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+    
+              }
+            },
+              plugins: {
+                datalabels: {
+                  display: false
+                }
+              },
+             
+              tooltips: {
+                enabled:false
+              },
               layout: cc.piechart_layout,
               responsive: false,
               title : chart3_title,
-              legend: cc.piechart_legend
+              legend:{
+                display:false
+              },
             }
           });
-          let arr=[4,3,2,1]; 
-          result=result.map(item=>arr[item-1]);
+          chart4_labels_count_test=chart4_labels_count_test.map(item=>arr[item-1]);
           this.chart4 = new Chart('canvas4', {
             type: 'radar',
             data:{
               
               labels:subcatlabels_small,
               datasets: [{
-              //  datalabels : chart5_labels_test,
+              //  datalabels : chart2_labels_test,
                labels : subcatlabels_small,
                type:'polarArea',
-                data: result,
-                backgroundColor: result.map(item => cc.polarArea_colors_col1[item-1])
+                data: chart4_labels_count_test,
+                backgroundColor: chart4_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
               }],
             },
             options: {
               
-           
+              
             scale:{
               ticks:{
                 display:false,
@@ -424,145 +455,18 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               },
             }
           });
-
-          chart5_labels_count_test=chart5_labels_count_test.map(item=>arr[item-1]);
-          this.chart5 = new Chart('canvas5', {
-            type: 'radar',
-            data:{
-              
-              labels:subcatlabels_small,
-              datasets: [{
-              //  datalabels : chart5_labels_test,
-               labels : subcatlabels_small,
-               type:'polarArea',
-                data: chart5_labels_count_test,
-                backgroundColor: chart5_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
-              }],
-            },
-            options: {
-              
-           
-            scale:{
-              ticks:{
-                display:false,
-                beginAtZero:true,
-                stepSize:1
-              }
-            },
-              plugins: {
-                datalabels: {
-                  display: false
-                }
-              },
-             
-              tooltips: {
-                enabled:false
-              },
-              layout: cc.piechart_layout,
-              responsive: false,
-              title : chart5_title,
-              legend:{
-                display:false
-              },
-            }
-          });
-          
-          result1=result1.map(item=>arr[item-1]);
-          this.chart6 = new Chart('canvas6', {
-            type: 'radar',
-            data:{
-              
-              labels:subcatlabels_small,
-              datasets: [{
-              //  datalabels : chart5_labels_test,
-               labels : subcatlabels_small,
-               type:'polarArea',
-                data: result1,
-                backgroundColor: result1.map(item => cc.polarArea_colors_col1[item-1])
-              }],
-            },
-            options: {
-              
-           
-            scale:{
-              ticks:{
-                display:false,
-                beginAtZero:true,
-                stepSize:1
-    
-              }
-            },
-              plugins: {
-                datalabels: {
-                  display: false
-                }
-              },
-             
-              tooltips: {
-                enabled:false
-              },
-              layout: cc.piechart_layout,
-              responsive: false,
-              title : chart6_title,
-              legend:{
-                display:false
-              },
-            }
-          });
-          chart7_labels_count_test=chart7_labels_count_test.map(item=>arr[item-1]);
-          this.chart7 = new Chart('canvas7', {
-            type: 'radar',
-            data:{
-              
-              labels:subcatlabels_small,
-              datasets: [{
-              //  datalabels : chart5_labels_test,
-               labels : subcatlabels_small,
-               type:'polarArea',
-                data: chart7_labels_count_test,
-                backgroundColor: chart7_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
-              }],
-            },
-            options: {
-              
-              
-            scale:{
-              ticks:{
-                display:false,
-                beginAtZero:true,
-                stepSize:1
-    
-              }
-            },
-              plugins: {
-                datalabels: {
-                  display: false
-                }
-              },
-             
-              tooltips: {
-                enabled:false
-              },
-              layout: cc.piechart_layout,
-              responsive: false,
-              title : chart7_title,
-              legend:{
-                display:false
-              },
-            }
-          });
-          result2=result2.map(item=>arr[item-1]);
-              this.chart8 = new Chart('canvas8', {
+          chart5_labels_count_test = chart5_labels_count_test.map(item=>arr[item-1]);
+              this.chart5 = new Chart('canvas5', {
                 type: 'radar',
                 data:{
                   
                   labels:subcatlabels_small,
                   datasets: [{
-                  //  datalabels : chart5_labels_test,
+                  //  datalabels : chart2_labels_test,
                    labels : subcatlabels_small,
                    type:'polarArea',
-                    data: result2,
-                    backgroundColor: result2.map(item => cc.polarArea_colors_col1[item-1])
+                    data: chart5_labels_count_test,
+                    backgroundColor: chart5_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
                   }],
                 },
                 options: {
@@ -587,7 +491,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                   },
                   layout: cc.piechart_layout,
                   responsive: false,
-                  title : chart8_title,
+                  title : chart5_title,
                   legend:{
                     display:false
                   },
@@ -631,9 +535,6 @@ ngOnDestroy() {
   this.chart3 = null;
   this.chart4 = null;
   this.chart5 = null;
-  this.chart6 = null;
-  this.chart7 = null;
-  this.chart8 = null;
 
   this.subcat_index = null;
 
