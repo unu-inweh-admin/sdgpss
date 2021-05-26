@@ -54,13 +54,15 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         var chart1_sum_type: number = 0;
         var chart1_sum_type_array = [];
         var chart1_count = 1;
-
         var chart2_quest_type = '';
         var chart2_quest_type_array = [...this.translation['chart2_label_capacity']]
         var chart2_sum_type: number = 0;
         var chart2_sum_type_array = [];
         var chart2_count = 1;
-
+        let chart1_count_array_test = [];
+        let chart2_count_array_test=[];
+        let chart3_count_array_test=[];
+       
         var chart3_count = 0;
         var chart3_count_array = [0,0,0,0];
         var chart3_label: string = '';
@@ -88,18 +90,32 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
                                 'Unknown': [0,0,0,0],
                                 'In development': [0,0,0,0]}
         var chart7_sum_type_array = [0,0,0,0];
+        var subcatlabels_small = ['6.5.1', '6.5.2', '6.6.1', '6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2'];
+
 
         for(var i = 0; i< res.length; i++){
+         console.log("res=>",res);
 
-          if(res[i]['question_category_type'] == 'c1' && res[i]['question_type'] == 'Human skills'){
-            var value_weight_index = res[i]['value_weight']-1;
-            //chart3_label_array[value_weight_index] = res[i]['value'];
-            chart3_count_array[value_weight_index] += 1;
+          if(res[i]['question_category_type'] == 'c1'){
+            if(res[i].value==="Yes"){
+              chart1_count_array_test.push(res[i]['value_weight']);
+            }
+            else if(res[i].value==="No"){
+              chart1_count_array_test.push(res[i]['value_weight']);
+            }
+            else if(res[i].value==="Unknown"){
+              chart1_count_array_test.push(res[i]['value_weight']);
+            }
+            else if(res[i].value==="In Development"){
+              chart1_count_array_test.push(res[i]['value_weight']);
+                          }
+            chart1_count_array_test.splice(9);
+
+          console.log('chart1_count_array_test',chart1_count_array_test)
           }
 
           if(res[i]['question_category_type'] == 'c1' && res[i]['question_type'] == 'Knowledge and data'){
             var value_weight_index = res[i]['value_weight']-1;
-            //chart4_label_array[value_weight_index] = res[i]['value'];
             chart4_count_array[value_weight_index] += 1;
           }
 
@@ -110,9 +126,21 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
           }
 
           if(res[i]['question_category_type'] == 'c2'){
-            var value_weight_index = res[i]['value_weight']-1;
-            chart6_count_array[value_weight_index] += 1;
+            if(res[i].value==="No Capacity"){
+              chart2_count_array_test.push(4);
+            }
+            else if(res[i].value==="Inadequate Capacity"){
+              chart2_count_array_test.push(3);
+            }
+            else if(res[i].value==="Adequate Capacity"){
+              chart2_count_array_test.push(2);
+            }
+            else if(res[i].value==="Unknown"){
+              chart2_count_array_test.push(1);
+                          }
+            
           }
+          console.log('chart2_count_array_test',chart2_count_array_test);
 
           if(res[i]['question_category_type'] == 'c1' && res[i]['question_type'] != chart1_quest_type){
 
@@ -133,22 +161,22 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
               chart1_sum_type = chart1_sum_type + res[i]['value_weight'];
             }
           }
-          else if(res[i]['question_category_type'] == 'c3' && res[i]['question_type'] != chart2_quest_type){
-            chart2_quest_type = res[i]['question_type']
-            if(chart2_quest_type != 'Details' && chart2_quest_type != 'None'){
-              //chart2_quest_type_array.push(chart2_quest_type)
-              chart2_sum_type = parseFloat((((chart2_sum_type/chart2_count)/4) * 100).toFixed(0));
-              chart2_sum_type_array.push(chart2_sum_type)
-              chart2_sum_type = 0
-              chart2_sum_type = res[i]['value_weight']
-              chart2_count = 1;
+          else if(res[i]['question_category_type']=='c3'){
+             if(res[i].value==="Yes"){
+              chart3_count_array_test.push(res[i]['value_weight']);
+              
             }
-          }
-          else if(res[i]['question_category_type'] == 'c3' && res[i]['question_type'] == chart2_quest_type){
-            if(res[i]['question_type'] != 'Details' && chart2_quest_type != 'None'){
-              chart2_count = chart2_count + 1;
-              chart2_sum_type = chart2_sum_type + res[i]['value_weight'];
+            else if(res[i].value==="No"){
+              chart3_count_array_test.push(res[i]['value_weight']);
             }
+            else if(res[i].value==="Unknown"){
+              chart3_count_array_test.push(res[i]['value_weight']);
+            }
+            else if(res[i].value==="Not Applicable"){
+              chart3_count_array_test.push(res[i]['value_weight']);
+                          }
+              chart3_count_array_test.splice(9);
+              console.log('chart3_count_array_test==>',chart3_count_array_test);                 
           }
           else if(res[i]['question_category_type'] == 'c4'){
             if (res[i]['question_type'] == 'Human Policy'){
@@ -206,9 +234,9 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         var chart5_title = Object.assign({}, cc.chart_title);
         var chart6_title = Object.assign({}, cc.chart_title);
         var chart7_title = Object.assign({}, cc.chart_title);
-        chart1_title.text = [this.translation['Capacity building needed at the national level'], this.translation['to achieve SDG 6 in the country-building']];
-        chart2_title.text = [this.translation['Capacity available at the national level'], this.translation['to achieve SDG 6 in the country-available']];
-        chart3_title.text = [...this.translation['Importance of human resources development for implementation of SDG 6']];
+        chart1_title.text = [this.translation['Mechanisms addressing capacity building at the national'], this.translation['level for SDG 6 indicators']];
+        chart2_title.text = [this.translation['Level of available capacity at the national level'], this.translation['for acheiving SDG 6 indicator']];
+        chart3_title.text = [...this.translation['Lead Ministries/Institutions on track to build critical']];
         chart4_title.text = [this.translation['Importance of knowledge and data in implementation of SDG 6']];
         chart5_title.text = [...this.translation['Importance of human capacity to make policy for the implementation of SDG 6']];
         chart6_title.text = [this.translation['Level of available capacity at the national level for achieving SDG 6']];
@@ -216,68 +244,138 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
 
 
         cc.barchart_scales_score_y.yAxes[0].scaleLabel.labelString = this.translation['Score (0-100)']
-        this.chart1 = new Chart('canvas1', {
-          type: 'bar',
-          data:{
-            labels: chart1_quest_type_array,
-            datasets: [{
-                data: chart1_sum_type_array.splice(1),
-                borderWidth: 1,
-                backgroundColor: cc.barchart_colors[0],
-                datalabels : cc.simple_datalabels
-            }]
-          },
-          options: {
-            tooltips: cc.barchart_tooltips_simple,
-            layout: cc.barchart_layout,
-            responsive: false,
-            title : chart1_title,
-            legend: cc.barchart_legend,
-            scales: cc.barchart_scales_score_y
-          }
-        });
 
-        this.chart2 = new Chart('canvas2', {
-          type: 'bar',
-          data:{
-            labels: chart2_quest_type_array,
-            datasets: [{
-                label: 'Percentage',
-                data: chart2_sum_type_array.splice(1),
-                borderWidth: 1,
-                backgroundColor: cc.barchart_colors[0],
-                datalabels : cc.simple_datalabels
-            }]
-          },
-          options: {
-            tooltips: cc.barchart_tooltips_simple,
-            layout: cc.barchart_layout,
-            responsive: false,
-            title : chart2_title,
-            legend: cc.barchart_legend,
-            scales: cc.barchart_scales_score_y
-          }
-        });
+      let arr=[4,3,2,1];
+      chart1_count_array_test=chart1_count_array_test.map(item=>arr[item-1]);
+      this.chart1 = new Chart('canvas1', {
+        type: 'radar',
+        data:{
+          
+          labels:subcatlabels_small,
+          datasets: [{
+          //  datalabels : chart5_labels_test,
+           labels : subcatlabels_small,
+           type:'polarArea',
+            data: chart1_count_array_test,
+            backgroundColor: chart1_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
+          }],
+        },
+        options: {
+          
+       
+        scale:{
+          ticks:{
+            display:false,
+            beginAtZero:true,
+            stepSize:1
 
+          }
+        },
+          plugins: {
+            datalabels: {
+              display: false
+            }
+          },
+         
+          tooltips: {
+            enabled:false
+          },
+          layout: cc.piechart_layout,
+          responsive: false,
+          title : chart1_title,
+          legend:{
+            display:false
+          },
+        }
+      });
+
+      let arr1=[1,2,3,4];
+
+      chart2_count_array_test=chart2_count_array_test.map(item=>arr1[item-1]);
+      this.chart2 = new Chart('canvas2', {
+        type: 'radar',
+        data:{
+          
+          labels:subcatlabels_small,
+          datasets: [{
+          //  datalabels : chart5_labels_test,
+           labels : subcatlabels_small,
+           type:'polarArea',
+            data: chart2_count_array_test,
+            backgroundColor: chart2_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
+          }],
+        },
+        options: {
+          
+       
+        scale:{
+          ticks:{
+            display:false,
+            beginAtZero:true,
+            stepSize:1
+
+          }
+        },
+          plugins: {
+            datalabels: {
+              display: false
+            }
+          },
+         
+          tooltips: {
+            enabled:false
+          },
+          layout: cc.piechart_layout,
+          responsive: false,
+          title : chart2_title,
+          legend:{
+            display:false
+          },
+        }
+      });
+        chart3_count_array_test=chart3_count_array_test.map(item=>arr[item-1]);
         this.chart3 = new Chart('canvas3', {
-          type: 'pie',
+          type: 'radar',
           data:{
-            labels: chart3_label_array,
+            
+            labels:subcatlabels_small,
             datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart3_count_array,
-                backgroundColor: cc.piechart_colors_blue
+            //  datalabels : chart5_labels_test,
+             labels : subcatlabels_small,
+             type:'polarArea',
+              data: chart3_count_array_test,
+              backgroundColor: chart3_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
             }],
           },
           options: {
-            tooltips: cc.piechart_tooltips,
+            
+         
+          scale:{
+            ticks:{
+              display:false,
+              beginAtZero:true,
+              stepSize:1
+  
+            }
+          },
+            plugins: {
+              datalabels: {
+                display: false
+              }
+            },
+           
+            tooltips: {
+              enabled:false
+            },
             layout: cc.piechart_layout,
             responsive: false,
             title : chart3_title,
-            legend: cc.piechart_legend
+            legend:{
+              display:false
+            },
           }
         });
-
+        
         this.chart4 = new Chart('canvas4', {
           type: 'pie',
           data:{
