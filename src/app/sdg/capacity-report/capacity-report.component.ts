@@ -127,16 +127,16 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
 
           if(res[i]['question_category_type'] == 'c2'){
             if(res[i].value==="No Capacity"){
-              chart2_count_array_test.push(4);
-            }
-            else if(res[i].value==="Inadequate Capacity"){
               chart2_count_array_test.push(3);
             }
+            else if(res[i].value==="Inadequate Capacity"){
+              chart2_count_array_test.push(1);
+            }
             else if(res[i].value==="Adequate Capacity"){
-              chart2_count_array_test.push(2);
+              chart2_count_array_test.push(4);
             }
             else if(res[i].value==="Unknown"){
-              chart2_count_array_test.push(1);
+              chart2_count_array_test.push(2);
                           }
             
           }
