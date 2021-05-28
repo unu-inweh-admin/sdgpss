@@ -58,7 +58,6 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         var subcatlabels_small = ['6.5.1', '6.5.2', '6.6.1', '6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2'];
 
         for(var i = 0; i< res.length; i++){
-         console.log("res=>",res);
 
           if(res[i]['question_category_type'] == 'c1' && res[i]['question_type'] == 'Human skills'){
             chart1_question_data.push(res[i])
