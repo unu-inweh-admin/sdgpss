@@ -262,8 +262,11 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
                   else if (qcat_qtype=='Radetail1'){
                     this.option1[question_id] = {'value':qc_op1, 'wt':1, };
                     this.option2[question_id] = {'value':qc_op2, 'wt':2, };
-                    this.option=[this.option1,this.option2, this.option1];
+                    this.option3[question_id] = {'value':qc_op3, 'wt':3, };
+                    this.option4[question_id] = {'value':qc_op4, 'wt':4, };
+                    this.option=[this.option1,this.option2,this.option3,this.option4];
                     this.values[question_id] = this.option[default_option][question_id];
+
                   }
                   else if (qcat_qtype=='Radetail2'){
                     this.option1[question_id] = {'value':qc_op1, 'wt':1, };
