@@ -277,8 +277,6 @@ ngOnDestroy() {
   this.chart1 = null;
   this.chart2 = null;
   this.chart3 = null;
-  this.chart4 = null;
-  this.chart5 = null;
 
   if(this.subscription1)
     this.subscription1.unsubscribe();
