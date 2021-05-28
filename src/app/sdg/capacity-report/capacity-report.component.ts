@@ -25,10 +25,6 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
   chart1 = [];
   chart2 = [];
   chart3 = [];
-  chart4 = [];
-  chart5 = [];
-  chart6 = [];
-  chart7 = [];
   loading = true;
   subscription1:Subscription;
   subscription2:Subscription;
@@ -49,52 +45,16 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
 
     this.result.getAll(COMP)
       .subscribe(res => {
-        var chart1_quest_type = '';
-        var chart1_quest_type_array = [...this.translation['chart1_label_capacity']];
-        var chart1_sum_type: number = 0;
-        var chart1_sum_type_array = [];
-        var chart1_count = 1;
         var chart1_question_data = []
 	let chart1_question_weights = [];
 
-        var chart2_quest_type = '';
-        var chart2_quest_type_array = [...this.translation['chart2_label_capacity']]
-        var chart2_sum_type: number = 0;
-        var chart2_sum_type_array = [];
-        var chart2_count = 1;
         var chart2_question_data = []
 	let chart2_question_weights = [];
 
        
-        var chart3_count = 0;
-        var chart3_count_array = [0,0,0,0];
-        var chart3_label: string = '';
-        var chart3_label_array = [this.translation['not critical'], this.translation['somewhat critical'], this.translation['significantly critical'], this.translation['very critical']];
 	var chart3_question_data = []
 	let chart3_question_weights = [];
 
-        var chart4_count = 0;
-        var chart4_count_array = [0,0,0,0];
-        var chart4_label: string = '';
-        var chart4_label_array = [this.translation['not critical'], this.translation['somewhat critical'], this.translation['significantly critical'], this.translation['very critical']];
-
-        var chart5_count = 0;
-        var chart5_count_array = [0,0,0,0];
-        var chart5_label: string = '';
-        var chart5_label_array = [this.translation['not critical'], this.translation['somewhat critical'], this.translation['significantly critical'], this.translation['very critical']];
-
-        var chart6_count = 0;
-        var chart6_count_array = [0,0,0,0];
-        var chart6_label: string = '';
-        var chart6_label_array = [this.translation['low capacity'], this.translation['partial capacity'], this.translation['complete capacity'], this.translation['Unknown']];
-
-        var chart7_quest_type_array = [this.translation['Human resources development '],this.translation['Access to information '],
-                                      this.translation['Science, technology '], this.translation['Inclusion, participation, ']];
-        var chart7_datasets = {'Yes': [0,0,0,0],
-                                'No': [0,0,0,0],
-                                'Unknown': [0,0,0,0],
-                                'In development': [0,0,0,0]}
-        var chart7_sum_type_array = [0,0,0,0];
         var subcatlabels_small = ['6.5.1', '6.5.2', '6.6.1', '6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2'];
 
         for(var i = 0; i< res.length; i++){
@@ -104,107 +64,21 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
             chart1_question_data.push(res[i])
           }
 
-          if(res[i]['question_category_type'] == 'c1' && res[i]['question_type'] == 'Knowledge and data'){
-            var value_weight_index = res[i]['value_weight']-1;
-            chart4_count_array[value_weight_index] += 1;
-          }
-
-          if(res[i]['question_category_type'] == 'c1' && res[i]['question_type'] == 'Policy'){
-            var value_weight_index = res[i]['value_weight']-1;
-            //chart5_label_array[value_weight_index] = res[i]['value'];
-            chart5_count_array[value_weight_index] += 1;
-          }
-
           if(res[i]['question_category_type'] == 'c2'){
             chart2_question_data.push(res[i])
           }
 
-          if(res[i]['question_category_type'] == 'c1' && res[i]['question_type'] != chart1_quest_type){
-
-            chart1_quest_type = res[i]['question_type']
-            if(chart1_quest_type != 'Details'){
-              //chart1_quest_type_array.push(chart1_quest_type)
-              chart1_sum_type = parseFloat((((chart1_sum_type/chart1_count)/4) * 100).toFixed(0));
-              chart1_sum_type_array.push(chart1_sum_type)
-              chart1_sum_type = 0
-              chart1_sum_type = res[i]['value_weight']
-              chart1_count = 1;
-            }
-          }
-          else if(res[i]['question_category_type'] == 'c1' && res[i]['question_type'] == chart1_quest_type){
-
-            if(res[i]['question_type'] != 'Details'){
-              chart1_count = chart1_count + 1;
-              chart1_sum_type = chart1_sum_type + res[i]['value_weight'];
-            }
-          }
           else if(res[i]['question_category_type']=='c3' && res[i]['question_type'] == 'Private sector collaboration'){
 	     chart3_question_data.push(res[i])
           }
-          else if(res[i]['question_category_type'] == 'c4'){
-            if (res[i]['question_type'] == 'Human Policy'){
-              chart7_datasets[res[i]['value']][0]++;
-              chart7_sum_type_array[0]++;
-            }
-            else if (res[i]['question_type'] == 'Human enforced'){
-              chart7_datasets[res[i]['value']][1]++;
-              chart7_sum_type_array[1]++;
-            }
-            else if (res[i]['question_type'] == 'Knowledge policy'){
-              chart7_datasets[res[i]['value']][2]++;
-              chart7_sum_type_array[2]++;
-            }
-            else if (res[i]['question_type'] == 'Knowledge enforced'){
-              chart7_datasets[res[i]['value']][3]++;
-              chart7_sum_type_array[3]++;
-            }
-          }
         }
-
-        chart1_sum_type = parseFloat((((chart1_sum_type/chart1_count)/4) * 100).toFixed(0));
-        chart1_sum_type_array.push(chart1_sum_type)
-
-        chart2_sum_type = parseFloat((((chart2_sum_type/chart2_count)/4) * 100).toFixed(0));
-        chart2_sum_type_array.push(chart2_sum_type)
-
-        var chart3_total = 0;
-        for (let v of chart3_count_array) chart3_total += v;
-        for (let i in chart3_count_array) chart3_count_array[i] = parseFloat((chart3_count_array[i]/chart3_total*100).toFixed(0));
-
-        var chart4_total = 0;
-        for (let v of chart4_count_array) chart4_total += v;
-        for (let i in chart4_count_array) chart4_count_array[i] = parseFloat((chart4_count_array[i]/chart4_total*100).toFixed(0));
-
-        var chart5_total = 0;
-        for (let v of chart5_count_array) chart5_total += v;
-        for (let i in chart5_count_array) chart5_count_array[i] = parseFloat((chart5_count_array[i]/chart5_total*100).toFixed(0));
-
-        var char6_total = 0;
-        for (let v of chart6_count_array) char6_total += v;
-        for (let i in chart6_count_array) chart6_count_array[i] = parseFloat((chart6_count_array[i]/char6_total*100).toFixed(0));
-
-
-        Object.keys(chart7_datasets).forEach(function(key) {
-          for (let i in chart7_datasets[key]) {
-            chart7_datasets[key][i] = parseFloat(((chart7_datasets[key][i]/chart7_sum_type_array[i]) * 100).toFixed(0));
-          }
-        });
 
         var chart1_title = Object.assign({}, cc.chart_title);
         var chart2_title = Object.assign({}, cc.chart_title);
         var chart3_title = Object.assign({}, cc.chart_title);
-        var chart4_title = Object.assign({}, cc.chart_title);
-        var chart5_title = Object.assign({}, cc.chart_title);
-        var chart6_title = Object.assign({}, cc.chart_title);
-        var chart7_title = Object.assign({}, cc.chart_title);
         chart1_title.text = [this.translation['Mechanisms addressing capacity building at the national'], this.translation['level for SDG 6 indicators']];
         chart2_title.text = [this.translation['Level of available capacity at the national level'], this.translation['for acheiving SDG 6 indicator']];
         chart3_title.text = [...this.translation['Lead Ministries/Institutions on track to build critical']];
-        chart4_title.text = [this.translation['Importance of knowledge and data in implementation of SDG 6']];
-        chart5_title.text = [...this.translation['Importance of human capacity to make policy for the implementation of SDG 6']];
-        chart6_title.text = [this.translation['Level of available capacity at the national level for achieving SDG 6']];
-        chart7_title.text = [...this.translation['Long-term policy options and mechanisms for building critical ']];
-
 
         cc.barchart_scales_score_y.yAxes[0].scaleLabel.labelString = this.translation['Score (0-100)']
 
@@ -377,115 +251,8 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
             },
           }
         });
-        
-        this.chart4 = new Chart('canvas4', {
-          type: 'pie',
-          data:{
-            labels: chart4_label_array,
-            datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart4_count_array,
-                backgroundColor: cc.piechart_colors_blue
-            }],
-          },
-          options: {
-            tooltips: cc.piechart_tooltips,
-            layout: cc.piechart_layout,
-            responsive: false,
-            title : chart4_title,
-            legend: cc.piechart_legend
-          }
-        });
 
-        this.chart5 = new Chart('canvas5', {
-          type: 'pie',
-          data:{
-            labels: chart5_label_array,
-            datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart5_count_array,
-                backgroundColor: cc.piechart_colors_blue
-            }],
-          },
-          options: {
-            tooltips: cc.piechart_tooltips,
-            layout: cc.piechart_layout,
-            responsive: false,
-            title : chart5_title,
-            legend: cc.piechart_legend
-          }
-        });
-
-        this.chart6 = new Chart('canvas6', {
-          type: 'pie',
-          data:{
-            labels: chart6_label_array,
-            datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart6_count_array,
-                backgroundColor: cc.piechart_colors_blue
-            }],
-          },
-          options: {
-            tooltips: cc.piechart_tooltips,
-            layout: cc.piechart_layout,
-            responsive: false,
-            title : chart6_title,
-            legend: cc.piechart_legend
-          }
-        });
-
-        this.chart7 = new Chart('canvas7', {
-          type: 'bar',
-          data:{
-            labels: chart7_quest_type_array,
-            datasets: [{
-                data: chart7_datasets['Yes'],
-                borderWidth: 1,
-                backgroundColor: cc.stackbarchart_colors[0],
-                datalabels : cc.percentage_datalabels_small_white,
-                label: this.translation['yes']
-            },
-            {
-              data: chart7_datasets['No'],
-              borderWidth: 1,
-              backgroundColor: cc.stackbarchart_colors[1],
-              datalabels : cc.percentage_datalabels_small,
-              label : this.translation['no'],
-            },
-            {
-              data: chart7_datasets['Unknown'],
-              borderWidth: 1,
-              backgroundColor: cc.stackbarchart_colors[2],
-              datalabels : cc.percentage_datalabels_small,
-              label : this.translation['unknown'],
-            },{
-              data: chart7_datasets['In development'],
-              borderWidth: 1,
-              backgroundColor: cc.stackbarchart_colors[3],
-              datalabels : cc.percentage_datalabels_small_white,
-              label : this.translation['in development'],
-             }]
-          },
-          options: {
-            tooltips: cc.barchart_tooltips,
-            layout: cc.barchart_layout,
-            responsive: false,
-            title : chart7_title,
-            legend: {
-              display: true,
-              position: 'right',
-              align: 'start'
-            },
-            scales: {
-              xAxes: [{ stacked: true }],
-              yAxes: [{ stacked: true }]
-            },
-          }
-        });
-
-
-        setInterval(() => {
+	setInterval(() => {
           this.loading = false;
           this.chRef.markForCheck();
         }, 2000);
@@ -493,7 +260,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
       },
       error => {
         this.alertService.error(error);
-      });
+      });        
   }
 
 empty_objects(objects_arrays){
