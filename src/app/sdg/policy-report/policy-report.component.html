@@ -1,5 +1,38 @@
 <!-- Intro Header -->
 <header class="sdg-status">
+  <style>
+    .chart-label {
+    max-width: 400px;
+    height: 100%;
+    }
+    
+    .chart-label ul {
+    list-style: none;
+    }
+    
+    .chart-label-content {
+    display: flex;
+    align-items: center;
+    }
+    
+    .chart-label-content-box {
+    display: block;
+    width: 20px;
+    height: 18px;
+    float: left;
+    position: relative;
+    }
+    
+    .chart-label-content p {
+    margin: 0px 0px 0px 20px;
+    color: #666666;
+    font-size: 16px;
+    }
+    
+    .chart-label ul li {
+    margin-bottom: 10px;
+    }
+      </style>
   <div class="intro-body">
     <div class="container">
       <div class="col-md-12">
@@ -32,68 +65,346 @@
   </div>
 </header>
 
-<!-- <div class="chartWrapper">
+<div class="chartWrapper chart-cont">
   <div class="chartAreaWrapper">
     <canvas id="canvas1" style="width: 1200px; height: 600px;" width="1200" height="600">{{ chart1 }}</canvas>
   </div>
-</div> -->
-
-<div class="chartWrapper">
-  <div class="chartAreaWrapper">
-    <canvas id="canvas11" style="width: 1200px; height: 600px;" width="1200" height="600">{{ chart11 }}</canvas>
-  </div>
+  <div class="chart-label">
+    <ul>
+    <li>
+    <div class="chart-label-content">
+    <div class="chart-label-content-box" style="
+    background:#239561; ">
+    </div>
+    <p>Adequate
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+      <div class="chart-label-content-box" style="background: #abd9d6;">
+      </div>  
+    <p>In Development
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+      <div class="chart-label-content-box" style="background: #cb331f;">
+      </div>
+    <p>In Adequate
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+    <div class="chart-label-content-box" style="background:#3b3d3e;">
+    </div>
+    <p>Unknown/No data
+    </p>
+    </div>
+    </li>
+    </ul>
+    </div>
 </div>
 
-<div class="chartWrapper">
-  <div class="chartAreaWrapper">
-    <canvas id="canvas10" style="width: 1200px; height: 600px;" width="1200" height="600">{{ chart10 }}</canvas>
-  </div>
-</div>
-
-<div class="chartWrapper">
-  <div class="chartAreaWrapper">
-    <canvas id="canvas7" style="width: 1200px; height: 600px;" width="1200" height="600">{{ chart7 }}</canvas>
-  </div>
-</div>
-
-<div class="chartWrapper">
+<div class="chartWrapper chart-cont">
   <div class="chartAreaWrapper">
     <canvas id="canvas2" style="width: 1200px; height: 600px;" width="1200" height="600">{{ chart2 }}</canvas>
   </div>
+  <div class="chart-label">
+    <ul>
+    <li>
+    <div class="chart-label-content">
+    <div class="chart-label-content-box" style="
+    background:#239561; ">
+    </div>
+    <p>Adequate
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+      <div class="chart-label-content-box" style="background: #abd9d6;">
+      </div>  
+    <p>In Development
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+      <div class="chart-label-content-box" style="background: #cb331f;">
+      </div>
+    <p>In Adequate
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+    <div class="chart-label-content-box" style="background:#3b3d3e;">
+    </div>
+    <p>Unknown/No data
+    </p>
+    </div>
+    </li>
+    </ul>
+    </div>
 </div>
 
-<div class="chartWrapper">
-  <div class="chartAreaWrapper">
-    <canvas id="canvas8" style="width: 1200px; height: 600px;" width="1200" height="600">{{ chart8 }}</canvas>
-  </div>
-</div>
-
-<div class="chartWrapper">
+<div class="chartWrapper chart-cont">
   <div class="chartAreaWrapper">
     <canvas id="canvas3"  style="width: 1200px; height: 600px;" width="1200" height="600">{{ chart3 }}</canvas>
   </div>
+  <div class="chart-label">
+    <ul>
+    <li>
+    <div class="chart-label-content">
+    <div class="chart-label-content-box" style="
+    background:#239561; ">
+    </div>
+    <p>Adequate
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+      <div class="chart-label-content-box" style="background: #abd9d6;">
+      </div>  
+    <p>In Development
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+      <div class="chart-label-content-box" style="background: #cb331f;">
+      </div>
+    <p>In Adequate
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+    <div class="chart-label-content-box" style="background:#3b3d3e;">
+    </div>
+    <p>Unknown/No data
+    </p>
+    </div>
+    </li>
+    </ul>
+    </div>
 </div>
 
-<div class="chartWrapper">
+<div class="chartWrapper chart-cont">
   <div class="chartAreaWrapper">
     <canvas id="canvas4" style="width: 1200px; height: 600px;" width="1200" height="600">{{ chart4 }}</canvas>
   </div>
+  <div class="chart-label">
+    <ul>
+    <li>
+    <div class="chart-label-content">
+    <div class="chart-label-content-box" style="
+    background:#239561; ">
+    </div>
+    <p>Adequate
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+      <div class="chart-label-content-box" style="background: #abd9d6;">
+      </div>  
+    <p>In Development
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+      <div class="chart-label-content-box" style="background: #cb331f;">
+      </div>
+    <p>In Adequate
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+    <div class="chart-label-content-box" style="background:#3b3d3e;">
+    </div>
+    <p>Unknown/No data
+    </p>
+    </div>
+    </li>
+    </ul>
+    </div>
 </div>
 
-<div class="chartWrapper">
+<div class="chartWrapper chart-cont">
   <div class="chartAreaWrapper">
     <canvas id="canvas5" style="width: 1200px; height: 600px;" width="1200" height="600">{{ chart5 }}</canvas>
   </div>
+  <div class="chart-label">
+    <ul>
+    <li>
+    <div class="chart-label-content">
+    <div class="chart-label-content-box" style="
+    background:#239561; ">
+    </div>
+    <p>Adequate
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+      <div class="chart-label-content-box" style="background: #abd9d6;">
+      </div>  
+    <p>In Development
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+      <div class="chart-label-content-box" style="background: #cb331f;">
+      </div>
+    <p>In Adequate
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+    <div class="chart-label-content-box" style="background:#3b3d3e;">
+    </div>
+    <p>Unknown/No data
+    </p>
+    </div>
+    </li>
+    </ul>
+    </div>
 </div>
 
-  <div class="chartWrapper">
-    <div class="chartAreaWrapper">
-      <canvas id="canvas9" style="width: 1200px; height: 600px;" width="1200" height="600">{{ chart5 }}</canvas>
-    </div>
-  </div>
-
-<div class="chartWrapper">
+<div class="chartWrapper chart-cont">
   <div class="chartAreaWrapper">
     <canvas id="canvas6" style="width: 1200px; height: 600px;" width="1200" height="600">{{ chart6 }}</canvas>
   </div>
+  <div class="chart-label">
+    <ul>
+    <li>
+    <div class="chart-label-content">
+    <div class="chart-label-content-box" style="
+    background:#239561; ">
+    </div>
+    <p>Adequate
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+      <div class="chart-label-content-box" style="background: #abd9d6;">
+      </div>  
+    <p>In Development
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+      <div class="chart-label-content-box" style="background: #cb331f;">
+      </div>
+    <p>In Adequate
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+    <div class="chart-label-content-box" style="background:#3b3d3e;">
+    </div>
+    <p>Unknown/No data
+    </p>
+    </div>
+    </li>
+    </ul>
+    </div>
+</div>
+
+<div class="chartWrapper chart-cont">
+  <div class="chartAreaWrapper">
+    <canvas id="canvas7" style="width: 1200px; height: 600px;" width="1200" height="600">{{ chart7 }}</canvas>
+  </div>
+  <div class="chart-label">
+    <ul>
+    <li>
+    <div class="chart-label-content">
+    <div class="chart-label-content-box" style="
+    background:#239561; ">
+    </div>
+    <p>Very High
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+      <div class="chart-label-content-box" style="background: #abd9d6;">
+      </div>  
+    <p>Significant
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+      <div class="chart-label-content-box" style="background: #cb331f;">
+      </div>
+    <p>Low
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+    <div class="chart-label-content-box" style="background:#3b3d3e;">
+    </div>
+    <p>None
+    </p>
+    </div>
+    </li>
+    </ul>
+    </div>
+</div>
+
+<div class="chartWrapper chart-cont">
+  <div class="chartAreaWrapper">
+    <canvas id="canvas8" style="width: 1200px; height: 600px;" width="1200" height="600">{{ chart8 }}</canvas>
+  </div>
+  <div class="chart-label">
+    <ul>
+    <li>
+    <div class="chart-label-content">
+    <div class="chart-label-content-box" style="
+    background:#239561; ">
+    </div>
+    <p>Adequate
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+      <div class="chart-label-content-box" style="background: #abd9d6;">
+      </div>  
+    <p>In Development
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+      <div class="chart-label-content-box" style="background: #cb331f;">
+      </div>
+    <p>In Adequate
+    </p>
+    </div>
+    </li>
+    <li>
+    <div class="chart-label-content">
+    <div class="chart-label-content-box" style="background:#3b3d3e;">
+    </div>
+    <p>Unknown/No data
+    </p>
+    </div>
+    </li>
+    </ul>
+    </div>
 </div>
