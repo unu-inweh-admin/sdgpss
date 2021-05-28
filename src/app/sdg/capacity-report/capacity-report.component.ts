@@ -54,13 +54,17 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         var chart1_sum_type: number = 0;
         var chart1_sum_type_array = [];
         var chart1_count = 1;
+        var chart1_question_data = []
+
         var chart2_quest_type = '';
         var chart2_quest_type_array = [...this.translation['chart2_label_capacity']]
         var chart2_sum_type: number = 0;
         var chart2_sum_type_array = [];
         var chart2_count = 1;
-        let chart1_count_array_test = [];
-        let chart2_count_array_test=[];
+        var chart2_question_data = []
+
+        let chart1_question_weights = [];
+        let chart2_question_weights=[];
         let chart3_count_array_test=[];
        
         var chart3_count = 0;
@@ -92,26 +96,11 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         var chart7_sum_type_array = [0,0,0,0];
         var subcatlabels_small = ['6.5.1', '6.5.2', '6.6.1', '6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2'];
 
-
         for(var i = 0; i< res.length; i++){
          console.log("res=>",res);
 
-          if(res[i]['question_category_type'] == 'c1'){
-            if(res[i].value==="Yes"){
-              chart1_count_array_test.push(res[i]['value_weight']);
-            }
-            else if(res[i].value==="No"){
-              chart1_count_array_test.push(res[i]['value_weight']);
-            }
-            else if(res[i].value==="Unknown"){
-              chart1_count_array_test.push(res[i]['value_weight']);
-            }
-            else if(res[i].value==="In Development"){
-              chart1_count_array_test.push(res[i]['value_weight']);
-                          }
-            chart1_count_array_test.splice(9);
-
-          console.log('chart1_count_array_test',chart1_count_array_test)
+          if(res[i]['question_category_type'] == 'c1' && res[i]['question_type'] == 'Human skills'){
+            chart1_question_data.push(res[i])
           }
 
           if(res[i]['question_category_type'] == 'c1' && res[i]['question_type'] == 'Knowledge and data'){
@@ -126,21 +115,8 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
           }
 
           if(res[i]['question_category_type'] == 'c2'){
-            if(res[i].value==="No Capacity"){
-              chart2_count_array_test.push(3);
-            }
-            else if(res[i].value==="Inadequate Capacity"){
-              chart2_count_array_test.push(1);
-            }
-            else if(res[i].value==="Adequate Capacity"){
-              chart2_count_array_test.push(4);
-            }
-            else if(res[i].value==="Unknown"){
-              chart2_count_array_test.push(2);
-                          }
-            
+            chart2_question_data.push(res[i])
           }
-          console.log('chart2_count_array_test',chart2_count_array_test);
 
           if(res[i]['question_category_type'] == 'c1' && res[i]['question_type'] != chart1_quest_type){
 
@@ -246,18 +222,32 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         cc.barchart_scales_score_y.yAxes[0].scaleLabel.labelString = this.translation['Score (0-100)']
 
       let arr=[4,3,2,1];
-      chart1_count_array_test=chart1_count_array_test.map(item=>arr[item-1]);
+
+      // Sort Array of questions by category_order
+      chart1_question_data.sort(function(q1, q2) {
+	  if (q1.category_order == q2.category_order){
+              return Number(q1.sub_category_order) - Number(q2.sub_category_order);
+          }
+          return Number(q1.category_order) - Number(q2.category_order);
+      });
+
+      // Push Answers into list
+      chart1_question_data.forEach(function(question) {
+          chart1_question_weights.push(question['value_weight'])
+      });
+
+      chart1_question_weights=chart1_question_weights.map(item=>arr[item-1]);
+
       this.chart1 = new Chart('canvas1', {
         type: 'radar',
         data:{
           
           labels:subcatlabels_small,
           datasets: [{
-          //  datalabels : chart5_labels_test,
            labels : subcatlabels_small,
            type:'polarArea',
-            data: chart1_count_array_test,
-            backgroundColor: chart1_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
+            data: chart1_question_weights,
+            backgroundColor: chart1_question_weights.map(item => cc.polarArea_colors_col1[item-1])
           }],
         },
         options: {
@@ -289,20 +279,31 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         }
       });
 
-      let arr1=[1,2,3,4];
+      // Sort Array of questions by category_order
+      chart2_question_data.sort(function(q1, q2) {
+          if (q1.category_order == q2.category_order){
+              return Number(q1.sub_category_order) - Number(q2.sub_category_order);
+          }
+          return Number(q1.category_order) - Number(q2.category_order);
+      });
 
-      chart2_count_array_test=chart2_count_array_test.map(item=>arr1[item-1]);
+      // Push Answers into list
+      chart2_question_data.forEach(function(question) {
+          chart2_question_weights.push(question['value_weight'])
+      });
+
+      chart2_question_weights = chart2_question_weights.map(item=>arr[item-1]);
+
       this.chart2 = new Chart('canvas2', {
         type: 'radar',
         data:{
           
           labels:subcatlabels_small,
           datasets: [{
-          //  datalabels : chart5_labels_test,
            labels : subcatlabels_small,
            type:'polarArea',
-            data: chart2_count_array_test,
-            backgroundColor: chart2_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
+            data: chart2_question_weights,
+            backgroundColor: chart2_question_weights.map(item => cc.polarArea_colors_col1[item-1])
           }],
         },
         options: {
