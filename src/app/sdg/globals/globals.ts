@@ -1140,13 +1140,13 @@ var en_to_en = {
 "Integrity": "Integrity",
 "Policy & Institutional": "Policy & Institutional",
 "Target": "Target",
-"Overall Progress": "Overall Progress",
+"Overall Progress": "Strengthening mechanisms",
 //old
 //"Overall current capacity": "Overall current capacity",
 //sdgpss part2
 "Overall current capacity": "Current capacity",
 
-"Strengthening mechanisms": "Strengthening mechanisms",
+"Strengthening mechanisms": "Overall Progress",
 //commented old one 
 //"Information and Assessments": "Information and Assessments",
 //new according to pss part2
@@ -1165,10 +1165,10 @@ var en_to_en = {
 "Adequacy of financial flows": "Financial Planning",
 
 
-//"Financing for equity": "Financing for equity",
-//"Funding Sources": "Funding Sources",
+"Financing for equity": "Public Incentives",
+"Funding Sources": "Funding Sources",
 
-"Funding Sources": "Public Incentives",
+//"Funding Sources": "Public Incentives",
 
 //"Governance": "Governance",
 
