@@ -74,11 +74,11 @@ export const ChartConfig = {
 	'#3b3d3e',
         '#cb331f',
         '#239561',
-        
-       
+
+
 
     ]
-    
+
     ,
     piechart_colors : [
         'rgba(255, 99, 132, 1)',
@@ -190,7 +190,7 @@ export const ChartConfig = {
             //return value + '%';
             //edit by os
             return value + '.';
-        }   
+        }
     },
     percentage_datalabels_small : {
         align	: 'center',
@@ -643,9 +643,9 @@ var en_to_es = {
 'Financing score': 'Financiamiento',
 'Change in the area extent of water-related ecosystems': 'Cambio en la extensión del área de ecosistemas relacionados con el agua',
 'Change in quantity of water contained within these ecosystems': 'Cambio en la cantidad de agua contenida dentro de estos ecosistemas',
-'Capacity building needed at the national level': 'Desarrollo de capacidad de capacidad necesaria a nivel nacional ', 
+'Capacity building needed at the national level': 'Desarrollo de capacidad de capacidad necesaria a nivel nacional ',
 'to achieve SDG 6 in the country-building':'para lograr el ODS 6 en el país',
-'Capacity available at the national level':'Capacidad disponible a nivel nacional ', 
+'Capacity available at the national level':'Capacidad disponible a nivel nacional ',
 'to achieve SDG 6 in the country-available': 'para lograr el ODS 6 en el país',
 'Importance of human resources development for implementation of SDG 6': ['Importancia del desarrollo de recursos humanos para la ','implementación del ODS 6'],
 'Importance of knowledge and data in implementation of SDG 6': 'Importancia del conocimiento y los datos en la implementación del ODS 6',
@@ -696,11 +696,11 @@ var en_to_es = {
 'Integrity training promoted at least once a year': ['Integrity training promoted at least once a year',
           'in lead ministries/institutions for SDG 6'],
 'Formulation of new policies': 'Formulation of new policies',
-'Implementation of existing regulations': 'Implementation of existing regulations', 
-"No evidence": "Sin evidencia",  
+'Implementation of existing regulations': 'Implementation of existing regulations',
+"No evidence": "Sin evidencia",
 "Significant": "Significativo",
 "Adequate": "Adecuado",
-"Inadequate": "Inadecuado", 
+"Inadequate": "Inadecuado",
 "In progress": "En desarrollo",
 "Capacity": "Desarrollo de capacidades",
 "DRR/Resilience": "RRD/Resiliencia",
@@ -729,7 +729,7 @@ var en_to_es = {
 "Coordination & cooperation": "Coordinación y cooperación",
 "Policy for equity": "Política de equidad",
 "Level of available capacity at the national level for achieving SDG 6": "Capacidad disponible a nivel nacional para lograr el ODS 6",
-'Long-term policy options and mechanisms for building critical ':['Políticas y mecanismos a largo plazo para fortalecer las ','capacidades críticas a nivel nacional para el ODS 6'],            
+'Long-term policy options and mechanisms for building critical ':['Políticas y mecanismos a largo plazo para fortalecer las ','capacidades críticas a nivel nacional para el ODS 6'],
 'Human resources development ': ['Desarrollo y mejora  ', 'de recursos humanos'],
 'Access to information ': ['Acceso a la información ','y al conocimiento'],
 'Science, technology ': ['Ciencia, tecnología ','e innovación'],
@@ -772,7 +772,7 @@ var en_to_es = {
 'chart1_label_capacity': [['Recursos humanos','calificados'], ['Conocimiento','y datos'], 'Políticas', 'Legal', 'Ciencia', 'Alianzas', 'Equidad', 'Otro'],
 'chart2_label_capacity': [['Colaboración con', 'el sector privado'], 'Incentivos financieros', ['Indicadores','de desempeño'], 'Participación ciudadana',
                          ['Participación de las','organizaciones de','la sociedad civil'], ['Acceso a datos','e información'], 'Acuerdos tradicionales', ['Talleres ','de formación'], ['Supervisión ','del desempeño'], 'Otro'],
-'chart11_label_policy': [['Ministerio de ','Recursos Hídricos'], ['Otro ministerio','de tutela'], ['Organismos relacionados ','con el agua'], 
+'chart11_label_policy': [['Ministerio de ','Recursos Hídricos'], ['Otro ministerio','de tutela'], ['Organismos relacionados ','con el agua'],
                          ['Estructura ad-hoc ','de alto nivel'], 'Estructura interministerial',
                          'Programa interinstitucional', ['No existe un ','mecanismo de ','coordinación específico'],'Otro'],
 }
@@ -853,9 +853,9 @@ var en_to_fr = {
 'Financing score': ['Développement des ','infrastructures et ','ressources financières'],
 'Change in the area extent of water-related ecosystems': "Changement dans l'étendue des écosystèmes liés à l'eau",
 'Change in quantity of water contained within these ecosystems': "Changement de la quantité d'eau contenue dans ces écosystèmes",
-'Capacity building needed at the national level': "Renforcement des capacités nécessaires à l'échelle nationale ", 
+'Capacity building needed at the national level': "Renforcement des capacités nécessaires à l'échelle nationale ",
 'to achieve SDG 6 in the country-building':"pour atteindre l’ODD 6 dans le pays",
-'Capacity available at the national level':"Capacités disponibles à l'échelle nationale", 
+'Capacity available at the national level':"Capacités disponibles à l'échelle nationale",
 'to achieve SDG 6 in the country-available': 'pour atteindre l’ODD 6 dans le pays',
 'Importance of human resources development for implementation of SDG 6': ["Importance du développement des ressources humaines ","pour l’implémentation de l'ODD 6"],
 'Importance of knowledge and data in implementation of SDG 6': "Importance des connaissances et des données pour l’implémentation de l'ODD 6",
@@ -907,7 +907,7 @@ var en_to_fr = {
           "ministère(s) / institution(s) responsable(s) pour l'ODD 6"],
 'Formulation of new policies': 'Formulation des nouvelles politiques',
 'Implementation of existing regulations': 'Mise en œuvre des réglementations existantes',
-"No evidence": "Absence de données",   
+"No evidence": "Absence de données",
 "Significant": "Significant",
 "Adequate": "Adéquat",
 "Inadequate": "Inadéquat",
@@ -919,7 +919,7 @@ var en_to_fr = {
 "Indicator": "Indicateur",
 "Integrity": "Intégrité",
 "Policy & Institutional": "Politique et Évaluation Institutionnelle",
-"Target": "Cible", 
+"Target": "Cible",
 "Overall Progress": "Progrès global",
 "Overall current capacity": "Capacité actuelle totale",
 "Strengthening mechanisms": "Mécanismes de consolidation",
@@ -937,7 +937,7 @@ var en_to_fr = {
 "Whistle-blower Protection": "Protection des dénonciateurs",
 "Awareness": "Sensibilisation du public",
 "Coordination & cooperation": "Coordination et coopération",
-"Policy for equity": "Politique d'équité",  
+"Policy for equity": "Politique d'équité",
 "Level of available capacity at the national level for achieving SDG 6": "Niveau de capacité disponible à l’échelle nationale pour atteindre l'ODD 6",
 'Long-term policy options and mechanisms for building critical ':['Politiques et mécanismes à long terme pour le renforcement ',"des capacités critiques à l’échelle nationale pour l'ODD 6"],
 'Human resources development ': ['Développement et amélioration ', 'des ressources humaines'],
@@ -981,7 +981,7 @@ var en_to_fr = {
 'chart1_label_capacity': ['Capacités humaines', 'Connaissance et données', 'Cadres politiques', 'Cadres juridiques', 'Science', 'Partenariats', 'Équite', 'Autre'],
 'chart2_label_capacity': [['Collaboration avec ','le secteur privé'], 'Incitations financières', ['Indicateurs de ','performance'],['Participation ','des citoyens'],
                          ['Participation des ','organisations de ', 'la société civile'], 'Données', 'Arrangements traditionnels', 'Formations', ['Monitorage de ','la performance'], 'Autre'],
-'chart11_label_policy': [['Ministère des ','Ressources en Eau'], 'Autre Ministère de tutelle', ["Organismes ","liés à l'eau"], 
+'chart11_label_policy': [['Ministère des ','Ressources en Eau'], 'Autre Ministère de tutelle', ["Organismes ","liés à l'eau"],
                          ['Structure de haut ','niveau ad-hoc'], 'Structure interministérielle',
                          'Programme inter-agences', ['Aucun mécanisme ','de coordination','spécifique'],'Autre'],
 }
@@ -1065,10 +1065,10 @@ var en_to_en = {
 'Financing score': 'Financing score',
 'Change in the area extent of water-related ecosystems': 'Change in the area extent of water-related ecosystems',
 'Change in quantity of water contained within these ecosystems': 'Change in quantity of water contained within these ecosystems',
-'Mechanisms addressing capacity building at the national': 'Mechanisms addressing capacity building at the national', 
+'Mechanisms addressing capacity building at the national': 'Mechanisms addressing capacity building at the national',
 'to achieve SDG 6 in the country-building':'to achieve SDG 6 in the country',
 'Capacity available at the national level':'Capacity available at the national level',
-'Level of available capacity at the national level':'Level of available capacity at the national level', 
+'Level of available capacity at the national level':'Level of available capacity at the national level',
 'to achieve SDG 6 in the country-available': 'to achieve SDG 6 in the country',
 'for acheiving SDG 6 indicator':'for acheiving SDG 6 indicator',
 'level for SDG 6 indicators':'level for SDG 6 indicators',
@@ -1128,8 +1128,8 @@ var en_to_en = {
 'Regulatory process are simple and transparent': ['Regulatory process are simple and transparent',
           'for SDG 6 indicators'],
 'Formulation of new policies': 'Formulation of new policies',
-'Implementation of existing regulations': 'Implementation of existing regulations', 
-"No evidence": "No evidence",  
+'Implementation of existing regulations': 'Implementation of existing regulations',
+"No evidence": "No evidence",
 "Significant": "Significant",
 "In progress": "In progress",
 "Capacity": "Capacity",
@@ -1147,7 +1147,7 @@ var en_to_en = {
 "Overall current capacity": "Current capacity",
 
 "Strengthening mechanisms": "Overall Progress",
-//commented old one 
+//commented old one
 //"Information and Assessments": "Information and Assessments",
 //new according to pss part2
 "Information and Assessments": "Funding Mechanisms",
@@ -1254,7 +1254,7 @@ var en_to_en = {
 'chart1_label_capacity': ['Human skills', 'Knowledge and data', 'Policy', 'Legal', 'Science', 'Partnerships', 'Equity', 'Other'],
 'chart2_label_capacity': ['Private sector collaboration', 'Financial', 'Performance indicators', 'Public participation',
                          'Civil society organiztions', 'Data', 'Traditional arrangements', 'Workshops', 'Performance monitoring', 'Other'],
-'chart11_label_policy': ['Minister of Water', 'Line Ministry', ['Central Water ','agency'], 
+'chart11_label_policy': ['Minister of Water', 'Line Ministry', ['Central Water ','agency'],
                         ['Ad-hoc high ','level structure'], 'Inter-ministerial body',
                         'inter-agency programme', ['No specific ','coordination ','mechanism'],'Other'],
 };
