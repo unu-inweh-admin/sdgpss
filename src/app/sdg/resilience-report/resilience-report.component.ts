@@ -140,6 +140,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
           //go through each results elements
           for (i=0; i<res.length; i++){
+            console.log('res==>',res);
             if(res[i].question_type_name=='r14')
               qt_r14[this.subcat_index[res[i].sub_category]] = parseInt(res[i].value);
             else if (res[i].question_type_name=='r15b_new')
@@ -204,7 +205,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                chart5_labels_count_test.push(res[i]['value_weight']);
                            }
 
-
+            
 
             
              }
@@ -368,7 +369,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
             max += step * extra_steps;
 
               var subcatlabels = [];
-              var subcatlabels_small = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
+              var subcatlabels_small = ['6.5.1', '6.5.2', '6.6.1', '6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2'];
+              var subcatlabels_small1 = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
 
               for(let cr of this.subcategories){
                 subcatlabels.push(this.formatLabel(cr,80));
@@ -405,7 +407,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                 type: 'bar',
                 data:{
                   
-                  labels: subcatlabels_small,
+                  labels: subcatlabels_small1,
                   datasets: [{
                     label: this.translation['Predicted economic loss'],
                     data: qt_r14,
@@ -724,24 +726,6 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   },
                 }
               });
-              // this.chart6 = new Chart('canvas6', {
-              //   type: 'polarArea',
-              //   data:{
-              //     labels: chart6_labels,
-              //     datasets: [{
-              //       datalabels : cc.percentage_datalabels,
-              //       data: chart6_labels_count,
-              //       backgroundColor: cc.polarArea_colors_col1
-              //     }],
-              //   },
-              //   options: {
-              //     tooltips: cc.piechart_tooltips,
-              //     layout: cc.piechart_layout,
-              //     responsive: false,
-              //     title : chart6_title,
-              //   legend: cc.piechart_legend
-              //   }
-              // });
 
               chart7_labels_count_test=chart7_labels_count_test.map(item=>arr[item-1]);
               this.chart7 = new Chart('canvas7', {
