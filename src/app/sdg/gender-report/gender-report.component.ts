@@ -90,7 +90,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         var chart9_subcategory = { 47 : 0, 49: 1, 54: 2, 55: 3, 48: 4, 50: 5, 52: 6, 53: 7, 51: 8}
         var chart9_datasets = {'Male': [0,0,0,0,0,0,0,0,0],
                                 'Female': [0,0,0,0,0,0,0,0,0]}
-        var subcatlabels_small = ['6.5.1', '6.5.2', '6.6.1', '6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2'];
+        var subcatlabels_small =['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
 
         var chart10_count_array = [0,0,0,0];
         var chart10_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
@@ -212,20 +212,20 @@ export class GenderReportComponent implements OnInit, OnDestroy {
                             }
 
           }
-          else if(res[i]['question_category_type'] == 'g6'){
-            if (res[i]['question_type'] == 'g6m1'){
-              chart9_datasets['Male'][chart9_subcategory[res[i]['sub_category']]]= Number(res[i]['value'])
-            }
-            else if(res[i]['question_type'] == 'g6f1'){
-              chart9_datasets['Female'][chart9_subcategory[res[i]['sub_category']]] = Number(res[i]['value'])
-            }
-          }
+          // else if(res[i]['question_category_type'] == 'g6'){
+          //   if (res[i]['question_type'] == 'g6m1'){
+          //     chart9_datasets['Male'][chart9_subcategory[res[i]['sub_category']]]= Number(res[i]['value'])
+          //   }
+          //   else if(res[i]['question_type'] == 'g6f1'){
+          //     chart9_datasets['Female'][chart9_subcategory[res[i]['sub_category']]] = Number(res[i]['value'])
+          //   }
+          // }
           else if(res[i]['question_category_type'] == 'g9'){
             if (res[i]['question_type'] == 'g9m'){
-              chart11_datasets['Male'][chart11_subcategory[res[i]['sub_category']]]= Number(res[i]['value'])
+              chart9_datasets['Male'][chart11_subcategory[res[i]['sub_category']]]= Number(res[i]['value'])
             }
             else if(res[i]['question_type'] == 'g9f'){
-              chart11_datasets['Female'][chart11_subcategory[res[i]['sub_category']]] = Number(res[i]['value'])
+              chart9_datasets['Female'][chart11_subcategory[res[i]['sub_category']]] = Number(res[i]['value'])
             }
           }
           else if(res[i]['question_category_type'] == 'g11'){
