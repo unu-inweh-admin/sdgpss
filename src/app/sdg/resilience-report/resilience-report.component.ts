@@ -54,7 +54,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
     $(".resilience-click").addClass("header_active")
 
     this.lang = GlobalVariables.findTranslationOptionsIndex(window);
-    
+
     this.translation = GlobalVariables.option_translations[this.lang];
     this.subscription1 = this.sdgComponentService.getAll(COMP).subscribe(data => {
 
@@ -84,7 +84,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
           let qt_r15b = [];
           var qt_r13_labels_count = [0,0,0,0];
           var qt_r13_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
-         
+
           var qt_r13_labels_count_test = [];
           var qt_r13_labels_test = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
 
@@ -95,7 +95,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
           var chart5_labels_count_test = [];
           var chart5_labels_test = [this.translation['Adequate'], this.translation['In development'], this.translation['Inadequate'], this.translation['Unknown/No Data']];
-          
+
           var chart6_labels_count = [0,0,0,0];
           var chart6_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
 
@@ -121,7 +121,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
           var chart9_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
 
           var chart9_labels_count_test = [];
-          
+
 
           var chart10_labels_count = [0,0,0,0];
           var chart10_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
@@ -155,37 +155,37 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
             else if (res[i].question_category_type_name=='r13')
             {
               if(res[i].value==="Yes"){
-                
+
                 qt_r13_labels_count_test.push(res[i]['value_weight']);
 
 
               }
               else if(res[i].value==="No"){
                 qt_r13_labels_count_test.push(res[i]['value_weight']);
-  
+
               }
               else if(res[i].value==="Unknown"){
                 qt_r13_labels_count_test.push(res[i]['value_weight']);
-  
+
               }
               else if(res[i].value==="In development"){
                 qt_r13_labels_count_test.push(res[i]['value_weight']);
-  
+
               }
             //	var weight_index = res[i]['value_weight']-1;
              // qt_r13_labels_count[weight_index]+=1;
-             
+
              console.log("qt_r13_labels_count_test"+qt_r13_labels_count_test);
-             
+
 
             }
 
-            
-      
+
+
             else if (res[i].question_category_type_name=='r1')
             {
-          
-            
+
+
              // var weight_index = res[i]['value_weight']-1;
             //  console.log("weight_index==>"+weight_index)
              // chart5_labels_count[weight_index]+=1;
@@ -193,7 +193,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
              if(res[i].value==="Yes"){
                chart5_labels_count_test.push(res[i]['value_weight']);
-               
+
              }
              else if(res[i].value==="No"){
                chart5_labels_count_test.push(res[i]['value_weight']);
@@ -205,11 +205,11 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                chart5_labels_count_test.push(res[i]['value_weight']);
                            }
 
-            
 
-            
+
+
              }
-          
+
 
 
 
@@ -222,7 +222,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
              if(res[i].value==="Yes"){
               chart6_labels_count_test.push(res[i]['value_weight']);
-              
+
             }
             else if(res[i].value==="No"){
               chart6_labels_count_test.push(res[i]['value_weight']);
@@ -245,7 +245,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
             if(res[i].value==="Yes"){
               chart7_labels_count_test.push(res[i]['value_weight']);
-              
+
             }
             else if(res[i].value==="No"){
               chart7_labels_count_test.push(res[i]['value_weight']);
@@ -267,7 +267,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
               if(res[i].value==="Yes"){
                 chart8_labels_count_test.push(res[i]['value_weight']);
-                
+
               }
               else if(res[i].value==="No"){
                 chart8_labels_count_test.push(res[i]['value_weight']);
@@ -278,7 +278,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               else if(res[i].value==="In development"){
                 chart8_labels_count_test.push(res[i]['value_weight']);
                             }
-  
+
 
 
             }
@@ -288,7 +288,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               // chart9_labels_count[weight_index]+=1;
               if(res[i].value==="Yes"){
                 chart9_labels_count_test.push(res[i]['value_weight']);
-                
+
               }
               else if(res[i].value==="No"){
                 chart9_labels_count_test.push(res[i]['value_weight']);
@@ -299,7 +299,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               else if(res[i].value==="In development"){
                 chart9_labels_count_test.push(res[i]['value_weight']);
                             }
-  
+
             }
             else if (res[i].question_category_type_name=='r9')
             {
@@ -321,29 +321,29 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
           //convert this count array into percentage array to show in pie chart
           for (var i=0; i< qt_r13_labels_count.length; i++)
             qt_r13_labels_count[i]= +((qt_r13_labels_count[i]/9)*100).toFixed(0);
-            
+
           for (var i=0; i< chart5_labels_count.length; i++)
             chart5_labels_count[i]= +((chart5_labels_count[i])).toFixed(0);
-           
+
 
           for (var i=0; i< chart5_labels_count.length; i++)
             chart6_labels_count[i]= +((chart6_labels_count[i]/9)*100).toFixed(0);
 
           for (var i=0; i< chart5_labels_count.length; i++)
             chart7_labels_count[i]= +((chart7_labels_count[i]/9)*100).toFixed(0);
-          
+
           for (var i=0; i< chart5_labels_count.length; i++)
             chart8_labels_count[i]= +((chart8_labels_count[i]/9)*100).toFixed(0);
-        
+
           for (var i=0; i< chart5_labels_count.length; i++)
             chart9_labels_count[i]= +((chart9_labels_count[i]/9)*100).toFixed(0);
-          
+
           for (var i=0; i< chart5_labels_count.length; i++)
             chart10_labels_count[i]= +((chart10_labels_count[i]/9)*100).toFixed(0);
-          
+
           for (var i=0; i< chart5_labels_count.length; i++)
             chart11_labels_count[i]= +((chart11_labels_count[i]/9)*100).toFixed(0);
-          
+
           for (var i=0; i< chart5_labels_count.length; i++)
             chart12_labels_count[i]= +((chart12_labels_count[i]/9)*100).toFixed(0);
 
@@ -369,8 +369,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
             max += step * extra_steps;
 
               var subcatlabels = [];
-              var subcatlabels_small = ['6.5.1', '6.5.2', '6.6.1', '6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2'];
-              var subcatlabels_small1 = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
+            var subcatlabels_small = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
 
               for(let cr of this.subcategories){
                 subcatlabels.push(this.formatLabel(cr,80));
@@ -406,8 +405,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               this.chart1 = new Chart('canvas1', {
                 type: 'bar',
                 data:{
-                  
-                  labels: subcatlabels_small1,
+
+                  labels: subcatlabels_small,
                   datasets: [{
                     label: this.translation['Predicted economic loss'],
                     data: qt_r14,
@@ -479,7 +478,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   },
                 }
               });
-             
+
 
 
            let arr=[4,3,2,1];
@@ -487,7 +486,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               this.chart2 = new Chart('canvas2', {
                 type: 'radar',
                 data:{
-                  
+
                   labels:subcatlabels_small,
                   datasets: [{
                   //  datalabels : chart5_labels_test,
@@ -498,14 +497,14 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
-                  
-               
+
+
                 scale:{
                   ticks:{
                     display:false,
                     beginAtZero:true,
                     stepSize:1
-        
+
                   }
                 },
                   plugins: {
@@ -513,7 +512,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                       display: false
                     }
                   },
-                 
+
                   tooltips: {
                     enabled:false
                   },
@@ -527,20 +526,20 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               });
                 // ================================================================
                 // let arr=[4,3,2,1];
-               
+
                 // let color = qt_r13_labels_count_test.map(item => cc.polarArea_colors_col1[item-1]);
                 // // color[0] = '#abd9d6';
                 // let dddata = chart5_labels_test.map(item=>{ let dataset = { label: item,  type:'polarArea', data: qt_r13_labels_count_test, backgroundColor: color} })
                 //   this.chart2 = new Chart('canvas2', {
                 //     type: 'radar',
                 //     data:{
-                      
+
                 //       labels:subcatlabels_small,
                 //       datasets: [{
                 //         type:'polarArea',
                 //         data: qt_r13_labels_count_test,
                 //         backgroundColor: color,
-                                      
+
                 //       }
                 //     ],
                 //     },
@@ -548,12 +547,12 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                 //       legend: {
                 //         display: false
                 //     },
-                  
+
                 //       scale:{
                 //                 ticks:{
                 //                   display:false,
                 //                   beginAtZero:true
-                      
+
                 //                 }
                 //               },
                 //       plugins: {
@@ -621,7 +620,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               this.chart5 = new Chart('canvas5', {
                 type: 'radar',
                 data:{
-                  
+
                   labels:subcatlabels_small,
                   datasets: [{
                   //  datalabels : chart5_labels_test,
@@ -632,22 +631,30 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
-                  
-               
-                scale:{
-                  ticks:{
-                    display:false,
-                    beginAtZero:true,
-                    stepSize:1
-        
-                  }
-                },
+                  startAngle:11,
+
+                  scale:{
+                    pointLabels: {
+                      fontSize: 20
+                  },
+                    ticks:{
+                      min:0,
+                      max:4,
+                      display:false,
+                      beginAtZero:true,
+                      stepSize:1
+
+                    },
+                    angleLines:{
+                      display:false,
+                    }
+                  },
                   plugins: {
                     datalabels: {
                       display: false
                     }
                   },
-                 
+
                   tooltips: {
                     enabled:false
                   },
@@ -659,7 +666,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   },
                 }
               });
-              
+
 
 
               // let dd = [4,3,2,1];
@@ -682,13 +689,13 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               //    legend: cc.piechart_legend
               //   }
               // });
-             
+
 
               chart6_labels_count_test=chart6_labels_count_test.map(item=>arr[item-1]);
               this.chart6 = new Chart('canvas6', {
                 type: 'radar',
                 data:{
-                  
+
                   labels:subcatlabels_small,
                   datasets: [{
                   //  datalabels : chart5_labels_test,
@@ -699,22 +706,31 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
-                  
-               
-                scale:{
-                  ticks:{
-                    display:false,
-                    beginAtZero:true,
-                    stepSize:1
-        
-                  }
-                },
+
+                  startAngle:11,
+
+                  scale:{
+                    pointLabels: {
+                      fontSize: 20
+                  },
+                    ticks:{
+                      min:0,
+                      max:4,
+                      display:false,
+                      beginAtZero:true,
+                      stepSize:1
+
+                    },
+                    angleLines:{
+                      display:false,
+                    }
+                  },
                   plugins: {
                     datalabels: {
                       display: false
                     }
                   },
-                 
+
                   tooltips: {
                     enabled:false
                   },
@@ -731,7 +747,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               this.chart7 = new Chart('canvas7', {
                 type: 'radar',
                 data:{
-                  
+
                   labels:subcatlabels_small,
                   datasets: [{
                   //  datalabels : chart5_labels_test,
@@ -742,22 +758,31 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
-                  
-                  
-                scale:{
-                  ticks:{
-                    display:false,
-                    beginAtZero:true,
-                    stepSize:1
-        
-                  }
-                },
+
+                  startAngle:11,
+
+                  scale:{
+                    pointLabels: {
+                      fontSize: 20
+                  },
+                    ticks:{
+                      min:0,
+                      max:4,
+                      display:false,
+                      beginAtZero:true,
+                      stepSize:1
+
+                    },
+                    angleLines:{
+                      display:false,
+                    }
+                  },
                   plugins: {
                     datalabels: {
                       display: false
                     }
                   },
-                 
+
                   tooltips: {
                     enabled:false
                   },
@@ -794,7 +819,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               this.chart8 = new Chart('canvas8', {
                 type: 'radar',
                 data:{
-                  
+
                   labels:subcatlabels_small,
                   datasets: [{
                   //  datalabels : chart5_labels_test,
@@ -805,22 +830,29 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
-                  
-               
-                scale:{
-                  ticks:{
-                    display:false,
-                    beginAtZero:true,
-                    stepSize:1
-        
-                  }
-                },
-                  plugins: {
+                  startAngle:11,
+
+                  scale:{
+                    pointLabels: {
+                      fontSize: 20
+                  },
+                    ticks:{
+                      min:0,
+                      max:4,
+                      display:false,
+                      beginAtZero:true,
+                      stepSize:1
+
+                    },
+                    angleLines:{
+                      display:false,
+                    }
+                  },                  plugins: {
                     datalabels: {
                       display: false
                     }
                   },
-                 
+
                   tooltips: {
                     enabled:false
                   },
@@ -855,7 +887,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               this.chart9 = new Chart('canvas9', {
                 type: 'radar',
                 data:{
-                  
+
                   labels:subcatlabels_small,
                   datasets: [{
                   //  datalabels : chart5_labels_test,
@@ -866,22 +898,30 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
-                  
-               
-                scale:{
-                  ticks:{
-                    display:false,
-                    beginAtZero:true,
-                    stepSize:1
-        
-                  }
-                },
+                  startAngle:11,
+
+                  scale:{
+                    pointLabels: {
+                      fontSize: 20
+                  },
+                    ticks:{
+                      min:0,
+                      max:4,
+                      display:false,
+                      beginAtZero:true,
+                      stepSize:1
+
+                    },
+                    angleLines:{
+                      display:false,
+                    }
+                  },
                   plugins: {
                     datalabels: {
                       display: false
                     }
                   },
-                 
+
                   tooltips: {
                     enabled:false
                   },
@@ -894,62 +934,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                 }
               });
 
-              // this.chart9 = new Chart('canvas9', {
-              //   type: 'polarArea',
-              //   data:{
-              //     labels: chart9_labels,
-              //     datasets: [{
-              //       datalabels : cc.percentage_datalabels,
-              //       data: chart9_labels_count,
-              //       backgroundColor: cc.polarArea_colors_col1
-              //     }],
-              //   },
-              //   options: {
-              //     tooltips: cc.piechart_tooltips,
-              //     layout: cc.piechart_layout,
-              //     responsive: false,
-              //     title : chart9_title,
-              //     legend: cc.piechart_legend
-              //   }
-              // });
 
-              // this.chart10 = new Chart('canvas10', {
-              //   type: 'pie',
-              //   data:{
-              //     labels: chart10_labels,
-              //     datasets: [{
-              //       datalabels : cc.percentage_datalabels,
-              //       data: chart10_labels_count,
-              //       backgroundColor: cc.piechart_colors_blue
-              //     }],
-              //   },
-              //   options: {
-              //     tooltips: cc.piechart_tooltips,
-              //     layout: cc.piechart_layout,
-              //     responsive: false,
-              //     title : chart10_title,
-              //     legend: cc.piechart_legend
-              //   }
-              // });
-
-              // this.chart11 = new Chart('canvas11', {
-              //   type: 'pie',
-              //   data:{
-              //     labels: chart11_labels,
-              //     datasets: [{
-              //       datalabels : cc.percentage_datalabels,
-              //       data: chart11_labels_count,
-              //       backgroundColor: cc.piechart_colors_blue
-              //     }],
-              //   },
-              //   options: {
-              //     tooltips: cc.piechart_tooltips,
-              //     layout: cc.piechart_layout,
-              //     responsive: false,
-              //     title : chart11_title,
-              //     legend: cc.piechart_legend
-              //   }
-              // });
 
               this.chart12 = new Chart('canvas12', {
                 type: 'polarArea',
@@ -969,7 +954,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   legend: cc.piechart_legend
                 }
               });
-              
+
 
 
               setInterval(() => {

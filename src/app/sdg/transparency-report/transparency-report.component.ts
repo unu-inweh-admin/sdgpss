@@ -44,7 +44,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".integrity-click").addClass("header_active")
-    
+
     this.lang = GlobalVariables.findTranslationOptionsIndex(window);
     this.translation = GlobalVariables.option_translations[this.lang];
 
@@ -84,7 +84,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
            //maintain state of value for each subcategory(9) of Formulation of Policy
            let count_yes_rp = [0,0,0,0,0,0,0,0,0],count_non_empty_rp=[0,0,0,0,0,0,0,0,0], count_3_5_rp=[0,0,0,0,0,0,0,0,0];
 
-          var subcatlabels_small = ['6.5.1', '6.5.2', '6.6.1', '6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2'];
+          var subcatlabels_small = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
 
           let chart1_labels_count = [0,0,0,0];
           let chart1_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
@@ -108,68 +108,70 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
 
           //go through each results elements
           for (i=0; i<res.length; i++){
+            console.log('res',res);
              if (res[i].question_type_name=='t1a')
             {
               if(res[i].value==="Yes"){
-                
+
                 chart1_labels_count_test.push(res[i]['value_weight']);
 
 
               }
               else if(res[i].value==="No"){
                 chart1_labels_count_test.push(res[i]['value_weight']);
-  
+
               }
               else if(res[i].value==="Unknown"){
                 chart1_labels_count_test.push(res[i]['value_weight']);
-  
+
               }
               else if(res[i].value==="In development"){
                 chart1_labels_count_test.push(res[i]['value_weight']);
-  
+
               }
+              console.log('chart1_labels_count_test',chart1_labels_count_test);
             }
             else  if (res[i].question_type_name=='t2a')
             {
               if(res[i].value==="Yes"){
-                
+
                 chart2_labels_count_test.push(res[i]['value_weight']);
 
 
               }
               else if(res[i].value==="No"){
                 chart2_labels_count_test.push(res[i]['value_weight']);
-  
+
               }
               else if(res[i].value==="Unknown"){
                 chart2_labels_count_test.push(res[i]['value_weight']);
-  
+
               }
               else if(res[i].value==="In development"){
                 chart2_labels_count_test.push(res[i]['value_weight']);
-  
+
               }
 
             }
             else  if (res[i].question_type_name=='t3a')
             {
               if(res[i].value==="Yes"){
-                
+
                 chart3_labels_count_test.push(res[i]['value_weight']);
 
 
               }
               else if(res[i].value==="No"){
                 chart3_labels_count_test.push(res[i]['value_weight']);
-  
+
               }
               else if(res[i].value==="Unknown"){
                 chart3_labels_count_test.push(res[i]['value_weight']);
-  
+
               }
               else if(res[i].value==="In development"){
                 chart3_labels_count_test.push(res[i]['value_weight']);
-  
+
               }
 
             }
@@ -186,29 +188,29 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               }
               else if(res[i].value==="In development"){
                 chart4_labels_count_test.push(res[i]['value_weight']);
-  
+
               }
-             console.log('chart4_labels_count_test',chart4_labels_count_test);             
+             console.log('chart4_labels_count_test',chart4_labels_count_test);
             }
             else  if (res[i].question_type_name=='t4a')
             {
               if(res[i].value==="Yes"){
-                
+
                 chart5_labels_count_test.push(res[i]['value_weight']);
 
 
               }
               else if(res[i].value==="No"){
                 chart5_labels_count_test.push(res[i]['value_weight']);
-  
+
               }
               else if(res[i].value==="Unknown"){
                 chart5_labels_count_test.push(res[i]['value_weight']);
-  
+
               }
               else if(res[i].value==="In development"){
                 chart5_labels_count_test.push(res[i]['value_weight']);
-  
+
               }
             }
           }
@@ -249,7 +251,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           //4
             equitable_access_count[i]= +((equitable_access_count[i]/9)*100).toFixed(0);
             //2=+2/9*100
-           
+
 
             //convert this count array into percentage array to show in pie chart
           for (var i=0; i< integrity_train_count.length; i++)
@@ -257,13 +259,13 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
 
           for (var i=0; i< chart1_labels_count.length; i++)
             chart1_labels_count[i]= +Math.trunc((chart1_labels_count[i]/18)*100);
-          
+
           for (var i=0; i< chart2_labels_count.length; i++)
             chart2_labels_count[i]= +Math.trunc((chart2_labels_count[i]/18)*100);
-                      
+
           for (var i=0; i< chart3_labels_count.length; i++)
             chart3_labels_count[i]= +Math.trunc((chart3_labels_count[i]/27)*100);
-          
+
           for (var i=0; i< chart4_labels_count.length; i++)
             chart4_labels_count[i]= +Math.trunc((chart4_labels_count[i]/27)*100);
 
@@ -281,16 +283,16 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           chart3_title.text = [...this.translation['Regulatory process are simple and transparent ']];
           chart4_title.text = [...this.translation['Anti-corruption action plans shared between government and ']];
           chart5_title.text = [...this.translation['Public financial Management and procurement used to prevent']];
-          
+
           //translating the legends
           cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString]
-          
-          let arr=[4,3,2,1]; 
+
+          let arr=[4,3,2,1];
           chart1_labels_count_test = chart1_labels_count_test.map(item=>arr[item-1]);
           this.chart1 = new Chart('canvas1', {
             type: 'radar',
             data:{
-              
+
               labels:subcatlabels_small,
               datasets: [{
               //  datalabels : chart2_labels_test,
@@ -301,14 +303,22 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               }],
             },
             options: {
-              
-           
+              startAngle:11,
+
             scale:{
+              pointLabels: {
+                fontSize: 20
+            },
               ticks:{
+                min:0,
+                max:4,
                 display:false,
                 beginAtZero:true,
                 stepSize:1
-    
+
+              },
+              angleLines:{
+                display:false,
               }
             },
               plugins: {
@@ -316,7 +326,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                   display: false
                 }
               },
-             
+
               tooltips: {
                 enabled:false
               },
@@ -333,7 +343,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           this.chart2 = new Chart('canvas2', {
             type: 'radar',
             data:{
-              
+
               labels:subcatlabels_small,
               datasets: [{
               //  datalabels : chart2_labels_test,
@@ -344,21 +354,32 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               }],
             },
             options: {
-              
-           
-            scale:{
-              ticks:{
-                display:false,
-                beginAtZero:true,
-                stepSize:1
-              }
-            },
+
+
+              startAngle:11,
+
+              scale:{
+                pointLabels: {
+                  fontSize: 20
+              },
+                ticks:{
+                  min:0,
+                  max:4,
+                  display:false,
+                  beginAtZero:true,
+                  stepSize:1
+
+                },
+                angleLines:{
+                  display:false,
+                }
+              },
               plugins: {
                 datalabels: {
                   display: false
                 }
               },
-             
+
               tooltips: {
                 enabled:false
               },
@@ -370,12 +391,12 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               },
             }
           });
-          
+
           chart3_labels_count_test = chart3_labels_count_test.map(item=>arr[item-1]);
           this.chart3 = new Chart('canvas3', {
             type: 'radar',
             data:{
-              
+
               labels:subcatlabels_small,
               datasets: [{
               //  datalabels : chart2_labels_test,
@@ -386,22 +407,31 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               }],
             },
             options: {
-              
-           
-            scale:{
-              ticks:{
-                display:false,
-                beginAtZero:true,
-                stepSize:1
-    
-              }
-            },
+
+              startAngle:11,
+
+              scale:{
+                pointLabels: {
+                  fontSize: 20
+              },
+                ticks:{
+                  min:0,
+                  max:4,
+                  display:false,
+                  beginAtZero:true,
+                  stepSize:1
+
+                },
+                angleLines:{
+                  display:false,
+                }
+              },
               plugins: {
                 datalabels: {
                   display: false
                 }
               },
-             
+
               tooltips: {
                 enabled:false
               },
@@ -417,7 +447,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           this.chart4 = new Chart('canvas4', {
             type: 'radar',
             data:{
-              
+
               labels:subcatlabels_small,
               datasets: [{
               //  datalabels : chart2_labels_test,
@@ -428,22 +458,30 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               }],
             },
             options: {
-              
-              
-            scale:{
-              ticks:{
-                display:false,
-                beginAtZero:true,
-                stepSize:1
-    
-              }
-            },
+              startAngle:11,
+
+              scale:{
+                pointLabels: {
+                  fontSize: 20
+              },
+                ticks:{
+                  min:0,
+                  max:4,
+                  display:false,
+                  beginAtZero:true,
+                  stepSize:1
+
+                },
+                angleLines:{
+                  display:false,
+                }
+              },
               plugins: {
                 datalabels: {
                   display: false
                 }
               },
-             
+
               tooltips: {
                 enabled:false
               },
@@ -459,7 +497,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               this.chart5 = new Chart('canvas5', {
                 type: 'radar',
                 data:{
-                  
+
                   labels:subcatlabels_small,
                   datasets: [{
                   //  datalabels : chart2_labels_test,
@@ -470,22 +508,30 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
-                  
-               
-                scale:{
-                  ticks:{
-                    display:false,
-                    beginAtZero:true,
-                    stepSize:1
-        
-                  }
-                },
+                  startAngle:11,
+
+                  scale:{
+                    pointLabels: {
+                      fontSize: 20
+                  },
+                    ticks:{
+                      min:0,
+                      max:4,
+                      display:false,
+                      beginAtZero:true,
+                      stepSize:1
+
+                    },
+                    angleLines:{
+                      display:false,
+                    }
+                  },
                   plugins: {
                     datalabels: {
                       display: false
                     }
                   },
-                 
+
                   tooltips: {
                     enabled:false
                   },

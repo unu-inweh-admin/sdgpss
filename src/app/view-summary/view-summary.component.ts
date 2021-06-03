@@ -380,7 +380,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       obj.perc_no=0;
       obj.perc_unknown=0;
       obj.perc_yes=0;
-      let qcg = this.qcgToSSC["Disaster Risk Information and Assessments"];
+      let qcg = this.qcgToSSC["Infrastructure"];
       if(qcg !== undefined)
         this.summaryData["DRR/Resilience"]["subComponents"][qcg][sub_category] = result;
   }
@@ -405,7 +405,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       obj.perc_no=0;
       obj.perc_unknown=0;
       obj.perc_yes=0;
-      let qcg = this.qcgToSSC["Infrastructure"];
+      let qcg = this.qcgToSSC["Disaster Risk Information and Assessments"];
       if(qcg !== undefined)
         this.summaryData["DRR/Resilience"]["subComponents"][qcg][sub_category] = result;
     }

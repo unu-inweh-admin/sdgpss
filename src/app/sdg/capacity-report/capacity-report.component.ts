@@ -40,7 +40,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
     $(".capacity-click").addClass("header_active")
 
     this.lang = GlobalVariables.findTranslationOptionsIndex(window);
-    
+
     this.translation = GlobalVariables.option_translations[this.lang];
 
     this.result.getAll(COMP)
@@ -51,11 +51,12 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         var chart2_question_data = []
 	let chart2_question_weights = [];
 
-       
+
 	var chart3_question_data = []
 	let chart3_question_weights = [];
 
-        var subcatlabels_small = ['6.5.1', '6.5.2', '6.6.1', '6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2'];
+        //var subcatlabels_small = ['6.5.1', '6.5.2', '6.6.1', '6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2'];
+        var subcatlabels_small = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
 
         for(var i = 0; i< res.length; i++){
 
@@ -101,7 +102,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
       this.chart1 = new Chart('canvas1', {
         type: 'radar',
         data:{
-          
+
           labels:subcatlabels_small,
           datasets: [{
            labels : subcatlabels_small,
@@ -111,22 +112,30 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
           }],
         },
         options: {
-          
-       
-        scale:{
-          ticks:{
-            display:false,
-            beginAtZero:true,
-            stepSize:1
+          startAngle:11,
 
-          }
-        },
+          scale:{
+            pointLabels: {
+              fontSize: 20
+          },
+            ticks:{
+              min:0,
+              max:4,
+              display:false,
+              beginAtZero:true,
+              stepSize:1
+
+            },
+            angleLines:{
+              display:false,
+            }
+          },
           plugins: {
             datalabels: {
               display: false
             }
           },
-         
+
           tooltips: {
             enabled:false
           },
@@ -157,7 +166,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
       this.chart2 = new Chart('canvas2', {
         type: 'radar',
         data:{
-          
+
           labels:subcatlabels_small,
           datasets: [{
            labels : subcatlabels_small,
@@ -167,22 +176,30 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
           }],
         },
         options: {
-          
-       
-        scale:{
-          ticks:{
-            display:false,
-            beginAtZero:true,
-            stepSize:1
+          startAngle:11,
 
-          }
-        },
+          scale:{
+            pointLabels: {
+              fontSize: 20
+          },
+            ticks:{
+              min:0,
+              max:4,
+              display:false,
+              beginAtZero:true,
+              stepSize:1
+
+            },
+            angleLines:{
+              display:false,
+            }
+          },
           plugins: {
             datalabels: {
               display: false
             }
           },
-         
+
           tooltips: {
             enabled:false
           },
@@ -213,7 +230,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         this.chart3 = new Chart('canvas3', {
             type: 'radar',
           data:{
-	         
+
             labels:subcatlabels_small,
             datasets: [{
              labels : subcatlabels_small,
@@ -223,22 +240,29 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
             }],
           },
           options: {
-            
-         
-          scale:{
-            ticks:{
-              display:false,
-              beginAtZero:true,
-              stepSize:1
-  
-            }
-          },
-            plugins: {
+            startAngle:11,
+
+            scale:{
+              pointLabels: {
+                fontSize: 20
+            },
+              ticks:{
+                min:0,
+                max:4,
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+
+              },
+              angleLines:{
+                display:false,
+              }
+            },            plugins: {
               datalabels: {
                 display: false
               }
             },
-           
+
             tooltips: {
               enabled:false
             },
@@ -259,7 +283,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
       },
       error => {
         this.alertService.error(error);
-      });        
+      });
   }
 
 empty_objects(objects_arrays){
@@ -276,7 +300,6 @@ ngOnDestroy() {
   this.chart1 = null;
   this.chart2 = null;
   this.chart3 = null;
-
   if(this.subscription1)
     this.subscription1.unsubscribe();
   if(this.subscription2)
