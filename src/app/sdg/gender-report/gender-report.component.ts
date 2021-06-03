@@ -51,9 +51,9 @@ export class GenderReportComponent implements OnInit, OnDestroy {
     this._compiler.clearCache();
     $(".header_active").removeClass("header_active")
     $(".gender-click").addClass("header_active")
-    
+
     this.lang = GlobalVariables.findTranslationOptionsIndex(window);
-    
+
     this.translation = GlobalVariables.option_translations[this.lang];
 
     this.result.getAll(COMP)
@@ -66,7 +66,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         var chart2_count_array = [0,0,0,0];
         var chart2_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
         var chart2_count_array_test = [];
-        
+
 
         var chart3_count_array = [0,0,0,0];
         var chart3_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
@@ -106,7 +106,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
 
               if(res[i].value==="Yes"){
                 chart1_count_array_test.push(res[i]['value_weight']);
-                
+
               }
               else if(res[i].value==="No"){
                 chart1_count_array_test.push(res[i]['value_weight']);
@@ -117,14 +117,14 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               else if(res[i].value==="In development"){
                 chart1_count_array_test.push(res[i]['value_weight']);
                             }
-             
+
           }
           // For chart2 & chart3
           else if(res[i]['question_category_type'] == 'g1'){
 
             if(res[i].value==="Yes"){
               chart2_count_array_test.push(res[i]['value_weight']);
-              
+
             }
             else if(res[i].value==="No"){
               chart2_count_array_test.push(res[i]['value_weight']);
@@ -138,7 +138,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
 
               chart2_count_array_test.splice(9);
           }
-          
+
           else if(res[i]['question_category_type'] == 'g8'){
               var weight_index = res[i]['value_weight']-1;
               chart4_count_array[weight_index]+=1;
@@ -148,7 +148,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
 
               if(res[i].value==="Yes"){
                 chart3_count_array_test.push(res[i]['value_weight']);
-                
+
               }
               else if(res[i].value==="No"){
                 chart3_count_array_test.push(res[i]['value_weight']);
@@ -159,14 +159,14 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               else if(res[i].value==="In development"){
                 chart3_count_array_test.push(res[i]['value_weight']);
                             }
-  
-              
+
+
           }
           // else if(res[i]['question_category_type'] == 'g4_new' && res[i]['question_type'] == 'g4_new'){
             else if(res[i]['question_category_type'] == 'g4_new'){
                if(res[i].value==="Yes"){
                 chart6_count_array_test.push(res[i]['value_weight']);
-                
+
               }
               else if(res[i].value==="No"){
                 chart6_count_array_test.push(res[i]['value_weight']);
@@ -177,13 +177,13 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               else if(res[i].value==="In development"){
                 chart6_count_array_test.push(res[i]['value_weight']);
                             }
-  
+
           }
           else if(res[i]['question_category_type'] == 'g4'){
-              // 
+              //
               if(res[i].value==="Yes"){
                 chart7_count_array_test.push(res[i]['value_weight']);
-                
+
               }
               else if(res[i].value==="No"){
                 chart7_count_array_test.push(res[i]['value_weight']);
@@ -194,12 +194,12 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               else if(res[i].value==="In development"){
                 chart7_count_array_test.push(res[i]['value_weight']);
                             }
-  
+
           }
           else if(res[i]['question_category_type'] == 'g5'){
               if(res[i].value==="Yes"){
                 chart8_count_array_test.push(res[i]['value_weight']);
-                
+
               }
               else if(res[i].value==="No"){
                 chart8_count_array_test.push(res[i]['value_weight']);
@@ -210,7 +210,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               else if(res[i].value==="In development"){
                 chart8_count_array_test.push(res[i]['value_weight']);
                             }
-  
+
           }
           else if(res[i]['question_category_type'] == 'g6'){
             if (res[i]['question_type'] == 'g6m1'){
@@ -231,7 +231,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
           else if(res[i]['question_category_type'] == 'g11'){
               if(res[i].value==="Yes"){
                 chart10_count_array_test.push(res[i]['value_weight']);
-                
+
               }
               else if(res[i].value==="No"){
                 chart10_count_array_test.push(res[i]['value_weight']);
@@ -242,7 +242,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               else if(res[i].value==="In development"){
                 chart10_count_array_test.push(res[i]['value_weight']);
                             }
-  
+
           }
         }
 
@@ -315,7 +315,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         this.chart1 = new Chart('canvas1', {
           type: 'radar',
           data:{
-            
+
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
@@ -326,22 +326,29 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             }],
           },
           options: {
-            
-         
-          scale:{
-            ticks:{
-              display:false,
-              beginAtZero:true,
-              stepSize:1
-  
-            }
-          },
-            plugins: {
+            startAngle:11,
+
+            scale:{
+              pointLabels: {
+                fontSize: 20
+            },
+              ticks:{
+                min:0,
+                max:4,
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+
+              },
+              angleLines:{
+                display:false,
+              }
+            },            plugins: {
               datalabels: {
                 display: false
               }
             },
-           
+
             tooltips: {
               enabled:false
             },
@@ -358,7 +365,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         this.chart2 = new Chart('canvas2', {
           type: 'radar',
           data:{
-            
+
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
@@ -369,22 +376,29 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             }],
           },
           options: {
-            
-         
-          scale:{
-            ticks:{
-              display:false,
-              beginAtZero:true,
-              stepSize:1
-  
-            }
-          },
-            plugins: {
+            startAngle:11,
+
+            scale:{
+              pointLabels: {
+                fontSize: 20
+            },
+              ticks:{
+                min:0,
+                max:4,
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+
+              },
+              angleLines:{
+                display:false,
+              }
+            },            plugins: {
               datalabels: {
                 display: false
               }
             },
-           
+
             tooltips: {
               enabled:false
             },
@@ -400,7 +414,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         this.chart3 = new Chart('canvas3', {
           type: 'radar',
           data:{
-            
+
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
@@ -411,22 +425,29 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             }],
           },
           options: {
-            
-         
-          scale:{
-            ticks:{
-              display:false,
-              beginAtZero:true,
-              stepSize:1
-  
-            }
-          },
-            plugins: {
+            startAngle:11,
+
+            scale:{
+              pointLabels: {
+                fontSize: 20
+            },
+              ticks:{
+                min:0,
+                max:4,
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+
+              },
+              angleLines:{
+                display:false,
+              }
+            },           plugins: {
               datalabels: {
                 display: false
               }
             },
-           
+
             tooltips: {
               enabled:false
             },
@@ -476,12 +497,12 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             tooltips: cc.piechart_tooltips
           }
         });
-        
+
         chart6_count_array_test=chart6_count_array_test.map(item=>arr[item-1]);
               this.chart6 = new Chart('canvas6', {
                 type: 'radar',
                 data:{
-                  
+
                   labels:subcatlabels_small,
                   datasets: [{
                   //  datalabels : chart5_labels_test,
@@ -492,22 +513,29 @@ export class GenderReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
-                  
-               
-                scale:{
-                  ticks:{
-                    display:false,
-                    beginAtZero:true,
-                    stepSize:1
-        
-                  }
-                },
-                  plugins: {
+                  startAngle:11,
+
+                  scale:{
+                    pointLabels: {
+                      fontSize: 20
+                  },
+                    ticks:{
+                      min:0,
+                      max:4,
+                      display:false,
+                      beginAtZero:true,
+                      stepSize:1
+
+                    },
+                    angleLines:{
+                      display:false,
+                    }
+                  },                  plugins: {
                     datalabels: {
                       display: false
                     }
                   },
-                 
+
                   tooltips: {
                     enabled:false
                   },
@@ -524,7 +552,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               this.chart7 = new Chart('canvas7', {
                 type: 'radar',
                 data:{
-                  
+
                   labels:subcatlabels_small,
                   datasets: [{
                   //  datalabels : chart5_labels_test,
@@ -535,22 +563,29 @@ export class GenderReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
-                  
-               
-                scale:{
-                  ticks:{
-                    display:false,
-                    beginAtZero:true,
-                    stepSize:1
-        
-                  }
-                },
-                  plugins: {
+                  startAngle:11,
+
+                  scale:{
+                    pointLabels: {
+                      fontSize: 20
+                  },
+                    ticks:{
+                      min:0,
+                      max:4,
+                      display:false,
+                      beginAtZero:true,
+                      stepSize:1
+
+                    },
+                    angleLines:{
+                      display:false,
+                    }
+                  },                  plugins: {
                     datalabels: {
                       display: false
                     }
                   },
-                 
+
                   tooltips: {
                     enabled:false
                   },
@@ -562,13 +597,13 @@ export class GenderReportComponent implements OnInit, OnDestroy {
                   },
                 }
               });
-        
+
 
         chart8_count_array_test=chart8_count_array_test.map(item=>arr[item-1]);
               this.chart8 = new Chart('canvas8', {
                 type: 'radar',
                 data:{
-                  
+
                   labels:subcatlabels_small,
                   datasets: [{
                   //  datalabels : chart5_labels_test,
@@ -579,22 +614,29 @@ export class GenderReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
-                  
-               
-                scale:{
-                  ticks:{
-                    display:false,
-                    beginAtZero:true,
-                    stepSize:1
-        
-                  }
-                },
-                  plugins: {
+                  startAngle:11,
+
+                  scale:{
+                    pointLabels: {
+                      fontSize: 20
+                  },
+                    ticks:{
+                      min:0,
+                      max:4,
+                      display:false,
+                      beginAtZero:true,
+                      stepSize:1
+
+                    },
+                    angleLines:{
+                      display:false,
+                    }
+                  },                  plugins: {
                     datalabels: {
                       display: false
                     }
                   },
-                 
+
                   tooltips: {
                     enabled:false
                   },
