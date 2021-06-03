@@ -47,9 +47,9 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".policy-click").addClass("header_active")
-    
+
     this.lang = GlobalVariables.findTranslationOptionsIndex(window);
-    
+
     this.translation = GlobalVariables.option_translations[this.lang];
 
     this.result.getAll(COMP).subscribe(results => {
@@ -102,9 +102,9 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         var chart11_datasets = {'Yes': [0,0,0,0,0,0,0,0],
                                 'No': [0,0,0,0,0,0,0,0]}
         var chart11_sum_type_array = [0,0,0,0,0,0,0,0,0];
-        
-        
-        
+
+
+
 
           function get_subcat_index(co, sco){
           /*co category order, sco subcategory order, sci subcat_index*/
@@ -131,7 +131,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
           if(r['question_category_type']=='p3'){
             if(results[i].value==="Yes"){
               chart1_count_array_test.push(results[i]['value_weight']);
-              
+
             }
             else if(results[i].value==="No"){
               chart1_count_array_test.push(results[i]['value_weight']);
@@ -149,7 +149,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
           if(r['question_category_type']=='p5'){
             if(results[i].value==="Yes"){
               chart2_count_array_test.push(results[i]['value_weight']);
-              
+
             }
             else if(results[i].value==="No"){
               chart2_count_array_test.push(results[i]['value_weight']);
@@ -178,7 +178,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             else if(results[i].value==="In development"){
               chart3_count_array_test.push(results[i]['value_weight']);
              }
-            
+
              chart3_count_array_test.splice(9);
              console.log("chart3_count_array_test=>",chart3_count_array_test);
 
@@ -186,7 +186,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
           if(r['question_category_type']=='p8'){
             if(results[i].value==="Yes"){
               chart4_count_array_test.push(results[i]['value_weight']);
-              
+
             }
             else if(results[i].value==="No"){
               chart4_count_array_test.push(results[i]['value_weight']);
@@ -204,7 +204,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
           if(r['question_category_type']=='p9'){
             if(results[i].value==="Yes"){
               chart5_count_array_test.push(results[i].value_weight);
-              
+
             }
             else if(results[i].value==="No"){
               chart5_count_array_test.push(results[i]['value_weight']);
@@ -223,7 +223,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
           if(r['question_category_type']=='p10'){
             if(results[i].value==="Yes"){
               chart6_count_array_test.push(results[i]['value_weight']);
-              
+
             }
             else if(results[i].value==="No"){
               chart6_count_array_test.push(results[i]['value_weight']);
@@ -235,13 +235,13 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               chart6_count_array_test.push(results[i]['value_weight']);
              }
              chart6_count_array_test.splice(9)
-          
+
           }
 
           if(r['question_category_type']=='p11'){
             if(results[i].value==="Very High"){
               chart7_count_array_test.push(1);
-              
+
             }
             else if(results[i].value==="Significant"){
               chart7_count_array_test.push(2);
@@ -254,12 +254,12 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
              }
              console.log('chart7_count_array_test==>',chart7_count_array_test);
              chart7_count_array_test.splice(9)
-          
+
           }
           if(r['question_category_type']=='p14'){
             if(results[i].value==="Yes"){
               chart8_count_array_test.push(results[i]['value_weight']);
-              
+
             }
             else if(results[i].value==="No"){
               chart8_count_array_test.push(results[i]['value_weight']);
@@ -273,7 +273,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
           //   chart8_count_array_test.splice(9)
             console.log('chart8_count_array_test==>',chart8_count_array_test);
 
-          
+
           }
 
           if(r['question_type'] == '2 Default'){
@@ -309,7 +309,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             //   chart10_datasets[r['value']][2]++;
             //   chart10_sum_type_array[2]++;
             // }
-        
+
           // else if (r['question_category_type'] == 'p6'){
           //   if (r['question_type'] == '6a'){
           //     chart7_datasets[r['value']][0]++;
@@ -398,7 +398,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         for (let v of chart4_pie_values) chart4_total += v;
         if(chart4_total==0) chart4_total=1;
         for (let i in chart4_pie_values) chart4_pie_values[i] = parseFloat((chart4_pie_values[i]/chart4_total*100).toFixed(0));
-        
+
         var chart6_total = 0;
         for (let v of chart6_pie_values) chart6_total += v;
         if(chart6_total==0) chart6_total=1;
@@ -431,7 +431,8 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         for (var i=0; i< chart1_pie_values.length; i++)
           chart1_pie_values[i]= +((chart1_pie_values[i]/9)*100).toFixed(0);
 
-        var subcatlabels_small = ['6.5.1', '6.5.2', '6.6.1', '6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2'];
+        //var subcatlabels_small = ['6.5.1', '6.5.2', '6.6.1', '6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2'];
+        var subcatlabels_small = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
 
         var step = 1, max=0;
         for(var i=0; i<chart5_results.length; i++)
@@ -459,24 +460,24 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         var chart10_title = Object.assign({}, cc.chart_title);
         var chart11_title = Object.assign({}, cc.chart_title);
 
-        chart1_title.text = [this.translation['Institutions considering structural changes to achieve SDG 6']];
-        chart2_title.text = [this.translation['Lack of staff and time as an obstacle to achieve SDG 6']];
-        chart3_title.text = [...this.translation['Mechanisms existing for cooperation with private sector to achieve SDG 6']];
-        chart4_title.text = [this.translation['Level of cooperation with other countries to achieve SDG 6']];
-        chart5_title.text = [...this.translation['Development partners collaborating with government for each SDG 6 indicator']];
-        chart6_title.text = [...this.translation['Public awareness efforts led by the national government for achieving SDG 6']];
-        chart7_title.text = [...this.translation['Status of water related policies for equity at national level for achieving SDG 6 ']];
-        chart8_title.text = [...this.translation['Challenges in water policymaking at national level for achieving SDG 6']];
+        chart1_title.text = [this.translation['National policies and implementation plans for SDG 6']];
+        chart2_title.text = [this.translation['Mechanism to reach specific population groups for SDG 6']];
+        chart3_title.text = [...this.translation['Mechanism for the allocation of responsibilities among lead']];
+        chart4_title.text = [this.translation['Mechanism adapted to address the lack of reliable data for']];
+        chart5_title.text = [...this.translation['Cooperation with private sector to achieve SDG 6']];
+        chart6_title.text = [...this.translation['Cooperation with development partners(international']];
+        chart7_title.text = [...this.translation['Level of cooperation and exchange of information with other']];
+        chart8_title.text = [...this.translation['Public awareness campaigns organized to inform citizens on']];
         chart9_title.text = [...this.translation['Events, meetings and workshops organized by the government for each SDG 6 indicator']];
         chart10_title.text = [...this.translation['Status of national policies and implementation plans for achieving SDG 6']];
         chart11_title.text = [...this.translation['Attribution of roles at the national level for SDG 6']];
-        
+
         let arr=[4,3,2,1];
         chart1_count_array_test=chart1_count_array_test.map(item=>arr[item-1]);
         this.chart1 = new Chart('canvas1', {
           type: 'radar',
           data:{
-            
+
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
@@ -487,22 +488,30 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             }],
           },
           options: {
-            
-         
-          scale:{
-            ticks:{
-              display:false,
-              beginAtZero:true,
-              stepSize:1
-  
-            }
-          },
+            startAngle:11,
+
+            scale:{
+              pointLabels: {
+                fontSize: 20
+            },
+              ticks:{
+                min:0,
+                max:4,
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+
+              },
+              angleLines:{
+                display:false,
+              }
+            },
             plugins: {
               datalabels: {
                 display: false
               }
             },
-           
+
             tooltips: {
               enabled:false
             },
@@ -519,7 +528,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         this.chart2 = new Chart('canvas2', {
           type: 'radar',
           data:{
-            
+
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
@@ -530,22 +539,31 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             }],
           },
           options: {
-            
-         
-          scale:{
-            ticks:{
-              display:false,
-              beginAtZero:true,
-              stepSize:1
-  
-            }
-          },
+
+            startAngle:11,
+
+            scale:{
+              pointLabels: {
+                fontSize: 20
+            },
+              ticks:{
+                min:0,
+                max:4,
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+
+              },
+              angleLines:{
+                display:false,
+              }
+            },
             plugins: {
               datalabels: {
                 display: false
               }
             },
-           
+
             tooltips: {
               enabled:false
             },
@@ -561,7 +579,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         this.chart3 = new Chart('canvas3', {
           type: 'radar',
           data:{
-            
+
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
@@ -572,22 +590,30 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             }],
           },
           options: {
-            
-         
-          scale:{
-            ticks:{
-              display:false,
-              beginAtZero:true,
-              stepSize:1
-  
-            }
-          },
+            startAngle:11,
+
+            scale:{
+              pointLabels: {
+                fontSize: 20
+            },
+              ticks:{
+                min:0,
+                max:4,
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+
+              },
+              angleLines:{
+                display:false,
+              }
+            },
             plugins: {
               datalabels: {
                 display: false
               }
             },
-           
+
             tooltips: {
               enabled:false
             },
@@ -604,7 +630,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         this.chart4 = new Chart('canvas4', {
           type: 'radar',
           data:{
-            
+
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
@@ -615,22 +641,29 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             }],
           },
           options: {
-            
-         
-          scale:{
-            ticks:{
-              display:false,
-              beginAtZero:true,
-              stepSize:1
-  
-            }
-          },
-            plugins: {
+            startAngle:11,
+
+            scale:{
+              pointLabels: {
+                fontSize: 20
+            },
+              ticks:{
+                min:0,
+                max:4,
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+
+              },
+              angleLines:{
+                display:false,
+              }
+            },            plugins: {
               datalabels: {
                 display: false
               }
             },
-           
+
             tooltips: {
               enabled:false
             },
@@ -647,7 +680,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         this.chart5 = new Chart('canvas5', {
           type: 'radar',
           data:{
-            
+
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
@@ -658,22 +691,29 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             }],
           },
           options: {
-            
-         
-          scale:{
-            ticks:{
-              display:false,
-              beginAtZero:true,
-              stepSize:1
-  
-            }
-          },
-            plugins: {
+            startAngle:11,
+
+            scale:{
+              pointLabels: {
+                fontSize: 20
+            },
+              ticks:{
+                min:0,
+                max:4,
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+
+              },
+              angleLines:{
+                display:false,
+              }
+            },            plugins: {
               datalabels: {
                 display: false
               }
             },
-           
+
             tooltips: {
               enabled:false
             },
@@ -689,7 +729,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         this.chart6 = new Chart('canvas6', {
           type: 'radar',
           data:{
-            
+
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
@@ -700,22 +740,30 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             }],
           },
           options: {
-            
-         
-          scale:{
-            ticks:{
-              display:false,
-              beginAtZero:true,
-              stepSize:1
-  
-            }
-          },
-            plugins: {
+
+            startAngle:11,
+
+            scale:{
+              pointLabels: {
+                fontSize: 20
+            },
+              ticks:{
+                min:0,
+                max:4,
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+
+              },
+              angleLines:{
+                display:false,
+              }
+            },            plugins: {
               datalabels: {
                 display: false
               }
             },
-           
+
             tooltips: {
               enabled:false
             },
@@ -733,7 +781,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         this.chart7 = new Chart('canvas7', {
           type: 'radar',
           data:{
-            
+
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
@@ -744,22 +792,29 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             }],
           },
           options: {
-            
-         
-          scale:{
-            ticks:{
-              display:false,
-              beginAtZero:true,
-              stepSize:1
-  
-            }
-          },
-            plugins: {
+            startAngle:11,
+
+            scale:{
+              pointLabels: {
+                fontSize: 20
+            },
+              ticks:{
+                min:0,
+                max:4,
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+
+              },
+              angleLines:{
+                display:false,
+              }
+            },            plugins: {
               datalabels: {
                 display: false
               }
             },
-           
+
             tooltips: {
               enabled:false
             },
@@ -775,7 +830,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         this.chart8 = new Chart('canvas8', {
           type: 'radar',
           data:{
-            
+
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
@@ -786,22 +841,29 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             }],
           },
           options: {
-            
-         
-          scale:{
-            ticks:{
-              display:false,
-              beginAtZero:true,
-              stepSize:1
-  
-            }
-          },
-            plugins: {
+            startAngle:11,
+
+            scale:{
+              pointLabels: {
+                fontSize: 20
+            },
+              ticks:{
+                min:0,
+                max:4,
+                display:false,
+                beginAtZero:true,
+                stepSize:1
+
+              },
+              angleLines:{
+                display:false,
+              }
+            },            plugins: {
               datalabels: {
                 display: false
               }
             },
-           
+
             tooltips: {
               enabled:false
             },
@@ -813,7 +875,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             },
           }
         });
-        
+
         this.chart9 = new Chart('canvas9', {
           type: 'bar',
           data:{
