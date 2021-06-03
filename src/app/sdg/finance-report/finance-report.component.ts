@@ -49,7 +49,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
     $(".finance-click").addClass("header_active")
 
     this.lang = GlobalVariables.findTranslationOptionsIndex(window);
-    
+
     this.translation = GlobalVariables.option_translations[this.lang];
 
     this.subscription1 = this.sdgComponentService.getAll(COMP).subscribe(data => {
@@ -110,7 +110,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           let qt_r12_labels_perc : Number[]=[];
 
           let all_3_flows = true, count_1_flows = 0;
-        
+
           let chart1_count_array_test=[];
           let chart2_count_array_test=[];
           let chart3_count_array_test=[];
@@ -134,7 +134,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
             else if(qtp == 'f5'){
               if(res[i].value==="Yes"){
                 chart1_count_array_test.push(res[i]['value_weight']);
-                
+
               }
               else if(res[i].value==="No"){
                 chart1_count_array_test.push(res[i]['value_weight']);
@@ -148,7 +148,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                             console.log('chart1_count_array_test',chart1_count_array_test);
 
           	}
-            
+
           	// else if(qtp == "f4" || qtp == "f5" || qtp == "f6" || qtp == "f7" || qtp == "f8" || qtp == "f9" || qtp == "f10" || qtp == "f11"){
             //   if (res[i].value_weight == 1)
             //     financial_flows[sub_cat_index].count1++;
@@ -161,7 +161,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                 // f12_count++;
                 if(res[i].value==="Yes"){
                   chart2_count_array_test.push(res[i]['value_weight']);
-                  
+
                 }
                 else if(res[i].value==="No"){
                   chart2_count_array_test.push(res[i]['value_weight']);
@@ -173,7 +173,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                   chart2_count_array_test.push(res[i]['value_weight']);
                               }
                               console.log('chart2_count_array_test',chart2_count_array_test);
-                
+
             }
             else if( qtp == "f13a" || qtp == "f13b" || qtp == "f13c"){
               if (res[i].value_weight == 1)
@@ -193,7 +193,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               // f12_count++;
               if(res[i].value==="Yes"){
                 chart3_count_array_test.push(res[i]['value_weight']);
-                
+
               }
               else if(res[i].value==="No"){
                 chart3_count_array_test.push(res[i]['value_weight']);
@@ -241,9 +241,9 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                           else if(res[i].value==="In development"){
                             chart5_count_array_test.push(res[i]['value_weight']);
                             }
-                            
+
                               }
-                              console.log('chart5_count_array_test',chart5_count_array_test);           
+                              console.log('chart5_count_array_test',chart5_count_array_test);
                             }
           //   else if(qtp == "f19" || qtp == "f20a" || qtp == "f20b" || qtp == "f20c" || qtp == "f20d" ||qtp == "f20e" ||
           //   qtp == "f20f" || qtp == "f20g" || qtp == "f20h" || qtp == "f20i" || qtp == "f20j" || qtp == "f20k"){
@@ -298,7 +298,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
             qt_f12_labels_count[i]= +((qt_f12_labels_count[i]/9)*100).toFixed(0);
 
           var subcatlabels = [];
-          var subcatlabels_small = ['6.5.1', '6.5.2', '6.6.1', '6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2'];
+          var subcatlabels_small = ['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
           for(let cr of this.subcategories){
               subcatlabels.push(this.formatLabel(cr,80));
           }
@@ -307,18 +307,18 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           var chart3_title = Object.assign({}, cc.chart_title);
           var chart4_title = Object.assign({}, cc.chart_title);
           var chart5_title = Object.assign({}, cc.chart_title);
-          chart1_title.text = [this.translation['Availability of financial flows for each SDG 6 Indicators']];
-          chart2_title.text = [this.translation['Estimated funds to achieve each SDG 6 indicators by 2030']];
-          chart3_title.text = [this.translation['Funds needed and available for each SDG 6 indicators in the current year']];
-          chart4_title.text = [...this.translation['Progress on accountability, attracting funds and funding for equity']];
-          chart5_title.text = [...this.translation['Mechanisms for including civil society in']];
+          chart1_title.text = [this.translation['Financing and expenditure plans developed and publicly']];
+          chart2_title.text = [this.translation['Estimated propotion of funds available in relation to']];
+          chart3_title.text = [this.translation['Establish financial accountability mechanisms for']];
+          chart4_title.text = [...this.translation['Securing different funding sources to support national']];
+          chart5_title.text = [...this.translation['Incentives for environmentally sustainable and efficient']];
           let arr=[4,3,2,1];
 
           chart1_count_array_test=chart1_count_array_test.map(item=>arr[item-1]);
           this.chart1 = new Chart('canvas1', {
             type: 'radar',
             data:{
-              
+
               labels:subcatlabels_small,
               datasets: [{
               //  datalabels : chart5_labels_test,
@@ -329,22 +329,30 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               }],
             },
             options: {
-              
-           
-            scale:{
-              ticks:{
-                display:false,
-                beginAtZero:true,
-                stepSize:1
-    
-              }
-            },
+              startAngle:11,
+
+              scale:{
+                pointLabels: {
+                  fontSize: 20
+              },
+                ticks:{
+                  min:0,
+                  max:4,
+                  display:false,
+                  beginAtZero:true,
+                  stepSize:1
+
+                },
+                angleLines:{
+                  display:false,
+                }
+              },
               plugins: {
                 datalabels: {
                   display: false
                 }
               },
-             
+
               tooltips: {
                 enabled:false
               },
@@ -434,7 +442,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           this.chart3 = new Chart('canvas3', {
             type: 'radar',
             data:{
-              
+
               labels:subcatlabels_small,
               datasets: [{
               //  datalabels : chart5_labels_test,
@@ -445,22 +453,30 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               }],
             },
             options: {
-              
-           
-            scale:{
-              ticks:{
-                display:false,
-                beginAtZero:true,
-                stepSize:1
-    
-              }
-            },
+              startAngle:11,
+
+              scale:{
+                pointLabels: {
+                  fontSize: 20
+              },
+                ticks:{
+                  min:0,
+                  max:4,
+                  display:false,
+                  beginAtZero:true,
+                  stepSize:1
+
+                },
+                angleLines:{
+                  display:false,
+                }
+              },
               plugins: {
                 datalabels: {
                   display: false
                 }
               },
-             
+
               tooltips: {
                 enabled:false
               },
@@ -553,7 +569,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           this.chart4 = new Chart('canvas4', {
             type: 'radar',
             data:{
-              
+
               labels:subcatlabels_small,
               datasets: [{
               //  datalabels : chart5_labels_test,
@@ -564,22 +580,29 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               }],
             },
             options: {
-              
-           
-            scale:{
-              ticks:{
-                display:false,
-                beginAtZero:true,
-                stepSize:1
-    
-              }
-            },
-              plugins: {
+              startAngle:11,
+
+              scale:{
+                pointLabels: {
+                  fontSize: 20
+              },
+                ticks:{
+                  min:0,
+                  max:4,
+                  display:false,
+                  beginAtZero:true,
+                  stepSize:1
+
+                },
+                angleLines:{
+                  display:false,
+                }
+              },              plugins: {
                 datalabels: {
                   display: false
                 }
               },
-             
+
               tooltips: {
                 enabled:false
               },
@@ -598,7 +621,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           this.chart5 = new Chart('canvas5', {
             type: 'radar',
             data:{
-              
+
               labels:subcatlabels_small,
               datasets: [{
               //  datalabels : chart5_labels_test,
@@ -609,22 +632,29 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               }],
             },
             options: {
-              
-           
-            scale:{
-              ticks:{
-                display:false,
-                beginAtZero:true,
-                stepSize:1
-    
-              }
-            },
-              plugins: {
+              startAngle:11,
+
+              scale:{
+                pointLabels: {
+                  fontSize: 20
+              },
+                ticks:{
+                  min:0,
+                  max:4,
+                  display:false,
+                  beginAtZero:true,
+                  stepSize:1
+
+                },
+                angleLines:{
+                  display:false,
+                }
+              },              plugins: {
                 datalabels: {
                   display: false
                 }
               },
-             
+
               tooltips: {
                 enabled:false
               },
@@ -641,7 +671,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           this.chart6 = new Chart('canvas6', {
             type: 'radar',
             data:{
-              
+
               labels:subcatlabels_small,
               datasets: [{
               //  datalabels : chart5_labels_test,
@@ -652,22 +682,29 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               }],
             },
             options: {
-              
-           
-            scale:{
-              ticks:{
-                display:false,
-                beginAtZero:true,
-                stepSize:1
-    
-              }
-            },
-              plugins: {
+              startAngle:11,
+
+              scale:{
+                pointLabels: {
+                  fontSize: 20
+              },
+                ticks:{
+                  min:0,
+                  max:4,
+                  display:false,
+                  beginAtZero:true,
+                  stepSize:1
+
+                },
+                angleLines:{
+                  display:false,
+                }
+              },              plugins: {
                 datalabels: {
                   display: false
                 }
               },
-             
+
               tooltips: {
                 enabled:false
               },
