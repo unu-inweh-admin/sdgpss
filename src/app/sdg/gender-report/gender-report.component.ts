@@ -92,6 +92,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
                                 'Female': [0,0,0,0,0,0,0,0,0]}
         var subcatlabels_small =['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
 
+
         var chart10_count_array = [0,0,0,0];
         var chart10_label_array = [this.translation['yes'], this.translation['no'], this.translation['Unknown'], this.translation['In development']];
         var chart10_count_array_test = [];
@@ -102,147 +103,884 @@ export class GenderReportComponent implements OnInit, OnDestroy {
 
         for(var i = 0; i< res.length; i++){
           //For chart1
-          if(res[i]['question_category_type'] == 'g2'){
+          var r=res[i];
+          console.log('res',res[i]);
+          console.log(res[i]['question_type']=='g5a',res[i]['sub_category_name'],res[i]['question_category'])
 
-              if(res[i].value==="Yes"){
-                chart1_count_array_test.push(res[i]['value_weight']);
-
-              }
-              else if(res[i].value==="No"){
-                chart1_count_array_test.push(res[i]['value_weight']);
-              }
-              else if(res[i].value==="Unknown"){
-                chart1_count_array_test.push(res[i]['value_weight']);
-              }
-              else if(res[i].value==="In development"){
-                chart1_count_array_test.push(res[i]['value_weight']);
-                            }
-
-          }
-          // For chart2 & chart3
-          else if(res[i]['question_category_type'] == 'g1'){
-
-            if(res[i].value==="Yes"){
-              chart2_count_array_test.push(res[i]['value_weight']);
+          if(r['question_category']=='516'&&r['question_type']=='g2a'){
+            if(r.value=="Yes"){
+              chart1_count_array_test[0]=r.value_weight;;
 
             }
-            else if(res[i].value==="No"){
-              chart2_count_array_test.push(res[i]['value_weight']);
+            if(r.value=="No"){
+              chart1_count_array_test[0]=r.value_weight;;
             }
-            else if(res[i].value==="Unknown"){
-              chart2_count_array_test.push(res[i]['value_weight']);
+            if(r.value=="Unknown"){
+              chart1_count_array_test[0]=r.value_weight;;
             }
-            else if(res[i].value==="In development"){
-              chart2_count_array_test.push(res[i]['value_weight']);
-                          }
-
-              chart2_count_array_test.splice(9);
-          }
-
-          else if(res[i]['question_category_type'] == 'g8'){
-              var weight_index = res[i]['value_weight']-1;
-              chart4_count_array[weight_index]+=1;
-          }
-          // else if(res[i]['question_category_type'] == 'g3' && res[i]['question_type'] == 'g3a'){
-            else if(res[i]['question_category_type'] == 'g3'){
-
-              if(res[i].value==="Yes"){
-                chart3_count_array_test.push(res[i]['value_weight']);
-
-              }
-              else if(res[i].value==="No"){
-                chart3_count_array_test.push(res[i]['value_weight']);
-              }
-              else if(res[i].value==="Unknown"){
-                chart3_count_array_test.push(res[i]['value_weight']);
-              }
-              else if(res[i].value==="In development"){
-                chart3_count_array_test.push(res[i]['value_weight']);
-                            }
-
+            if(r.value=="In development"){
+              chart1_count_array_test[0]=r.value_weight;;
+             }
 
           }
-          // else if(res[i]['question_category_type'] == 'g4_new' && res[i]['question_type'] == 'g4_new'){
-            else if(res[i]['question_category_type'] == 'g4_new'){
-               if(res[i].value==="Yes"){
-                chart6_count_array_test.push(res[i]['value_weight']);
+          if(r['question_category']=='538'&&r['question_type']=='g2a'){
+            if(r.value=="Yes"){
+              chart1_count_array_test[1]=r.value_weight;
 
-              }
-              else if(res[i].value==="No"){
-                chart6_count_array_test.push(res[i]['value_weight']);
-              }
-              else if(res[i].value==="Unknown"){
-                chart6_count_array_test.push(res[i]['value_weight']);
-              }
-              else if(res[i].value==="In development"){
-                chart6_count_array_test.push(res[i]['value_weight']);
-                            }
-
-          }
-          else if(res[i]['question_category_type'] == 'g4'){
-              //
-              if(res[i].value==="Yes"){
-                chart7_count_array_test.push(res[i]['value_weight']);
-
-              }
-              else if(res[i].value==="No"){
-                chart7_count_array_test.push(res[i]['value_weight']);
-              }
-              else if(res[i].value==="Unknown"){
-                chart7_count_array_test.push(res[i]['value_weight']);
-              }
-              else if(res[i].value==="In development"){
-                chart7_count_array_test.push(res[i]['value_weight']);
-                            }
+            }
+            if(r.value=="No"){
+              chart1_count_array_test[1]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart1_count_array_test[1]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart1_count_array_test[1]=r.value_weight;
+             }
 
           }
-          else if(res[i]['question_category_type'] == 'g5'){
-              if(res[i].value==="Yes"){
-                chart8_count_array_test.push(res[i]['value_weight']);
+          if(r['question_category']=='593'&&r['question_type']=='g2a'){
+            if(r.value=="Yes"){
+              chart1_count_array_test[2]=r.value_weight;
 
-              }
-              else if(res[i].value==="No"){
-                chart8_count_array_test.push(res[i]['value_weight']);
-              }
-              else if(res[i].value==="Unknown"){
-                chart8_count_array_test.push(res[i]['value_weight']);
-              }
-              else if(res[i].value==="In development"){
-                chart8_count_array_test.push(res[i]['value_weight']);
-                            }
+            }
+            if(r.value=="No"){
+              chart1_count_array_test[2]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart1_count_array_test[2]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart1_count_array_test[2]=r.value_weight;
+             }
+          }
+          if(r['question_category']=='605'&&r['question_type']=='g2a'){
+            if(r.value=="Yes"){
+              chart1_count_array_test[3]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart1_count_array_test[3]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart1_count_array_test[3]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart1_count_array_test[3]=r.value_weight;
+             }
+            //  chart1_count_array_test.splice(9);
 
           }
-          // else if(res[i]['question_category_type'] == 'g6'){
-          //   if (res[i]['question_type'] == 'g6m1'){
-          //     chart9_datasets['Male'][chart9_subcategory[res[i]['sub_category']]]= Number(res[i]['value'])
-          //   }
-          //   else if(res[i]['question_type'] == 'g6f1'){
-          //     chart9_datasets['Female'][chart9_subcategory[res[i]['sub_category']]] = Number(res[i]['value'])
-          //   }
-          // }
-          else if(res[i]['question_category_type'] == 'g9'){
+          if(r['question_category']=='517'&&r['question_type']=='g2a'){
+            if(r.value=="Yes"){
+              chart1_count_array_test[4]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart1_count_array_test[4]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart1_count_array_test[4]=r.value_weight;
+            }
+            if(r.value=="In Development"){
+              chart1_count_array_test[4]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='544'&&r['question_type']=='g2a'){
+            if(r.value=="Yes"){
+              chart1_count_array_test[5]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart1_count_array_test[5]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart1_count_array_test[5]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart1_count_array_test[5]=r.value_weight;
+             }
+            //  chart1_count_array_test.splice(9);
+
+          }
+          if(r['question_category']=='560'&&r['question_type']=='g2a'){
+            if(r.value=="Yes"){
+              chart1_count_array_test[6]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart1_count_array_test[6]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart1_count_array_test[6]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart1_count_array_test[6]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='571'&&r['question_type']=='g2a'){
+            if(r.value=="Yes"){
+              chart1_count_array_test[7]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart1_count_array_test[7]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart1_count_array_test[7]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart1_count_array_test[7]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='582'&&r['question_type']=='g2a'){
+            if(r.value=="Yes"){
+              chart1_count_array_test[8]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart1_count_array_test[8]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart1_count_array_test[8]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart1_count_array_test[8]=r.value_weight;
+             }
+          }
+
+
+          if(r['question_category']=='514'&&r['question_type']=='g1a'){
+            if(r.value=="Yes"){
+              chart2_count_array_test[0]=r.value_weight;;
+
+            }
+            if(r.value=="No"){
+              chart2_count_array_test[0]=r.value_weight;;
+            }
+            if(r.value=="Unknown"){
+              chart2_count_array_test[0]=r.value_weight;;
+            }
+            if(r.value=="In development"){
+              chart2_count_array_test[0]=r.value_weight;;
+             }
+
+          }
+          if(r['question_category']=='536'&&r['question_type']=='g1a'){
+            if(r.value=="Yes"){
+              chart2_count_array_test[1]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart2_count_array_test[1]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart2_count_array_test[1]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart2_count_array_test[1]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='592'&&r['question_type']=='g1a'){
+            if(r.value=="Yes"){
+              chart2_count_array_test[2]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart2_count_array_test[2]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart2_count_array_test[2]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart2_count_array_test[2]=r.value_weight;
+             }
+          }
+          if(r['question_category']=='604'&&r['question_type']=='g1a'){
+            if(r.value=="Yes"){
+              chart2_count_array_test[3]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart2_count_array_test[3]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart2_count_array_test[3]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart2_count_array_test[3]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='515'&&r['question_type']=='g1a'){
+            if(r.value=="Yes"){
+              chart2_count_array_test[4]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart2_count_array_test[4]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart2_count_array_test[4]=r.value_weight;
+            }
+            if(r.value=="In Development"){
+              chart2_count_array_test[4]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='539'&&r['question_type']=='g1a'){
+            if(r.value=="Yes"){
+              chart2_count_array_test[5]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart2_count_array_test[5]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart2_count_array_test[5]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart2_count_array_test[5]=r.value_weight;
+             }
+            //  chart1_count_array_test.splice(9);
+
+          }
+          if(r['question_category']=='559'&&r['question_type']=='g1a'){
+            if(r.value=="Yes"){
+              chart2_count_array_test[6]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart2_count_array_test[6]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart2_count_array_test[6]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart2_count_array_test[6]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='570'&&r['question_type']=='g1a'){
+            if(r.value=="Yes"){
+              chart2_count_array_test[7]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart2_count_array_test[7]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart2_count_array_test[7]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart2_count_array_test[7]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='581'&&r['question_type']=='g1a'){
+            if(r.value=="Yes"){
+              chart2_count_array_test[8]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart2_count_array_test[8]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart2_count_array_test[8]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart2_count_array_test[8]=r.value_weight;
+             }
+          }
+
+          if(r['question_category']=='520'&&r['question_type']=='g3a'){
+            if(r.value=="Yes"){
+              chart3_count_array_test[0]=r.value_weight;;
+
+            }
+            if(r.value=="No"){
+              chart3_count_array_test[0]=r.value_weight;;
+            }
+            if(r.value=="Unknown"){
+              chart3_count_array_test[0]=r.value_weight;;
+            }
+            if(r.value=="In development"){
+              chart3_count_array_test[0]=r.value_weight;;
+             }
+
+          }
+          if(r['question_category']=='537'&&r['question_type']=='g3a'){
+            if(r.value=="Yes"){
+              chart3_count_array_test[1]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart3_count_array_test[1]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart3_count_array_test[1]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart3_count_array_test[1]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='594'&&r['question_type']=='g3a'){
+            if(r.value=="Yes"){
+              chart3_count_array_test[2]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart3_count_array_test[2]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart3_count_array_test[2]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart3_count_array_test[2]=r.value_weight;
+             }
+          }
+          if(r['question_category']=='606'&&r['question_type']=='g3a'){
+            if(r.value=="Yes"){
+              chart3_count_array_test[3]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart3_count_array_test[3]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart3_count_array_test[3]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart3_count_array_test[3]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='518'&&r['question_type']=='g3a'){
+            if(r.value=="Yes"){
+              chart3_count_array_test[4]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart3_count_array_test[4]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart3_count_array_test[4]=r.value_weight;
+            }
+            if(r.value=="In Development"){
+              chart3_count_array_test[4]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='550'&&r['question_type']=='g3a'){
+            if(r.value=="Yes"){
+              chart3_count_array_test[5]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart3_count_array_test[5]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart3_count_array_test[5]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart3_count_array_test[5]=r.value_weight;
+             }
+            //  chart1_count_array_test.splice(9);
+
+          }
+          if(r['question_category']=='561'&&r['question_type']=='g3a'){
+            if(r.value=="Yes"){
+              chart3_count_array_test[6]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart3_count_array_test[6]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart3_count_array_test[6]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart3_count_array_test[6]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='572'&&r['question_type']=='g3a'){
+            if(r.value=="Yes"){
+              chart3_count_array_test[7]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart3_count_array_test[7]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart3_count_array_test[7]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart3_count_array_test[7]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='583'&&r['question_type']=='g3a'){
+            if(r.value=="Yes"){
+              chart3_count_array_test[8]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart3_count_array_test[8]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart3_count_array_test[8]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart3_count_array_test[8]=r.value_weight;
+             }
+          }
+
+
+          if(r['question_category']=='746'&&r['question_type']=='g4_new'){
+            if(r.value=="Yes"){
+              chart6_count_array_test[0]=r.value_weight;;
+
+            }
+            if(r.value=="No"){
+              chart6_count_array_test[0]=r.value_weight;;
+            }
+            if(r.value=="Unknown"){
+              chart6_count_array_test[0]=r.value_weight;;
+            }
+            if(r.value=="In development"){
+              chart6_count_array_test[0]=r.value_weight;;
+             }
+
+          }
+          if(r['question_category']=='747'&&r['question_type']=='g4_new'){
+            if(r.value=="Yes"){
+              chart6_count_array_test[1]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart6_count_array_test[1]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart6_count_array_test[1]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart6_count_array_test[1]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='748'&&r['question_type']=='g4_new'){
+            if(r.value=="Yes"){
+              chart6_count_array_test[2]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart6_count_array_test[2]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart6_count_array_test[2]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart6_count_array_test[2]=r.value_weight;
+             }
+          }
+          if(r['question_category']=='749'&&r['question_type']=='g4_new'){
+            if(r.value=="Yes"){
+              chart6_count_array_test[3]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart6_count_array_test[3]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart6_count_array_test[3]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart6_count_array_test[3]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='750'&&r['question_type']=='g4_new'){
+            if(r.value=="Yes"){
+              chart6_count_array_test[4]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart6_count_array_test[4]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart6_count_array_test[4]=r.value_weight;
+            }
+            if(r.value=="In Development"){
+              chart6_count_array_test[4]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='751'&&r['question_type']=='g4_new'){
+            if(r.value=="Yes"){
+              chart6_count_array_test[5]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart6_count_array_test[5]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart6_count_array_test[5]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart6_count_array_test[5]=r.value_weight;
+             }
+            //  chart1_count_array_test.splice(9);
+
+          }
+          if(r['question_category']=='752'&&r['question_type']=='g4_new'){
+            if(r.value=="Yes"){
+              chart6_count_array_test[6]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart6_count_array_test[6]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart6_count_array_test[6]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart6_count_array_test[6]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='753'&&r['question_type']=='g4_new'){
+            if(r.value=="Yes"){
+              chart6_count_array_test[7]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart6_count_array_test[7]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart6_count_array_test[7]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart6_count_array_test[7]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='754'&&r['question_type']=='g4_new'){
+            if(r.value=="Yes"){
+              chart6_count_array_test[8]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart6_count_array_test[8]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart6_count_array_test[8]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart6_count_array_test[8]=r.value_weight;
+             }
+          }
+
+          if(r['question_category']=='521'&&r['question_type']=='g4a'){
+            if(r.value=="Yes"){
+              chart7_count_array_test[0]=r.value_weight;;
+
+            }
+            if(r.value=="No"){
+              chart7_count_array_test[0]=r.value_weight;;
+            }
+            if(r.value=="Unknown"){
+              chart7_count_array_test[0]=r.value_weight;;
+            }
+            if(r.value=="In development"){
+              chart7_count_array_test[0]=r.value_weight;;
+             }
+
+          }
+          if(r['question_category']=='540'&&r['question_type']=='g4a'){
+            if(r.value=="Yes"){
+              chart7_count_array_test[1]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart7_count_array_test[1]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart7_count_array_test[1]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart7_count_array_test[1]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='595'&&r['question_type']=='g4a'){
+            if(r.value=="Yes"){
+              chart7_count_array_test[2]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart7_count_array_test[2]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart7_count_array_test[2]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart7_count_array_test[2]=r.value_weight;
+             }
+          }
+          if(r['question_category']=='607'&&r['question_type']=='g4a'){
+            if(r.value=="Yes"){
+              chart7_count_array_test[3]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart7_count_array_test[3]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart7_count_array_test[3]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart7_count_array_test[3]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='519'&&r['question_type']=='g4a'){
+            if(r.value=="Yes"){
+              chart7_count_array_test[4]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart7_count_array_test[4]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart7_count_array_test[4]=r.value_weight;
+            }
+            if(r.value=="In Development"){
+              chart7_count_array_test[4]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='551'&&r['question_type']=='g4a'){
+            if(r.value=="Yes"){
+              chart7_count_array_test[5]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart7_count_array_test[5]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart7_count_array_test[5]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart7_count_array_test[5]=r.value_weight;
+             }
+            //  chart1_count_array_test.splice(9);
+
+          }
+          if(r['question_category']=='562'&&r['question_category_type']=='g4'){
+            if(r.value=="Yes"){
+              chart7_count_array_test[6]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart7_count_array_test[6]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart7_count_array_test[6]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart7_count_array_test[6]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='573'&&r['question_type']=='g4a'){
+            if(r.value=="Yes"){
+              chart7_count_array_test[7]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart7_count_array_test[7]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart7_count_array_test[7]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart7_count_array_test[7]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='584'&&r['question_type']=='g4a'){
+            if(r.value=="Yes"){
+              chart7_count_array_test[8]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart7_count_array_test[8]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart7_count_array_test[8]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart7_count_array_test[8]=r.value_weight;
+             }
+          }
+
+
+          if(r['question_category']=='522'&&r['question_type']=='g5a'){
+            if(r.value=="Yes"){
+              chart8_count_array_test[0]=r.value_weight;;
+
+            }
+            if(r.value=="No"){
+              chart8_count_array_test[0]=r.value_weight;;
+            }
+            if(r.value=="Unknown"){
+              chart8_count_array_test[0]=r.value_weight;;
+            }
+            if(r.value=="In development"){
+              chart8_count_array_test[0]=r.value_weight;;
+             }
+
+          }
+          if(r['question_category']=='541'&&r['question_type']=='g5a'){
+            if(r.value=="Yes"){
+              chart8_count_array_test[1]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart8_count_array_test[1]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart8_count_array_test[1]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart8_count_array_test[1]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='596'&&r['question_type']=='g5a'){
+            if(r.value=="Yes"){
+              chart8_count_array_test[2]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart8_count_array_test[2]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart8_count_array_test[2]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart8_count_array_test[2]=r.value_weight;
+             }
+          }
+          if(r['question_category']=='608'&&r['question_type']=='g5a'){
+            if(r.value=="Yes"){
+              chart8_count_array_test[3]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart8_count_array_test[3]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart8_count_array_test[3]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart8_count_array_test[3]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='528'&&r['question_type']=='g5a'){
+            if(r.value=="Yes"){
+              chart8_count_array_test[4]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart8_count_array_test[4]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart8_count_array_test[4]=r.value_weight;
+            }
+            if(r.value=="In Development"){
+              chart8_count_array_test[4]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='552'&&r['question_type']=='g5a'){
+            if(r.value=="Yes"){
+              chart8_count_array_test[5]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart8_count_array_test[5]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart8_count_array_test[5]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart8_count_array_test[5]=r.value_weight;
+             }
+            //  chart1_count_array_test.splice(9);
+
+          }
+          if(r['question_category']=='563'&&r['question_type']=='g5a'){
+            if(r.value=="Yes"){
+              chart8_count_array_test[6]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart8_count_array_test[6]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart8_count_array_test[6]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart8_count_array_test[6]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='574'&&r['question_type']=='g5a'){
+            if(r.value=="Yes"){
+              chart8_count_array_test[7]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart8_count_array_test[7]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart8_count_array_test[7]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart8_count_array_test[7]=r.value_weight;
+             }
+
+          }
+          if(r['question_category']=='585'&&r['question_type']=='g5a'){
+            if(r.value=="Yes"){
+              chart8_count_array_test[8]=r.value_weight;
+
+            }
+            if(r.value=="No"){
+              chart8_count_array_test[8]=r.value_weight;
+            }
+            if(r.value=="Unknown"){
+              chart8_count_array_test[8]=r.value_weight;
+            }
+            if(r.value=="In development"){
+              chart8_count_array_test[8]=r.value_weight;
+             }
+          }
+          if(res[i]['question_category_type'] == 'g9'){
             if (res[i]['question_type'] == 'g9m'){
               chart9_datasets['Male'][chart11_subcategory[res[i]['sub_category']]]= Number(res[i]['value'])
             }
             else if(res[i]['question_type'] == 'g9f'){
               chart9_datasets['Female'][chart11_subcategory[res[i]['sub_category']]] = Number(res[i]['value'])
             }
-          }
-          else if(res[i]['question_category_type'] == 'g11'){
-              if(res[i].value==="Yes"){
-                chart10_count_array_test.push(res[i]['value_weight']);
-
-              }
-              else if(res[i].value==="No"){
-                chart10_count_array_test.push(res[i]['value_weight']);
-              }
-              else if(res[i].value==="Unknown"){
-                chart10_count_array_test.push(res[i]['value_weight']);
-              }
-              else if(res[i].value==="In development"){
-                chart10_count_array_test.push(res[i]['value_weight']);
-                            }
-
           }
         }
 
@@ -327,7 +1065,6 @@ export class GenderReportComponent implements OnInit, OnDestroy {
           },
           options: {
             startAngle:11,
-
             scale:{
               pointLabels: {
                 fontSize: 20
@@ -377,7 +1114,6 @@ export class GenderReportComponent implements OnInit, OnDestroy {
           },
           options: {
             startAngle:11,
-
             scale:{
               pointLabels: {
                 fontSize: 20
@@ -457,44 +1193,6 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             legend:{
               display:false
             },
-          }
-        });
-
-        this.chart4 = new Chart('canvas4', {
-          type: 'pie',
-          data:{
-            labels: chart4_label_array,
-            datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart4_count_array,
-                backgroundColor: cc.piechart_colors_blue
-            }],
-          },
-          options: {
-            layout: cc.piechart_layout,
-            responsive: false,
-            title : chart4_title,
-            legend: cc.piechart_legend,
-            tooltips: cc.piechart_tooltips
-          }
-        });
-
-        this.chart5 = new Chart('canvas5', {
-          type: 'pie',
-          data:{
-            labels: chart5_label_array,
-            datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart5_count_array,
-                backgroundColor: cc.piechart_colors_blue
-            }],
-          },
-          options: {
-            layout: cc.piechart_layout,
-            responsive: false,
-            title : chart5_title,
-            legend: cc.piechart_legend,
-            tooltips: cc.piechart_tooltips
           }
         });
 
@@ -685,61 +1383,6 @@ export class GenderReportComponent implements OnInit, OnDestroy {
               },
               scales: cc.scales_y_employees_x_sdg6,
             }
-        });
-        this.chart10 = new Chart('canvas10', {
-          type: 'pie',
-          data:{
-            labels: chart10_label_array,
-            datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart10_count_array_test,
-                backgroundColor: cc.piechart_colors_blue
-            }],
-          },
-          options: {
-            layout: cc.piechart_layout,
-            responsive: false,
-            title : chart10_title,
-            legend: cc.piechart_legend,
-            tooltips: cc.piechart_tooltips
-          }
-        });
-
-
-
-        this.chart11 = new Chart('canvas11', {
-          type: 'bar',
-          data:{
-            labels: chart9_label_array,
-            datasets: [
-              {
-              data: chart11_datasets['Male'],
-              borderWidth: 1,
-              backgroundColor: cc.stackbarchart_colors[0],
-              datalabels : cc.simple_datalabels,
-              label: this.translation['male']
-              },
-              {
-                data: chart11_datasets['Female'],
-                borderWidth: 1,
-                backgroundColor: cc.stackbarchart_colors[1],
-                datalabels : cc.simple_datalabels_black,
-                label : this.translation['female'],
-              }
-            ],
-          },
-          options: {
-            tooltips: cc.barchart_tooltips_simple,
-            layout: cc.barchart_layout,
-            responsive: false,
-            title : chart11_title,
-            legend: {
-              display: true,
-              position: 'right',
-              align: 'start'
-            },
-            scales: cc.scales_y_employees_x_sdg6,
-          }
         });
 
         setInterval(() => {

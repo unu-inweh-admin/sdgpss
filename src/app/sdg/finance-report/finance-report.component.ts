@@ -307,11 +307,13 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           var chart3_title = Object.assign({}, cc.chart_title);
           var chart4_title = Object.assign({}, cc.chart_title);
           var chart5_title = Object.assign({}, cc.chart_title);
+          var chart6_title = Object.assign({}, cc.chart_title);
           chart1_title.text = [this.translation['Financing and expenditure plans developed and publicly']];
           chart2_title.text = [this.translation['Estimated propotion of funds available in relation to']];
           chart3_title.text = [this.translation['Establish financial accountability mechanisms for']];
           chart4_title.text = [...this.translation['Securing different funding sources to support national']];
-          chart5_title.text = [...this.translation['Incentives for environmentally sustainable and efficient']];
+          chart5_title.text = [...this.translation['Mechanism for including civil society in the financial']];
+          chart6_title.text=[...this.translation['Incentives for environmentally sustainable and efficient']];
           let arr=[4,3,2,1];
 
           chart1_count_array_test=chart1_count_array_test.map(item=>arr[item-1]);
@@ -710,7 +712,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               },
               layout: cc.piechart_layout,
               responsive: false,
-              title : chart5_title,
+              title : chart6_title,
               legend:{
                 display:false
               },

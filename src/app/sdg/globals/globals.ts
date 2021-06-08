@@ -142,6 +142,7 @@ export const ChartConfig = {
             }
         }
     },
+
     barchart_tooltips_simple : {
         enabled: true,
         mode: 'single',
@@ -169,6 +170,15 @@ export const ChartConfig = {
                 //return data.labels[tooltipItems.index] + ': ' + data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
                 //edit by os
                 return data.labels[tooltipItems.index] + ': ' + data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '.';
+            }
+        }
+    },
+    polarchart_tooltips : {
+        enabled: true,
+        mode: 'single',
+        callbacks: {
+            label: function(tooltipItems, data) {
+                return data.labels[tooltipItems.index];
             }
         }
     },
@@ -1102,6 +1112,7 @@ var en_to_en = {
 'Public awareness campaigns organized to inform citizens on': ['Public awareness campaigns organized to inform citizens on', 'challenges and progress for SDG 6 indicators'],
 'Mechanism to reach specific population groups for SDG 6': ['Mechanism to reach specific population groups for SDG 6', ' indicators'],
 'Incentives for environmentally sustainable and efficient': ['Incentives for environmentally sustainable and efficient', 'technologies for SDG 6 indicators'],
+'Mechanism for including civil society in the financial': ['Mechanism for including civil society in the financial', 'planning process for SDG 6 indicators'],
 'Establish financial accountability mechanisms for': ['Establish financial accountability mechanisms for', ' SDG 6 indicators'],
 'Available funds as % of funds needed': 'Available funds as % of funds needed',
 'Positive responses for financial flows': 'Positive responses for financial flows',
@@ -1175,11 +1186,11 @@ var en_to_en = {
 "Strategies": "Strategical Planning",
 //"Adequacy of financial flows": "Adequacy of financial flows",
 
-"Adequacy of financial flows": "Financial Planning",
+"Adequacy of financial flows": "Accountability",
 
 
 "Financing for equity": "Public Incentives",
-"Funding Sources": "Funding Sources",
+"Funding Sources": "Financial Planning",
 
 //"Funding Sources": "Public Incentives",
 

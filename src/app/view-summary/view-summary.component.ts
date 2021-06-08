@@ -904,7 +904,7 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
           else if(curr_qtype_name == 'Value'){
               this.calculateCapacityStrengthening(resobj,value_obj2);
           }
-          else if(curr_qtype_name == 'Financial'){
+          else if(curr_qtype_name == 'Private sector collaboration'){
             this.calculateCapacityProgress(resobj,value_obj3)
 
           }
