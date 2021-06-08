@@ -457,7 +457,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart3_count_array_test[0]=r.value_weight;;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart3_count_array_test[0]=r.value_weight;;
              }
 
@@ -473,7 +473,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart3_count_array_test[1]=r.value_weight;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart3_count_array_test[1]=r.value_weight;
              }
 
@@ -504,7 +504,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart3_count_array_test[3]=r.value_weight;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart3_count_array_test[3]=r.value_weight;
              }
             //  chart1_count_array_test.splice(9);
@@ -521,7 +521,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart3_count_array_test[4]=r.value_weight;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart3_count_array_test[4]=r.value_weight;
              }
 
@@ -537,7 +537,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart3_count_array_test[5]=r.value_weight;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart3_count_array_test[5]=r.value_weight;
              }
             //  chart1_count_array_test.splice(9);
@@ -554,7 +554,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart3_count_array_test[6]=r.value_weight;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart3_count_array_test[6]=r.value_weight;
              }
 
@@ -570,7 +570,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart3_count_array_test[7]=r.value_weight;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart3_count_array_test[7]=r.value_weight;
              }
 
@@ -586,10 +586,12 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart3_count_array_test[8]=r.value_weight;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart3_count_array_test[8]=r.value_weight;
              }
           }
+
+          console.log("chart3_count_array_test",chart3_count_array_test)
 
           if(r['question_category']=='79'&&r['question_type']=='8a'){
             if(r.value=="Yes"){
@@ -890,7 +892,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart6_count_array_test[0]=r.value_weight;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart6_count_array_test[0]=r.value_weight;
              }
 
@@ -906,7 +908,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart6_count_array_test[1]=r.value_weight;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart6_count_array_test[1]=r.value_weight;
              }
 
@@ -922,7 +924,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart6_count_array_test[2]=r.value_weight;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart6_count_array_test[2]=r.value_weight;
              }
 
@@ -938,7 +940,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart6_count_array_test[3]=r.value_weight;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart6_count_array_test[3]=r.value_weight;
              }
 
@@ -954,7 +956,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart6_count_array_test[4]=r.value_weight;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart6_count_array_test[4]=r.value_weight;
              }
 
@@ -970,7 +972,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart6_count_array_test[5]=r.value_weight;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart6_count_array_test[5]=r.value_weight;
              }
           }
@@ -985,7 +987,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart6_count_array_test[6]=r.value_weight;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart6_count_array_test[6]=r.value_weight;
              }
 
@@ -1001,7 +1003,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart6_count_array_test[7]=r.value_weight;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart6_count_array_test[7]=r.value_weight;
              }
 
@@ -1017,7 +1019,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart6_count_array_test[8]=r.value_weight;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart6_count_array_test[8]=r.value_weight;
              }
           }
