@@ -182,7 +182,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart1_count_array_test[4]=r.value_weight;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart1_count_array_test[4]=r.value_weight;
              }
 
@@ -198,7 +198,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart1_count_array_test[5]=r.value_weight;
             }
-            if(r.value=="In development"){
+            if(r.value=="In Development"){
               chart1_count_array_test[5]=r.value_weight;
              }
             //  chart1_count_array_test.splice(9);
