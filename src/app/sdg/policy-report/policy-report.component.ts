@@ -489,7 +489,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             if(r.value=="Unknown"){
               chart3_count_array_test[2]=r.value_weight;
             }
-            if(r.value=="In Development"){
+            if(r.value=="In development"){
               chart3_count_array_test[2]=r.value_weight;
              }
           }
