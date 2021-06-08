@@ -1112,6 +1112,7 @@ var en_to_en = {
 'Public awareness campaigns organized to inform citizens on': ['Public awareness campaigns organized to inform citizens on', 'challenges and progress for SDG 6 indicators'],
 'Mechanism to reach specific population groups for SDG 6': ['Mechanism to reach specific population groups for SDG 6', ' indicators'],
 'Incentives for environmentally sustainable and efficient': ['Incentives for environmentally sustainable and efficient', 'technologies for SDG 6 indicators'],
+'Mechanism for including civil society in the financial': ['Mechanism for including civil society in the financial', 'planning process for SDG 6 indicators'],
 'Establish financial accountability mechanisms for': ['Establish financial accountability mechanisms for', ' SDG 6 indicators'],
 'Available funds as % of funds needed': 'Available funds as % of funds needed',
 'Positive responses for financial flows': 'Positive responses for financial flows',

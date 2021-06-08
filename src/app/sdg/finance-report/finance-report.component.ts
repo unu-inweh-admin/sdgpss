@@ -311,7 +311,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           chart2_title.text = [this.translation['Estimated propotion of funds available in relation to']];
           chart3_title.text = [this.translation['Establish financial accountability mechanisms for']];
           chart4_title.text = [...this.translation['Securing different funding sources to support national']];
-          chart5_title.text = [...this.translation['Incentives for environmentally sustainable and efficient']];
+          chart5_title.text = [...this.translation['Mechanism for including civil society in the financial']];
           let arr=[4,3,2,1];
 
           chart1_count_array_test=chart1_count_array_test.map(item=>arr[item-1]);
