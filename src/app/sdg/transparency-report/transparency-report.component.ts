@@ -290,7 +290,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           let arr=[4,3,2,1];
           chart1_labels_count_test = chart1_labels_count_test.map(item=>arr[item-1]);
           this.chart1 = new Chart('canvas1', {
-            type: 'radar',
+            type: 'polarArea',
             data:{
 
               labels:subcatlabels_small,
@@ -307,7 +307,8 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
 
             scale:{
               pointLabels: {
-                fontSize: 20
+                fontSize: 20,
+                display:true,
             },
               ticks:{
                 min:0,
@@ -327,9 +328,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                 }
               },
 
-              tooltips: {
-                enabled:false
-              },
+              tooltips:cc.polarchart_tooltips,
               layout: cc.piechart_layout,
               responsive: false,
               title : chart1_title,
@@ -337,18 +336,18 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                 display:false
               },
             }
+
           });
 
           chart2_labels_count_test=chart2_labels_count_test.map(item=>arr[item-1]);
           this.chart2 = new Chart('canvas2', {
-            type: 'radar',
+            type: 'polarArea',
             data:{
 
               labels:subcatlabels_small,
               datasets: [{
               //  datalabels : chart2_labels_test,
                labels : subcatlabels_small,
-               type:'polarArea',
                 data: chart2_labels_count_test,
                 backgroundColor: chart2_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
               }],
@@ -360,7 +359,8 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
 
               scale:{
                 pointLabels: {
-                  fontSize: 20
+                  fontSize: 20,
+                  display:true,
               },
                 ticks:{
                   min:0,
@@ -380,13 +380,13 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                 }
               },
 
-              tooltips: {
-                enabled:false
-              },
+              tooltips:cc.polarchart_tooltips,
               layout: cc.piechart_layout,
               responsive: false,
               title : chart2_title,
-              legend:{
+              legend:{ tooltips: {
+                enabled:false
+              },
                 display:false
               },
             }
@@ -394,14 +394,13 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
 
           chart3_labels_count_test = chart3_labels_count_test.map(item=>arr[item-1]);
           this.chart3 = new Chart('canvas3', {
-            type: 'radar',
+            type: 'polarArea',
             data:{
 
               labels:subcatlabels_small,
               datasets: [{
               //  datalabels : chart2_labels_test,
                labels : subcatlabels_small,
-               type:'polarArea',
                 data: chart3_labels_count_test,
                 backgroundColor: chart3_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
               }],
@@ -412,7 +411,8 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
 
               scale:{
                 pointLabels: {
-                  fontSize: 20
+                  fontSize: 20,
+                  display:true,
               },
                 ticks:{
                   min:0,
@@ -432,9 +432,8 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                 }
               },
 
-              tooltips: {
-                enabled:false
-              },
+              tooltips:cc.polarchart_tooltips,
+
               layout: cc.piechart_layout,
               responsive: false,
               title : chart3_title,
@@ -445,14 +444,13 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           });
           chart4_labels_count_test=chart4_labels_count_test.map(item=>arr[item-1]);
           this.chart4 = new Chart('canvas4', {
-            type: 'radar',
+            type: 'polarArea',
             data:{
 
               labels:subcatlabels_small,
               datasets: [{
               //  datalabels : chart2_labels_test,
                labels : subcatlabels_small,
-               type:'polarArea',
                 data: chart4_labels_count_test,
                 backgroundColor: chart4_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
               }],
@@ -462,7 +460,8 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
 
               scale:{
                 pointLabels: {
-                  fontSize: 20
+                  fontSize: 20,
+                  display:true,
               },
                 ticks:{
                   min:0,
@@ -482,9 +481,8 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                 }
               },
 
-              tooltips: {
-                enabled:false
-              },
+              tooltips:cc.polarchart_tooltips,
+
               layout: cc.piechart_layout,
               responsive: false,
               title : chart4_title,
@@ -495,14 +493,13 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           });
           chart5_labels_count_test = chart5_labels_count_test.map(item=>arr[item-1]);
               this.chart5 = new Chart('canvas5', {
-                type: 'radar',
+                type: 'polarArea',
                 data:{
 
                   labels:subcatlabels_small,
                   datasets: [{
                   //  datalabels : chart2_labels_test,
                    labels : subcatlabels_small,
-                   type:'polarArea',
                     data: chart5_labels_count_test,
                     backgroundColor: chart5_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
                   }],
@@ -512,7 +509,8 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
 
                   scale:{
                     pointLabels: {
-                      fontSize: 20
+                      fontSize: 20,
+                      display:true
                   },
                     ticks:{
                       min:0,
@@ -531,10 +529,8 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                       display: false
                     }
                   },
+                  tooltips:cc.polarchart_tooltips,
 
-                  tooltips: {
-                    enabled:false
-                  },
                   layout: cc.piechart_layout,
                   responsive: false,
                   title : chart5_title,
