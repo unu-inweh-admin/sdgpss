@@ -1306,120 +1306,6 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
              }
 
           }
-
-
-      //  else if(r['question_type']=='8a'){
-      //       if(results[i].value==="Yes"){
-      //         chart4_count_array_test.push(results[i]['value_weight']);
-
-      //       }
-      //       else if(results[i].value==="No"){
-      //         chart4_count_array_test.push(results[i]['value_weight']);
-      //       }
-      //       else if(results[i].value==="Unknown"){
-      //         chart4_count_array_test.push(results[i]['value_weight']);
-      //       }
-      //       else if(results[i].value==="In Development"){
-      //         chart4_count_array_test.push(results[i]['value_weight']);
-      //        }
-      //       //  chart4_count_array_test.splice(9);
-      //        console.log("chart4_count_array_test=>",chart4_count_array_test);
-
-      //     }
-      //  else if(r['question_type']=='9a'){
-      //       if(results[i].value==="Yes"){
-      //         chart5_count_array_test.push(results[i].value_weight);
-
-      //       }
-      //       else if(results[i].value==="No"){
-      //         chart5_count_array_test.push(results[i]['value_weight']);
-      //       }
-      //       else if(results[i].value==="Unknown"){
-      //         chart5_count_array_test.push(results[i]['value_weight']);
-      //       }
-      //       else if(results[i].value==="In Development"){
-      //         chart5_count_array_test.push(results[i]['value_weight']);
-      //        }
-      //       //  chart5_count_array_test.splice(9)
-      //        console.log("chart5_count_array_test=>",chart5_count_array_test);
-
-      //     }
-
-      //   else if(r['question_type']=="10 Default"){
-      //       if(results[i].value==="Yes"){
-      //         chart6_count_array_test.push(results[i]['value_weight']);
-
-      //       }
-      //       else if(results[i].value==="No"){
-      //         chart6_count_array_test.push(results[i]['value_weight']);
-      //       }
-      //       else if(results[i].value==="Unknown"){
-      //         chart6_count_array_test.push(results[i]['value_weight']);
-      //       }
-      //       else if(results[i].value==="In development"){
-      //         chart6_count_array_test.push(results[i]['value_weight']);
-      //        }
-      //       //  chart6_count_array_test.splice(9)
-      //       console.log('chart6_count_array_test',chart6_count_array_test);
-
-
-      //     }
-
-      //   else if(r['question_type']=='11a'){
-      //       if(results[i].value==="Very High"){
-      //         chart7_count_array_test.push(results[i]['value_weight']);
-
-      //       }
-      //       else if(results[i].value==="Significant"){
-      //         chart7_count_array_test.push(results[i]['value_weight']);
-      //       }
-      //       else if(results[i].value==="Low"){
-      //         chart7_count_array_test.push(results[i]['value_weight']);
-      //       }
-      //       else if(results[i].value==="Unknown"){
-      //         chart7_count_array_test.push(results[i]['value_weight']);
-      //        }
-      //        console.log('chart7_count_array_test==>',chart7_count_array_test);
-      //       //  chart7_count_array_test.splice(9)
-
-      //     }
-      //   else if(r['question_type']=='14a'){
-      //       if(results[i].value==="Yes"){
-      //         chart8_count_array_test.push(results[i]['value_weight']);
-
-      //       }
-      //       else if(results[i].value==="No"){
-      //         chart8_count_array_test.push(results[i]['value_weight']);
-      //       }
-      //       else if(results[i].value==="Unknown"){
-      //         chart8_count_array_test.push(results[i]['value_weight']);
-      //       }
-      //       else if(results[i].value==="In Development"){
-      //         chart8_count_array_test.push(results[i]['value_weight']);
-      //        }
-      //     //   chart8_count_array_test.splice(9)
-      //       console.log('chart8_count_array_test==>',chart8_count_array_test);
-
-
-      //     }
-
-          // if(r['question_type'] == '2 Default'){
-          //   var value_weight_index = r['value_weight']-1;
-          //   chart1_pie_values[value_weight_index] += 1;
-          // }
-          // else if(r['question_type'] == '12 Default'){
-          //   var sci = get_subcat_index(co,sco);
-          //   chart5_results[sci] = r['value'];
-          // }
-          // else if(r['question_type'] == '8e'){
-          //     chart2_pie_values[r['value_weight']-1]++;
-          // }
-          // else if(r['question_type'] == '10 Default'){
-          //     chart3_pie_values[r['value_weight']-1]++;
-          // }
-          // else if(r['question_type'] == '11a'){
-          //   chart4_pie_values[r['value_weight']-1]++;
-          //            }
         }
 
         var chart2_total = 0;
@@ -1513,14 +1399,13 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         let arr=[4,3,2,1];
         chart1_count_array_test=chart1_count_array_test.map(item=>arr[item-1]);
         this.chart1 = new Chart('canvas1', {
-          type: 'radar',
+          type: 'polarArea',
           data:{
 
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
              labels : subcatlabels_small,
-             type:'polarArea',
               data: chart1_count_array_test,
               backgroundColor: chart1_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
             }],
@@ -1529,6 +1414,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             startAngle:11,
             scale:{
               pointLabels: {
+                display:true,
                 fontSize: 20
             },
               ticks:{
@@ -1549,9 +1435,8 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               }
             },
 
-            tooltips: {
-              enabled:false
-            },
+            tooltips:cc.polarchart_tooltips,
+
             layout: cc.piechart_layout,
             responsive: false,
             title : chart1_title,
@@ -1563,14 +1448,13 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
 
         chart2_count_array_test=chart2_count_array_test.map(item=>arr[item-1]);
         this.chart2 = new Chart('canvas2', {
-          type: 'radar',
+          type: 'polarArea',
           data:{
 
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
              labels : subcatlabels_small,
-             type:'polarArea',
               data: chart2_count_array_test,
               backgroundColor: chart2_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
             }],
@@ -1581,6 +1465,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
 
             scale:{
               pointLabels: {
+                display:true,
                 fontSize: 20
             },
               ticks:{
@@ -1600,10 +1485,8 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                 display: false
               }
             },
+            tooltips:cc.polarchart_tooltips,
 
-            tooltips: {
-              enabled:false
-            },
             layout: cc.piechart_layout,
             responsive: false,
             title : chart2_title,
@@ -1614,14 +1497,13 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         });
         chart3_count_array_test=chart3_count_array_test.map(item=>arr[item-1]);
         this.chart3 = new Chart('canvas3', {
-          type: 'radar',
+          type: 'polarArea',
           data:{
 
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
              labels : subcatlabels_small,
-             type:'polarArea',
               data: chart3_count_array_test,
               backgroundColor: chart3_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
             }],
@@ -1631,6 +1513,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
 
             scale:{
               pointLabels: {
+                display:true,
                 fontSize: 20
             },
               ticks:{
@@ -1650,10 +1533,8 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                 display: false
               }
             },
+            tooltips:cc.polarchart_tooltips,
 
-            tooltips: {
-              enabled:false
-            },
             layout: cc.piechart_layout,
             responsive: false,
             title : chart3_title,
@@ -1665,14 +1546,13 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         //4 from here
         chart4_count_array_test=chart4_count_array_test.map(item=>arr[item-1]);
         this.chart4 = new Chart('canvas4', {
-          type: 'radar',
+          type: 'polarArea',
           data:{
 
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
              labels : subcatlabels_small,
-             type:'polarArea',
               data: chart4_count_array_test,
               backgroundColor: chart4_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
             }],
@@ -1682,6 +1562,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
 
             scale:{
               pointLabels: {
+                display:true,
                 fontSize: 20
             },
               ticks:{
@@ -1701,9 +1582,8 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               }
             },
 
-            tooltips: {
-              enabled:false
-            },
+            tooltips:cc.polarchart_tooltips,
+
             layout: cc.piechart_layout,
             responsive: false,
             title : chart4_title,
@@ -1715,14 +1595,13 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
 
         chart5_count_array_test=chart5_count_array_test.map(item=>arr[item-1]);
         this.chart5 = new Chart('canvas5', {
-          type: 'radar',
+          type: 'polarArea',
           data:{
 
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
              labels : subcatlabels_small,
-             type:'polarArea',
               data: chart5_count_array_test,
               backgroundColor: chart5_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
             }],
@@ -1732,6 +1611,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
 
             scale:{
               pointLabels: {
+                display:true,
                 fontSize: 20
             },
               ticks:{
@@ -1750,10 +1630,8 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                 display: false
               }
             },
+            tooltips:cc.polarchart_tooltips,
 
-            tooltips: {
-              enabled:false
-            },
             layout: cc.piechart_layout,
             responsive: false,
             title : chart5_title,
@@ -1764,14 +1642,13 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         });
         chart6_count_array_test=chart6_count_array_test.map(item=>arr[item-1]);
         this.chart6 = new Chart('canvas6', {
-          type: 'radar',
+          type: 'polarArea',
           data:{
 
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
              labels : subcatlabels_small,
-             type:'polarArea',
               data: chart6_count_array_test,
               backgroundColor: chart6_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
             }],
@@ -1782,6 +1659,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
 
             scale:{
               pointLabels: {
+                display:true,
                 fontSize: 20
             },
               ticks:{
@@ -1800,10 +1678,8 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                 display: false
               }
             },
+            tooltips:cc.polarchart_tooltips,
 
-            tooltips: {
-              enabled:false
-            },
             layout: cc.piechart_layout,
             responsive: false,
             title : chart6_title,
@@ -1816,14 +1692,13 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         //7 from here
         chart7_count_array_test=chart7_count_array_test.map(item=>arr[item-1]);
         this.chart7 = new Chart('canvas7', {
-          type: 'radar',
+          type: 'polarArea',
           data:{
 
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
              labels : subcatlabels_small,
-             type:'polarArea',
               data: chart7_count_array_test,
               backgroundColor: chart7_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
             }],
@@ -1833,6 +1708,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
 
             scale:{
               pointLabels: {
+                display:true,
                 fontSize: 20
             },
               ticks:{
@@ -1851,10 +1727,8 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
                 display: false
               }
             },
+            tooltips:cc.polarchart_tooltips,
 
-            tooltips: {
-              enabled:false
-            },
             layout: cc.piechart_layout,
             responsive: false,
             title : chart7_title,
@@ -1865,14 +1739,13 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         });
         chart8_count_array_test=chart8_count_array_test.map(item=>arr[item-1]);
         this.chart8 = new Chart('canvas8', {
-          type: 'radar',
+          type: 'polarArea',
           data:{
 
             labels:subcatlabels_small,
             datasets: [{
             //  datalabels : chart5_labels_test,
              labels : subcatlabels_small,
-             type:'polarArea',
               data: chart8_count_array_test,
               backgroundColor: chart8_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
             }],
@@ -1882,6 +1755,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
 
             scale:{
               pointLabels: {
+                display:true,
                 fontSize: 20
             },
               ticks:{
@@ -1901,9 +1775,8 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               }
             },
 
-            tooltips: {
-              enabled:false
-            },
+            tooltips:cc.polarchart_tooltips,
+
             layout: cc.piechart_layout,
             responsive: false,
             title : chart8_title,
