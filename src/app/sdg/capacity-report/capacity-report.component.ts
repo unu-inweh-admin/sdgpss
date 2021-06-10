@@ -100,13 +100,12 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
       chart1_question_weights=chart1_question_weights.map(item=>arr[item-1]);
 
       this.chart1 = new Chart('canvas1', {
-        type: 'radar',
+        type: 'polarArea',
         data:{
 
           labels:subcatlabels_small,
           datasets: [{
            labels : subcatlabels_small,
-           type:'polarArea',
             data: chart1_question_weights,
             backgroundColor: chart1_question_weights.map(item => cc.polarArea_colors_col1[item-1])
           }],
@@ -116,6 +115,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
 
           scale:{
             pointLabels: {
+              display:true,
               fontSize: 20
           },
             ticks:{
@@ -135,10 +135,8 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
               display: false
             }
           },
+          tooltips:cc.polarchart_tooltips,
 
-          tooltips: {
-            enabled:false
-          },
           layout: cc.piechart_layout,
           responsive: false,
           title : chart1_title,
@@ -164,13 +162,12 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
       chart2_question_weights = chart2_question_weights.map(item=>arr[item-1]);
 
       this.chart2 = new Chart('canvas2', {
-        type: 'radar',
+        type: 'polarArea',
         data:{
 
           labels:subcatlabels_small,
           datasets: [{
            labels : subcatlabels_small,
-           type:'polarArea',
             data: chart2_question_weights,
             backgroundColor: chart2_question_weights.map(item => cc.polarArea_colors_col1[item-1])
           }],
@@ -180,6 +177,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
 
           scale:{
             pointLabels: {
+              display:true,
               fontSize: 20
           },
             ticks:{
@@ -199,10 +197,8 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
               display: false
             }
           },
+          tooltips:cc.polarchart_tooltips,
 
-          tooltips: {
-            enabled:false
-          },
           layout: cc.piechart_layout,
           responsive: false,
           title : chart2_title,
@@ -228,13 +224,12 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         chart3_question_weights=chart3_question_weights.map(item=>arr[item-1]);
 
         this.chart3 = new Chart('canvas3', {
-            type: 'radar',
+            type: 'polarArea',
           data:{
 
             labels:subcatlabels_small,
             datasets: [{
              labels : subcatlabels_small,
-             type:'polarArea',
               data: chart3_question_weights,
               backgroundColor: chart3_question_weights.map(item => cc.polarArea_colors_col1[item-1])
             }],
@@ -263,9 +258,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
               }
             },
 
-            tooltips: {
-              enabled:false
-            },
+            tooltips:cc.polarchart_tooltips,
             layout: cc.piechart_layout,
             responsive: false,
             title : chart3_title,

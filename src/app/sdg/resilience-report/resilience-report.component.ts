@@ -311,11 +311,11 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
             	var weight_index = res[i]['value_weight']-1;
               chart11_labels_count[weight_index]+=1;
             }
-            else if (res[i].question_category_type_name=='r15' && res[i].question_type_name=='r15a')
-            {
-            	var weight_index = res[i]['value_weight']-1;
-              chart12_labels_count[weight_index]+=1;
-            }
+            // else if (res[i].question_category_type_name=='r15' && res[i].question_type_name=='r15a')
+            // {
+            // 	var weight_index = res[i]['value_weight']-1;
+            //   chart12_labels_count[weight_index]+=1;
+            // }
           }
 
           //convert this count array into percentage array to show in pie chart
@@ -484,14 +484,13 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
            let arr=[4,3,2,1];
             qt_r13_labels_count_test=qt_r13_labels_count_test.map(item=>arr[item-1]);
               this.chart2 = new Chart('canvas2', {
-                type: 'radar',
+                type: 'polarArea',
                 data:{
 
                   labels:subcatlabels_small,
                   datasets: [{
                   //  datalabels : chart5_labels_test,
                    labels : subcatlabels_small,
-                   type:'polarArea',
                     data: qt_r13_labels_count_test,
                     backgroundColor: qt_r13_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
                   }],
@@ -512,10 +511,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                       display: false
                     }
                   },
+                  tooltips:cc.polarchart_tooltips,
 
-                  tooltips: {
-                    enabled:false
-                  },
                   layout: cc.piechart_layout,
                   responsive: false,
                   title : chart2_title,
@@ -618,14 +615,13 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
               chart5_labels_count_test=chart5_labels_count_test.map(item=>arr[item-1]);
               this.chart5 = new Chart('canvas5', {
-                type: 'radar',
+                type: 'polarArea',
                 data:{
 
                   labels:subcatlabels_small,
                   datasets: [{
                   //  datalabels : chart5_labels_test,
                    labels : subcatlabels_small,
-                   type:'polarArea',
                     data: chart5_labels_count_test,
                     backgroundColor: chart5_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
                   }],
@@ -635,7 +631,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
                   scale:{
                     pointLabels: {
-                      fontSize: 20
+                      fontSize: 20,
+                      display:true,
                   },
                     ticks:{
                       min:0,
@@ -654,10 +651,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                       display: false
                     }
                   },
+                  tooltips:cc.polarchart_tooltips,
 
-                  tooltips: {
-                    enabled:false
-                  },
                   layout: cc.piechart_layout,
                   responsive: false,
                   title : chart5_title,
@@ -693,14 +688,13 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
               chart6_labels_count_test=chart6_labels_count_test.map(item=>arr[item-1]);
               this.chart6 = new Chart('canvas6', {
-                type: 'radar',
+                type: 'polarArea',
                 data:{
 
                   labels:subcatlabels_small,
                   datasets: [{
                   //  datalabels : chart5_labels_test,
                    labels : subcatlabels_small,
-                   type:'polarArea',
                     data: chart6_labels_count_test,
                     backgroundColor: chart6_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
                   }],
@@ -711,7 +705,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
                   scale:{
                     pointLabels: {
-                      fontSize: 20
+                      fontSize: 20,
+                      display:true,
                   },
                     ticks:{
                       min:0,
@@ -730,10 +725,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                       display: false
                     }
                   },
+                  tooltips:cc.polarchart_tooltips,
 
-                  tooltips: {
-                    enabled:false
-                  },
                   layout: cc.piechart_layout,
                   responsive: false,
                   title : chart6_title,
@@ -745,14 +738,13 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
               chart7_labels_count_test=chart7_labels_count_test.map(item=>arr[item-1]);
               this.chart7 = new Chart('canvas7', {
-                type: 'radar',
+                type: 'polarArea',
                 data:{
 
                   labels:subcatlabels_small,
                   datasets: [{
                   //  datalabels : chart5_labels_test,
                    labels : subcatlabels_small,
-                   type:'polarArea',
                     data: chart7_labels_count_test,
                     backgroundColor: chart7_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
                   }],
@@ -763,7 +755,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
                   scale:{
                     pointLabels: {
-                      fontSize: 20
+                      fontSize: 20,
+                      display:true
                   },
                     ticks:{
                       min:0,
@@ -782,10 +775,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                       display: false
                     }
                   },
+                  tooltips:cc.polarchart_tooltips,
 
-                  tooltips: {
-                    enabled:false
-                  },
                   layout: cc.piechart_layout,
                   responsive: false,
                   title : chart7_title,
@@ -795,36 +786,15 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                 }
               });
 
-              // this.chart7 = new Chart('canvas7', {
-              //   type: 'polarArea',
-              //   data:{
-              //     labels: chart7_labels,
-              //     datasets: [{
-              //       datalabels : cc.percentage_datalabels,
-              //       data: chart7_labels_count,
-              //       backgroundColor: cc.polarArea_colors_col1
-              //     }],
-              //   },
-              //   options: {
-              //     tooltips: cc.piechart_tooltips,
-              //     layout: cc.piechart_layout,
-              //     responsive: false,
-              //     title : chart7_title,
-              //    legend: cc.piechart_legend
-              //   }
-              // });
-
-
               chart8_labels_count_test=chart8_labels_count_test.map(item=>arr[item-1]);
               this.chart8 = new Chart('canvas8', {
-                type: 'radar',
+                type: 'polarArea',
                 data:{
 
                   labels:subcatlabels_small,
                   datasets: [{
                   //  datalabels : chart5_labels_test,
                    labels : subcatlabels_small,
-                   type:'polarArea',
                     data: chart8_labels_count_test,
                     backgroundColor: chart8_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
                   }],
@@ -834,7 +804,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
                   scale:{
                     pointLabels: {
-                      fontSize: 20
+                      fontSize: 20,
+                      display:true
                   },
                     ticks:{
                       min:0,
@@ -864,35 +835,16 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   },
                 }
               });
-              // this.chart8 = new Chart('canvas8', {
-              //   type: 'polarArea',
-              //   data:{
-              //     labels: chart8_labels,
-              //     datasets: [{
-              //       datalabels : cc.percentage_datalabels,
-              //       data: chart8_labels_count,
-              //       backgroundColor: cc.polarArea_colors_col1
-              //     }],
-              //   },
-              //   options: {
-              //     tooltips: cc.piechart_tooltips,
-              //     layout: cc.piechart_layout,
-              //     responsive: false,
-              //     title : chart8_title,
-              //     legend: cc.piechart_legend
-              //   }
-              // });
 
               chart9_labels_count_test=chart9_labels_count_test.map(item=>arr[item-1]);
               this.chart9 = new Chart('canvas9', {
-                type: 'radar',
+                type: 'polarArea',
                 data:{
 
                   labels:subcatlabels_small,
                   datasets: [{
                   //  datalabels : chart5_labels_test,
                    labels : subcatlabels_small,
-                   type:'polarArea',
                     data: chart9_labels_count_test,
                     backgroundColor: chart9_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
                   }],
@@ -902,7 +854,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
                   scale:{
                     pointLabels: {
-                      fontSize: 20
+                      fontSize: 20,
+                      display:true
                   },
                     ticks:{
                       min:0,
@@ -922,9 +875,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                     }
                   },
 
-                  tooltips: {
-                    enabled:false
-                  },
+                  tooltips:cc.polarchart_tooltips,
+
                   layout: cc.piechart_layout,
                   responsive: false,
                   title : chart9_title,
@@ -935,25 +887,6 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               });
 
 
-
-              this.chart12 = new Chart('canvas12', {
-                type: 'polarArea',
-                data:{
-                  labels: chart12_labels,
-                  datasets: [{
-                    datalabels : cc.percentage_datalabels,
-                    data: chart12_labels_count,
-                    backgroundColor: cc.polarArea_colors_col1
-                  }],
-                },
-                options: {
-                  tooltips: cc.polarArea_colors_col1,
-                  layout: cc.piechart_layout,
-                  responsive: false,
-                  title : chart12_title,
-                  legend: cc.piechart_legend
-                }
-              });
 
 
 
