@@ -119,6 +119,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
 
           //go through each results elements
           for (i=0; i<res.length; i++){
+            console.log('res',res);
             var qtp = res[i].question_type_name;
             var sub_cat_index = this.subcat_index[res[i].sub_category];
 
@@ -318,14 +319,13 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
 
           chart1_count_array_test=chart1_count_array_test.map(item=>arr[item-1]);
           this.chart1 = new Chart('canvas1', {
-            type: 'radar',
+            type: 'polarArea',
             data:{
 
               labels:subcatlabels_small,
               datasets: [{
               //  datalabels : chart5_labels_test,
                labels : subcatlabels_small,
-               type:'polarArea',
                 data: chart1_count_array_test,
                 backgroundColor: chart1_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
               }],
@@ -335,6 +335,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
 
               scale:{
                 pointLabels: {
+                  display:true,
                   fontSize: 20
               },
                 ticks:{
@@ -355,9 +356,8 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                 }
               },
 
-              tooltips: {
-                enabled:false
-              },
+              tooltips:cc.polarchart_tooltips,
+
               layout: cc.piechart_layout,
               responsive: false,
               title : chart1_title,
@@ -366,53 +366,6 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               },
             }
           });
-          // this.chart1 = new Chart('canvas1', {
-          //   type: 'bar',
-          //   data:{
-          //     labels: subcatlabels_small,
-          //     datasets: [{
-          //         label: this.translation['Available funds as % of funds needed'],
-          //         data: available_funds_of_needed,
-          //         borderWidth: 1,
-          //         backgroundColor: cc.barchart_colors[0],
-          //         datalabels : cc.percentage_datalabels_small_white,
-          //     },{
-          //       label: this.translation['Positive responses for financial flows'],
-          //       data: financial_flows_percent,
-          //       borderWidth: 1,
-          //       backgroundColor: cc.barchart_colors[1],
-          //       datalabels : cc.percentage_datalabels_small
-          //   }]
-          //   },
-          //   options: {
-          //     legend: cc.barchart_legend_bottom,
-          //     tooltips: cc.barchart_tooltips,
-          //     layout: cc.barchart_layout,
-          //     responsive: false,
-          //     title : chart1_title,
-          //     scales: {
-          //       yAxes: [{
-          //         display: true,
-          //         ticks: {
-          //             fontSize: 18,
-          //             beginAtZero:true,
-          //             stepSize: 20,
-          //             min:0,
-          //             max:chart1_max,
-          //             callback: function(value, index, values) {
-          //                 return value + '%';
-          //             }
-          //         }
-          //       }],
-          //       xAxes: [{
-          //         categoryPercentage: 0.5,
-          //         barPercentage: 0.7,
-          //         display: true,
-          //         ticks: cc.data_ticks
-          //       }],
-          //     }
-          //   }
-          // });
 
           //change the translation of labels
           var labels1=['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
@@ -442,14 +395,13 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
 
           chart3_count_array_test=chart3_count_array_test.map(item=>arr[item-1]);
           this.chart3 = new Chart('canvas3', {
-            type: 'radar',
+            type: 'polarArea',
             data:{
 
               labels:subcatlabels_small,
               datasets: [{
               //  datalabels : chart5_labels_test,
                labels : subcatlabels_small,
-               type:'polarArea',
                 data: chart3_count_array_test,
                 backgroundColor: chart3_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
               }],
@@ -459,6 +411,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
 
               scale:{
                 pointLabels: {
+                  display:true,
                   fontSize: 20
               },
                 ticks:{
@@ -479,9 +432,8 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                 }
               },
 
-              tooltips: {
-                enabled:false
-              },
+              tooltips:cc.polarchart_tooltips,
+
               layout: cc.piechart_layout,
               responsive: false,
               title : chart3_title,
@@ -491,92 +443,19 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
             }
           });
 
-          // this.chart3 = new Chart('canvas3', {
-          //   type: 'bar',
-          //   data:{
-          //     labels: subcatlabels_small,
-          //     datasets: [{
-          //         label: [this.translation['Funds available (\'000,000 USD)']],
-          //         data: available_funds,
-          //         borderWidth: 1,
-          //         backgroundColor: cc.barchart_colors[0],
-          //         datalabels : cc.simple_datalabels
-          //     },
-          //     {
-          //         label: [this.translation['Funds needed (\'000,000 USD)']],
-          //         data: funds_needed,
-          //         borderWidth: 1,
-          //         backgroundColor: cc.barchart_colors[1],
-          //         datalabels : cc.simple_datalabels_black
-          //     }]
-          //   },
-          //   // plugins: {ChartDataLabels},
-          //   options: {
-          //       layout: cc.barchart_layout,
-          //       responsive: false,
-          //       title : chart3_title,
-          //       legend: cc.barchart_legend_bottom,
-          //       plugins: {
-          //         datalabels: {
-          //           // formatter: function(value, context) {
-          //           //   console.log(context)
-          //           //   return 'line1\nline2\n' + value;
-          //           // },
-          //           // display: function (context) {
-          //           //   return context.chart.isDatasetVisible(context.datasetIndex);
-          //           // }
-          //         }
-          //       },
-          //       scales: cc.scales_y_usd_x_sdg6
-          //   }
-          // });
 
           //change the translation of labels
           cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString]
           cc.scales_y_score_x_sdg6.yAxes[0].scaleLabel.labelString = this.translation['Score (0-100)']
-          // this.chart4 = new Chart('canvas4', {
-          //   type: 'bar',
-          //   data:{
-          //     labels: subcatlabels_small,
-          //     datasets: [{
-          //         label: this.translation['Accountability'],
-          //         data: accountability,
-          //         borderWidth: 1,
-          //         backgroundColor: cc.barchart_colors[0],
-          //         datalabels : cc.simple_datalabels
-          //     },{
-          //         label: this.translation['Attracting funds'],
-          //         data: funding_sources,
-          //         borderWidth: 1,
-          //         backgroundColor: cc.barchart_colors[1],
-          //         datalabels : cc.simple_datalabels_black
-          //     },{
-          //         label: this.translation['Funding for equity'],
-          //         data: funding_equity,
-          //         borderWidth: 1,
-          //         backgroundColor: cc.barchart_colors[3],
-          //         datalabels : cc.simple_datalabels
-          //     }]
-          //   },
-          //   options: {
-          //     tooltips: cc.barchart_tooltips_labels,
-          //     layout: cc.barchart_layout,
-          //     responsive: false,
-          //     title : chart4_title,
-          //     legend: cc.barchart_legend_bottom,
-          //     scales: cc.scales_y_score_x_sdg6
-          //   }
-          // });
           chart4_count_array_test=chart4_count_array_test.map(item=>arr[item-1]);
           this.chart4 = new Chart('canvas4', {
-            type: 'radar',
+            type: 'polarArea',
             data:{
 
               labels:subcatlabels_small,
               datasets: [{
               //  datalabels : chart5_labels_test,
                labels : subcatlabels_small,
-               type:'polarArea',
                 data: chart4_count_array_test,
                 backgroundColor: chart4_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
               }],
@@ -586,6 +465,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
 
               scale:{
                 pointLabels: {
+                  display:true,
                   fontSize: 20
               },
                 ticks:{
@@ -604,10 +484,8 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                   display: false
                 }
               },
+              tooltips:cc.polarchart_tooltips,
 
-              tooltips: {
-                enabled:false
-              },
               layout: cc.piechart_layout,
               responsive: false,
               title : chart4_title,
@@ -621,14 +499,13 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
 
           chart2_count_array_test=chart2_count_array_test.map(item=>arr[item-1]);
           this.chart5 = new Chart('canvas5', {
-            type: 'radar',
+            type: 'polarArea',
             data:{
 
               labels:subcatlabels_small,
               datasets: [{
               //  datalabels : chart5_labels_test,
                labels : subcatlabels_small,
-               type:'polarArea',
                 data: chart2_count_array_test,
                 backgroundColor: chart2_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
               }],
@@ -638,6 +515,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
 
               scale:{
                 pointLabels: {
+                  display:true,
                   fontSize: 20
               },
                 ticks:{
@@ -656,10 +534,8 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                   display: false
                 }
               },
+              tooltips:cc.polarchart_tooltips,
 
-              tooltips: {
-                enabled:false
-              },
               layout: cc.piechart_layout,
               responsive: false,
               title : chart5_title,
@@ -671,14 +547,13 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
 
           chart5_count_array_test=chart5_count_array_test.map(item=>arr[item-1]);
           this.chart6 = new Chart('canvas6', {
-            type: 'radar',
+            type: 'polarArea',
             data:{
 
               labels:subcatlabels_small,
               datasets: [{
               //  datalabels : chart5_labels_test,
                labels : subcatlabels_small,
-               type:'polarArea',
                 data: chart5_count_array_test,
                 backgroundColor: chart5_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
               }],
@@ -688,6 +563,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
 
               scale:{
                 pointLabels: {
+                  display:true,
                   fontSize: 20
               },
                 ticks:{
@@ -706,10 +582,8 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                   display: false
                 }
               },
+              tooltips:cc.polarchart_tooltips,
 
-              tooltips: {
-                enabled:false
-              },
               layout: cc.piechart_layout,
               responsive: false,
               title : chart6_title,
@@ -721,24 +595,6 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
 
 
 
-          // this.chart5 = new Chart('canvas5', {
-          //   type: 'pie',
-          //   data:{
-          //     labels: qt_f12_labels,
-          //     datasets: [{
-          //         datalabels : cc.percentage_datalabels,
-          //         data: qt_f12_labels_count,
-          //         backgroundColor: cc.piechart_colors_blue
-          //     }],
-          //   },
-          //   options: {
-          //     tooltips: cc.piechart_tooltips,
-          //     layout: cc.piechart_layout,
-          //     responsive: false,
-          //     title : chart5_title,
-          //     legend: cc.piechart_legend
-          //   }
-          // });
 
         setInterval(() => {
           this.loading = false;
