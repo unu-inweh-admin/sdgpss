@@ -79,7 +79,6 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
       }
 
         this.resultService.getResultData(COMP).subscribe(res => {
-         console.log(res)
           let qt_r14 = [];
           let qt_r15b = [];
           var qt_r13_labels_count = [0,0,0,0];
@@ -100,7 +99,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
           var chart6_labels = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
 
 
-          var chart6_labels_count_test = [0,0,0,0];
+          var chart6_labels_count_test = [];
           var chart6_labels_test = [this.translation['yes'], this.translation['no'], this.translation['unknown'], this.translation['in development']];
 
           var chart7_labels_count = [0,0,0,0];
@@ -140,7 +139,6 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
           //go through each results elements
           for (i=0; i<res.length; i++){
-            console.log('res==>',res);
             if(res[i].question_type_name=='r14')
               qt_r14[this.subcat_index[res[i].sub_category]] = parseInt(res[i].value);
             else if (res[i].question_type_name=='r15b_new')
@@ -172,25 +170,12 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                 qt_r13_labels_count_test.push(res[i]['value_weight']);
 
               }
-            //	var weight_index = res[i]['value_weight']-1;
-             // qt_r13_labels_count[weight_index]+=1;
-
-             console.log("qt_r13_labels_count_test"+qt_r13_labels_count_test);
-
-
             }
 
 
 
             else if (res[i].question_category_type_name=='r1')
             {
-
-
-             // var weight_index = res[i]['value_weight']-1;
-            //  console.log("weight_index==>"+weight_index)
-             // chart5_labels_count[weight_index]+=1;
-             // console.log("chart5_labels_count===>"+chart5_labels_count)
-
              if(res[i].value==="Yes"){
                chart5_labels_count_test.push(res[i]['value_weight']);
 
@@ -205,21 +190,10 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                chart5_labels_count_test.push(res[i]['value_weight']);
                            }
 
-
-
-
              }
-
-
-
-
 
             else if (res[i].question_category_type_name=='r2')
             {
-            	// var weight_index = res[i]['value_weight']-1;
-              // chart6_labels_count[weight_index]+=1;
-
-
              if(res[i].value==="Yes"){
               chart6_labels_count_test.push(res[i]['value_weight']);
 
@@ -234,14 +208,9 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               chart6_labels_count_test.push(res[i]['value_weight']);
                           }
 
-
-
-
             }
             else if (res[i].question_category_type_name=='r3')
             {
-           // 	var weight_index = res[i]['value_weight']-1;
-            //  chart7_labels_count[weight_index]+=1;
 
             if(res[i].value==="Yes"){
               chart7_labels_count_test.push(res[i]['value_weight']);
@@ -262,9 +231,6 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
             else if (res[i].question_category_type_name=='r4')
             {
-            	// var weight_index = res[i]['value_weight']-1;
-              // chart8_labels_count[weight_index]+=1;
-
               if(res[i].value==="Yes"){
                 chart8_labels_count_test.push(res[i]['value_weight']);
 
@@ -284,8 +250,6 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
             }
             else if (res[i].question_category_type_name=='r8')
             {
-            	// var weight_index = res[i]['value_weight']-1;
-              // chart9_labels_count[weight_index]+=1;
               if(res[i].value==="Yes"){
                 chart9_labels_count_test.push(res[i]['value_weight']);
 
@@ -311,12 +275,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
             	var weight_index = res[i]['value_weight']-1;
               chart11_labels_count[weight_index]+=1;
             }
-            // else if (res[i].question_category_type_name=='r15' && res[i].question_type_name=='r15a')
-            // {
-            // 	var weight_index = res[i]['value_weight']-1;
-            //   chart12_labels_count[weight_index]+=1;
-            // }
-          }
+           }
 
           //convert this count array into percentage array to show in pie chart
           for (var i=0; i< qt_r13_labels_count.length; i++)
@@ -521,75 +480,9 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   },
                 }
               });
-                // ================================================================
-                // let arr=[4,3,2,1];
-
-                // let color = qt_r13_labels_count_test.map(item => cc.polarArea_colors_col1[item-1]);
-                // // color[0] = '#abd9d6';
-                // let dddata = chart5_labels_test.map(item=>{ let dataset = { label: item,  type:'polarArea', data: qt_r13_labels_count_test, backgroundColor: color} })
-                //   this.chart2 = new Chart('canvas2', {
-                //     type: 'radar',
-                //     data:{
-
-                //       labels:subcatlabels_small,
-                //       datasets: [{
-                //         type:'polarArea',
-                //         data: qt_r13_labels_count_test,
-                //         backgroundColor: color,
-
-                //       }
-                //     ],
-                //     },
-                //     options: {
-                //       legend: {
-                //         display: false
-                //     },
-
-                //       scale:{
-                //                 ticks:{
-                //                   display:false,
-                //                   beginAtZero:true
-
-                //                 }
-                //               },
-                //       plugins: {
-                //                   datalabels: {
-                //                     display: false
-                //                   }
-                //                 },
-                //       tooltips: {
-                //                   enabled:false
-                //                 },
-                //       layout: cc.piechart_layout,
-                //       responsive: false,
-                //       title : chart2_title,
-                //     }
-                //   });
-                // // ========================================================
 
               // translating the legends
                 cc.scales_y_percent_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_percent_x_sdg6.xAxes[0].scaleLabel.labelString]
-                // this.chart3 = new Chart('canvas3', {
-              //   type: 'bar',
-              //   data:{
-              //     labels: chart5_labels,
-              //     datasets: [{
-              //       label: 'Percentage',
-              //       data: qt_r11_labels_perc,
-              //       borderWidth: 1,
-              //       backgroundColor: cc.barchart_colors[0],
-              //       datalabels : cc.percentage_datalabels_small_white
-              //     }]
-              //   },
-              //   options: {
-              //     tooltips: cc.barchart_tooltips,
-              //     layout: cc.barchart_layout,
-              //     responsive: false,
-              //     title : chart3_title,
-              //     //legend: cc.barchart_legend,
-              //     //scales: cc.scales_y_percent_x_sdg6
-              //   }
-              // });
 
               this.chart4 = new Chart('canvas4', {
                 type: 'polarArea',
@@ -608,8 +501,6 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   layout: cc.barchart_layout,
                   responsive: false,
                   title : chart4_title,
-                 // legend: cc.barchart_legend,
-                 // scales: cc.scales_y_percent_x_sdg6
                 }
               });
 
@@ -662,30 +553,6 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                 }
               });
 
-
-
-              // let dd = [4,3,2,1];
-              // chart5_labels_count_test = chart5_labels_count_test.map(item => dd[item-1]);
-              // this.chart5 = new Chart('canvas5', {
-              //   type: 'polarArea',
-              //   data:{
-              //     labels: chart5_labels_test,
-              //     datasets: [{
-              //    //   datalabels : chart5_labels,
-              //       data: chart5_labels_count_test,
-              //       backgroundColor:chart5_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
-              //     }],
-              //   },
-              //   tooltips: cc.piechart_tooltips,
-              //   options: {
-              //     layout: cc.piechart_layout,
-              //     responsive: false,
-              //     title : chart5_title,
-              //    legend: cc.piechart_legend
-              //   }
-              // });
-
-
               chart6_labels_count_test=chart6_labels_count_test.map(item=>arr[item-1]);
               this.chart6 = new Chart('canvas6', {
                 type: 'polarArea',
@@ -693,14 +560,12 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
                   labels:subcatlabels_small,
                   datasets: [{
-                  //  datalabels : chart5_labels_test,
                    labels : subcatlabels_small,
                     data: chart6_labels_count_test,
                     backgroundColor: chart6_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
                   }],
                 },
                 options: {
-
                   startAngle:11,
 
                   scale:{
