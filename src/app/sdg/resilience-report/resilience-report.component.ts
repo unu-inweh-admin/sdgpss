@@ -823,10 +823,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                       display: false
                     }
                   },
+                  tooltips:cc.polarchart_tooltips,
 
-                  tooltips: {
-                    enabled:false
-                  },
                   layout: cc.piechart_layout,
                   responsive: false,
                   title : chart8_title,
