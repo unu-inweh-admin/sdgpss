@@ -107,8 +107,8 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     this.summaryColumns$ = this.summaryService.getAll();
     this.subscription1 = this.summaryColumns$.subscribe( data => {
 
-        console.log('data');
-        console.log(data);
+        //console.log('data');
+        //console.log(data);
         this.extractColumns(data);
         this.extractRows(data);
         this.calculateDRR();
@@ -121,8 +121,8 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       //  this.summaryData['Finance']['subComponents']
  this.summaryData['Finance']['subComponents']
  delete this.summaryData['Finance']['subComponents']['Accountability'];
-      console.log('this.summaryData');
-      console.log(this.summaryData);
+      //console.log('this.summaryData');
+      //console.log(this.summaryData);
       });
   }
 
@@ -236,7 +236,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     }
     var arr = [per_value_yes,per_value_no,per_value_dev,per_value_unknown]
     var indexOfMaxValue = arr.indexOf(Math.max(...arr));
-
     if (indexOfMaxValue == 0 ){                         //1. Yes, -> 0
       result_obj.class = "green"
       result_obj.result = this.translation["Adequate"]
@@ -538,7 +537,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       obj.perc_yes=0;
       obj.total=0;
       let qcg = this.qcgToSSC[resobj.question_category_group]
-      //console.log('qcg1',qcg);
       if(qcg !== undefined)
 
         this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
@@ -556,12 +554,8 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       obj.perc_dev++;
 
     //terminating condition
-    if (curr_qcat_name == 'f12'){
       let sub_category = String(resobj.sub_category)
       sub_category = sub_category.substring(1);
-      Object.keys(obj).forEach(function(key) {
-        obj[key]=obj[key]/2;
-      });
       let result = this.generateResultRevised(obj.perc_yes, obj.perc_no,obj.perc_dev, obj.perc_unknown);
       obj.perc_dev=0;
       obj.perc_no=0;
@@ -569,10 +563,9 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       obj.perc_yes=0;
       obj.total=0;
       let qcg = this.qcgToSSC[resobj.question_category_group]
-     // console.log('qcg3',qcg);
       if(qcg !== undefined)
         this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
-  }
+
 }
   calculateFinanceEquity(resobj, obj){
 
@@ -596,7 +589,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       obj.perc_yes=0;
       obj.total=0;
       let qcg = this.qcgToSSC[resobj.question_category_group]
-     // console.log('qcg4',qcg);
       if(qcg !== undefined)
         this.summaryData["Finance"]["subComponents"][qcg][sub_category] = result;
 
@@ -709,13 +701,11 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
           row[key]=row[key]/3;
         });
         let result = this.generateResultRevised(perc_ans.perc_yes,perc_ans.perc_no,perc_ans.perc_dev,perc_ans.perc_unknown);
-      //console.log('result',result);
       perc_ans.perc_unknown=0;
       perc_ans.perc_yes=0;
       perc_ans.perc_dev=0;
       perc_ans.perc_no=0;
       let qcg = this.qcgToSSC[row.question_category_group]
-     // console.log('qcg3',qcg);
       if(qcg !== undefined)
         this.summaryData["Policy & Institutional"]["subComponents"][qcg][sub_category] = result;
     }
@@ -785,10 +775,8 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       obj.perc_yes=0;
       let qcg = this.qcgToSSC[resobj.question_category_group];
        //National Policy
-      //console.log('qcg1',qcg);
       if(qcg !== undefined)
           this.summaryData["Gender"]["subComponents"][qcg][sub_category] = result;
-        //  console.log('result1',result);
 
       }
 
@@ -817,10 +805,8 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       obj.perc_yes=0;
       let qcg = this.qcgToSSC[resobj.question_category_group];
        //Governance
-     // console.log('qcg2',qcg);
       if(qcg !== undefined)
           this.summaryData["Gender"]["subComponents"][qcg][sub_category] = result;
-          console.log('result2',result);
 
       }
   }
@@ -847,11 +833,9 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     obj.perc_dev=0;
     obj.perc_no=0;
     let qcg = this.qcgToSSC['Organizations'];
-   // console.log('qcg3',qcg);
      //Organisation mainstreaming
     if(qcg !== undefined)
       this.summaryData["Gender"]["subComponents"][qcg][sub_category] = result;
-    //  console.log('result3',result);
   }
 }
   calculateGender(){
@@ -930,7 +914,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
     obj.perc_dev=0;
     obj.perc_no=0;
     let qcg = this.qcgToSSC[row.question_category_group]
-    console.log('qcg1',qcg);
     if(qcg !== undefined)
       this.summaryData["Capacity"]["subComponents"][qcg][sub_category] = result;
   }
@@ -955,7 +938,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       obj.perc_unknown=0;
       obj.perc_yes=0;
       let qcg = this.qcgToSSC[resobj.question_category_group]
-      console.log('qcg2',qcg);
       if(qcg !== undefined)
         this.summaryData["Capacity"]["subComponents"][qcg][sub_category] = result;
     }
@@ -980,7 +962,6 @@ export class ViewSummaryComponent implements OnInit, OnDestroy {
       obj.perc_unknown=0;
       obj.perc_yes=0;
       let qcg = this.qcgToSSC[resobj.question_category_group]
-      console.log('qcg3',qcg);
       if(qcg !== undefined)
         this.summaryData["Capacity"]["subComponents"][qcg][sub_category] = result;
     }
