@@ -166,10 +166,7 @@ export const ChartConfig = {
         mode: 'single',
         callbacks: {
             label: function(tooltipItems, data) {
-                //original one
-                //return data.labels[tooltipItems.index] + ': ' + data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
-                //edit by os
-                return data.labels[tooltipItems.index] + ': ' + data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '.';
+                return data.labels[tooltipItems.index] + ': ' + data.datasets[tooltipItems.datasetIndex].data[tooltipItems.index] + '%';
             }
         }
     },
@@ -800,13 +797,17 @@ var en_to_fr = {
 'partial capacity':'Capacité Moyenne',
 'significant capacity':'Capacité Importante',
 'complete capacity':'Capacité Complète',
+'No Capacity' : 'Capacité adéquate',
+'Inadequate Capacity':'Capacité insuffisante',
+'Adequate Capacity':'Aucune capacité',
 'yes':'Oui',
 'no':'Non',
 'unknown':'Inconnu',
 'Unknown':'Pas de données',
 'other':'Autre',
 'not applicable':'Non applicable',
-'in development':'En cours',
+//'in development':'En cours',
+'in development':'En développement',
 'In development':'En développement',
 'lead ministry/ institution 1':'Ministère / Institution Responsable 1',
 'lead ministry/ institution 2':'Ministère / Institution Responsable 2',
@@ -867,6 +868,7 @@ var en_to_fr = {
 'Capacity building needed at the national level': "Renforcement des capacités nécessaires à l'échelle nationale ",
 'to achieve SDG 6 in the country-building':"pour atteindre l’ODD 6 dans le pays",
 'Capacity available at the national level':"Capacités disponibles à l'échelle nationale",
+'Financing and expenditure plans developed and publicly':'Capacités disponibles à léchelle nationale',
 'to achieve SDG 6 in the country-available': 'pour atteindre l’ODD 6 dans le pays',
 'Importance of human resources development for implementation of SDG 6': ["Importance du développement des ressources humaines ","pour l’implémentation de l'ODD 6"],
 'Importance of knowledge and data in implementation of SDG 6': "Importance des connaissances et des données pour l’implémentation de l'ODD 6",
@@ -880,7 +882,10 @@ var en_to_fr = {
 'Number of events': "Nombre d'événements",
 'Number of employees': 'Nombre d’employé(e)s',
 'SDG 6 indicator': 'Indicateur de l’ODD 6',
+'Mechanisms addressing capacity building at the national':"Mécanismes traitant du renforcement des capacités à l'échelle nationale pour les indicateurs de l'ODD 6",
+'Level of available capacity at the national level':"Niveau de capacité disponible è l'échelle nationale pour atteindre les indicateurs de l'ODD 6",
 'Availability of financial flows for each SDG 6 Indicators': "Disponibilité des flux financiers pour chaque indicateur de l'ODD 6",
+'Lead Ministries/Institutions on track to build critical':["Ministères / institutions chefs de file en bonne voie pour renforcer les capacités essentielles pour soutenir ","les plans d'action pour les indicateurs de l'ODD 6"],
 'Estimated funds to achieve each SDG 6 indicators by 2030': "Fonds estimés pour atteindre chaque indicateur de l'ODD 6 d'ici 2030",
 'Funds needed and available for each SDG 6 indicators in the current year': "Fonds nécessaires et fonds disponibles pour chaque indicateur de l'ODD 6 dans l'année en cours",
 'Progress on accountability, attracting funds and funding for equity': ["Progrès en matière de responsabilité, d'attraction de fonds et de financement pour l'équité"],
@@ -1076,10 +1081,10 @@ var en_to_en = {
 'Financing score': 'Financing score',
 'Change in the area extent of water-related ecosystems': 'Change in the area extent of water-related ecosystems',
 'Change in quantity of water contained within these ecosystems': 'Change in quantity of water contained within these ecosystems',
-'Mechanisms addressing capacity building at the national': 'Mechanisms addressing capacity building at the national',
+'Mechanisms addressing capacity building at the national': 'Mechanisms addressing capacity building at the national level for SDG 6 indicators',
 'to achieve SDG 6 in the country-building':'to achieve SDG 6 in the country',
 'Capacity available at the national level':'Capacity available at the national level',
-'Level of available capacity at the national level':'Level of available capacity at the national level',
+'Level of available capacity at the national level':'Level of available capacity at the national level for acheiving SDG 6 indicator',
 'to achieve SDG 6 in the country-available': 'to achieve SDG 6 in the country',
 'for acheiving SDG 6 indicator':'for acheiving SDG 6 indicator',
 'level for SDG 6 indicators':'level for SDG 6 indicators',
