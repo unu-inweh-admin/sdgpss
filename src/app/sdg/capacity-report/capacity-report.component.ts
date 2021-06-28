@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js';
 import 'chartjs-plugin-datalabels';
+import 'chartjs-plugin-labels';
 import { AlertService, ResultService } from '../../_services/index';
 import { environment } from '../../../environments/environment';
 import * as GlobalVariables from '../globals/globals';
@@ -25,6 +26,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
   chart1 = [];
   chart2 = [];
   chart3 = [];
+  cus_lab = '';
   loading = true;
   subscription1:Subscription;
   subscription2:Subscription;
@@ -76,9 +78,10 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         var chart1_title = Object.assign({}, cc.chart_title);
         var chart2_title = Object.assign({}, cc.chart_title);
         var chart3_title = Object.assign({}, cc.chart_title);
-        chart1_title.text = [this.translation['Mechanisms addressing capacity building at the national'], this.translation['level for SDG 6 indicators']];
-        chart2_title.text = [this.translation['Level of available capacity at the national level'], this.translation['for acheiving SDG 6 indicator']];
+        chart1_title.text = [this.translation['Mechanisms addressing capacity building at the national']];
+        chart2_title.text = [this.translation['Level of available capacity at the national level']];
         chart3_title.text = [...this.translation['Lead Ministries/Institutions on track to build critical']];
+
 
         cc.barchart_scales_score_y.yAxes[0].scaleLabel.labelString = this.translation['Score (0-100)']
 
@@ -103,41 +106,62 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         type: 'polarArea',
         data:{
 
+
           labels:subcatlabels_small,
           datasets: [{
-           labels : subcatlabels_small,
             data: chart1_question_weights,
             backgroundColor: chart1_question_weights.map(item => cc.polarArea_colors_col1[item-1])
           }],
         },
         options: {
-          startAngle:11,
+          startAngle:4.8,
 
-          scale:{
-            pointLabels: {
-              display:true,
-              fontSize: 20
-          },
-            ticks:{
-              min:0,
-              max:4,
+          plugins: {
+            datalabels:{
               display:false,
-              beginAtZero:true,
-              stepSize:1
+            },
+            labels: {
+
+              render: 'label',
+              arc: true,
+              position: 'border',
+              fontSize: 12,
+             fontStyle: 'bold',
+            fontColor: '#fff',
+            }
 
             },
-            angleLines:{
-              display:false,
-            }
-          },
-          plugins: {
-            datalabels: {
-              display: false
-            }
-          },
+
+
+    scale: {
+
+      ticks: {
+        min:0,
+        max:4,
+        stepSize:1,
+        maxTicksLimit: 9,
+        display: false,
+      },
+      angleLines: {
+        display: true,
+       },
+
+      pointLabels: {
+        display: true,
+        fontSize:14,
+
+        margin:50
+      },
+
+
+    },
+
           tooltips:cc.polarchart_tooltips,
 
-          layout: cc.piechart_layout,
+          // layout: cc.piechart_layout,
+          layout:{
+            padding:10
+          },
           responsive: false,
           title : chart1_title,
           legend:{
@@ -173,35 +197,56 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
           }],
         },
         options: {
-          startAngle:11,
+          startAngle:4.8,
 
-          scale:{
-            pointLabels: {
-              display:true,
-              fontSize: 20
-          },
-            ticks:{
-              min:0,
-              max:4,
+          plugins: {
+            datalabels:{
               display:false,
-              beginAtZero:true,
-              stepSize:1
+            },
+            labels: {
+
+              render: 'label',
+              arc: true,
+              position: 'border',
+              fontSize: 12,
+             fontStyle: 'bold',
+            fontColor: '#fff',
+            }
 
             },
-            angleLines:{
-              display:false,
-            }
-          },
-          plugins: {
-            datalabels: {
-              display: false
-            }
-          },
+
+
+    scale: {
+
+      ticks: {
+        min:0,
+        max:4,
+        stepSize:1,
+        maxTicksLimit: 9,
+        display: false,
+      },
+      angleLines: {
+        display: true,
+       },
+
+      pointLabels: {
+        display: true,
+        fontSize:14,
+
+        margin:50
+      },
+
+
+    },
+
           tooltips:cc.polarchart_tooltips,
 
-          layout: cc.piechart_layout,
+          // layout: cc.piechart_layout,
+          layout:{
+            padding:-8
+          },
           responsive: false,
-          title : chart2_title,
+          title : chart3_title,
           legend:{
             display:false
           },
@@ -235,31 +280,54 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
             }],
           },
           options: {
-            startAngle:11,
+            startAngle:4.8,
 
-            scale:{
-              pointLabels: {
-                fontSize: 20
-            },
-              ticks:{
-                min:0,
-                max:4,
+            plugins: {
+              datalabels:{
                 display:false,
-                beginAtZero:true,
-                stepSize:1
+              },
+              labels: {
+
+                render: 'label',
+                arc: true,
+                position: 'border',
+                fontSize: 12,
+               fontStyle: 'bold',
+              fontColor: '#fff',
+              }
 
               },
-              angleLines:{
-                display:false,
-              }
-            },            plugins: {
-              datalabels: {
-                display: false
-              }
-            },
+
+
+      scale: {
+
+        ticks: {
+          min:0,
+          max:4,
+          stepSize:1,
+          maxTicksLimit: 9,
+          display: false,
+        },
+        angleLines: {
+          display: true,
+         },
+
+        pointLabels: {
+          display: false,
+          fontSize:14,
+
+          margin:50
+        },
+
+
+      },
 
             tooltips:cc.polarchart_tooltips,
-            layout: cc.piechart_layout,
+
+            // layout: cc.piechart_layout,
+            layout:{
+              padding:-8
+            },
             responsive: false,
             title : chart3_title,
             legend:{
