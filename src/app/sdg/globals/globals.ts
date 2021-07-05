@@ -1,4 +1,5 @@
 import en_to_ko from "./en_to_ko";
+import en_to_pt from "./en_to_pt";
 
 export const ChartConfig = {
     chart_title : {
@@ -70,10 +71,10 @@ export const ChartConfig = {
         '#87888A'
     ],
     polarArea_colors_col1:[
-        '#abd9d6',
-	'#3b3d3e',
-        '#cb331f',
-        '#239561',
+        '#3b3d3e', //black
+        '#cb331f', //red
+        '#abd9d6', //blue
+        '#239561',  //green
 
 
 
@@ -1079,6 +1080,8 @@ var en_to_en = {
 'Institutions and': 'Institutions and','participation score': 'participation score',
 'Management': 'Management','instruments score':'instruments score',
 'Financing score': 'Financing score',
+'Integrity assessment of water related policymaking for each SDG 6':'Integrity assessment of water related policymaking for each SDG 6',
+'Integrity assessment of regulatory processes for achieving SDG 6':'Integrity assessment of regulatory processes for achieving SDG 6',
 'Change in the area extent of water-related ecosystems': 'Change in the area extent of water-related ecosystems',
 'Change in quantity of water contained within these ecosystems': 'Change in quantity of water contained within these ecosystems',
 'Mechanisms addressing capacity building at the national': 'Mechanisms addressing capacity building at the national level for SDG 6 indicators',
@@ -1296,12 +1299,15 @@ export function findTranslationOptionsIndex(window: Window) {
   else if (href.indexOf("/es/") > -1) {
     return 3;
   }
-  else if (href.indexOf("/ko/") > -1) {
+  else if (href.indexOf("/pt/") > -1) {
     return 4;
+  }
+  else if (href.indexOf("/ko/") > -1) {
+    return 5;
   }
   else {
     return 1;
   }
 }
 
-export const option_translations = [{}, en_to_en, en_to_fr, en_to_es, en_to_ko ];
+export const option_translations = [{}, en_to_en, en_to_fr, en_to_es, en_to_pt, en_to_ko ];
