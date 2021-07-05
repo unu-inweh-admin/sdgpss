@@ -1,5 +1,5 @@
 import en_to_ko from "./en_to_ko";
-import en_to_pt from "./en_to_pt";
+//import en_to_pt from "./en_to_pt";
 
 export const ChartConfig = {
     chart_title : {
@@ -1310,4 +1310,4 @@ export function findTranslationOptionsIndex(window: Window) {
   }
 }
 
-export const option_translations = [{}, en_to_en, en_to_fr, en_to_es, en_to_pt, en_to_ko ];
+export const option_translations = [{}, en_to_en, en_to_fr, en_to_es,/*en_to_pt*/, en_to_ko ];
