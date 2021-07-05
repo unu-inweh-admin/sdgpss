@@ -85,7 +85,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
 
         cc.barchart_scales_score_y.yAxes[0].scaleLabel.labelString = this.translation['Score (0-100)']
 
-      let arr=[4,3,2,1];
+      let arr=[4,2,1,3];
 
       // Sort Array of questions by category_order
       chart1_question_data.sort(function(q1, q2) {
@@ -169,7 +169,6 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
           },
         }
       });
-
       // Sort Array of questions by category_order
       chart2_question_data.sort(function(q1, q2) {
           if (q1.category_order == q2.category_order){
