@@ -1396,7 +1396,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         chart10_title.text = [...this.translation['Status of national policies and implementation plans for achieving SDG 6']];
         chart11_title.text = [...this.translation['Attribution of roles at the national level for SDG 6']];
 
-        let arr=[4,3,2,1];
+        let arr=[4,2,1,3];
         chart1_count_array_test=chart1_count_array_test.map(item=>arr[item-1]);
         this.chart1 = new Chart('canvas1', {
           type: 'polarArea',
