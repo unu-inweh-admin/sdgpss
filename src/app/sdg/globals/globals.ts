@@ -71,9 +71,9 @@ export const ChartConfig = {
         '#87888A'
     ],
     polarArea_colors_col1:[
-        '#abd9d6', //blue
         '#3b3d3e', //black
         '#cb331f', //red
+        '#abd9d6', //blue
         '#239561',  //green
 
     ]
