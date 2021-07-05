@@ -382,6 +382,11 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   }]
                 },
                 options: {
+                  plugins: {
+                    labels: {
+                      render: () => {}
+                    }
+                  },
                   tooltips: {
                     enabled: true,
                     mode: 'single',
@@ -455,24 +460,54 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
+                  startAngle:4.8,
 
-
-                scale:{
-                  ticks:{
-                    display:false,
-                    beginAtZero:true,
-                    stepSize:1
-
-                  }
-                },
                   plugins: {
-                    datalabels: {
-                      display: false
+                    datalabels:{
+                      display:false,
+                    },
+                    labels: {
+
+                      render: 'label',
+                      arc: false,
+                      position: 'border',
+                      fontSize: 12,
+                     fontStyle: 'bold',
+                    fontColor: '#fff',
                     }
-                  },
+
+                    },
+
+
+            scale: {
+
+              ticks: {
+                min:0,
+                max:4,
+                stepSize:1,
+                maxTicksLimit: 9,
+                display: false,
+              },
+              angleLines: {
+                display: true,
+               },
+
+              pointLabels: {
+                display: false,
+                fontSize:14,
+
+                margin:50
+              },
+
+
+            },
+
                   tooltips:cc.polarchart_tooltips,
 
-                  layout: cc.piechart_layout,
+                  // layout: cc.piechart_layout,
+                  layout:{
+                    padding:10
+                  },
                   responsive: false,
                   title : chart2_title,
                   legend:{
@@ -518,33 +553,54 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
-                  startAngle:11,
+                  startAngle:4.8,
 
-                  scale:{
-                    pointLabels: {
-                      fontSize: 20,
-                      display:true,
-                  },
-                    ticks:{
-                      min:0,
-                      max:4,
+                  plugins: {
+                    datalabels:{
                       display:false,
-                      beginAtZero:true,
-                      stepSize:1
+                    },
+                    labels: {
+
+                      render: 'label',
+                      arc: false,
+                      position: 'border',
+                      fontSize: 12,
+                     fontStyle: 'bold',
+                    fontColor: '#fff',
+                    }
 
                     },
-                    angleLines:{
-                      display:false,
-                    }
-                  },
-                  plugins: {
-                    datalabels: {
-                      display: false
-                    }
-                  },
+
+
+            scale: {
+
+              ticks: {
+                min:0,
+                max:4,
+                stepSize:1,
+                maxTicksLimit: 9,
+                display: false,
+              },
+              angleLines: {
+                display: true,
+               },
+
+              pointLabels: {
+                display: false,
+                fontSize:14,
+
+                margin:50
+              },
+
+
+            },
+
                   tooltips:cc.polarchart_tooltips,
 
-                  layout: cc.piechart_layout,
+                  // layout: cc.piechart_layout,
+                  layout:{
+                    padding:10
+                  },
                   responsive: false,
                   title : chart5_title,
                   legend:{
@@ -566,33 +622,54 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
-                  startAngle:11,
+                  startAngle:4.8,
 
-                  scale:{
-                    pointLabels: {
-                      fontSize: 20,
-                      display:true,
-                  },
-                    ticks:{
-                      min:0,
-                      max:4,
+                  plugins: {
+                    datalabels:{
                       display:false,
-                      beginAtZero:true,
-                      stepSize:1
+                    },
+                    labels: {
+
+                      render: 'label',
+                      arc: false,
+                      position: 'border',
+                      fontSize: 12,
+                     fontStyle: 'bold',
+                    fontColor: '#fff',
+                    }
 
                     },
-                    angleLines:{
-                      display:false,
-                    }
-                  },
-                  plugins: {
-                    datalabels: {
-                      display: false
-                    }
-                  },
+
+
+            scale: {
+
+              ticks: {
+                min:0,
+                max:4,
+                stepSize:1,
+                maxTicksLimit: 9,
+                display: false,
+              },
+              angleLines: {
+                display: true,
+               },
+
+              pointLabels: {
+                display: false,
+                fontSize:14,
+
+                margin:50
+              },
+
+
+            },
+
                   tooltips:cc.polarchart_tooltips,
 
-                  layout: cc.piechart_layout,
+                  // layout: cc.piechart_layout,
+                  layout:{
+                    padding:10
+                  },
                   responsive: false,
                   title : chart6_title,
                   legend:{
@@ -615,34 +692,54 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
+                  startAngle:4.8,
 
-                  startAngle:11,
-
-                  scale:{
-                    pointLabels: {
-                      fontSize: 20,
-                      display:true
-                  },
-                    ticks:{
-                      min:0,
-                      max:4,
+                  plugins: {
+                    datalabels:{
                       display:false,
-                      beginAtZero:true,
-                      stepSize:1
+                    },
+                    labels: {
+
+                      render: 'label',
+                      arc: false,
+                      position: 'border',
+                      fontSize: 12,
+                     fontStyle: 'bold',
+                    fontColor: '#fff',
+                    }
 
                     },
-                    angleLines:{
-                      display:false,
-                    }
-                  },
-                  plugins: {
-                    datalabels: {
-                      display: false
-                    }
-                  },
+
+
+            scale: {
+
+              ticks: {
+                min:0,
+                max:4,
+                stepSize:1,
+                maxTicksLimit: 9,
+                display: false,
+              },
+              angleLines: {
+                display: true,
+               },
+
+              pointLabels: {
+                display: false,
+                fontSize:14,
+
+                margin:50
+              },
+
+
+            },
+
                   tooltips:cc.polarchart_tooltips,
 
-                  layout: cc.piechart_layout,
+                  // layout: cc.piechart_layout,
+                  layout:{
+                    padding:10
+                  },
                   responsive: false,
                   title : chart7_title,
                   legend:{
@@ -665,32 +762,54 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
-                  startAngle:11,
+                  startAngle:4.8,
 
-                  scale:{
-                    pointLabels: {
-                      fontSize: 20,
-                      display:true
-                  },
-                    ticks:{
-                      min:0,
-                      max:4,
+                  plugins: {
+                    datalabels:{
                       display:false,
-                      beginAtZero:true,
-                      stepSize:1
+                    },
+                    labels: {
+
+                      render: 'label',
+                      arc: false,
+                      position: 'border',
+                      fontSize: 12,
+                     fontStyle: 'bold',
+                    fontColor: '#fff',
+                    }
 
                     },
-                    angleLines:{
-                      display:false,
-                    }
-                  },                  plugins: {
-                    datalabels: {
-                      display: false
-                    }
-                  },
+
+
+            scale: {
+
+              ticks: {
+                min:0,
+                max:4,
+                stepSize:1,
+                maxTicksLimit: 9,
+                display: false,
+              },
+              angleLines: {
+                display: true,
+               },
+
+              pointLabels: {
+                display: false,
+                fontSize:14,
+
+                margin:50
+              },
+
+
+            },
+
                   tooltips:cc.polarchart_tooltips,
 
-                  layout: cc.piechart_layout,
+                  // layout: cc.piechart_layout,
+                  layout:{
+                    padding:10
+                  },
                   responsive: false,
                   title : chart8_title,
                   legend:{
@@ -713,34 +832,54 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
-                  startAngle:11,
+                  startAngle:4.8,
 
-                  scale:{
-                    pointLabels: {
-                      fontSize: 20,
-                      display:true
-                  },
-                    ticks:{
-                      min:0,
-                      max:4,
+                  plugins: {
+                    datalabels:{
                       display:false,
-                      beginAtZero:true,
-                      stepSize:1
+                    },
+                    labels: {
+
+                      render: 'label',
+                      arc: false,
+                      position: 'border',
+                      fontSize: 12,
+                     fontStyle: 'bold',
+                    fontColor: '#fff',
+                    }
 
                     },
-                    angleLines:{
-                      display:false,
-                    }
-                  },
-                  plugins: {
-                    datalabels: {
-                      display: false
-                    }
-                  },
+
+
+            scale: {
+
+              ticks: {
+                min:0,
+                max:4,
+                stepSize:1,
+                maxTicksLimit: 9,
+                display: false,
+              },
+              angleLines: {
+                display: true,
+               },
+
+              pointLabels: {
+                display: false,
+                fontSize:14,
+
+                margin:50
+              },
+
+
+            },
 
                   tooltips:cc.polarchart_tooltips,
 
-                  layout: cc.piechart_layout,
+                  // layout: cc.piechart_layout,
+                  layout:{
+                    padding:10
+                  },
                   responsive: false,
                   title : chart9_title,
                   legend:{
