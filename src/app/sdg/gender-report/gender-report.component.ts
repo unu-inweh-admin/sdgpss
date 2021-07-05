@@ -1047,7 +1047,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         chart11_title.text = [...this.translation['Staff responsible for addressing water related gender issues in']];
         chart10_title.text = [...this.translation['Annual status of training to raise awareness on gender ']];
 
-        let arr=[4,3,2,1];
+        let arr=[4,2,1,3];
 
         chart1_count_array_test=chart1_count_array_test.map(item=>arr[item-1]);
         this.chart1 = new Chart('canvas1', {
