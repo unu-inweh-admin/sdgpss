@@ -156,80 +156,80 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               }
 
             }
-            if (res[i].question_type_name=='t3a' || res[i].question_type_name=='t7a'){
-              let weight_index = res[i]['value_weight']-1;
-              chart5_labels_count[weight_index]+=1;
-            }
-            console.log('chart5_labels_count',chart5_labels_count);
-
-            // else  if (res[i].question_type_name=='t3a')
-            // {
-            //   if(res[i].value==="Yes"){
-
-            //     chart3_labels_count_test.push(res[i]['value_weight']);
-
-
-            //   }
-            //   else if(res[i].value==="No"){
-            //     chart3_labels_count_test.push(res[i]['value_weight']);
-
-            //   }
-            //   else if(res[i].value==="Unknown"){
-            //     chart3_labels_count_test.push(res[i]['value_weight']);
-
-            //   }
-            //   else if(res[i].value==="In development"){
-            //     chart3_labels_count_test.push(res[i]['value_weight']);
-
-            //   }
-
+            // if (res[i].question_type_name=='t3a' || res[i].question_type_name=='t7a'){
+            //   let weight_index = res[i]['value_weight']-1;
+            //   chart5_labels_count[weight_index]+=1;
             // }
-            // else  if (res[i].question_type_name=='t7a')
-            // {
-            //   if(res[i].value==="Yes"){
-            //   chart4_labels_count_test.push(res[i]['value_weight']);
-            //   }
-            //   else if(res[i].value==="No"){
-            //     chart4_labels_count_test.push(res[i]['value_weight']);
-            //   }
-            //   else if(res[i].value==="Unknown"){
-            //     chart4_labels_count_test.push(res[i]['value_weight']);
-            //   }
-            //   else if(res[i].value==="In development"){
-            //     chart4_labels_count_test.push(res[i]['value_weight']);
+            // console.log('chart5_labels_count',chart5_labels_count);
 
-            //   }
-            //  console.log('chart4_labels_count_test',chart4_labels_count_test);
-            // }
-              if(res[i].question_type_name=='t4a' || res[i].question_type_name=='t4b' || res[i].question_type_name=='t4c'){
-                var weight_index = res[i]['value_weight']-1;
-                chart6_labels_count[weight_index]+=1;
+            else  if (res[i].question_type_name=='t3a')
+            {
+              if(res[i].value==="Yes"){
+
+                chart3_labels_count_test.push(res[i]['value_weight']);
+
+
               }
-              console.log('chart6_labels_count',chart6_labels_count);
-              
-            
-            
-            // else  if (res[i].question_type_name=='t4a')
-            // {
-            //   if(res[i].value==="Yes"){
+              else if(res[i].value==="No"){
+                chart3_labels_count_test.push(res[i]['value_weight']);
 
-            //     chart5_labels_count_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="Unknown"){
+                chart3_labels_count_test.push(res[i]['value_weight']);
+
+              }
+              else if(res[i].value==="In development"){
+                chart3_labels_count_test.push(res[i]['value_weight']);
+
+              }
+
+            }
+            else  if (res[i].question_type_name=='t7a')
+            {
+              if(res[i].value==="Yes"){
+              chart4_labels_count_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="No"){
+                chart4_labels_count_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="Unknown"){
+                chart4_labels_count_test.push(res[i]['value_weight']);
+              }
+              else if(res[i].value==="In development"){
+                chart4_labels_count_test.push(res[i]['value_weight']);
+
+              }
+             console.log('chart4_labels_count_test',chart4_labels_count_test);
+            }
+              // if(res[i].question_type_name=='t4a' || res[i].question_type_name=='t4b' || res[i].question_type_name=='t4c'){
+              //   var weight_index = res[i]['value_weight']-1;
+              //   chart6_labels_count[weight_index]+=1;
+              // }
+              // console.log('chart6_labels_count',chart6_labels_count);
 
 
-            //   }
-            //   else if(res[i].value==="No"){
-            //     chart5_labels_count_test.push(res[i]['value_weight']);
 
-            //   }
-            //   else if(res[i].value==="Unknown"){
-            //     chart5_labels_count_test.push(res[i]['value_weight']);
+            else  if (res[i].question_type_name=='t4a')
+            {
+              if(res[i].value==="Yes"){
 
-            //   }
-            //   else if(res[i].value==="In development"){
-            //     chart5_labels_count_test.push(res[i]['value_weight']);
+                chart5_labels_count_test.push(res[i]['value_weight']);
 
-            //   }
-            // }
+
+              }
+              else if(res[i].value==="No"){
+                chart5_labels_count_test.push(res[i]['value_weight']);
+
+              }
+              else if(res[i].value==="Unknown"){
+                chart5_labels_count_test.push(res[i]['value_weight']);
+
+              }
+              else if(res[i].value==="In development"){
+                chart5_labels_count_test.push(res[i]['value_weight']);
+
+              }
+            }
           }
           //Calculation of Proportion using above array of values
           for (var i=0; i< this.subcat_index.length; i++){
@@ -325,33 +325,54 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               }],
             },
             options: {
-              startAngle:11,
+              startAngle:4.8,
 
-            scale:{
-              pointLabels: {
-                fontSize: 20,
-                display:true,
-            },
-              ticks:{
-                min:0,
-                max:4,
-                display:false,
-                beginAtZero:true,
-                stepSize:1
-
-              },
-              angleLines:{
-                display:false,
-              }
-            },
               plugins: {
-                datalabels: {
-                  display: false
+                datalabels:{
+                  display:false,
+                },
+                labels: {
+
+                  render: 'label',
+                  arc: false,
+                  position: 'border',
+                  fontSize: 12,
+                 fontStyle: 'bold',
+                fontColor: '#fff',
                 }
-              },
+
+                },
+
+
+        scale: {
+
+          ticks: {
+            min:0,
+            max:4,
+            stepSize:1,
+            maxTicksLimit: 9,
+            display: false,
+          },
+          angleLines: {
+            display: true,
+           },
+
+          pointLabels: {
+            display: false,
+            fontSize:14,
+
+            margin:50
+          },
+
+
+        },
 
               tooltips:cc.polarchart_tooltips,
-              layout: cc.piechart_layout,
+
+              // layout: cc.piechart_layout,
+              layout:{
+                padding:10
+              },
               responsive: false,
               title : chart1_title,
               legend:{
@@ -375,40 +396,57 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               }],
             },
             options: {
+              startAngle:4.8,
 
-
-              startAngle:11,
-
-              scale:{
-                pointLabels: {
-                  fontSize: 20,
-                  display:true,
-              },
-                ticks:{
-                  min:0,
-                  max:4,
+              plugins: {
+                datalabels:{
                   display:false,
-                  beginAtZero:true,
-                  stepSize:1
+                },
+                labels: {
+
+                  render: 'label',
+                  arc: false,
+                  position: 'border',
+                  fontSize: 12,
+                 fontStyle: 'bold',
+                fontColor: '#fff',
+                }
 
                 },
-                angleLines:{
-                  display:false,
-                }
-              },
-              plugins: {
-                datalabels: {
-                  display: false
-                }
-              },
+
+
+        scale: {
+
+          ticks: {
+            min:0,
+            max:4,
+            stepSize:1,
+            maxTicksLimit: 9,
+            display: false,
+          },
+          angleLines: {
+            display: true,
+           },
+
+          pointLabels: {
+            display: false,
+            fontSize:14,
+
+            margin:50
+          },
+
+
+        },
 
               tooltips:cc.polarchart_tooltips,
-              layout: cc.piechart_layout,
+
+              // layout: cc.piechart_layout,
+              layout:{
+                padding:10
+              },
               responsive: false,
               title : chart2_title,
-              legend:{ tooltips: {
-                enabled:false
-              },
+              legend:{
                 display:false
               },
             }
@@ -428,35 +466,54 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               }],
             },
             options: {
+              startAngle:4.8,
 
-              startAngle:11,
-
-              scale:{
-                pointLabels: {
-                  fontSize: 20,
-                  display:true,
-              },
-                ticks:{
-                  min:0,
-                  max:4,
+              plugins: {
+                datalabels:{
                   display:false,
-                  beginAtZero:true,
-                  stepSize:1
+                },
+                labels: {
+
+                  render: 'label',
+                  arc: false,
+                  position: 'border',
+                  fontSize: 12,
+                 fontStyle: 'bold',
+                fontColor: '#fff',
+                }
 
                 },
-                angleLines:{
-                  display:false,
-                }
-              },
-              plugins: {
-                datalabels: {
-                  display: false
-                }
-              },
+
+
+        scale: {
+
+          ticks: {
+            min:0,
+            max:4,
+            stepSize:1,
+            maxTicksLimit: 9,
+            display: false,
+          },
+          angleLines: {
+            display: true,
+           },
+
+          pointLabels: {
+            display: false,
+            fontSize:14,
+
+            margin:50
+          },
+
+
+        },
 
               tooltips:cc.polarchart_tooltips,
 
-              layout: cc.piechart_layout,
+              // layout: cc.piechart_layout,
+              layout:{
+                padding:10
+              },
               responsive: false,
               title : chart3_title,
               legend:{
@@ -478,34 +535,54 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               }],
             },
             options: {
-              startAngle:11,
+              startAngle:4.8,
 
-              scale:{
-                pointLabels: {
-                  fontSize: 20,
-                  display:true,
-              },
-                ticks:{
-                  min:0,
-                  max:4,
+              plugins: {
+                datalabels:{
                   display:false,
-                  beginAtZero:true,
-                  stepSize:1
+                },
+                labels: {
+
+                  render: 'label',
+                  arc: false,
+                  position: 'border',
+                  fontSize: 12,
+                 fontStyle: 'bold',
+                fontColor: '#fff',
+                }
 
                 },
-                angleLines:{
-                  display:false,
-                }
-              },
-              plugins: {
-                datalabels: {
-                  display: false
-                }
-              },
+
+
+        scale: {
+
+          ticks: {
+            min:0,
+            max:4,
+            stepSize:1,
+            maxTicksLimit: 9,
+            display: false,
+          },
+          angleLines: {
+            display: true,
+           },
+
+          pointLabels: {
+            display: false,
+            fontSize:14,
+
+            margin:50
+          },
+
+
+        },
 
               tooltips:cc.polarchart_tooltips,
 
-              layout: cc.piechart_layout,
+              // layout: cc.piechart_layout,
+              layout:{
+                padding:10
+              },
               responsive: false,
               title : chart4_title,
               legend:{
@@ -532,73 +609,75 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               legend: cc.piechart_legend
             }
           });
+          chart5_labels_count_test = chart5_labels_count_test.map(item=>arr[item-1]);
+              this.chart5 = new Chart('canvas5', {
+                type: 'polarArea',
+                data:{
 
-          this.chart5 = new Chart('canvas5', {
-            type: 'pie',
-            data:{
-              labels: chart5_labels,
-              datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart5_labels_count,
-                backgroundColor: cc.piechart_colors_blue
-              }],
+                  labels:subcatlabels_small,
+                  datasets: [{
+                  //  datalabels : chart2_labels_test,
+                   labels : subcatlabels_small,
+                    data: chart5_labels_count_test,
+                    backgroundColor: chart5_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
+                  }],
+                },
+                options: {
+                  startAngle:4.8,
+
+                  plugins: {
+                    datalabels:{
+                      display:false,
+                    },
+                    labels: {
+
+                      render: 'label',
+                      arc: false,
+                      position: 'border',
+                      fontSize: 12,
+                     fontStyle: 'bold',
+                    fontColor: '#fff',
+                    }
+
+                    },
+
+
+            scale: {
+
+              ticks: {
+                min:0,
+                max:4,
+                stepSize:1,
+                maxTicksLimit: 9,
+                display: false,
+              },
+              angleLines: {
+                display: true,
+               },
+
+              pointLabels: {
+                display: false,
+                fontSize:14,
+
+                margin:50
+              },
+
+
             },
-            options: {
-              tooltips: cc.piechart_tooltips,
-              layout: cc.piechart_layout,
-              responsive: false,
-              title : chart5_title,
-              legend: cc.piechart_legend
-            }
-          });
-          // chart5_labels_count_test = chart5_labels_count_test.map(item=>arr[item-1]);
-          //     this.chart5 = new Chart('canvas5', {
-          //       type: 'polarArea',
-          //       data:{
 
-          //         labels:subcatlabels_small,
-          //         datasets: [{
-          //         //  datalabels : chart2_labels_test,
-          //          labels : subcatlabels_small,
-          //           data: chart5_labels_count_test,
-          //           backgroundColor: chart5_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
-          //         }],
-          //       },
-          //       options: {
-          //         startAngle:11,
+                  tooltips:cc.polarchart_tooltips,
 
-          //         scale:{
-          //           pointLabels: {
-          //             fontSize: 20,
-          //             display:true
-          //         },
-          //           ticks:{
-          //             min:0,
-          //             max:4,
-          //             display:false,
-          //             beginAtZero:true,
-          //             stepSize:1
-
-          //           },
-          //           angleLines:{
-          //             display:false,
-          //           }
-          //         },
-          //         plugins: {
-          //           datalabels: {
-          //             display: false
-          //           }
-          //         },
-          //         tooltips:cc.polarchart_tooltips,
-
-          //         layout: cc.piechart_layout,
-          //         responsive: false,
-          //         title : chart5_title,
-          //         legend:{
-          //           display:false
-          //         },
-          //       }
-          //     });
+                  // layout: cc.piechart_layout,
+                  layout:{
+                    padding:10
+                  },
+                  responsive: false,
+                  title : chart5_title,
+                  legend:{
+                    display:false
+                  },
+                }
+              });
 
           setInterval(() => {
             this.loading = false;
