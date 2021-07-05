@@ -1063,31 +1063,54 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             }],
           },
           options: {
-            startAngle:11,
-            scale:{
-              pointLabels: {
-                display:true,
-                fontSize: 20
-            },
-              ticks:{
-                min:0,
-                max:4,
+            startAngle:4.8,
+
+            plugins: {
+              datalabels:{
                 display:false,
-                beginAtZero:true,
-                stepSize:1
+              },
+              labels: {
+
+                render: 'label',
+                arc: false,
+                position: 'border',
+                fontSize: 12,
+               fontStyle: 'bold',
+              fontColor: '#fff',
+              }
 
               },
-              angleLines:{
-                display:false,
-              }
-            },            plugins: {
-              datalabels: {
-                display: false
-              }
-            },
+
+
+      scale: {
+
+        ticks: {
+          min:0,
+          max:4,
+          stepSize:1,
+          maxTicksLimit: 9,
+          display: false,
+        },
+        angleLines: {
+          display: true,
+         },
+
+        pointLabels: {
+          display: false,
+          fontSize:14,
+
+          margin:50
+        },
+
+
+      },
+
             tooltips:cc.polarchart_tooltips,
 
-            layout: cc.piechart_layout,
+            // layout: cc.piechart_layout,
+            layout:{
+              padding:10
+            },
             responsive: false,
             title : chart1_title,
             legend:{
@@ -1110,32 +1133,54 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             }],
           },
           options: {
-            startAngle:11,
-            scale:{
-              pointLabels: {
-                display:true,
-                fontSize: 20
-            },
-              ticks:{
-                min:0,
-                max:4,
+            startAngle:4.8,
+
+            plugins: {
+              datalabels:{
                 display:false,
-                beginAtZero:true,
-                stepSize:1
+              },
+              labels: {
+
+                render: 'label',
+                arc: false,
+                position: 'border',
+                fontSize: 12,
+               fontStyle: 'bold',
+              fontColor: '#fff',
+              }
 
               },
-              angleLines:{
-                display:false,
-              }
-            },            plugins: {
-              datalabels: {
-                display: false
-              }
-            },
+
+
+      scale: {
+
+        ticks: {
+          min:0,
+          max:4,
+          stepSize:1,
+          maxTicksLimit: 9,
+          display: false,
+        },
+        angleLines: {
+          display: true,
+         },
+
+        pointLabels: {
+          display: false,
+          fontSize:14,
+
+          margin:50
+        },
+
+
+      },
 
             tooltips:cc.polarchart_tooltips,
 
-            layout: cc.piechart_layout,
+            // layout: cc.piechart_layout,
+            layout:{
+              padding:10
+            },
             responsive: false,
             title : chart2_title,
             legend:{
@@ -1157,32 +1202,54 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             }],
           },
           options: {
-            startAngle:11,
+            startAngle:4.8,
 
-            scale:{
-              pointLabels: {
-                display:true,
-                fontSize: 20
-            },
-              ticks:{
-                min:0,
-                max:4,
+            plugins: {
+              datalabels:{
                 display:false,
-                beginAtZero:true,
-                stepSize:1
+              },
+              labels: {
+
+                render: 'label',
+                arc: false,
+                position: 'border',
+                fontSize: 12,
+               fontStyle: 'bold',
+              fontColor: '#fff',
+              }
 
               },
-              angleLines:{
-                display:false,
-              }
-            },           plugins: {
-              datalabels: {
-                display: false
-              }
-            },
+
+
+      scale: {
+
+        ticks: {
+          min:0,
+          max:4,
+          stepSize:1,
+          maxTicksLimit: 9,
+          display: false,
+        },
+        angleLines: {
+          display: true,
+         },
+
+        pointLabels: {
+          display: false,
+          fontSize:14,
+
+          margin:50
+        },
+
+
+      },
+
             tooltips:cc.polarchart_tooltips,
 
-            layout: cc.piechart_layout,
+            // layout: cc.piechart_layout,
+            layout:{
+              padding:10
+            },
             responsive: false,
             title : chart3_title,
             legend:{
@@ -1205,32 +1272,54 @@ export class GenderReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
-                  startAngle:11,
+                  startAngle:4.8,
 
-                  scale:{
-                    pointLabels: {
-                      display:true,
-                      fontSize: 20
-                  },
-                    ticks:{
-                      min:0,
-                      max:4,
+                  plugins: {
+                    datalabels:{
                       display:false,
-                      beginAtZero:true,
-                      stepSize:1
+                    },
+                    labels: {
+
+                      render: 'label',
+                      arc: false,
+                      position: 'border',
+                      fontSize: 12,
+                     fontStyle: 'bold',
+                    fontColor: '#fff',
+                    }
 
                     },
-                    angleLines:{
-                      display:false,
-                    }
-                  },                  plugins: {
-                    datalabels: {
-                      display: false
-                    }
-                  },
+
+
+            scale: {
+
+              ticks: {
+                min:0,
+                max:4,
+                stepSize:1,
+                maxTicksLimit: 9,
+                display: false,
+              },
+              angleLines: {
+                display: true,
+               },
+
+              pointLabels: {
+                display: false,
+                fontSize:14,
+
+                margin:50
+              },
+
+
+            },
+
                   tooltips:cc.polarchart_tooltips,
 
-                  layout: cc.piechart_layout,
+                  // layout: cc.piechart_layout,
+                  layout:{
+                    padding:10
+                  },
                   responsive: false,
                   title : chart6_title,
                   legend:{
@@ -1253,32 +1342,54 @@ export class GenderReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
-                  startAngle:11,
+                  startAngle:4.8,
 
-                  scale:{
-                    pointLabels: {
-                      display:true,
-                      fontSize: 20
-                  },
-                    ticks:{
-                      min:0,
-                      max:4,
+                  plugins: {
+                    datalabels:{
                       display:false,
-                      beginAtZero:true,
-                      stepSize:1
+                    },
+                    labels: {
+
+                      render: 'label',
+                      arc: false,
+                      position: 'border',
+                      fontSize: 12,
+                     fontStyle: 'bold',
+                    fontColor: '#fff',
+                    }
 
                     },
-                    angleLines:{
-                      display:false,
-                    }
-                  },                  plugins: {
-                    datalabels: {
-                      display: false
-                    }
-                  },
+
+
+            scale: {
+
+              ticks: {
+                min:0,
+                max:4,
+                stepSize:1,
+                maxTicksLimit: 9,
+                display: false,
+              },
+              angleLines: {
+                display: true,
+               },
+
+              pointLabels: {
+                display: false,
+                fontSize:14,
+
+                margin:50
+              },
+
+
+            },
+
                   tooltips:cc.polarchart_tooltips,
 
-                  layout: cc.piechart_layout,
+                  // layout: cc.piechart_layout,
+                  layout:{
+                    padding:10
+                  },
                   responsive: false,
                   title : chart7_title,
                   legend:{
@@ -1302,35 +1413,56 @@ export class GenderReportComponent implements OnInit, OnDestroy {
                   }],
                 },
                 options: {
-                  startAngle:11,
+                  startAngle:4.8,
 
-                  scale:{
-                    pointLabels: {
-                      display:true,
-                      fontSize: 20
-                  },
-                    ticks:{
-                      min:0,
-                      max:4,
+                  plugins: {
+                    datalabels:{
                       display:false,
-                      beginAtZero:true,
-                      stepSize:1
+                    },
+                    labels: {
+
+                      render: 'label',
+                      arc: false,
+                      position: 'border',
+                      fontSize: 12,
+                     fontStyle: 'bold',
+                    fontColor: '#fff',
+                    }
 
                     },
-                    angleLines:{
-                      display:false,
-                    }
-                  },                  plugins: {
-                    datalabels: {
-                      display: false
-                    }
-                  },
+
+
+            scale: {
+
+              ticks: {
+                min:0,
+                max:4,
+                stepSize:1,
+                maxTicksLimit: 9,
+                display: false,
+              },
+              angleLines: {
+                display: true,
+               },
+
+              pointLabels: {
+                display: false,
+                fontSize:14,
+
+                margin:50
+              },
+
+
+            },
 
                   tooltips:cc.polarchart_tooltips,
 
-                  layout: cc.piechart_layout,
+                  // layout: cc.piechart_layout,
+                  layout:{
+                    padding:10
+                  },
                   responsive: false,
-                  title : chart8_title,
+                  title : chart7_title,
                   legend:{
                     display:false
                   },
@@ -1362,6 +1494,11 @@ export class GenderReportComponent implements OnInit, OnDestroy {
             ],
               },
             options: {
+              plugins: {
+                labels: {
+                  render: () => {}
+                }
+              },
               tooltips: cc.barchart_tooltips_simple,
               layout: cc.barchart_layout,
               responsive: false,
