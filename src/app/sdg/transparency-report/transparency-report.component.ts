@@ -309,7 +309,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           //translating the legends
           cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString]
 
-          let arr=[4,3,2,1];
+          let arr=[4,2,1,3];
           chart1_labels_count_test = chart1_labels_count_test.map(item=>arr[item-1]);
           this.chart1 = new Chart('canvas1', {
             type: 'polarArea',
