@@ -445,7 +445,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
 
 
 
-           let arr=[4,3,2,1];
+           let arr=[4,2,1,3];
             qt_r13_labels_count_test=qt_r13_labels_count_test.map(item=>arr[item-1]);
               this.chart2 = new Chart('canvas2', {
                 type: 'polarArea',
