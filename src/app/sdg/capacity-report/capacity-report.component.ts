@@ -123,7 +123,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
             labels: {
 
               render: 'label',
-              arc: true,
+              arc: false,
               position: 'border',
               fontSize: 12,
              fontStyle: 'bold',
@@ -147,7 +147,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
        },
 
       pointLabels: {
-        display: true,
+        display: false,
         fontSize:14,
 
         margin:50
@@ -206,7 +206,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
             labels: {
 
               render: 'label',
-              arc: true,
+              arc: false,
               position: 'border',
               fontSize: 12,
              fontStyle: 'bold',
@@ -230,7 +230,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
        },
 
       pointLabels: {
-        display: true,
+        display: false,
         fontSize:14,
 
         margin:50
@@ -243,7 +243,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
 
           // layout: cc.piechart_layout,
           layout:{
-            padding:-8
+            padding:10
           },
           responsive: false,
           title : chart3_title,
@@ -289,7 +289,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
               labels: {
 
                 render: 'label',
-                arc: true,
+                arc: false,
                 position: 'border',
                 fontSize: 12,
                fontStyle: 'bold',
@@ -326,7 +326,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
 
             // layout: cc.piechart_layout,
             layout:{
-              padding:-8
+              padding:10
             },
             responsive: false,
             title : chart3_title,
