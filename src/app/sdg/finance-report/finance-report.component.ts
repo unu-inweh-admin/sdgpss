@@ -828,7 +828,7 @@ ngOnDestroy() {
        doc.text('In Development',240,105);
        doc.setFillColor(203,51,31);   //red
        doc.rect(230, 110, 6, 6, 'F');
-       doc.text('In Adeqauate',240,115);
+       doc.text('In Adequate',240,115);
        doc.setFillColor(59,61,62);    //black
        doc.rect(230, 120, 6, 6, 'F');
        doc.text('Unknown/No data',240,125);
