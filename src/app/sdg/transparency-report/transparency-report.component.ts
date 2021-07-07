@@ -67,7 +67,6 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           let xlabel= data.category[i].sub_category[j].name;
           this.subcategories[sci]=xlabel;
           this.subcat_index[data.category[i].sub_category[j].id] = sci;
-     //     console.log( ["data.category[i].sub_category[j].id]"+data.category[i].sub_category[j].id]);
         }
       }
 
@@ -111,7 +110,6 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
 
           //go through each results elements
           for (i=0; i<res.length; i++){
-            console.log('res',res);
              if (res[i].question_type_name=='t1a')
             {
               if(res[i].value==="Yes"){
@@ -132,7 +130,6 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                 chart1_labels_count_test.push(res[i]['value_weight']);
 
               }
-              console.log('chart1_labels_count_test',chart1_labels_count_test);
             }
             else  if (res[i].question_type_name=='t2a')
             {
@@ -160,7 +157,6 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
             //   let weight_index = res[i]['value_weight']-1;
             //   chart5_labels_count[weight_index]+=1;
             // }
-            // console.log('chart5_labels_count',chart5_labels_count);
 
             else  if (res[i].question_type_name=='t3a')
             {
@@ -199,13 +195,11 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                 chart4_labels_count_test.push(res[i]['value_weight']);
 
               }
-             console.log('chart4_labels_count_test',chart4_labels_count_test);
             }
               // if(res[i].question_type_name=='t4a' || res[i].question_type_name=='t4b' || res[i].question_type_name=='t4c'){
               //   var weight_index = res[i]['value_weight']-1;
               //   chart6_labels_count[weight_index]+=1;
               // }
-              // console.log('chart6_labels_count',chart6_labels_count);
 
 
 
@@ -233,7 +227,6 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           }
           //Calculation of Proportion using above array of values
           for (var i=0; i< this.subcat_index.length; i++){
-            console.log("this.subcat_index"+this.subcat_index);
 
             let avg_value_fp, avg_value_rp;
             //calculate proportion of response of formulation policy
@@ -242,16 +235,9 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
             }
             else {
               avg_value_fp = count_yes_fp[i]/(count_non_empty_fp[i]);
-              // console.log("else avg_value===="+avg_value_fp);
-              // console.log("count_yes_fp[i]============"+count_yes_fp[i]);
-              // console.log(("count_non_empty_fp[i]========"+count_non_empty_fp[i]));
-
               avg_value_fp*=100;
             }
             formulation_policy[i]=avg_value_fp.toFixed(0);
-            // console.log(avg_value_fp.toFixed(0)+"avg_value_fp.toFixed(0)");
-            // console.log("avg_value_fp"+avg_value_fp)
-            // //calcualte proportion of response of regulatory policy
             if (count_non_empty_rp[i]==count_3_5_rp[i]){
               avg_value_rp=0;
             }
