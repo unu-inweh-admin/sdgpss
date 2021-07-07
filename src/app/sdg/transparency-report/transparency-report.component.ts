@@ -153,11 +153,6 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               }
 
             }
-            // if (res[i].question_type_name=='t3a' || res[i].question_type_name=='t7a'){
-            //   let weight_index = res[i]['value_weight']-1;
-            //   chart5_labels_count[weight_index]+=1;
-            // }
-
             else  if (res[i].question_type_name=='t3a')
             {
               if(res[i].value==="Yes"){
@@ -367,7 +362,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
             }
 
           });
-
+console.log('chart1',chart1_labels_count_test);
           chart2_labels_count_test=chart2_labels_count_test.map(item=>arr[item-1]);
           this.chart2 = new Chart('canvas2', {
             type: 'polarArea',
@@ -437,6 +432,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               },
             }
           });
+          console.log('chart2',chart2_labels_count_test);
 
           chart3_labels_count_test = chart3_labels_count_test.map(item=>arr[item-1]);
           this.chart3 = new Chart('canvas3', {
@@ -507,6 +503,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               },
             }
           });
+          console.log('chart3',chart3_labels_count_test);
           chart4_labels_count_test=chart4_labels_count_test.map(item=>arr[item-1]);
           this.chart4 = new Chart('canvas4', {
             type: 'polarArea',
@@ -576,7 +573,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               },
             }
           });
-
+          console.log('chart4',chart4_labels_count_test);
           this.chart6 = new Chart('canvas6', {
             type: 'pie',
             data:{
@@ -664,7 +661,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                   },
                 }
               });
-
+              console.log('chart5',chart5_labels_count_test);
           setInterval(() => {
             this.loading = false;
             this.chRef.markForCheck();
