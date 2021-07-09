@@ -76,8 +76,14 @@ export const ChartConfig = {
         '#abd9d6', //blue
         '#239561',  //green
 
-    ]
+    ],
 
+    policyPolar:[
+        '#3b3d3e', //black
+        '#cb331f', //red
+        '#abd9d6', //blue
+        '#239561',  //green
+    ]
     ,
     piechart_colors : [
         'rgba(255, 99, 132, 1)',
