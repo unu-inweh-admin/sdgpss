@@ -124,8 +124,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         //go through each result and fill data arrays for each of the charts
         for(var i = 0; i< results.length; i++){
           var r = results[i];
-         console.log(r);
-         console.log(r['question_type']=='14a',r['sub_category_name'],r['question_category'])
+        //  console.log(r['question_type']=='14a',r['sub_category_name'],r['question_category'])
           var co = r['category_order'];
           var sco = r['sub_category_order'];
           if(r['question_category']=='74'&&r['question_type']=='3a'){
@@ -143,7 +142,6 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               chart1_count_array_test[0]=r.value_weight;;
              }
             //  chart1_count_array_test.splice(9);
-             console.log("chart1_count_array_test=>",chart1_count_array_test);
 
           }
           if(r['question_category']=='88'&&r['question_type']=='3a'){
@@ -161,7 +159,6 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               chart1_count_array_test[1]=r.value_weight;
              }
             //  chart1_count_array_test.splice(9);
-             console.log("chart1_count_array_test=>",chart1_count_array_test);
 
           }
           if(r['question_category']=='102'&&r['question_type']=='3a'){
@@ -179,7 +176,6 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               chart1_count_array_test[2]=r.value_weight;
              }
             //  chart1_count_array_test.splice(9);
-             console.log("chart1_count_array_test=>",chart1_count_array_test);
 
           }
           if(r['question_category']=='116'&&r['question_type']=='3a'){
@@ -197,7 +193,6 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               chart1_count_array_test[3]=r.value_weight;
              }
             //  chart1_count_array_test.splice(9);
-             console.log("chart1_count_array_test=>",chart1_count_array_test);
 
           }
           if(r['question_category']=='130'&&r['question_type']=='3a'){
@@ -215,7 +210,6 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               chart1_count_array_test[4]=r.value_weight;
              }
             //  chart1_count_array_test.splice(9);
-             console.log("chart1_count_array_test=>",chart1_count_array_test);
 
           }
           if(r['question_category']=='144'&&r['question_type']=='3a'){
@@ -233,7 +227,6 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               chart1_count_array_test[5]=r.value_weight;
              }
             //  chart1_count_array_test.splice(9);
-             console.log("chart1_count_array_test=>",chart1_count_array_test);
 
           }
           if(r['question_category']=='158'&&r['question_type']=='3a'){
@@ -251,7 +244,6 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               chart1_count_array_test[6]=r.value_weight;
              }
             //  chart1_count_array_test.splice(9);
-             console.log("chart1_count_array_test=>",chart1_count_array_test);
 
           }
           if(r['question_category']=='173'&&r['question_type']=='3a'){
@@ -269,7 +261,6 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               chart1_count_array_test[7]=r.value_weight;
              }
             //  chart1_count_array_test.splice(9);
-             console.log("chart1_count_array_test=>",chart1_count_array_test);
 
           }
           if(r['question_category']=='187'&&r['question_type']=='3a'){
@@ -287,7 +278,6 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               chart1_count_array_test[8]=r.value_weight;
              }
             //  chart1_count_array_test.splice(9);
-             console.log("chart1_count_array_test=>",chart1_count_array_test);
 
           }
 
@@ -308,7 +298,6 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               chart2_count_array_test[0]=r.value_weight;;
              }
             //  chart1_count_array_test.splice(9);
-             console.log("chart2_count_array_test=>",chart2_count_array_test);
 
           }
           if(r['question_category']=='90'&&r['question_type']=='5a'){
@@ -326,7 +315,6 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               chart2_count_array_test[1]=r.value_weight;
              }
             //  chart1_count_array_test.splice(9);
-             console.log("chart2_count_array_test=>",chart2_count_array_test);
 
           }
           if(r['question_category']=='104'&&r['question_type']=='5a'){
@@ -377,7 +365,6 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
               chart2_count_array_test[4]=r.value_weight;
              }
             //  chart1_count_array_test.splice(9);
-             console.log("chart1_count_array_test=>",chart1_count_array_test);
 
           }
           if(r['question_category']=='146'&&r['question_type']=='5a'){
@@ -591,7 +578,6 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
              }
           }
 
-          console.log("chart3_count_array_test",chart3_count_array_test)
 
           if(r['question_category']=='79'&&r['question_type']=='8a'){
             if(r.value=="Yes"){
@@ -1815,8 +1801,10 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
           }
         });
 
+
+        let arr1=[4,3,2,1];
         //7 from here
-        chart7_count_array_test=chart7_count_array_test.map(item=>arr[item-1]);
+        chart7_count_array_test=chart7_count_array_test.map(item=>arr1[item-1]);
         this.chart7 = new Chart('canvas7', {
           type: 'polarArea',
           data:{
@@ -1826,7 +1814,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             //  datalabels : chart5_labels_test,
              labels : subcatlabels_small,
               data: chart7_count_array_test,
-              backgroundColor: chart7_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
+              backgroundColor: chart7_count_array_test.map(item => cc.policyPolar[item-1])
             }],
           },
           options: {
@@ -1885,6 +1873,9 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
             },
           }
         });
+
+        console.log('chart7_count_array_test',chart7_count_array_test);
+
         chart8_count_array_test=chart8_count_array_test.map(item=>arr[item-1]);
         this.chart8 = new Chart('canvas8', {
           type: 'polarArea',
