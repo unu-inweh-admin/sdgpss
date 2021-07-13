@@ -245,7 +245,7 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
             padding:10
           },
           responsive: false,
-          title : chart3_title,
+          title : chart2_title,
           legend:{
             display:false
           },
@@ -393,10 +393,10 @@ ngOnDestroy() {
        doc.text('Adequate',240,95);
        doc.setFillColor(171,217,214);  //blue
        doc.rect(230, 100, 6, 6, 'F');
-       doc.text('In Development',240,105);
+       doc.text('In development',240,105);
        doc.setFillColor(203,51,31);   //red
        doc.rect(230, 110, 6, 6, 'F');
-       doc.text('In Adequate',240,115);
+       doc.text('Inadequate',240,115);
        doc.setFillColor(59,61,62);    //black
        doc.rect(230, 120, 6, 6, 'F');
        doc.text('Unknown/No data',240,125);
