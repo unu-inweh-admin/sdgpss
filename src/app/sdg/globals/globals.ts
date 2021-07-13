@@ -1283,7 +1283,7 @@ var en_to_en = {
 'Public financial management and procurement used to': ['Public financial management and procurement used to',' prevent and detect corruption for SDG 6 indicators'],
 'Fair and equitable access to the development and implementation':['Fair and equitable access to the development and implementation','of policies for SDG 6 indicators'],
 'Integrity assessment of international funding for achieving SDG 6': ['Integrity assessment of international funding for achieving SDG 6'],
-'Regulatory processes are simple and transparent ' :['Regulatory processes are simple and transparent ','for SDG 6 indicator'],
+'Regulatory processes are simple and transparent ' :['Regulatory processes are simple and transparent ','for SDG 6 indicators'],
 'Public sector integrity assessment for achieving SDG 6': ['Public sector integrity assessment for achieving SDG 6'],
 'Anti-corruption action plans shared between government and ' : ['Anti-corruption action plans shared between government and ','donors for SDG 6 indicators'],
 'Whistle-blower protection assessment for achieving SDG 6': ['Whistle-blower protection assessment for achieving SDG 6'],
