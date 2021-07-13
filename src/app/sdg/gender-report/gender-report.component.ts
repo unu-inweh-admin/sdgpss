@@ -1037,13 +1037,13 @@ export class GenderReportComponent implements OnInit, OnDestroy {
 
         chart1_title.text = [...this.translation['Gender analysis undertaken to inform national policies ']];
         chart2_title.text = [...this.translation['Gender mainstreaming objectives considered for']];
-        chart3_title.text = [...this.translation['Gender Dimension incorporated by national stakeholders ']];
+        chart3_title.text = [...this.translation['Gender dimensions incorporated by national stakeholders ']];
         chart4_title.text = [...this.translation['Performance-based mechanisms for staff to pursue gender']];
         chart5_title.text = [...this.translation['Status of policies to align and inform on investments to ']];
         chart6_title.text = [...this.translation['Adequate resources allocated to implement gender ']];
-        chart7_title.text = [...this.translation['Inclusion of gender specialist in decison-making processes']];
+        chart7_title.text = [...this.translation['Inclusion of gender specialists in decison-making processes']];
         chart8_title.text = [...this.translation['Training to raise awareness on gender equality within lead']];
-        chart9_title.text = [...this.translation['Staff in lead Ministries/Institutions for each SDG 6 indicators']];
+        chart9_title.text = [...this.translation['Staff in lead Ministries/Institutions for each SDG 6 indicator']];
         chart11_title.text = [...this.translation['Staff responsible for addressing water related gender issues in']];
         chart10_title.text = [...this.translation['Annual status of training to raise awareness on gender ']];
 
@@ -1462,7 +1462,7 @@ export class GenderReportComponent implements OnInit, OnDestroy {
                     padding:10
                   },
                   responsive: false,
-                  title : chart7_title,
+                  title : chart8_title,
                   legend:{
                     display:false
                   },
@@ -1623,10 +1623,10 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         doc.text('Adequate',240,95);
         doc.setFillColor(171,217,214);  //blue
         doc.rect(230, 100, 6, 6, 'F');
-        doc.text('In Development',240,105);
+        doc.text('In development',240,105);
         doc.setFillColor(203,51,31);   //red
         doc.rect(230, 110, 6, 6, 'F');
-        doc.text('In Adequate',240,115);
+        doc.text('Inadequate',240,115);
         doc.setFillColor(59,61,62);    //black
         doc.rect(230, 120, 6, 6, 'F');
         doc.text('Unknown/No data',240,125);
