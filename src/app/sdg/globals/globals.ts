@@ -1091,7 +1091,7 @@ var en_to_en = {
 'Mechanisms addressing capacity building at the national': 'Mechanisms addressing capacity building at the national level for SDG 6 indicators',
 'to achieve SDG 6 in the country-building':'to achieve SDG 6 in the country',
 'Capacity available at the national level':'Capacity available at the national level',
-'Level of available capacity at the national level':'Level of available capacity at the national level for acheiving SDG 6 indicators',
+'Level of available capacity at the national level':'Level of available capacity at the national level for achieving SDG 6 indicators',
 'to achieve SDG 6 in the country-available': 'to achieve SDG 6 in the country',
 'for acheiving SDG 6 indicator':'for acheiving SDG 6 indicator',
 'level for SDG 6 indicators':'level for SDG 6 indicators',
