@@ -1371,11 +1371,11 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         var chart11_title = Object.assign({}, cc.chart_title);
 
         chart1_title.text = [this.translation['National policies and implementation plans for SDG 6']];
-        chart2_title.text = [this.translation['Mechanism to reach specific population groups for SDG 6']];
-        chart3_title.text = [...this.translation['Mechanism for the allocation of responsibilities among lead']];
-        chart4_title.text = [this.translation['Mechanism adapted to address the lack of reliable data for']];
+        chart2_title.text = [...this.translation['Mechanisms to reach specific population groups for SDG 6']];
+        chart3_title.text = [...this.translation['Mechanisms for the allocation of responsibilities among lead']];
+        chart4_title.text = [this.translation['Mechanisms adopted to address the lack of reliable data for']];
         chart5_title.text = [...this.translation['Cooperation with private sector to achieve SDG 6']];
-        chart6_title.text = [...this.translation['Cooperation with development partners(international']];
+        chart6_title.text = [...this.translation['Cooperation with the development partners (international organizations, donors, NGOs)']];
         chart7_title.text = [...this.translation['Level of cooperation and exchange of information with other']];
         chart8_title.text = [...this.translation['Public awareness campaigns organized to inform citizens on']];
         chart9_title.text = [...this.translation['Events, meetings and workshops organized by the government for each SDG 6 indicator']];
