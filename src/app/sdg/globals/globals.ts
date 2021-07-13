@@ -1249,7 +1249,7 @@ var en_to_en = {
 'Consultation with national gender specialists in decision-making for SDG 6': ['Consultation with national gender specialists in decision-making for SDG 6'],
 'Inclusion of gender specialists in decison-making processes': ['Inclusion of gender specialists in decison-making processes','for SDG 6 indicators'],
 'Institutional commitment to promote gender equality for achieving SDG 6': ['Institutional commitment to promote gender equality for achieving SDG 6'],
-'Training to raise awareness on gender equality within lead': ['Training to raise awareness on gender equality within lead','Ministires/Institutions for SDG 6 indicators'],
+'Training to raise awareness on gender equality within lead': ['Training to raise awareness on gender equality within lead','Ministries/Institutions for SDG 6 indicators'],
 'Staff in lead Ministries/Institutions for each SDG 6 indicator': ['Staff in lead Ministries/Institutions for each SDG 6 indicator'],
 'Staff responsible for addressing water related gender issues in': ['Staff responsible for addressing water related gender issues in','lead Ministries/Institutions for each SDG 6 indicators'],
 'Annual status of training to raise awareness on gender ': ['Annual status of training to raise awareness on gender ','equality within lead Ministries/Institutions for SDG 6'],
