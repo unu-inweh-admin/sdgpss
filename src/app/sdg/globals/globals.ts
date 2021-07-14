@@ -1111,7 +1111,7 @@ var en_to_en = {
 'Availability of financial flows for each SDG 6 Indicators': 'Availability of financial flows for each SDG 6 Indicators',
 'Financing and expenditure plans developed and publicly': ['Financing and expenditure plans developed and publicly' ,' available for SDG 6 indicators'],
 'Estimated funds to achieve each SDG 6 indicators by 2030': 'Estimated funds to achieve each SDG 6 indicator by 2030',
-'Estimated proportion of funds available in relation to': ['Estimated propotion of funds available in relation to',  ' funds needed fo for SDG 6 indicators'],
+'Estimated proportion of funds available in relation to': ['Estimated proportion of funds available in relation to',  ' funds needed fo for SDG 6 indicators'],
 'Funds needed and available for each SDG 6 indicators in the current year': 'Funds needed and available for each SDG 6 indicator in the current year',
 'Progress on accountability, attracting funds and funding for equity': ['Progress on accountability, attracting funds and funding for equity'],
 'Securing different funding sources to support national': ['Securing different funding sources to support national', 'policies and implementation for SDG 6 indicators'],
