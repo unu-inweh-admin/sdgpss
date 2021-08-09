@@ -580,6 +580,7 @@ export const ChartConfig = {
     }
 };
 var en_to_es = {
+    'Unknown/No Data':'Desconocida',
 'baseline':'Base de referencia',
 'current':'Valor Actual',
 'aspiration (2030)':'Valor Aspiracional (2030)',
@@ -714,7 +715,8 @@ var en_to_es = {
 "Inadequate": "Inadecuado",
 "In progress": "En desarrollo",
 "Capacity": "Desarrollo de capacidades",
-"DRR/Resilience": "RRD/Resiliencia",
+// "DRR/Resilience": "RRD/Resiliencia",
+"DRR/Resilience": "Reducción del riesgo de catástrofes y resiliencia",
 "Finance": "Financiación",
 "Gender": "Integración de género",
 "Indicator": "Indicador",
@@ -724,21 +726,26 @@ var en_to_es = {
 "Overall Progress": "Progreso general",
 "Overall current capacity": "Capacidad general",
 "Strengthening mechanisms": "Mecanismos de fortalecimiento",
-"Information and Assessments": "Información y evaluación",
-"Infrastructure": "Infraestructuras",
-"Strategies": "Estrategias",
-"Adequacy of financial flows": "Adecuación de las corrientes financieras",
-"Financing for equity": "Financiación para la equidad",
-"Funding Sources": "Fuentes de financiamiento",
-"Governance": "Gobernabilidad",
-"National policy": "Política nacional",
-"Organisation mainstreaming": "Capacitación en género",
-"Policy and Integrity": "Política e Integridad",
-"Public Sector Integrity": "Integridad del sector público",
-"Whistle-blower Protection": "Protección de denunciantes",
-"Awareness": "Concientización pública",
+"Information and Assessments": "Mecanismos de financiación",
+// "Infrastructure": "Infraestructuras",
+"Infrastructure": "Accesibilidad de datos",
+"Data accessiblilty":"Accesibilidad de datos",
+"Strategies": "Planificación estratégica",
+// "Adequacy of financial flows": "Adecuación de las corrientes financieras",
+"Adequacy of financial flows": "Planificación financiera",
+// "Financing for equity": "Financiación para la equidad",
+"Financing for equity": "Incentivos públicos",
+"Funding Sources": "Rendición de cuentas",
+"Governance": "Participación de las mujeres",
+"National policy": "Análisis de género",
+"Organisation mainstreaming": "Formación y recursos",
+"Policy and Integrity": "Responsabilidad y transparencia",
+"Public Sector Integrity": "Justicia y equidad",
+// "Whistle-blower Protection": "Protección de denunciantes",
+"Whistle-blower Protection": "Procesos reglamentarios",
+"Awareness": "Sensibilización del público",
 "Coordination & cooperation": "Coordinación y cooperación",
-"Policy for equity": "Política de equidad",
+"Policy for equity": "Planificación política y equidad",
 "Level of available capacity at the national level for achieving SDG 6": "Capacidad disponible a nivel nacional para lograr el ODS 6",
 "Mechanisms addressing capacity building at the national":"Mecanismos que abordan el desarrollo de capacidad a nivel nacional para los indicadores del ODS 6",
 "Level of available capacity at the national level":"Nivel de capacidad disponible a nivel nacional para alcanzar los indicadores del ODS 6",
@@ -764,7 +771,7 @@ var en_to_es = {
 "Mechanisms for the allocation of responsibilities among lead":['Mecanismos para la asignación de responsabilidades entre los','Ministerios / Instituciones para los indicadores del ODS 6'],
 "Mechanisms adopted to address the lack of reliable data for":["Mecanismos adoptados para abordar la falta de datos fiables para los","indicadores del ODS 6"],
 "Cooperation with private sector to achieve SDG 6":["Cooperación con el sector privado para alcanzar los","indicadores del ODS 6"],
-"Cooperation with the development partners (international organizations, donors, NGOs)'":['Cooperación con los socios de desarrollo (organizaciones internacionales,','donantes, ONG) para alcanzar los indicadores del ODS 6'],
+"Cooperation with the development partners (international organizations, donors, NGOs)":['Cooperación con los socios de desarrollo (organizaciones internacionales,','donantes, ONG) para alcanzar los indicadores del ODS 6'],
 "Level of cooperation and exchange of information with other":['Nivel de cooperación e intercambio de información con otros','países para los indicadores del ODS 6'],
 "Public awareness campaigns organized to inform citizens on":['Campañas de concienciación pública organizadas para informar a los ciudadanos','sobre los desafíos y el progreso de los indicadores del ODS 6'],
 "Gender mainstreaming objectives considered for":['Objetivos de integración de género considerados para los','indicadores del ODS 6'],
@@ -1065,6 +1072,7 @@ var en_to_en = {
 'lead ministry/ institution 1':'Lead Ministry/ Institution 1',
 'lead ministry/ institution 2':'Lead Ministry/ Institution 2',
 'lead ministry/ institution 3':'Lead Ministry/ Institution 3',
+'Lead Ministry/ Institution': 'Lead Ministry/ Institution',
 'detail':'Detail',
 'by consultation':'By consultation',
 'by law (ad-hoc)':'By law (ad-hoc)',
@@ -1214,7 +1222,6 @@ var en_to_en = {
 //"Overall current capacity": "Overall current capacity",
 //sdgpss part2
 "Overall current capacity": "Current capacity",
-
 "Strengthening mechanisms": "Overall Progress",
 //commented old one
 //"Information and Assessments": "Information and Assessments",
@@ -1225,8 +1232,9 @@ var en_to_en = {
 
 //"Infrastructure": "Infrastructures",
 
-"Infrastructure": "Data accessiblilty",
+"Infrastructure": "Infrastructures",
 
+"Data accessiblilty" : "Data accessiblilty",
 
 "Strategies": "Strategical Planning",
 //"Adequacy of financial flows": "Adequacy of financial flows",
@@ -1262,6 +1270,7 @@ var en_to_en = {
 //"Whistle-blower Protection": "Whistleblower Protection",
 
 "Whistle-blower Protection": "Regulatory process",
+
 
 
 "Awareness": "Public awareness",
