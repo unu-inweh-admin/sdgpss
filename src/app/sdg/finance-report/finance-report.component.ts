@@ -119,7 +119,6 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
 
           //go through each results elements
           for (i=0; i<res.length; i++){
-            console.log('res',res);
             var qtp = res[i].question_type_name;
             var sub_cat_index = this.subcat_index[res[i].sub_category];
 
@@ -146,7 +145,6 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               else if(res[i].value==="In development"){
                 chart1_count_array_test.push(res[i]['value_weight']);
                             }
-                            console.log('chart1_count_array_test',chart1_count_array_test);
 
           	}
 
@@ -173,7 +171,6 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                 else if(res[i].value==="In development"){
                   chart2_count_array_test.push(res[i]['value_weight']);
                               }
-                              console.log('chart2_count_array_test',chart2_count_array_test);
 
             }
             else if( qtp == "f13a" || qtp == "f13b" || qtp == "f13c"){
@@ -205,7 +202,6 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               else if(res[i].value==="In development"){
                 chart3_count_array_test.push(res[i]['value_weight']);
                             }
-                            console.log('chart3_count_array_test',chart3_count_array_test);
                   }
             else if(qtp == "f18"){
                     // var weight_index=res[i].value_weight-1;
@@ -223,7 +219,6 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                     else if(res[i].value==="In development"){
                       chart4_count_array_test.push(res[i]['value_weight']);
                       }
-                                  console.log('chart4_count_array_test',chart4_count_array_test);
                         }
 
                         else if(qtp == "f19"){
@@ -244,7 +239,6 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                             }
 
                               }
-                              console.log('chart5_count_array_test',chart5_count_array_test);
                             }
           //   else if(qtp == "f19" || qtp == "f20a" || qtp == "f20b" || qtp == "f20c" || qtp == "f20d" ||qtp == "f20e" ||
           //   qtp == "f20f" || qtp == "f20g" || qtp == "f20h" || qtp == "f20i" || qtp == "f20j" || qtp == "f20k"){
@@ -309,12 +303,12 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           var chart4_title = Object.assign({}, cc.chart_title);
           var chart5_title = Object.assign({}, cc.chart_title);
           var chart6_title = Object.assign({}, cc.chart_title);
-          chart1_title.text = [this.translation['Financing and expenditure plans developed and publicly']];
-          chart2_title.text = [this.translation['Estimated propotion of funds available in relation to']];
-          chart3_title.text = [this.translation['Establish financial accountability mechanisms for']];
-          chart4_title.text = [this.translation['Securing different funding sources to support national']];
-          chart5_title.text = [this.translation['Mechanism for including civil society in the financial']];
-          chart6_title.text=[this.translation['Incentives for environmentally sustainable and efficient']];
+          chart1_title.text = [...this.translation['Financing and expenditure plans developed and publicly']];
+          chart2_title.text = [...this.translation['Estimated proportion of funds available in relation to']];
+          chart3_title.text = [...this.translation['Established financial accountability mechanisms for']];
+          chart4_title.text = [...this.translation['Securing different funding sources to support national']];
+          chart5_title.text = [...this.translation['Mechanisms for including civil society in the financial']];
+          chart6_title.text=[...this.translation['Incentives for environmentally sustainable and efficient']];
 
           let arr=[4,2,1,3];
 
@@ -814,25 +808,26 @@ ngOnDestroy() {
         for(var i=0;i<canvas.length;i++){
          let height = (297 * canvas[i].height)/canvas[i].width;
          let y = (210/2) - (height/2);
-         doc.addImage(canvas[i].toDataURL("image/png"), "PNG",0,y,297,height);
-         doc.setPage(2);
-         doc.setPage(3);
-         doc.setPage(4);
-         doc.setPage(5);
+          doc.addImage(canvas[i].toDataURL("image/png"), "PNG",0,y,297,height);
 
-       doc.setFillColor(35,149,97);  //green
-       doc.rect(230, 90, 6, 6, 'F');
-       doc.text('Adequate',240,95);
-       doc.setFillColor(171,217,214);  //blue
-       doc.rect(230, 100, 6, 6, 'F');
-       doc.text('In Development',240,105);
-       doc.setFillColor(203,51,31);   //red
-       doc.rect(230, 110, 6, 6, 'F');
-       doc.text('In Adequate',240,115);
-       doc.setFillColor(59,61,62);    //black
-       doc.rect(230, 120, 6, 6, 'F');
-       doc.text('Unknown/No data',240,125);
-       doc.setPage(3)
+       if(i > 0){
+        doc.setFillColor(35,149,97);  //green
+        doc.rect(230, 90, 6, 6, 'F');
+        var ade=this.translation['Adequate'];
+        doc.text(ade,240,95);
+        doc.setFillColor(171,217,214);  //blue
+        doc.rect(230, 100, 6, 6, 'F');
+        var ind=this.translation['In development'];
+        doc.text(ind,240,105);
+        doc.setFillColor(203,51,31);   //red
+        doc.rect(230, 110, 6, 6, 'F');
+        var inad=this.translation['Inadequate'];
+        doc.text(inad,240,115);
+        doc.setFillColor(59,61,62);    //black
+        doc.rect(230, 120, 6, 6, 'F');
+        var unk=this.translation['Unknown/No Data'];
+        doc.text(unk,240,125);
+       }
            if(i<(canvas.length-1))
             doc.addPage();
         }
