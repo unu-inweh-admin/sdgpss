@@ -332,7 +332,7 @@
       </trans-unit>
       <trans-unit id="18280fd7c30c26d3cc033e13de819b0c80fc602a" datatype="html">
         <source>Select a role</source>
-        <target>Select a role</target>
+        <target>favor seleccione un rol</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">29</context>
@@ -340,7 +340,7 @@
       </trans-unit>
       <trans-unit id="84d64470a1b405bdd7edeab8bf38d4d39b96069f" datatype="html">
         <source>Please select a role</source>
-        <target>Please select a role</target>
+        <target>Por favor seleccione un rol</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">32</context>
@@ -412,7 +412,7 @@
       </trans-unit>
       <trans-unit id="30a35c6d84db6d6fc3e79ed627ecc48c18c41135" datatype="html">
         <source>Password is required, it should have 8 characters, atleast 1 alphabet and 1 digit</source>
-        <target>Password is required, it should have 8 characters, atleast 1 alphabet and 1 digit</target>
+        <target>Le mot de passe est requis, il doit avoir 8 caractères, au moins 1 alphabet et 1 chiffre</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">60</context>
@@ -1998,7 +1998,7 @@ Para más información y descripción de este componente, consulte la Guía del 
       </trans-unit>
       <trans-unit id="d94b596e6271206965c70eeb5316044b56f2a3b1" datatype="html">
         <source>REGISTER |</source>
-        <target>REGISTER |</target>
+        <target>REGISTRO |</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/landing/landing.component.ts</context>
           <context context-type="linenumber">7</context>
@@ -2030,7 +2030,7 @@ Para más información y descripción de este componente, consulte la Guía del 
       </trans-unit>
       <trans-unit id="f443b5a4c8e48c6b845d7b52289aa98f5c7c6e7a" datatype="html">
         <source>© UNU-INWEH and UNOSD 2017</source>
-        <target>© UNU-INWEH and UNOSD 2017</target>
+        <target>© UNU-INWEH y UNOSD 2017</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/landing/landing.component.ts</context>
           <context context-type="linenumber">60</context>
