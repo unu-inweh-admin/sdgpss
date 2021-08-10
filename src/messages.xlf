@@ -687,7 +687,7 @@ questionnaire and revise the specific value there.
       </trans-unit>
       <trans-unit id="a07c184609ff943aa2cef930428b81705cb6d086" datatype="html">
         <source>
-              TThe SDG-PSS aims to empower water experts, researchers, and government actors with critical evidence, where available, to define and develop national policies on the enabling environment to achieve SDG 6. The tool provides users with an automatic reporting page.
+              The SDG-PSS aims to empower water experts, researchers, and government actors with critical evidence, where available, to define and develop national policies on the enabling environment to achieve SDG 6. The tool provides users with an automatic reporting page.
 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
 The reporting page consists of a series of charts developed using the national level data for each policy critical component and each SDG 6 indicator. The example of chart produced by the SDG-PSS (Figure 2) shows how evidence is displayed in the reporting page. The tool shows all evidence at the indicator level and uses a colour code to easily identify progress across four classifications, i.e., adequate progress, in development, inadequate progress, and unknown/no data).
             </source>
