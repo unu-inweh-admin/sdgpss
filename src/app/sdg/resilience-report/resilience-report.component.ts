@@ -355,7 +355,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               chart5_title.text = [...this.translation['National DRR strategies adopted in line ']]
               chart6_title.text = [...this.translation['Integration of climate change adaptation into ']]
               chart7_title.text = [...this.translation['National funding mechanisms for DRR strategies for SDG 6 indicators']]
-              chart8_title.text = [...this.translation['Indedpendent reviews of the implementation of DRR']]
+              chart8_title.text = [...this.translation['Independent reviews of the implementation of DRR']]
               chart9_title.text = [...this.translation['Hazard and risk data accessible and available to the public']]
               chart10_title.text = [...this.translation['Status of policies and mechanisms to make hazard and ']]
               chart11_title.text = [...this.translation['Programmes to enhance awareness on water-related disaster risks for SDG 6']]
@@ -515,7 +515,6 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   },
                 }
               });
-
               // translating the legends
                 cc.scales_y_percent_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_percent_x_sdg6.xAxes[0].scaleLabel.labelString]
 
@@ -538,8 +537,19 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   title : chart4_title,
                 }
               });
-
-              chart5_labels_count_test=chart5_labels_count_test.map(item=>arr[item-1]);
+              let a1=chart5_labels_count_test[0];
+              let a2=chart5_labels_count_test[1];
+              let a3=chart5_labels_count_test[2];
+              let a4=chart5_labels_count_test[3];
+              let a5=chart5_labels_count_test[4];
+              let a6=chart5_labels_count_test[5];
+              let a7=chart5_labels_count_test[6];
+              let a8=chart5_labels_count_test[7];
+              let a9=chart5_labels_count_test[8];
+              
+              let chart5_labels_count_test_new=[a9,a1,a2,a3,a4,a5,a6,a7,a8];
+              
+              chart5_labels_count_test_new=chart5_labels_count_test_new.map(item=>arr[item-1]);
               this.chart5 = new Chart('canvas5', {
                 type: 'polarArea',
                 data:{
@@ -548,8 +558,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   datasets: [{
                   //  datalabels : chart5_labels_test,
                    labels : subcatlabels_small,
-                    data: chart5_labels_count_test,
-                    backgroundColor: chart5_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
+                    data: chart5_labels_count_test_new,
+                    backgroundColor: chart5_labels_count_test_new.map(item => cc.polarArea_colors_col1[item-1])
                   }],
                 },
                 options: {
@@ -608,8 +618,22 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   },
                 }
               });
+console.log('chart5',chart5_labels_count_test_new);
 
-              chart6_labels_count_test=chart6_labels_count_test.map(item=>arr[item-1]);
+              let b1=chart6_labels_count_test[0];
+              let b2=chart6_labels_count_test[1];
+              let b3=chart6_labels_count_test[2];
+              let b4=chart6_labels_count_test[3];
+              let b5=chart6_labels_count_test[4];
+              let b6=chart6_labels_count_test[5];
+              let b7=chart6_labels_count_test[6];
+              let b8=chart6_labels_count_test[7];
+              let b9=chart6_labels_count_test[8];
+              
+              let chart6_labels_count_test_new=[b9,b1,b2,b3,b4,b5,b6,b7,b8];
+
+
+              chart6_labels_count_test_new=chart6_labels_count_test_new.map(item=>arr[item-1]);
               this.chart6 = new Chart('canvas6', {
                 type: 'polarArea',
                 data:{
@@ -617,8 +641,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   labels:subcatlabels_small,
                   datasets: [{
                    labels : subcatlabels_small,
-                    data: chart6_labels_count_test,
-                    backgroundColor: chart6_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
+                    data: chart6_labels_count_test_new,
+                    backgroundColor: chart6_labels_count_test_new.map(item => cc.polarArea_colors_col1[item-1])
                   }],
                 },
                 options: {
@@ -677,8 +701,23 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   },
                 }
               });
+console.log('chart6',chart6_labels_count_test_new);
 
-              chart7_labels_count_test=chart7_labels_count_test.map(item=>arr[item-1]);
+
+              let c1=chart7_labels_count_test[0];
+              let c2=chart7_labels_count_test[1];
+              let c3=chart7_labels_count_test[2];
+              let c4=chart7_labels_count_test[3];
+              let c5=chart7_labels_count_test[4];
+              let c6=chart7_labels_count_test[5];
+              let c7=chart7_labels_count_test[6];
+              let c8=chart7_labels_count_test[7];
+              let c9=chart7_labels_count_test[8];
+              
+              let chart7_labels_count_test_new=[c9,c1,c2,c3,c4,c5,c6,c7,c8];
+
+
+              chart7_labels_count_test_new=chart7_labels_count_test_new.map(item=>arr[item-1]);
               this.chart7 = new Chart('canvas7', {
                 type: 'polarArea',
                 data:{
@@ -687,8 +726,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   datasets: [{
                   //  datalabels : chart5_labels_test,
                    labels : subcatlabels_small,
-                    data: chart7_labels_count_test,
-                    backgroundColor: chart7_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
+                    data: chart7_labels_count_test_new,
+                    backgroundColor: chart7_labels_count_test_new.map(item => cc.polarArea_colors_col1[item-1])
                   }],
                 },
                 options: {
@@ -747,8 +786,21 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   },
                 }
               });
+console.log('chart7',chart7_labels_count_test_new);
+              let d1=chart8_labels_count_test[0];
+              let d2=chart8_labels_count_test[1];
+              let d3=chart8_labels_count_test[2];
+              let d4=chart8_labels_count_test[3];
+              let d5=chart8_labels_count_test[4];
+              let d6=chart8_labels_count_test[5];
+              let d7=chart8_labels_count_test[6];
+              let d8=chart8_labels_count_test[7];
+              let d9=chart8_labels_count_test[8];
+              
+              let chart8_labels_count_test_new=[d9,d1,d2,d3,d4,d5,d6,d7,d8];
 
-              chart8_labels_count_test=chart8_labels_count_test.map(item=>arr[item-1]);
+
+              chart8_labels_count_test_new=chart8_labels_count_test_new.map(item=>arr[item-1]);
               this.chart8 = new Chart('canvas8', {
                 type: 'polarArea',
                 data:{
@@ -757,8 +809,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   datasets: [{
                   //  datalabels : chart5_labels_test,
                    labels : subcatlabels_small,
-                    data: chart8_labels_count_test,
-                    backgroundColor: chart8_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
+                    data: chart8_labels_count_test_new,
+                    backgroundColor: chart8_labels_count_test_new.map(item => cc.polarArea_colors_col1[item-1])
                   }],
                 },
                 options: {
@@ -817,8 +869,22 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   },
                 }
               });
+console.log('chart8',chart8_labels_count_test_new);
+let e1=chart9_labels_count_test[0];
+let e2=chart9_labels_count_test[1];
+let e3=chart9_labels_count_test[2];
+let e4=chart9_labels_count_test[3];
+let e5=chart9_labels_count_test[4];
+let e6=chart9_labels_count_test[5];
+let e7=chart9_labels_count_test[6];
+let e8=chart9_labels_count_test[7];
+let e9=chart9_labels_count_test[8];
 
-              chart9_labels_count_test=chart9_labels_count_test.map(item=>arr[item-1]);
+let chart9_labels_count_test_new=[e9,e1,e2,e3,e4,e5,e6,e7,e8];
+
+
+
+              chart9_labels_count_test_new=chart9_labels_count_test_new.map(item=>arr[item-1]);
               this.chart9 = new Chart('canvas9', {
                 type: 'polarArea',
                 data:{
@@ -827,8 +893,8 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   datasets: [{
                   //  datalabels : chart5_labels_test,
                    labels : subcatlabels_small,
-                    data: chart9_labels_count_test,
-                    backgroundColor: chart9_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
+                    data: chart9_labels_count_test_new,
+                    backgroundColor: chart9_labels_count_test_new.map(item => cc.polarArea_colors_col1[item-1])
                   }],
                 },
                 options: {
@@ -888,7 +954,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                 }
               });
 
-
+console.log('chart9',chart9_labels_count_test_new);
 
 
 
@@ -1008,10 +1074,10 @@ exportBtnClick(){
        doc.text('Adequate',240,95);
        doc.setFillColor(171,217,214);  //blue
        doc.rect(230, 100, 6, 6, 'F');
-       doc.text('In Development',240,105);
+       doc.text('In development',240,105);
        doc.setFillColor(203,51,31);   //red
        doc.rect(230, 110, 6, 6, 'F');
-       doc.text('In Adequate',240,115);
+       doc.text('Inadequate',240,115);
        doc.setFillColor(59,61,62);    //black
        doc.rect(230, 120, 6, 6, 'F');
        doc.text('Unknown/No data',240,125);
@@ -1021,3 +1087,4 @@ exportBtnClick(){
   doc.save('Resilience Report.pdf');
 }
 }
+

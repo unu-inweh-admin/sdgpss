@@ -280,18 +280,31 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           var chart5_title = Object.assign({}, cc.chart_title);
           var chart6_title = Object.assign({}, cc.chart_title);
 
-          chart1_title.text = [...this.translation['Mechanism Of accountability to prevent and detect']];
+          chart1_title.text = [...this.translation['Mechanisms of accountability to prevent and detect']];
           chart2_title.text = [...this.translation['Fair and equitable access to the development and implementation']];
-          chart3_title.text = [...this.translation['Regulatory process are simple and transparent ']];
+          chart3_title.text = [...this.translation['Regulatory processes are simple and transparent ']];
           chart4_title.text = [...this.translation['Anti-corruption action plans shared between government and ']];
-          chart5_title.text = [...this.translation['Public financial Management and procurement used to prevent']];
-          chart6_title.text = [...this.translation['Public financial Management and procurement used to prevent']];
+          chart5_title.text = [...this.translation['Public financial management and procurement used to prevent']];
+          chart6_title.text = [...this.translation['Public financial management and procurement used to prevent']];
 
           //translating the legends
           cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString]
 
           let arr=[4,2,1,3];
-          chart1_labels_count_test = chart1_labels_count_test.map(item=>arr[item-1]);
+//temp_sol
+let a1=chart1_labels_count_test[0];
+let a2=chart1_labels_count_test[1];
+let a3=chart1_labels_count_test[2];
+let a4=chart1_labels_count_test[3];
+let a5=chart1_labels_count_test[4];
+let a6=chart1_labels_count_test[5];
+let a7=chart1_labels_count_test[6];
+let a8=chart1_labels_count_test[7];
+let a9=chart1_labels_count_test[8];
+
+let chart1_labels_count_test_new=[a2,a1,a3,a4,a5,a6,a7,a8,a9];
+
+          chart1_labels_count_test_new = chart1_labels_count_test_new.map(item=>arr[item-1]);
           this.chart1 = new Chart('canvas1', {
             type: 'polarArea',
             data:{
@@ -301,8 +314,8 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               //  datalabels : chart2_labels_test,
                labels : subcatlabels_small,
                type:'polarArea',
-                data: chart1_labels_count_test,
-                backgroundColor: chart1_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
+                data: chart1_labels_count_test_new,
+                backgroundColor: chart1_labels_count_test_new.map(item => cc.polarArea_colors_col1[item-1])
               }],
             },
             options: {
@@ -362,8 +375,22 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
             }
 
           });
-console.log('chart1',chart1_labels_count_test);
-          chart2_labels_count_test=chart2_labels_count_test.map(item=>arr[item-1]);
+console.log('chart1',chart1_labels_count_test_new);
+
+let b1=chart2_labels_count_test[0];
+let b2=chart2_labels_count_test[1];
+let b3=chart2_labels_count_test[2];
+let b4=chart2_labels_count_test[3];
+let b5=chart2_labels_count_test[4];
+let b6=chart2_labels_count_test[5];
+let b7=chart2_labels_count_test[6];
+let b8=chart2_labels_count_test[7];
+let b9=chart2_labels_count_test[8];
+
+let chart2_labels_count_test_new=[b2,b1,b3,b4,b5,b6,b7,b8,b9];
+
+
+          chart2_labels_count_test_new=chart2_labels_count_test_new.map(item=>arr[item-1]);
           this.chart2 = new Chart('canvas2', {
             type: 'polarArea',
             data:{
@@ -372,8 +399,8 @@ console.log('chart1',chart1_labels_count_test);
               datasets: [{
               //  datalabels : chart2_labels_test,
                labels : subcatlabels_small,
-                data: chart2_labels_count_test,
-                backgroundColor: chart2_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
+                data: chart2_labels_count_test_new,
+                backgroundColor: chart2_labels_count_test_new.map(item => cc.polarArea_colors_col1[item-1])
               }],
             },
             options: {
@@ -432,9 +459,21 @@ console.log('chart1',chart1_labels_count_test);
               },
             }
           });
-          console.log('chart2',chart2_labels_count_test);
+          console.log('chart2',chart2_labels_count_test_new);
 
-          chart3_labels_count_test = chart3_labels_count_test.map(item=>arr[item-1]);
+let c1=chart3_labels_count_test[0];
+let c2=chart3_labels_count_test[1];
+let c3=chart3_labels_count_test[2];
+let c4=chart3_labels_count_test[3];
+let c5=chart3_labels_count_test[4];
+let c6=chart3_labels_count_test[5];
+let c7=chart3_labels_count_test[6];
+let c8=chart3_labels_count_test[7];
+let c9=chart3_labels_count_test[8];
+
+let chart3_labels_count_test_new=[c2,c1,c3,c4,c5,c6,c7,c8,c9];
+
+          chart3_labels_count_test_new = chart3_labels_count_test_new.map(item=>arr[item-1]);
           this.chart3 = new Chart('canvas3', {
             type: 'polarArea',
             data:{
@@ -443,8 +482,8 @@ console.log('chart1',chart1_labels_count_test);
               datasets: [{
               //  datalabels : chart2_labels_test,
                labels : subcatlabels_small,
-                data: chart3_labels_count_test,
-                backgroundColor: chart3_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
+                data: chart3_labels_count_test_new,
+                backgroundColor: chart3_labels_count_test_new.map(item => cc.polarArea_colors_col1[item-1])
               }],
             },
             options: {
@@ -503,8 +542,21 @@ console.log('chart1',chart1_labels_count_test);
               },
             }
           });
-          console.log('chart3',chart3_labels_count_test);
-          chart4_labels_count_test=chart4_labels_count_test.map(item=>arr[item-1]);
+          console.log('chart3',chart3_labels_count_test_new);
+
+let d1=chart4_labels_count_test[0];
+let d2=chart4_labels_count_test[1];
+let d3=chart4_labels_count_test[2];
+let d4=chart4_labels_count_test[3];
+let d5=chart4_labels_count_test[4];
+let d6=chart4_labels_count_test[5];
+let d7=chart4_labels_count_test[6];
+let d8=chart4_labels_count_test[7];
+let d9=chart4_labels_count_test[8];
+
+let chart4_labels_count_test_new=[d2,d1,d3,d4,d5,d6,d7,d8,d9];
+
+          chart4_labels_count_test_new=chart4_labels_count_test_new.map(item=>arr[item-1]);
           this.chart4 = new Chart('canvas4', {
             type: 'polarArea',
             data:{
@@ -513,8 +565,8 @@ console.log('chart1',chart1_labels_count_test);
               datasets: [{
               //  datalabels : chart2_labels_test,
                labels : subcatlabels_small,
-                data: chart4_labels_count_test,
-                backgroundColor: chart4_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
+                data: chart4_labels_count_test_new,
+                backgroundColor: chart4_labels_count_test_new.map(item => cc.polarArea_colors_col1[item-1])
               }],
             },
             options: {
@@ -573,26 +625,21 @@ console.log('chart1',chart1_labels_count_test);
               },
             }
           });
-          console.log('chart4',chart4_labels_count_test);
-          this.chart6 = new Chart('canvas6', {
-            type: 'pie',
-            data:{
-              labels: chart6_labels,
-              datasets: [{
-                datalabels : cc.percentage_datalabels,
-                data: chart6_labels_count,
-                backgroundColor: cc.piechart_colors_blue
-              }],
-            },
-            options: {
-              tooltips: cc.piechart_tooltips,
-              layout: cc.piechart_layout,
-              responsive: false,
-              title : chart6_title,
-              legend: cc.piechart_legend
-            }
-          });
-          chart5_labels_count_test = chart5_labels_count_test.map(item=>arr[item-1]);
+          console.log('chart4',chart4_labels_count_test_new);
+
+let e1=chart5_labels_count_test[0];
+let e2=chart5_labels_count_test[1];
+let e3=chart5_labels_count_test[2];
+let e4=chart5_labels_count_test[3];
+let e5=chart5_labels_count_test[4];
+let e6=chart5_labels_count_test[5];
+let e7=chart5_labels_count_test[6];
+let e8=chart5_labels_count_test[7];
+let e9=chart5_labels_count_test[8];
+
+let chart5_labels_count_test_new=[e2,e1,e3,e4,e5,e6,e7,e8,e9];
+
+          chart5_labels_count_test_new = chart5_labels_count_test_new.map(item=>arr[item-1]);
               this.chart5 = new Chart('canvas5', {
                 type: 'polarArea',
                 data:{
@@ -601,8 +648,8 @@ console.log('chart1',chart1_labels_count_test);
                   datasets: [{
                   //  datalabels : chart2_labels_test,
                    labels : subcatlabels_small,
-                    data: chart5_labels_count_test,
-                    backgroundColor: chart5_labels_count_test.map(item => cc.polarArea_colors_col1[item-1])
+                    data: chart5_labels_count_test_new,
+                    backgroundColor: chart5_labels_count_test_new.map(item => cc.polarArea_colors_col1[item-1])
                   }],
                 },
                 options: {
@@ -661,7 +708,8 @@ console.log('chart1',chart1_labels_count_test);
                   },
                 }
               });
-              console.log('chart5',chart5_labels_count_test);
+              console.log('chart5',chart5_labels_count_test_new);
+
           setInterval(() => {
             this.loading = false;
             this.chRef.markForCheck();
@@ -775,10 +823,10 @@ exportBtnClick(){
        doc.text('Adequate',240,95);
        doc.setFillColor(171,217,214);  //blue
        doc.rect(230, 100, 6, 6, 'F');
-       doc.text('In Development',240,105);
+       doc.text('In development',240,105);
        doc.setFillColor(203,51,31);   //red
        doc.rect(230, 110, 6, 6, 'F');
-       doc.text('In Adequate',240,115);
+       doc.text('Inadequate',240,115);
        doc.setFillColor(59,61,62);    //black
        doc.rect(230, 120, 6, 6, 'F');
        doc.text('Unknown/No data',240,125);

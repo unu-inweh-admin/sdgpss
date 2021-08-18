@@ -119,7 +119,6 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
 
           //go through each results elements
           for (i=0; i<res.length; i++){
-            console.log('res',res);
             var qtp = res[i].question_type_name;
             var sub_cat_index = this.subcat_index[res[i].sub_category];
 
@@ -146,7 +145,6 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               else if(res[i].value==="In development"){
                 chart1_count_array_test.push(res[i]['value_weight']);
                             }
-                            console.log('chart1_count_array_test',chart1_count_array_test);
 
           	}
 
@@ -173,7 +171,6 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                 else if(res[i].value==="In development"){
                   chart2_count_array_test.push(res[i]['value_weight']);
                               }
-                              console.log('chart2_count_array_test',chart2_count_array_test);
 
             }
             else if( qtp == "f13a" || qtp == "f13b" || qtp == "f13c"){
@@ -205,7 +202,6 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               else if(res[i].value==="In development"){
                 chart3_count_array_test.push(res[i]['value_weight']);
                             }
-                            console.log('chart3_count_array_test',chart3_count_array_test);
                   }
             else if(qtp == "f18"){
                     // var weight_index=res[i].value_weight-1;
@@ -223,7 +219,6 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                     else if(res[i].value==="In development"){
                       chart4_count_array_test.push(res[i]['value_weight']);
                       }
-                                  console.log('chart4_count_array_test',chart4_count_array_test);
                         }
 
                         else if(qtp == "f19"){
@@ -244,7 +239,6 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
                             }
 
                               }
-                              console.log('chart5_count_array_test',chart5_count_array_test);
                             }
           //   else if(qtp == "f19" || qtp == "f20a" || qtp == "f20b" || qtp == "f20c" || qtp == "f20d" ||qtp == "f20e" ||
           //   qtp == "f20f" || qtp == "f20g" || qtp == "f20h" || qtp == "f20i" || qtp == "f20j" || qtp == "f20k"){
@@ -309,16 +303,28 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           var chart4_title = Object.assign({}, cc.chart_title);
           var chart5_title = Object.assign({}, cc.chart_title);
           var chart6_title = Object.assign({}, cc.chart_title);
-          chart1_title.text = [this.translation['Financing and expenditure plans developed and publicly']];
-          chart2_title.text = [this.translation['Estimated propotion of funds available in relation to']];
-          chart3_title.text = [this.translation['Establish financial accountability mechanisms for']];
-          chart4_title.text = [this.translation['Securing different funding sources to support national']];
-          chart5_title.text = [this.translation['Mechanism for including civil society in the financial']];
-          chart6_title.text=[this.translation['Incentives for environmentally sustainable and efficient']];
+          chart1_title.text = [...this.translation['Financing and expenditure plans developed and publicly']];
+          chart2_title.text = [...this.translation['Estimated proportion of funds available in relation to']];
+          chart3_title.text = [...this.translation['Established financial accountability mechanisms for']];
+          chart4_title.text = [...this.translation['Securing different funding sources to support national']];
+          chart5_title.text = [...this.translation['Mechanisms for including civil society in the financial']];
+          chart6_title.text=[...this.translation['Incentives for environmentally sustainable and efficient']];
 
           let arr=[4,2,1,3];
 
-          chart1_count_array_test=chart1_count_array_test.map(item=>arr[item-1]);
+          let a1=chart1_count_array_test[0];
+          let a2=chart1_count_array_test[1];
+          let a3=chart1_count_array_test[2];
+          let a4=chart1_count_array_test[3];
+          let a5=chart1_count_array_test[4];
+          let a6=chart1_count_array_test[5];
+          let a7=chart1_count_array_test[6];
+          let a8=chart1_count_array_test[7];
+          let a9=chart1_count_array_test[8];
+
+          let chart1_count_array_test_new=[a2,a3,a4,a5,a6,a1,a7,a8,a9];
+
+          chart1_count_array_test_new=chart1_count_array_test_new.map(item=>arr[item-1]);
           this.chart1 = new Chart('canvas1', {
             type: 'polarArea',
             data:{
@@ -327,8 +333,8 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               datasets: [{
               //  datalabels : chart5_labels_test,
                labels : subcatlabels_small,
-                data: chart1_count_array_test,
-                backgroundColor: chart1_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
+                data: chart1_count_array_test_new,
+                backgroundColor: chart1_count_array_test_new.map(item => cc.polarArea_colors_col1[item-1])
               }],
             },
             options: {
@@ -387,7 +393,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               },
             }
           });
-
+console.log('chart1',chart1_count_array_test_new)
           //change the translation of labels
           var labels1=['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
           cc.scales_y_usd_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_usd_x_sdg6.xAxes[0].scaleLabel.labelString]
@@ -418,8 +424,19 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               scales: cc.scales_y_usd_x_sdg6
             }
           });
+          let b1=chart3_count_array_test[0];
+          let b2=chart3_count_array_test[1];
+          let b3=chart3_count_array_test[2];
+          let b4=chart3_count_array_test[3];
+          let b5=chart3_count_array_test[4];
+          let b6=chart3_count_array_test[5];
+          let b7=chart3_count_array_test[6];
+          let b8=chart3_count_array_test[7];
+          let b9=chart3_count_array_test[8];
 
-          chart3_count_array_test=chart3_count_array_test.map(item=>arr[item-1]);
+          let chart3_count_array_test_new=[b2,b3,b4,b5,b6,b1,b7,b8,b9];
+
+          chart3_count_array_test_new=chart3_count_array_test_new.map(item=>arr[item-1]);
           this.chart3 = new Chart('canvas3', {
             type: 'polarArea',
             data:{
@@ -428,8 +445,8 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               datasets: [{
               //  datalabels : chart5_labels_test,
                labels : subcatlabels_small,
-                data: chart3_count_array_test,
-                backgroundColor: chart3_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
+                data: chart3_count_array_test_new,
+                backgroundColor: chart3_count_array_test_new.map(item => cc.polarArea_colors_col1[item-1])
               }],
             },
             options: {
@@ -489,11 +506,27 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
             }
           });
 
-
+console.log('chart3',chart3_count_array_test_new);
           //change the translation of labels
           cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString]
           cc.scales_y_score_x_sdg6.yAxes[0].scaleLabel.labelString = this.translation['Score (0-100)']
-          chart4_count_array_test=chart4_count_array_test.map(item=>arr[item-1]);
+
+          let c1=chart4_count_array_test[0];
+          let c2=chart4_count_array_test[1];
+          let c3=chart4_count_array_test[2];
+          let c4=chart4_count_array_test[3];
+          let c5=chart4_count_array_test[4];
+          let c6=chart4_count_array_test[5];
+          let c7=chart4_count_array_test[6];
+          let c8=chart4_count_array_test[7];
+          let c9=chart4_count_array_test[8];
+
+          let chart4_count_array_test_new=[c2,c3,c4,c5,c6,c1,c7,c8,c9];
+
+
+
+
+          chart4_count_array_test_new=chart4_count_array_test_new.map(item=>arr[item-1]);
           this.chart4 = new Chart('canvas4', {
             type: 'polarArea',
             data:{
@@ -502,8 +535,8 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               datasets: [{
               //  datalabels : chart5_labels_test,
                labels : subcatlabels_small,
-                data: chart4_count_array_test,
-                backgroundColor: chart4_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
+                data: chart4_count_array_test_new,
+                backgroundColor: chart4_count_array_test_new.map(item => cc.polarArea_colors_col1[item-1])
               }],
             },
             options: {
@@ -562,10 +595,21 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               },
             }
           });
+console.log('chart4',chart4_count_array_test_new);
 
+          let d1=chart2_count_array_test[0];
+          let d2=chart2_count_array_test[1];
+          let d3=chart2_count_array_test[2];
+          let d4=chart2_count_array_test[3];
+          let d5=chart2_count_array_test[4];
+          let d6=chart2_count_array_test[5];
+          let d7=chart2_count_array_test[6];
+          let d8=chart2_count_array_test[7];
+          let d9=chart2_count_array_test[8];
 
+          let chart2_count_array_test_new=[c2,c3,c4,c5,c6,c1,c7,c8,c9];
 
-          chart2_count_array_test=chart2_count_array_test.map(item=>arr[item-1]);
+          chart2_count_array_test_new=chart2_count_array_test_new.map(item=>arr[item-1]);
           this.chart5 = new Chart('canvas5', {
             type: 'polarArea',
             data:{
@@ -574,8 +618,8 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               datasets: [{
               //  datalabels : chart5_labels_test,
                labels : subcatlabels_small,
-                data: chart2_count_array_test,
-                backgroundColor: chart2_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
+                data: chart2_count_array_test_new,
+                backgroundColor: chart2_count_array_test_new.map(item => cc.polarArea_colors_col1[item-1])
               }],
             },
             options: {
@@ -634,8 +678,21 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               },
             }
           });
+console.log('chart5',chart2_count_array_test_new);
 
-          chart5_count_array_test=chart5_count_array_test.map(item=>arr[item-1]);
+          let e1=chart5_count_array_test[0];
+          let e2=chart5_count_array_test[1];
+          let e3=chart5_count_array_test[2];
+          let e4=chart5_count_array_test[3];
+          let e5=chart5_count_array_test[4];
+          let e6=chart5_count_array_test[5];
+          let e7=chart5_count_array_test[6];
+          let e8=chart5_count_array_test[7];
+          let e9=chart5_count_array_test[8];
+          
+          let chart5_count_array_test_new=[e2,e3,e4,e5,e6,e1,e7,e8,e9];
+          
+          chart5_count_array_test_new=chart5_count_array_test_new.map(item=>arr[item-1]);
           this.chart6 = new Chart('canvas6', {
             type: 'polarArea',
             data:{
@@ -644,8 +701,8 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               datasets: [{
               //  datalabels : chart5_labels_test,
                labels : subcatlabels_small,
-                data: chart5_count_array_test,
-                backgroundColor: chart5_count_array_test.map(item => cc.polarArea_colors_col1[item-1])
+                data: chart5_count_array_test_new,
+                backgroundColor: chart5_count_array_test_new.map(item => cc.polarArea_colors_col1[item-1])
               }],
             },
             options: {
@@ -704,7 +761,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               },
             }
           });
-
+console.log('chart6',chart5_count_array_test_new);
 
 
 
@@ -815,24 +872,21 @@ ngOnDestroy() {
          let height = (297 * canvas[i].height)/canvas[i].width;
          let y = (210/2) - (height/2);
          doc.addImage(canvas[i].toDataURL("image/png"), "PNG",0,y,297,height);
-         doc.setPage(2);
-         doc.setPage(3);
-         doc.setPage(4);
-         doc.setPage(5);
-
+         if(i>0){
        doc.setFillColor(35,149,97);  //green
        doc.rect(230, 90, 6, 6, 'F');
        doc.text('Adequate',240,95);
        doc.setFillColor(171,217,214);  //blue
        doc.rect(230, 100, 6, 6, 'F');
-       doc.text('In Development',240,105);
+       doc.text('In development',240,105);
        doc.setFillColor(203,51,31);   //red
        doc.rect(230, 110, 6, 6, 'F');
-       doc.text('In Adequate',240,115);
+       doc.text('Inadequate',240,115);
        doc.setFillColor(59,61,62);    //black
        doc.rect(230, 120, 6, 6, 'F');
        doc.text('Unknown/No data',240,125);
-       doc.setPage(3)
+	}
+ 
            if(i<(canvas.length-1))
             doc.addPage();
         }
