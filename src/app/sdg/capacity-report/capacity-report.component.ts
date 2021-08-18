@@ -82,7 +82,6 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         chart2_title.text = [this.translation['Level of available capacity at the national level']];
         chart3_title.text = [...this.translation['Lead Ministries/Institutions on track to build critical']];
 
-
         cc.barchart_scales_score_y.yAxes[0].scaleLabel.labelString = this.translation['Score (0-100)']
 
       let arr=[4,2,1,3];
@@ -390,16 +389,20 @@ ngOnDestroy() {
      doc.addImage(canvas[i].toDataURL("image/png"), "PNG",0,y,297,height);
      doc.setFillColor(35,149,97);  //green
        doc.rect(230, 90, 6, 6, 'F');
-       doc.text('Adequate',240,95);
+       var ade=this.translation['Adequate'];
+       doc.text(ade,240,95);
        doc.setFillColor(171,217,214);  //blue
        doc.rect(230, 100, 6, 6, 'F');
-       doc.text('In development',240,105);
+       var ind=this.translation['In development'];
+       doc.text(ind,240,105);
        doc.setFillColor(203,51,31);   //red
        doc.rect(230, 110, 6, 6, 'F');
-       doc.text('Inadequate',240,115);
+       var inad=this.translation['Inadequate'];
+       doc.text(inad,240,115);
        doc.setFillColor(59,61,62);    //black
        doc.rect(230, 120, 6, 6, 'F');
-       doc.text('Unknown/No data',240,125);
+       var unk=this.translation['Unknown/No Data'];
+       doc.text(unk,240,125);
        if(i<(canvas.length-1))
         doc.addPage();
     }

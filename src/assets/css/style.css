@@ -440,7 +440,7 @@ a:hover, a:focus {
     padding-bottom: 0px;
 }
 .content-section table {
-    font-size: 12px;
+    font-size: 18px;
 }
 .content-section .resources-table {
     table-layout: fixed;
@@ -474,7 +474,7 @@ a:hover, a:focus {
 }
 table#summaryTable tbody td
 {
-    height: 130px !important;
+    height: 170px !important;
 }
 .content-section .table-h1 {
     background: #143762;
