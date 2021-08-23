@@ -485,7 +485,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="dfade1774bc04743620cc6769d3144a6aff66676" datatype="html">
-        <source>Figure 1	Policy critical components of the SDG-PSS</source>
+        <source>Figure 1	Policy critical components of the SDG-SSS</source>
         <target>Composantes politiques critiques du SAD-ODD.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
