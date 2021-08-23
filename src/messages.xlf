@@ -438,7 +438,7 @@
           <context context-type="linenumber">7</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="17f45e452a19c7b596e0e59b32bad8a9425d9d98" datatype="html">
+      <trans-unit id="dfade1774bc04743620cc6769d3144a6aff66676" datatype="html">
         <source>Figure 1	Policy critical components of the SDG-PSS</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
