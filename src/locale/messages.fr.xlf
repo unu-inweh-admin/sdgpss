@@ -486,7 +486,7 @@
       </trans-unit>
       <trans-unit id="17f45e452a19c7b596e0e59b32bad8a9425d9d98" datatype="html">
         <source>Figure 1	Policy critical components of the SDG-PSS</source>
-        <target>Figure 1	Policy critical components of the SDG-PSS</target>
+        <target>Composantes politiques critiques du SAD-ODD.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">20</context>
@@ -1425,7 +1425,7 @@ For more information and description of this component, please go to the
 Ce questionnaire est organisé de manière systématique. Cependant, la saisie des données peut être longue et complexe. En bas de la page, un bouton permet à l'utilisateur de sauvegarder les réponses déjà saisies dans le questionnaire.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
 
 
-Pour plus d'informations et une description de cette composante, veuillez consulter le .
+Pour plus d'informations et une description de cette composante, veuillez consulter le Guide de l'utilisateur.
 </target>
 
 
