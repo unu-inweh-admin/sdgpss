@@ -1255,6 +1255,16 @@ The reporting page consists of a series of charts developed using the national l
           <context context-type="linenumber">9</context>
         </context-group>
       </trans-unit>
+
+     <trans-unit id="3d3892566219a0525249f155bde26d484e9effad" datatype="html">
+        <source>User Guide</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+     
+
       <trans-unit id="328ebccc75fd0b78f0a4093b4297a11f82226200" datatype="html">
         <source>The answers to this questionnaire will allow the SDG-PSS to present an overarching perspective of the critical priorities, needs and gaps concerning water-related policies. The approach and process used to answer this questionnaire may vary between countries. However, the key to answer this questionnaire is to conduct a high-level discussion and reach an agreement with different water experts involved in the collection of the data for this component.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
 
