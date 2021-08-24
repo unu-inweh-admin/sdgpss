@@ -149,7 +149,7 @@
       </trans-unit>
       <trans-unit id="register button" datatype="html">
         <source>Register</source>
-        <target>Créer votre compte</target>
+        <target>Créer votre compte |</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/login/login.component.ts</context>
           <context context-type="linenumber">5</context>
@@ -205,7 +205,7 @@
       </trans-unit>
       <trans-unit id="c73a0dcbea512ca613e72aa4ca635ecd31c386ee" datatype="html">
         <source> Register</source>
-        <target>Créer votre compte</target>
+        <target>Créer votre compte |</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">4</context>
@@ -421,7 +421,7 @@
       </trans-unit>
       <trans-unit id="cfc2f436ec2beffb042e7511a73c89c372e86a6c" datatype="html">
         <source>Register</source>
-        <target>Créer votre compte</target>
+        <target>Créer votre compte </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">64</context>
@@ -638,7 +638,7 @@ En lisant le résumé, chaque composante politique essentielle de SAD-ODD est r�
             <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Water in the World We Want’.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
 
         <target>Le Système d'Appui à la Décision de l’Objectif de Développement Durable 6 (SAD-ODD) a été mis au point par l’Université des Nations Unies, Institut pour l'eau, l'environnement et la santé (UNU-INWEH), le Bureau des Nations Unies pour le développement durable (UNOSD), le ministère de l'environnement de la République de Corée (MOE), le Korea Environment Corporation (K-eco) et des partenaires nationaux du Costa Rica, du Pakistan et de la Tunisie dans le cadre du projet
-            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>L'eau dans le monde que nous voulons .<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></target>
+            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>« L'eau dans le monde que nous voulons ».<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></target>
 
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
@@ -1107,6 +1107,17 @@ The reporting page consists of a series of charts developed using the national l
           <context context-type="linenumber">14</context>
         </context-group>
       </trans-unit>
+
+      <trans-unit id="3d3892566219a0525249f155bde26d484e9effad" datatype="html">
+        <source>​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> User Guide<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​</source>
+        <target>​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> User Guide<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+
+
       <trans-unit id="a3610afa5244d3e0c2ae5c88648d637f5080d0d5" datatype="html">
         <source>Questionnaire</source>
         <target>Saisie de données</target>
@@ -1416,6 +1427,14 @@ The reporting page consists of a series of charts developed using the national l
 
 
 For more information and description of this component, please go to the
+<trans-unit id="3d3892566219a0525249f155bde26d484e9effad" datatype="html">
+        <source>User Guide</source>
+        <target>User Guide</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
 </source>
 
 <target>Les réponses à ce questionnaire permettront au SAD-ODD de présenter une perspective globale des priorités, besoins et lacunes critiques concernant les politiques liées à l’ODD 6. L'approche et le processus utilisés pour répondre à ce questionnaire peuvent varier selon les pays. Cependant, la clé pour répondre à ce questionnaire est de mener une discussion de haut niveau et de parvenir à un accord avec les différents experts de l'eau impliqués dans la collecte des données pour cette composante politique critique.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
@@ -1425,7 +1444,7 @@ For more information and description of this component, please go to the
 Ce questionnaire est organisé de manière systématique. Cependant, la saisie des données peut être longue et complexe. En bas de la page, un bouton permet à l'utilisateur de sauvegarder les réponses déjà saisies dans le questionnaire.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
 
 
-Pour plus d'informations et une description de cette composante, veuillez consulter le Guide de l'utilisateur.
+Pour plus d'informations et une description de cette composante, veuillez consulter le 
 </target>
 
 
@@ -2014,7 +2033,7 @@ Pour plus d'informations et une description de cette composante, veuillez consul
       </trans-unit>
       <trans-unit id="d94b596e6271206965c70eeb5316044b56f2a3b1" datatype="html">
         <source>REGISTER |</source>
-        <target>Créer votre compte</target>
+        <target>Créer votre compte |</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/landing/landing.component.ts</context>
           <context context-type="linenumber">7</context>
@@ -2030,7 +2049,7 @@ Pour plus d'informations et une description de cette composante, veuillez consul
       </trans-unit>
       <trans-unit id="91a3d78db831834977395533437ebe6765c90f92" datatype="html">
         <source>The SDG-PSS is designed as part of the project <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘​Water in the World We Want​’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to enable water experts, researchers, and government actors to collaborate and produce national-level evidence on the enabling environment to achieve SDG 6.</source>
-         <target>Le SAD-ODD a été conçu dans le cadre du projet <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>« L’eau dans le monde que nous voulons​ »<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> pour permettre aux acteurs gouvernementaux de collaborer et de créer une base de données nationale sur l’ODD 6, ses cibles et ses indicateurs.</target>
+         <target>Le SAD-ODD a été conçu dans le cadre du projet <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> ‘​L’eau dans le monde que nous voulons​’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> pour permettre aux experts de l'eau, aux chercheurs et aux acteurs gouvernementaux de collaborer et de produire des preuves à l’échelle nationale sur les environnements favorables pour atteindre l'ODD 6.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/landing/landing.component.ts</context>
           <context context-type="linenumber">19</context>
