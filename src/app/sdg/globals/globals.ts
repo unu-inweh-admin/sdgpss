@@ -1,5 +1,5 @@
 import en_to_ko from "./en_to_ko";
-//import en_to_pt from "./en_to_pt";
+import en_to_pt from "./en_to_pt";
 
 export const ChartConfig = {
     chart_title : {
@@ -837,7 +837,7 @@ var en_to_fr = {
 'not critical':'Pas important',
 'somewhat critical':'Un peu important',
 'significantly critical':'Significativement important',
-'very critical':'Très important',
+'very critical':'Très haut',
 'low capacity':'Capacité Faible',
 'partial capacity':'Capacité Moyenne',
 'significant capacity':'Capacité Importante',
@@ -848,12 +848,12 @@ var en_to_fr = {
 'yes':'Oui',
 'no':'Non',
 'unknown':'Inconnu',
-'Unknown':'Pas de données',
+'Unknown':'Inconnu',
 'other':'Autre',
 'not applicable':'Non applicable',
-//'in development':'En cours',
 'in development':'En développement',
-'In development':'En développement',
+//'in development':'En cours',
+'In development':'En cours',
 'lead ministry/ institution 1':'Ministère / Institution Responsable 1',
 'lead ministry/ institution 2':'Ministère / Institution Responsable 2',
 'lead ministry/ institution 3':'Ministère / Institution Responsable 3',
@@ -865,8 +865,8 @@ var en_to_fr = {
 'very important':'Très important',
 'somewhat important':'Assez important',
 'not important':'Pas important',
-'very high':'Très important',
-'significant':'Important',
+'very high':'Très haut',
+'significant':'Significatif',
 'low':'Faible',
 'none':'Aucun',
 'informal only':'Informel seulement',
@@ -919,13 +919,16 @@ var en_to_fr = {
 'Importance of knowledge and data in implementation of SDG 6': "Importance des connaissances et des données pour l’implémentation de l'ODD 6",
 'Importance of human capacity to make policy for the implementation of SDG 6': ["Importance de la capacité à élaborer des politiques pour l’implémentation de l'ODD 6"],
 'Institutions considering structural changes to achieve SDG 6': 'Institutions qui envisagent des changements structurels pour atteindre l’ODD 6',
-
+"Mechanisms of accountability to prevent and detect":["Mécanismes de responsabilisation pour prévenir et détecter la corruption","pour les indicateurs de l'ODD 6"],
 'Estimated proportion of funds available in relation to': ['Proportion estimée de fonds disponibles par rapport aux fonds',  'nécessaires pour les indicateurs de l"ODD 6'],
 'Established financial accountability mechanisms for': ['Mise en place de  mécanismes de responsabilisation financière établis pour les', 'indicateurs de lOSD 6'],
 'Financing and expenditure plans developed and publicly': ['Plans de financement et de dépenses élaborés et accessibles au public pour' ,'les indicateurs de lODD 6'],
 'Mechanisms for including civil society in the financial':['Mécanismes pour inclure la société civile dans le processus de planification','financière pour les indicateurs de lODD 6'],
 'Securing different funding sources to support national' :['Différentes sources de financement pour soutenir les politiques nationales','et la mise en œuvre des indicateurs de lODD 6'],
 'Incentives for environmentally sustainable and efficient' : ['Incitations à des technologies écologiquement durables et efficaces','pour les indicateurs de lODD 6'],
+'Regulatory processes are simple and transparent ' :["Les processus réglementaires sont simples et transparents pour les ","indicateurs de l'ODD 6"],
+'Public financial management and procurement used to prevent':['Public financial management and procurement used to prevent','pour les indicateurs de lODD 6'],
+
 
 'National policies and implementation plans for SDG 6' : 'Politiques nationales et plans de mise en œuvre des indicateurs de lODD 6',
 'Mechanisms to reach specific population groups for SDG 6' :['Mécanismes pour atteindre des groupes de population spécifiques pour les','indicateurs de lODD 6'],
@@ -952,7 +955,7 @@ var en_to_fr = {
 'Fair and equitable access to the development and implementation':["Accès juste et équitable à l'élaboration et à la mise en œuvre","de politiques pour les indicateurs de l'ODD 6"],
 'Regulatory process are simple and transparent ':['Les processus réglementaires sont simples et transparents pour les',"indicateurs de l'ODD 6"],
 'Anti-corruption action plans shared between government and ':["Plans d'action anti-corruption partagé entre le gouvernement et les bailleurs de","fonds pour les indicateurs de l'ODD 6"],
-'Public financial Management and procurement used to prevent' : ["Gestion des finances publiques et passation des marchés utilisés pour","prévenir et détecter la corruption pour les indicateurs de l'ODD 6"],
+'Public financial Management and procurement used to prevent' : ["Gestion des finances publiques et passation des marchés utilisés pour prévenir et détecter la","corruption pour les indicateurs de l'ODD 6"],
 'Lack of staff and time as an obstacle to achieve SDG 6': "Manque d'employé(e)s et de temps comme obstacle pour atteindre l’ODD 6",
 'Mechanisms existing for cooperation with private sector to achieve SDG 6': ["Mécanismes existants pour la coopération avec le secteur ","privé afin d'atteindre l'ODD 6"],
 'Level of cooperation with other countries to achieve SDG 6': "Niveau de coopération avec les autres pays pour atteindre l'ODD 6",
@@ -1394,4 +1397,4 @@ export function findTranslationOptionsIndex(window: Window) {
   }
 }
 
-export const option_translations = [{}, en_to_en, en_to_fr, en_to_es,/*en_to_pt*/, en_to_ko ];
+export const option_translations = [{}, en_to_en, en_to_fr, en_to_es,en_to_pt, en_to_ko ];
