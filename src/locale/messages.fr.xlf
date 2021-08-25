@@ -475,7 +475,7 @@
                 En fin de compte, le SAD-ODD vise à soutenir la prise de décision et l'élaboration de politiques fondées sur des preuves pour l'ODD 6 dans des circonstances de données limitées. Alors que les lacunes en matière de données seront potentiellement réduites au cours des prochaines années, l'expérience des pays qui utilisent déjà cet outil suggère que des preuves essentielles manqueront encore au moment où de nouvelles politiques seront mises en œuvre et où des décisions seront prises pour atteindre l'ODD 6. Pour surmonter ces limitations, le SAD-ODD permet aux experts de l'eau, aux chercheurs et aux acteurs gouvernementaux de visualiser les lacunes dans les dimensions politiques clés pour tous les indicateurs de l'ODD 6, tout en évaluant les progrès à partir des preuves déjà disponibles.
                 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
                 L'outil est organisé autour de six composantes politiques critiques du SAD-ODD (Figure 1). Ces composantes politiques critiques ont été définies lors de la conceptualisation de l'outil avec des experts de l'eau des partenaires engagés dans le projet. Deux critères ont été utilisés pour la sélection de ces composantes : premièrement, leur capacité à encourager la création d'environnements nationaux favorables à la réalisation de l'ODD 6, et deuxièmement, le soutien de la composante par au moins un outil, système ou cadre développé par un organisme faisant autorité.
-
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
               En plus des six composants critiques, le SAD-ODD a un composant « Statut » pour présenter les tendances des données pour les différents indicateurs de l'ODD 6. Ce composant aide les utilisateurs de l'outil à visualiser les ensembles de données liées à l'eau, et à présenter les différents résultats souhaités pour l'ODD 6.
             </target>
 
@@ -661,8 +661,8 @@ En lisant le résumé, chaque composante politique essentielle de SAD-ODD est r�
 
 
 
-            <target>Cliquez sur <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>'Suivant'<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> pour continuer à la page d'aperçu avec des informations générales sur SAD-ODD ou cliquez sur
-            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>'Accueil'<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> pour naviguer directement à travers les différents composants de SAD-ODD.</target>
+            <target>Cliquez sur <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Suivant<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> pour continuer à la page d'aperçu avec des informations générales sur SAD-ODD ou cliquez sur
+            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Accueil<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> pour naviguer directement à travers les différents composants de SAD-ODD.</target>
 
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
@@ -1109,8 +1109,8 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
 
       <trans-unit id="3d3892566219a0525249f155bde26d484e9effad" datatype="html">
-        <source>​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> User Guide<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​</source>
-        <target>​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> User Guide<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​</target>
+        <source>​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> User Guide.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​</source>
+        <target>​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> Guide de l'utilisateur.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
           <context context-type="linenumber">37</context>
@@ -1428,8 +1428,8 @@ The reporting page consists of a series of charts developed using the national l
 
 For more information and description of this component, please go to the
 <trans-unit id="3d3892566219a0525249f155bde26d484e9effad" datatype="html">
-        <source>User Guide</source>
-        <target>User Guide</target>
+        <source>User Guide.</source>
+        <target>Guide de l'utilisateur.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
           <context context-type="linenumber">37</context>
@@ -2089,7 +2089,7 @@ Pour plus d'informations et une description de cette composante, veuillez consul
 
 
       <target>Le SAD-ODD a été conçu comme un outil convivial en ligne. Les utilisateurs sont censés apprendre rapidement à utiliser les principales fonctionnalités de l'outil. Cependant, remplir le SAD-ODD avec des données peut être long et complexe. Un cours en ligne a donc été créé pour fournir une formation sur la façon d'utiliser l'outil d'une manière systématique et efficace. Le cours en ligne est accessible dans le
-                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>Water Learning Center<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>Water Learning Centre<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
                 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
                 À l'issue de ce cours en ligne, les participants devraient être en mesure d'accéder au SAD-ODD en ligne, de naviguer dans les pages de l’outil et de ses composants essentiels, et d'utiliser le SAD-ODD pour générer et analyser des données sur les progrès dans les environnements favorables pour atteindre l'ODD 6.
 
