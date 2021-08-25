@@ -34,7 +34,7 @@
 For more information and description of this component, please go to the
 </p>
 
-<p><a href="{{src_pdf}}" download><strong>User Guide</strong></a>​​.
+<p i18n><a href="{{src_pdf}}" download><strong>User Guide</strong></a>​​.
             </p>
           </div>
         </div>
@@ -52,6 +52,7 @@ For more information and description of this component, please go to the
           <div class="table-h1 text-center">
             <a href="{{admin_url}}admin/pss_app/category/{{cat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
             {lang, plural, =2 {{{cat.name_fr}}} =3 {{{cat.name_es}}} =4 {{{cat.name_ko}}} other {{{cat.name}}} }
+            <!-- {lang, plural, =2 {{{cat.name_fr}}} =3 {{{cat.name_es}}} =4 {{{cat.name_pt}}} =5 {{{cat.name_ko}}} other {{{cat.name}}} } -->
           </div>
         </div>
       </div>
@@ -59,12 +60,13 @@ For more information and description of this component, please go to the
       <div *ngFor="let subcat of cat.sub_category; let j = index">
 
         <div class="row">
-          <div class="col-md-12"> 
+          <div class="col-md-12">
             <div class="table-h2 text-center">
           <a href="{{admin_url}}admin/pss_app/subcategory/{{subcat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
               {lang, plural, =2 {{{subcat.name_fr}}} =3 {{{subcat.name_es}}} =4 {{{subcat.name_ko}}} other {{{subcat.name}}} }
+              <!-- {lang, plural, =2 {{{subcat.name_fr}}} =3 {{{subcat.name_es}}} =4 {{{subcat.name_pt}}} =5 {{{subcat.name_ko}}} other {{{subcat.name}}} } -->
             </div>
-          </div> 
+          </div>
 
         </div>
 
@@ -78,12 +80,14 @@ For more information and description of this component, please go to the
                   <div class="questions-section-alt" [class.light_blue]="quecat.k%2==1" [class.dark_blue]="quecat.k%2==0">
               <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
                     {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_ko}}} other {{{quecat.name}}} }
+                    <!-- {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_pt}}} =5 {{{quecat.name_ko}}} other {{{quecat.name}}} } -->
                   </div>
                 </div>
                 <div class="col-md-6 pr" *ngIf="quecat.question_type!='TextField' && quecat.question_type!='NumberField'">
                   <div class="questions-section-alt single_que" [class.light_blue]="quecat.k%2==1" [class.dark_blue]="quecat.k%2==0">
               <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
                     {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_ko}}} other {{{quecat.name}}} }
+                    <!-- {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_pt}}} =5 {{{quecat.name_ko}}} other {{{quecat.name}}} } -->
                   </div>
                 </div>
 
@@ -143,7 +147,7 @@ For more information and description of this component, please go to the
               </div>
 
               <div *ngFor="let ques of quecat.question; let l = index">
-                
+
                 <ng-container *ngIf="ques.visible">
                 <div *ngIf="quecat.question_type!='Tabular'">
                   <div class="row" *ngIf="quecat.itself_question && ques.question_text!='Default'">
@@ -151,7 +155,8 @@ For more information and description of this component, please go to the
                       <div class="questions-alt" [class.light_blue]="quecat.k%2==1" [class.dark_blue]="quecat.k%2==0">
                           <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
                           {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} =4 {{{ques.question_text_ko}}} other {{{ques.question_text}}} }
-                      </div>
+                          <!-- {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} =4 {{{ques.question_text_pt}}} =5 {{{ques.question_text_ko}}} other {{{ques.question_text}}} } -->
+                        </div>
                     </div>
 
                     <div *ngIf="quecat.question_type=='Radetail1'" class="col-md-6 pl">
@@ -188,6 +193,8 @@ For more information and description of this component, please go to the
                   <div class="questions-section-alt" [class.light_blue]="quecat.k%2==1" [class.dark_blue]="quecat.k%2==0">
               <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
                     {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_ko}}} other {{{quecat.name}}} }
+                    <!-- {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_pt}}} =5 {{{quecat.name_ko}}} other {{{quecat.name}}} } -->
+
                   </div>
                 </div>
 
@@ -216,7 +223,8 @@ For more information and description of this component, please go to the
                       <div class="questions-alt" [class.light_blue]="quecat.k%2==1" [class.dark_blue]="quecat.k%2==0">
                           <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
                           {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} =4 {{{ques.question_text_ko}}} other {{{ques.question_text}}} }
-                      </div>
+                          <!-- {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} =4 {{{ques.question_text_pt}}} =5 {{{ques.question_text_ko}}} other {{{ques.question_text}}} } -->
+                        </div>
                     </div>
 
                     <div *ngIf="quecat.question_type=='Radetail1'" class="col-md-6 pl">
@@ -254,8 +262,11 @@ For more information and description of this component, please go to the
               <div class="col-md-6 pr">
                 <div class="questions-section-alt" [class.light_blue]="quecat.k%2==1" [class.dark_blue]="quecat.k%2==0">
               <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-                  {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_ko}}} other {{{quecat.name}}} }
-                </div>
+              <!-- {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_pt}}} =5 {{{quecat.name_ko}}} other {{{quecat.name}}} } -->
+              {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_ko}}} other {{{quecat.name}}} }
+
+
+            </div>
               </div>
               <div class="col-md-6 pl">
                 <div class="answers-section">
@@ -273,7 +284,8 @@ For more information and description of this component, please go to the
                   <div class="questions-alt single_que">
                       <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
                       {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} =4 {{{ques.question_text_ko}}} other {{{ques.question_text}}} }
-                  </div>
+                      <!-- {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} =4 {{{ques.question_text_pt}}} =5 {{{ques.question_text_ko}}} other {{{ques.question_text}}} } -->
+                    </div>
                 </div>
                 <div class="col-md-6 pl">
                   <div class="answers-section">
