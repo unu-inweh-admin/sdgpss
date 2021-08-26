@@ -1,5 +1,5 @@
 import en_to_ko from "./en_to_ko";
-// import en_to_pt from "./en_to_pt";
+//import en_to_pt from "./en_to_pt";
 
 export const ChartConfig = {
     chart_title : {
@@ -930,7 +930,7 @@ var en_to_fr = {
 'Public financial management and procurement used to prevent':['Public financial management and procurement used to prevent','pour les indicateurs de lODD 6'],
 
 
-'National policies and implementation plans for SDG 6' : 'Politiques nationales et plans de mise en œuvre des indicateurs de lODD 6',
+'National policies and implementation plans for SDG 6' : "Politiques nationales et plans de mise en œuvre des indicateurs de l'ODD 6",
 'Mechanisms to reach specific population groups for SDG 6' :['Mécanismes pour atteindre des groupes de population spécifiques pour les','indicateurs de lODD 6'],
 'Mechanisms for the allocation of responsibilities among lead': ['Mécanismes de répartition des responsabilités entre les','ministères / institutions chefs de file pour les indicateurs de lODD 6'],
 'Mechanisms adopted to address the lack of reliable data for': ['Mécanismes adoptés pour remédier au manque de données fiables pour les','indicateurs de lODD 6'],
@@ -1397,5 +1397,4 @@ export function findTranslationOptionsIndex(window: Window) {
   }
 }
 
-// export const option_translations = [{}, en_to_en, en_to_fr, en_to_es,en_to_pt, en_to_ko ];
-export const option_translations = [{}, en_to_en, en_to_fr, en_to_es,en_to_ko ];
+export const option_translations = [{}, en_to_en, en_to_fr, en_to_es,/*en_to_pt,*/ en_to_ko ];
