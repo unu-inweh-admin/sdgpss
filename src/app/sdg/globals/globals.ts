@@ -775,6 +775,9 @@ var en_to_es = {
 "Level of cooperation and exchange of information with other":['Nivel de cooperación e intercambio de información con otros','países para los indicadores del ODS 6'],
 "Public awareness campaigns organized to inform citizens on":['Campañas de concienciación pública organizadas para informar a los ciudadanos','sobre los desafíos y el progreso de los indicadores del ODS 6'],
 "Gender mainstreaming objectives considered for":['Objetivos de integración de género considerados para los','indicadores del ODS 6'],
+'Independent reviews of the implementation of DRR':['Revisiones independientes de la implementación de estrategias de','RRD para los indicadores del ODS 6'],
+'Regulatory processes are simple and transparent ':['Los procesos regulatorios son simples y transparentes para los','indicadores del ODS 6'],
+
 'Gender analysis undertaken to inform national policies ':['Análisis de género realizado para informar las políticas nacionales para los','indicadores del ODS 6'],
 "Gender dimensions incorporated by national stakeholders ":['Dimensiones de género incorporadas por actores nacionales','en los estudios de los indicadores del ODS 6'],
 "Adequate resources allocated to implement gender ":['Recursos adecuados asignados para implementar los objetivos de integración de género','para los indicadores del ODS 6'],
