@@ -285,7 +285,12 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
           chart3_title.text = [...this.translation['Regulatory processes are simple and transparent ']];
           chart4_title.text = [...this.translation['Anti-corruption action plans shared between government and ']];
           chart5_title.text = [...this.translation['Public financial management and procurement used to prevent']];
-          chart6_title.text = [...this.translation['Public financial management and procurement used to prevent']];
+         
+          console.log('========',chart1_title.text);
+          console.log('========',chart2_title.text);
+          console.log('========',chart3_title.text);
+          console.log('========',chart4_title.text);
+          console.log('========',chart5_title.text);
 
           //translating the legends
           cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString]

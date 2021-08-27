@@ -361,6 +361,17 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
               chart11_title.text = [...this.translation['Programmes to enhance awareness on water-related disaster risks for SDG 6']]
               chart12_title.text = [...this.translation['Status of funding for post-disaster infrastructure rehabilitation for SDG 6']]
 
+
+              console.log('========1',chart5_title.text);
+              console.log('========2',chart6_title.text);
+              console.log('========3',chart7_title.text);
+              console.log('========4',chart8_title.text);
+              console.log('========5',chart9_title.text);
+              console.log('========6',chart1_title.text);
+
+
+
+
               this.chart1 = new Chart('canvas1', {
                 type: 'bar',
                 data:{

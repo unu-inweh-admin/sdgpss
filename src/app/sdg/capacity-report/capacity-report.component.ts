@@ -81,7 +81,9 @@ export class CapacityReportComponent implements OnInit, OnDestroy {
         chart1_title.text = [this.translation['Mechanisms addressing capacity building at the national']];
         chart2_title.text = [this.translation['Level of available capacity at the national level']];
         chart3_title.text = [...this.translation['Lead Ministries/Institutions on track to build critical']];
-
+        console.log('========',chart1_title.text);
+        console.log('========',chart2_title.text);
+        console.log('========',chart3_title.text);
         cc.barchart_scales_score_y.yAxes[0].scaleLabel.labelString = this.translation['Score (0-100)']
 
       let arr=[4,2,1,3];

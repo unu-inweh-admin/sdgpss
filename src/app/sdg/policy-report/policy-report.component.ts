@@ -1373,7 +1373,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         chart1_title.text = [this.translation['National policies and implementation plans for SDG 6']];
         chart2_title.text = [...this.translation['Mechanisms to reach specific population groups for SDG 6']];
         chart3_title.text = [...this.translation['Mechanisms for the allocation of responsibilities among lead']];
-        chart4_title.text = [this.translation['Mechanisms adopted to address the lack of reliable data for']];
+        chart4_title.text = [...this.translation['Mechanisms adopted to address the lack of reliable data for']];
         chart5_title.text = [...this.translation['Cooperation with private sector to achieve SDG 6']];
         chart6_title.text = [...this.translation['Cooperation with the development partners (international organizations, donors, NGOs)']];
         chart7_title.text = [...this.translation['Level of cooperation and exchange of information with other']];
@@ -1381,6 +1381,15 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
         chart9_title.text = [...this.translation['Events, meetings and workshops organized by the government for each SDG 6 indicator']];
         chart10_title.text = [...this.translation['Status of national policies and implementation plans for achieving SDG 6']];
         chart11_title.text = [...this.translation['Attribution of roles at the national level for SDG 6']];
+        
+        console.log('========',chart1_title.text);
+        console.log('========',chart2_title.text);
+        console.log('========',chart3_title.text);
+        console.log('========',chart4_title.text);
+        console.log('========',chart5_title.text);
+        console.log('========',chart6_title.text);
+        console.log('========',chart7_title.text);
+        console.log('========',chart8_title.text);
 
         let arr=[4,2,1,3];
         chart1_count_array_test=chart1_count_array_test.map(item=>arr[item-1]);

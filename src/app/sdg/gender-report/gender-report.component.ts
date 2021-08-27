@@ -1047,6 +1047,19 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         chart11_title.text = [...this.translation['Staff responsible for addressing water related gender issues in']];
         chart10_title.text = [...this.translation['Annual status of training to raise awareness on gender ']];
 
+
+
+        console.log('========1',chart2_title.text);
+        console.log('=========2',chart1_title.text);
+        console.log('========3',chart3_title.text);
+        console.log('========4',chart6_title.text);
+        console.log('========5',chart7_title.text);
+        console.log('========6',chart8_title.text);
+        console.log('========7',chart9_title.text);
+
+
+
+
         let arr=[4,2,1,3];
 
         chart1_count_array_test=chart1_count_array_test.map(item=>arr[item-1]);

@@ -310,6 +310,14 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
           chart5_title.text = [...this.translation['Mechanisms for including civil society in the financial']];
           chart6_title.text=[...this.translation['Incentives for environmentally sustainable and efficient']];
 
+
+          console.log('========',chart1_title.text);
+          console.log('========',chart2_title.text);
+          console.log('========',chart3_title.text);
+          console.log('========',chart4_title.text);
+          console.log('========',chart5_title.text);
+          console.log('========',chart6_title.text);
+
           let arr=[4,2,1,3];
 
           let a1=chart1_count_array_test[0];
