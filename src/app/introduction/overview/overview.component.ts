@@ -17,11 +17,11 @@ export class OverviewComponent implements OnInit {
 
 
     if (window.location.href.indexOf("/fr/") > -1) {
-      this.img="./assets/img/Components FR.png";}
+      this.img="./assets/img/Components_FR.png";}
   else if (window.location.href.indexOf("/es/") > -1){
-    this.img="./assets/img/Components SP.png";}
+    this.img="./assets/img/Components_SP.png";}
     else if (window.location.href.indexOf("/pt/") > -1){
-      this.img="./assets/img/Components PT.png";}
+      this.img="./assets/img/Components_PT.png";}
   else {
     this.img="./assets/img/polcritcomp.png";}
 
