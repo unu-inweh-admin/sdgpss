@@ -8,11 +8,23 @@ import * as $ from 'jquery';
   styleUrls: ['./overview.component.css']
 })
 export class OverviewComponent implements OnInit {
-
+  img: string;
   constructor(private router: Router) { }
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".intro-overview").addClass("header_active")   
+
+
+    if (window.location.href.indexOf("/fr/") > -1) {
+      this.img="./assets/img/Components FR.png";}
+  else if (window.location.href.indexOf("/es/") > -1){
+    this.img="./assets/img/Components SP.png";}
+    else if (window.location.href.indexOf("/pt/") > -1){
+      this.img="./assets/img/Components PT.png";}
+  else {
+    this.img="./assets/img/polcritcomp.png";}
+
+
   }
 }
