@@ -114,11 +114,11 @@ export class FinanceQuestComponent implements OnInit, OnDestroy {
     this.lang = GlobalVariables.findTranslationOptionsIndex(window);
 
     if (window.location.href.indexOf("/fr/") > -1) {
-        this.src_pdf="../../assets/SDG-PSS-guidelines-2019-FR.pdf";}
+        this.src_pdf="./assets/SDG-PSS-guidelines-2019-FR.pdf";}
     else if (window.location.href.indexOf("/es/") > -1){
-      this.src_pdf="../../assets/SDG-PSS-guidelines-2019-V3.pdf";}
+      this.src_pdf="./assets/SDG-PSS-guidelines-2019-V3.pdf";}
     else {
-      this.src_pdf="../../assets/SDG-PSS-guidelines-2019-V3.pdf";}
+      this.src_pdf="./assets/SDG-PSS-guidelines-2019-V3.pdf";}
 
     this.results$ = this.resultService.getResultData(COMP);
     this.sdgcomponent$ = this.sdgComponentService.getAll(COMP);
