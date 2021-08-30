@@ -8,12 +8,22 @@ import * as $ from 'jquery';
   styleUrls: ['./summary.component.css']
 })
 export class SummaryComponent implements OnInit {
-
+img:string;
   constructor(private router: Router) { }
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".intro-summary").addClass("header_active")
+    if (window.location.href.indexOf("/fr/") > -1) {
+      this.img="./assets/img/sumfr.png";}
+  else if (window.location.href.indexOf("/es/") > -1){
+    this.img="./assets/img/sumsp.png";}
+    else if (window.location.href.indexOf("/pt/") > -1){
+      this.img="./assets/img/sumpt.png";}
+  else {
+    this.img="./assets/img/colorcodes.png";}
+
+
   }
 
   nextBtnClick(){
