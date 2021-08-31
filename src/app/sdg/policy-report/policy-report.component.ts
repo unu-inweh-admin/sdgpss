@@ -1883,7 +1883,7 @@ export class PolicyReportComponent implements OnInit, OnDestroy {
           }
         });
 
-        console.log('chart7_count_array_test',chart7_count_array_test);
+        // console.log('chart7_count_array_test',chart7_count_array_test);
 
         chart8_count_array_test=chart8_count_array_test.map(item=>arr[item-1]);
         this.chart8 = new Chart('canvas8', {
