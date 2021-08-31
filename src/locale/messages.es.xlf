@@ -1925,7 +1925,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="4c0712994d75340b02bd2c4c56504431a1c7854b" datatype="html">
         <source>| ENGLISH</source>
-        <target>| ENGLISH</target>
+        <target>| Inglés</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
           <context context-type="linenumber">5</context>
@@ -1933,7 +1933,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="58e7cfacd1cde30466db1d05ed7494707b2ec226" datatype="html">
         <source>| FRENCH |</source>
-        <target>| FRENCH |</target>
+        <target>| Francés |</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
           <context context-type="linenumber">6</context>
@@ -1941,7 +1941,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="ba3a9d0c38db7d7eb07d421b19fac4b1bc5a71a6" datatype="html">
         <source>SPANISH |</source>
-        <target>SPANISH |</target>
+        <target>Español |</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
           <context context-type="linenumber">7</context>
