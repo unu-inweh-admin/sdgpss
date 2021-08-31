@@ -1723,7 +1723,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="17f4b9e05d5096385a69043b34b0d139688903a4" datatype="html">
         <source>Policy &amp; Institutional - Questionnaire</source>
-        <target>Policy &amp; Institutional - Questionnaire</target>
+        <target>Gobernabilidad - Cuestionario</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -1731,7 +1731,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="3a94f51f31a44f8de5ab3d8854a2960c0f1c0845" datatype="html">
         <source>Policy &amp; Institutional - Reporting</source>
-        <target>Policy &amp; Institutional - Reporting</target>
+        <target>Gobernabilidad - Informe</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/policy-report/policy-report.component.ts</context>
           <context context-type="linenumber">10</context>
