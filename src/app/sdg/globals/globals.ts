@@ -580,7 +580,7 @@ export const ChartConfig = {
     }
 };
 var en_to_es = {
-    'Unknown/No Data':'Desconocida',
+    'Unknown/No Data':'Sin evidencia',
 'baseline':'Base de referencia',
 'current':'Valor Actual',
 'aspiration (2030)':'Valor Aspiracional (2030)',
@@ -767,7 +767,7 @@ var en_to_es = {
 "Fair and equitable access to the development and implementation":"Acceso justo y equitativo al desarrollo e implementación de políticas para los indicadores del ODS 6",
 "Regulatory processes are simple and transparent":"Los procesos regulatorios son simples y transparentes para los indicadores del ODS 6",
 "Anti-corruption action plans shared between government and ":["Planos de acción anticorrupción compartido entre el gobierno","y los donantes para los indicadores del ODS 6"],
-"Public financial management and procurement used to prevent":['Gestión de las finanzas públicas y adquisiciones utilizadas para','y detectar la corrupción para los  indicadores del ODS 6'],
+"Public financial management and procurement used to prevent":['Gestión de las finanzas públicas y adquisiciones utilizadas para','prevenir y detectar la corrupción para los  indicadores del ODS 6'],
 "Mechanisms for the allocation of responsibilities among lead":['Mecanismos para la asignación de responsabilidades entre los','Ministerios / Instituciones para los indicadores del ODS 6'],
 "Mechanisms adopted to address the lack of reliable data for":["Mecanismos adoptados para abordar la falta de datos fiables para los","indicadores del ODS 6"],
 "Cooperation with private sector to achieve SDG 6":["Cooperación con el sector privado para alcanzar los","indicadores del ODS 6"],
