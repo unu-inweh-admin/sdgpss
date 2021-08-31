@@ -493,6 +493,15 @@
         </context-group>
       </trans-unit>
 
+      <trans-unit id="17f45e452a19c7b596e0e59b32bad8a9425d9d98" datatype="html">
+        <source>Figure 1	Policy critical components of the SDG-PSS</source>
+        <target>Componentes políticos críticos del SSP-ODS.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+
       <trans-unit id="3d3892566219a0525249f155bde26d484e9effad" datatype="html">
         <source>​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> User Guide.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​</source>
         <target>​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> Guía del usuario.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​</target>
@@ -781,17 +790,20 @@ whether an indicator or measure would be included in SDG-PSS.
 
           </source>
 
-          <target>Un objetivo clave del SSP-ODS es reunir suficientes recursos de diferentes bases de datos para producir pruebas sobre el ODS 6. Sin embargo, la introducción de datos puede ser propensa a los errores, consumir mucho tiempo y ser difícil para los profesionales que no están acostumbrados a esta tarea. Por ello, el SSP-ODS utiliza cuestionarios para que la introducción de datos sea más fácil, sistemática y precisa.</target>
+          <target>
+
+
+El SSP-ODS tiene como objetivo capacitar a los expertos en agua, a los investigadores y a los actores gubernamentales con pruebas críticas (cuando estén disponibles) para definir y desarrollar políticas nacionales sobre los entornos propicios del ODS 6. Para lograr este objetivo, esta herramienta proporciona a los usuarios una página de informes automática.
               <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
 
-          Los países pueden elegir diferentes enfoques para trabajar con el SSP-ODS según su capacidad humana y sus recursos disponibles. El enfoque y el proceso adoptados por los países deberán ser discutidos y decididos entre los socios nacionales interesados en utilizar el SSP-ODS. Sin embargo, se prevé que los expertos en agua de diferentes organismos y organizaciones tendrán que contribuir a la producción de los datos necesarios para cada componente político crítico de esta herramienta, ya que las metas y los indicadores del ODS 6 abarcan una amplia gama de dimensiones relacionadas con el agua. Un profesional podría encargarse de rellenar el cuestionario de un componente específico en colaboración con otros profesionales del agua del país.
-
+La página de informes consiste en una serie de gráficos elaborados con los datos por los usuarios para cada componente crítico de las políticas y cada indicador del ODS 6. El ejemplo de gráfico elaborado por el SSP-ODS muestra cómo se muestran las pruebas en la página de informes. La herramienta muestra todas las pruebas a nivel de indicador y utiliza un código de colores para identificar fácilmente el progreso en cuatro clasificaciones (es decir, progreso adecuado, en desarrollo, progreso inadecuado y desconocido/sin datos).
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Estos gráficos pueden copiarse y pegarse simplemente para la elaboración de informes. La herramienta también genera un PDF con todos los gráficos producidos en la página de informes.
               <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
 
-          También se prevé que algunas preguntas puedan responderse fácilmente, mientras que otras pueden requerir algo de tiempo y discusiones con profesionales específicos. Es posible utilizar el SSP-ODS sin disponer de todos los datos: la respuesta a una pregunta específica puede dejarse en blanco siempre que se desconozca la respuesta o no se disponga de datos. Los cuestionarios deben responderse anualmente para crear una base de pruebas cada vez mayor para el progreso de las metas e indicadores del ODS 6 durante la campaña de los ODS.
-              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+          </target>
 
-Hay una nota específica para el cuestionario relacionado con el componente "Estado" del SSP-ODS. Para cada pregunta de este componente, se requieren tres respuestas: valor de referencia, valor actual y valor deseado o proyectado. Los debates a nivel internacional y nacional pueden haber causado algunos retrasos, lo que significa que se puede elegir un año diferente para la línea de base de algunas metas e indicadores del ODS 6. El usuario puede cambiar el año de referencia de 2015 a un año diferente. Además, es posible que aún no se conozcan las cifras de referencia de muchos indicadores. En estos casos, deben dejarse en blanco, y cuando se conozca un valor de referencia en un año específico, ese año se convertirá en el año de referencia para esa meta o indicador. El valor deseado o proyectado es la medida de un indicador que se ha acordado a nivel nacional como alcanzable y deseable para 2030.
+
 
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
@@ -2067,7 +2079,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="f443b5a4c8e48c6b845d7b52289aa98f5c7c6e7a" datatype="html">
         <source>© UNU-INWEH and UNOSD 2017</source>
-        <target>© UNU-INWEH y UNOSD 2017</target>
+        <target>© UNU-INWEH and UNOSD 2017</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/landing/landing.component.ts</context>
           <context context-type="linenumber">60</context>
