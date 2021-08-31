@@ -1897,7 +1897,7 @@ Para más información y descripción de este componente, consulte la
 <target>
         El cuestionario para el componente "Estado" tiene como objetivo presentar los datos que permitirán evaluar cada meta e indicador del ODS 6 considerando la aspiración en 2030. Se espera que este componente presente el SSP-ODS como una herramienta de colaboración, que permita a los diferentes expertos en agua visualizar juntos todos los conjuntos de datos relacionados con el agua y los diferentes resultados a los que se aspira para cada indicador del ODS 6.
               <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
-             Este cuestionario está organizado de forma sistemática. Sin embargo, la introducción de datos puede ser compleja. En la parte inferior de la página, un botón permite al usuario guardar las respuestas ya introducidas en el cuestionario.
+             Este cuestionario está organizado de forma sistemática. Sin embargo, la introducción de datos puede ser compleja. En la parte inferior de la página, un botón permite al usuario guardar las respuestas ya introducidas en el cuestionario
               ​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> Guía del usuarior<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​.
               </target>
         <context-group purpose="location">
