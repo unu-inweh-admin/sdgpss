@@ -380,7 +380,7 @@ let chart1_labels_count_test_new=[a2,a1,a3,a4,a5,a6,a7,a8,a9];
             }
 
           });
-console.log('chart1',chart1_labels_count_test_new);
+// console.log('chart1',chart1_labels_count_test_new);
 
 let b1=chart2_labels_count_test[0];
 let b2=chart2_labels_count_test[1];
@@ -464,7 +464,7 @@ let chart2_labels_count_test_new=[b2,b1,b3,b4,b5,b6,b7,b8,b9];
               },
             }
           });
-          console.log('chart2',chart2_labels_count_test_new);
+          // console.log('chart2',chart2_labels_count_test_new);
 
 let c1=chart3_labels_count_test[0];
 let c2=chart3_labels_count_test[1];
@@ -547,8 +547,8 @@ let chart3_labels_count_test_new=[c2,c1,c3,c4,c5,c6,c7,c8,c9];
               },
             }
           });
-          console.log('chart3',chart3_labels_count_test_new);
 
+          
 let d1=chart4_labels_count_test[0];
 let d2=chart4_labels_count_test[1];
 let d3=chart4_labels_count_test[2];
@@ -630,7 +630,7 @@ let chart4_labels_count_test_new=[d2,d1,d3,d4,d5,d6,d7,d8,d9];
               },
             }
           });
-          console.log('chart4',chart4_labels_count_test_new);
+          // console.log('chart4',chart4_labels_count_test_new);
 
 let e1=chart5_labels_count_test[0];
 let e2=chart5_labels_count_test[1];
@@ -713,7 +713,7 @@ let chart5_labels_count_test_new=[e2,e1,e3,e4,e5,e6,e7,e8,e9];
                   },
                 }
               });
-              console.log('chart5',chart5_labels_count_test_new);
+              // console.log('chart5',chart5_labels_count_test_new);
 
           setInterval(() => {
             this.loading = false;

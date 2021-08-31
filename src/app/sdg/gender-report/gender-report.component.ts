@@ -104,8 +104,8 @@ export class GenderReportComponent implements OnInit, OnDestroy {
         for(var i = 0; i< res.length; i++){
           //For chart1
           var r=res[i];
-          console.log('res',res[i]);
-          console.log(res[i]['question_type']=='g5a',res[i]['sub_category_name'],res[i]['question_category'])
+          // console.log('res',res[i]);
+          // console.log(res[i]['question_type']=='g5a',res[i]['sub_category_name'],res[i]['question_category'])
 
           if(r['question_category']=='516'&&r['question_type']=='g2a'){
             if(r.value=="Yes"){

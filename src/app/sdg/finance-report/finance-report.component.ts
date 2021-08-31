@@ -401,7 +401,7 @@ export class FinanceReportComponent implements OnInit, OnDestroy {
               },
             }
           });
-console.log('chart1',chart1_count_array_test_new)
+// console.log('chart1',chart1_count_array_test_new)
           //change the translation of labels
           var labels1=['6.1.1', '6.2.1', '6.3.1', '6.3.2', '6.4.1', '6.4.2', '6.5.1', '6.5.2', '6.6.1'];
           cc.scales_y_usd_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_usd_x_sdg6.xAxes[0].scaleLabel.labelString]
@@ -514,7 +514,7 @@ console.log('chart1',chart1_count_array_test_new)
             }
           });
 
-console.log('chart3',chart3_count_array_test_new);
+// console.log('chart3',chart3_count_array_test_new);
           //change the translation of labels
           cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString = this.translation[cc.scales_y_score_x_sdg6.xAxes[0].scaleLabel.labelString]
           cc.scales_y_score_x_sdg6.yAxes[0].scaleLabel.labelString = this.translation['Score (0-100)']
@@ -603,7 +603,7 @@ console.log('chart3',chart3_count_array_test_new);
               },
             }
           });
-console.log('chart4',chart4_count_array_test_new);
+// console.log('chart4',chart4_count_array_test_new);
 
           let d1=chart2_count_array_test[0];
           let d2=chart2_count_array_test[1];
@@ -686,7 +686,7 @@ console.log('chart4',chart4_count_array_test_new);
               },
             }
           });
-console.log('chart5',chart2_count_array_test_new);
+// console.log('chart5',chart2_count_array_test_new);
 
           let e1=chart5_count_array_test[0];
           let e2=chart5_count_array_test[1];
@@ -769,7 +769,7 @@ console.log('chart5',chart2_count_array_test_new);
               },
             }
           });
-console.log('chart6',chart5_count_array_test_new);
+// console.log('chart6',chart5_count_array_test_new);
 
 
 

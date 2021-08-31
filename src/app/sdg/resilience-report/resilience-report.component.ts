@@ -629,7 +629,7 @@ export class ResilienceReportComponent implements OnInit, OnDestroy {
                   },
                 }
               });
-console.log('chart5',chart5_labels_count_test_new);
+// console.log('chart5',chart5_labels_count_test_new);
 
               let b1=chart6_labels_count_test[0];
               let b2=chart6_labels_count_test[1];
@@ -712,7 +712,7 @@ console.log('chart5',chart5_labels_count_test_new);
                   },
                 }
               });
-console.log('chart6',chart6_labels_count_test_new);
+// console.log('chart6',chart6_labels_count_test_new);
 
 
               let c1=chart7_labels_count_test[0];
@@ -797,7 +797,7 @@ console.log('chart6',chart6_labels_count_test_new);
                   },
                 }
               });
-console.log('chart7',chart7_labels_count_test_new);
+// console.log('chart7',chart7_labels_count_test_new);
               let d1=chart8_labels_count_test[0];
               let d2=chart8_labels_count_test[1];
               let d3=chart8_labels_count_test[2];
@@ -880,7 +880,7 @@ console.log('chart7',chart7_labels_count_test_new);
                   },
                 }
               });
-console.log('chart8',chart8_labels_count_test_new);
+// console.log('chart8',chart8_labels_count_test_new);
 let e1=chart9_labels_count_test[0];
 let e2=chart9_labels_count_test[1];
 let e3=chart9_labels_count_test[2];
@@ -965,7 +965,7 @@ let chart9_labels_count_test_new=[e9,e1,e2,e3,e4,e5,e6,e7,e8];
                 }
               });
 
-console.log('chart9',chart9_labels_count_test_new);
+// console.log('chart9',chart9_labels_count_test_new);
 
 
 
