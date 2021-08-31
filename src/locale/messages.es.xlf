@@ -612,7 +612,7 @@ En la visualización resumida, cada componente político crítico del SSP-ODS se
       </trans-unit>
       <trans-unit id="intro header Overview" datatype="html">
         <source>Overview</source>
-        <target>Overview</target>
+        <target>Indicaciones generales</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/header/header.component.ts</context>
           <context context-type="linenumber">34</context>
@@ -620,7 +620,7 @@ En la visualización resumida, cada componente político crítico del SSP-ODS se
       </trans-unit>
       <trans-unit id="intro header Four Elements" datatype="html">
         <source>Two Elements</source>
-        <target>Two Elements</target>
+        <target>Dos elementos</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/header/header.component.ts</context>
           <context context-type="linenumber">37</context>
@@ -628,7 +628,7 @@ En la visualización resumida, cada componente político crítico del SSP-ODS se
       </trans-unit>
       <trans-unit id="Summary View short" datatype="html">
         <source>Summary View</source>
-        <target>Summary View</target>
+        <target>Visualización Resumida</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/header/header.component.ts</context>
           <context context-type="linenumber">40</context>
@@ -670,14 +670,14 @@ En la visualización resumida, cada componente político crítico del SSP-ODS se
       <trans-unit id="3c1a351c39556d221eb266a4eb91d0f5a4e7b719" datatype="html">
         <source>Click <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Next’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to continue to the overview page with general information about SDG-PSS or click
             <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Home’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to navigate directly through different components of SDG-PSS.</source>
-        
-        
-        
+
+
+
        <target>Haga clic en <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Siguiente’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> para continuar con la página de resumen con información general sobre el SSP-ODS o haga clic en
             <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Inicio’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> para navegar directamente por los diferentes componentes del SSP-ODS.</target>
-        
-        
-        
+
+
+
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
           <context context-type="linenumber">27</context>
@@ -1440,7 +1440,7 @@ Dado que las metas y los indicadores del ODS 6 abarcan una amplia gama de dimens
 Este cuestionario está organizado de forma sistemática. Sin embargo, la introducción de datos puede ser compleja. En la parte inferior de la página, un botón permite al usuario guardar las respuestas ya introducidas en el cuestionario.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
 
 
-Para más información y descripción de este componente, consulte la 
+Para más información y descripción de este componente, consulte la
 
 </target>
 
@@ -1639,7 +1639,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="046ca94125e816ed5c0fa77bdc0a5ee67a206b3e" datatype="html">
         <source>Capacity - Reporting</source>
-        <target>Capacity - Reporting</target>
+        <target>Desarrollo de Capacidades - Informe</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
           <context context-type="linenumber">11</context>
@@ -1679,7 +1679,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="2c80ef7829988a9ac8d0003eff26bbcbe9f962e1" datatype="html">
         <source>Finance - Reporting</source>
-        <target>Finance - Reporting</target>
+        <target>Financiación - Informe</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/finance-report/finance-report.component.ts</context>
           <context context-type="linenumber">10</context>
@@ -1687,7 +1687,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="c8dccf5d07e50f7b1db923b6077d7bb5beaa37fd" datatype="html">
         <source>Finance - Questionnaire</source>
-        <target>Finance - Questionnaire</target>
+        <target>Financiación - Cuestionario</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/finance-quest/finance-quest.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -1735,7 +1735,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="e3a2617431aa1ccbd3902e954f70b621e125f335" datatype="html">
         <source>Gender - Questionnaire</source>
-        <target>Gender - Questionnaire</target>
+        <target>Integración de Género - Cuestionario</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/gender-quest/gender-quest.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -1743,7 +1743,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="edd437a5c5fad7d7f57faea52c10cfa4bf2a23b9" datatype="html">
         <source>Gender - Reporting</source>
-        <target>Gender - Reporting</target>
+        <target>Integración de Género - Informe</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/gender-report/gender-report.component.ts</context>
           <context context-type="linenumber">10</context>
@@ -1759,7 +1759,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="d8cbd48785d0cb748c71ab3ee8176b7a1478659f" datatype="html">
         <source>DRR/Resilience - Questionnaire</source>
-        <target>DRR/Resilience - Questionnaire</target>
+        <target>RRD/Resiliencia - Cuestionario</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/resilience-quest/resilience-quest.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -1767,7 +1767,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="9d07c569a68832fa90275d86a34633d053c014c3" datatype="html">
         <source>DRR/Resilience - Reporting</source>
-        <target>DRR/Resilience - Reporting</target>
+        <target>RRD/Resiliencia - Informe</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/resilience-report/resilience-report.component.ts</context>
           <context context-type="linenumber">11</context>
@@ -1775,7 +1775,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="5299c926db5e37a1a621f81135f58e43e9e29520" datatype="html">
         <source>Integrity - Resources</source>
-        <target>Integrity - Resources</target>
+        <target>Integridad - Resources</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/transparency/transparency.component.ts</context>
           <context context-type="linenumber">10</context>
@@ -1783,7 +1783,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="4698132fd785274f164258921c420028166ceb29" datatype="html">
         <source>Integrity - Questionnaire</source>
-        <target>Integrity - Questionnaire</target>
+        <target>Integridad - Cuestionario</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/transparency-quest/transparency-quest.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -1799,7 +1799,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="fe5baa9f5be1a0828ae89faec126785e7f4957af" datatype="html">
         <source>Integrity - Reporting</source>
-        <target>Integrity - Reporting</target>
+        <target>Integridad - Informe</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/transparency-report/transparency-report.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -2088,15 +2088,15 @@ Para más información y descripción de este componente, consulte la
                 On completion of this self-paced online course, participants should be able to access the SDG-PSS online, navigate through the SDG-PSS pages and its critical components, and use the SDG-PSS to generate and analyze evidence on the national progress towards the achievement of SDG 6.
 
               </source>
-             
+
              <target>El SSP-ODS fue diseñado como una herramienta en línea de fácil uso. Se espera que los usuarios aprendan rápidamente a utilizar y manejar las principales funciones de la herramienta. Sin embargo, rellenar el SSP-ODS con datos puede llevar mucho tiempo y ser complejo. Por lo tanto, se creó un curso en línea para proporcionar formación sobre cómo utilizar la herramienta de forma sistemática y eficaz. Se puede acceder al curso en línea en el
                 <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>Water Learning Centre<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
                 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
                 Una vez completado este curso en línea a su propio ritmo, los participantes deberían ser capaces de: acceder al SSP-ODS en línea; navegar por las páginas del SSP-ODS y sus componentes críticos, y utilizar el SSP-ODS para generar y analizar pruebas sobre el progreso nacional y los entornos propicios del ODS 6.
 
               </target>
-              
-        
+
+
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context>
           <context context-type="linenumber">7</context>
@@ -2137,7 +2137,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="a0843de0a64adcc7ee6a946408b6876cd8abdcae" datatype="html">
         <source>English</source>
-        <target>English</target>
+        <target>Inglés</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
           <context context-type="linenumber">31</context>
@@ -2145,7 +2145,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="8293a584b57b870aca184a23bb8039c829acc4cf" datatype="html">
         <source>French</source>
-        <target>French</target>
+        <target>Francés</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
           <context context-type="linenumber">32</context>
@@ -2153,7 +2153,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="1b2fa65763b744291e832a3c5fa0ce8641da2911" datatype="html">
         <source>Spanish</source>
-        <target>Spanish</target>
+        <target>Español</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
           <context context-type="linenumber">33</context>
