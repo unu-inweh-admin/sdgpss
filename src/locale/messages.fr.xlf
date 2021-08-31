@@ -492,6 +492,16 @@
           <context context-type="linenumber">20</context>
         </context-group>
       </trans-unit>
+
+      <trans-unit id="17f45e452a19c7b596e0e59b32bad8a9425d9d98" datatype="html">
+        <source>Figure 1	Policy critical components of the SDG-PSS</source>
+        <target>Composantes politiques critiques du SAD-ODD.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+
       <trans-unit id="cda31dbd724cf5f4fa7a4274d9120651490c8a8c" datatype="html">
         <source>Back</source>
         <target>Retour</target>
@@ -1886,6 +1896,7 @@ Pour plus d'informations et une description de cette composante, veuillez consul
           <context context-type="linenumber">9</context>
         </context-group>
       </trans-unit>
+
       <trans-unit id="48cff5f40f1ddbe4581b98cf86ddde3713b1ae31" datatype="html">
         <source>The questionnaire for the ‘Status’ component aims to present the data that will allow assessment of each SDG 6 target and indicator while considering aspiration in 2030. This questionnaire is organised systematically. At the bottom of the page, a button allows the user to save the answers already entered in the questionnaire.
               <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
@@ -1898,7 +1909,7 @@ Pour plus d'informations et une description de cette composante, veuillez consul
               <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
 
              Pour plus d'informations et une description de cette composante, veuillez consulter le
-              ​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> Guide de l'utilisateur.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​.</target>
+              ​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> Guide de l'utilisateur<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​.</target>
 
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
