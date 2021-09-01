@@ -96,7 +96,7 @@
       </trans-unit>
       <trans-unit id="cb1b1bfe729181f1c5fa5d4a9d7c3cb7e4e254e7" datatype="html">
         <source>SDG-PSS is designed as part of the project <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘​Water in the World We Want​’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to enable government actors and stakeholders to better collaborate to create national-level evidence around SDG 6, its targets and indicators.</source>
-        <target>SO SAP-ODS foi projetado como parte do projeto <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘​Água no Mundo que Queremos’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> para permitir que especialistas em água, pesquisadores e atores governamentais colaborem e produzam provas em nível nacional sobre os ambientes favoráveis para a realização do ODS 6.</target>
+        <target>O SAP-ODS foi projetado como parte do projeto <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘​Água no Mundo que Queremos’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> para permitir que especialistas em água, pesquisadores e atores governamentais colaborem e produzam provas em nível nacional sobre os ambientes favoráveis para a realização do ODS 6.</target>
 
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
@@ -474,7 +474,7 @@
               Em última análise, o SAP-ODS visa apoiar a tomada de decisões e a formulação de políticas baseadas em evidências para o ODS 6 em situações em que os dados são limitados ou indisponíveis. Como as lacunas de dados podem ser potencialmente reduzidas nos próximos anos, a experiência dos países que já utilizam esta ferramenta sugere que ainda faltarão evidências críticas ao mesmo tempo em que novas políticas forem implementadas e decisões forem tomadas para atingir o ODS 6. Para superar estas limitações, o SAP-ODS permite que especialistas em água, pesquisadores e atores governamentais visualizem as lacunas entre as principais dimensões políticas das metas e indicadores do ODS 6, enquanto avaliam o progresso a partir das evidências já disponíveis.
                 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
                A ferramenta está organizada em torno de seis componentes políticos críticos. Estes componentes políticos críticos foram definidos durante a conceituação da ferramenta com especialistas em água dos Hubs Regionais do SAP-ODS. Dois critérios foram usados para a seleção destes componentes: primeiro, sua capacidade de incentivar a criação de ambientes nacionais para atingir o ODS 6 e, segundo, o apoio do componente por pelo menos uma ferramenta, sistema ou enquadramento desenvolvida por um órgão de autoridade.
-
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
            Além dos seis componentes críticos, o SAP-ODS tem um componente ‘Estado’ para apresentar tendências de dados sobre diferentes metas e indicadores do ODS 6. Este componente ajuda os usuários da ferramenta a visualizar conjuntos de dados relacionados à água e apresentar diferentes resultados aspiracionais para as metas e indicadores do ODS 6.
             </target>
 
@@ -696,7 +696,7 @@ Lendo através do quadro de evidências, cada componente crítico do SAP-ODS é 
 
       <trans-unit id="6472fe3f812344f00cb58c145e4a177cb50ae55d" datatype="html">
         <source>Key feature within each SDG-PSS component</source>
-        <target>Éléments principaux du SAD-ODD</target>
+        <target>Principais características do SAP-ODS</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
           <context context-type="linenumber">5</context>
@@ -723,17 +723,15 @@ Lendo através do quadro de evidências, cada componente crítico do SAP-ODS é 
         <source>
                   Questionnaire
                 </source>
-                <target>Saisie de données</target>
+                <target>Questionário</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
           <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="11ee3ee1d798fe0b775e690e7c129983b42eccfd" datatype="html">
-        <source>
-                  Reporting
-                </source>
-                <target>Rapport</target>
+        <source>    Reporting </source>
+                <target>Comunicando</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
           <context context-type="linenumber">34</context>
@@ -1118,7 +1116,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="a3610afa5244d3e0c2ae5c88648d637f5080d0d5" datatype="html">
         <source>Questionnaire</source>
-        <target>Saisie de données</target>
+        <target>Questionário</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-resource/capacity-resource.component.ts</context>
           <context context-type="linenumber">17</context>
@@ -1410,7 +1408,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="721735707075e53e31a14b719a34553ca364b8d0" datatype="html">
         <source>Capacity - Questionnaire</source>
-        <target>Capacitação - Questionnaire</target>
+        <target>Capacitação - Questionário</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -1679,7 +1677,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="c8dccf5d07e50f7b1db923b6077d7bb5beaa37fd" datatype="html">
         <source>Finance - Questionnaire</source>
-        <target>Finanças - Questionnaire</target>
+        <target>Finanças - Questionário</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/finance-quest/finance-quest.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -1775,7 +1773,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="4698132fd785274f164258921c420028166ceb29" datatype="html">
         <source>Integrity - Questionnaire</source>
-        <target>Integridade - Questionnaire</target>
+        <target>Integridade - Questionário</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/transparency-quest/transparency-quest.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -2080,7 +2078,7 @@ Mais informações e descrição deste componente estão disponíveis no
 
 
       <target>O SAP-ODS foi projetado como uma ferramenta on-line de fácil utilização. Espera-se que os usuários aprendam rapidamente como usar e operar as principais características da ferramenta. Entretanto, o preenchimento do SAP-ODS com dados pode ser demorado e complexo. Um curso on-line foi, portanto, criado para fornecer treinamento sobre como usar a ferramenta de forma sistemática e eficaz. O curso online pode ser acessado na pagina
-                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>Water Learning Center<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>Water Learning Centre<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
                 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
                Ao concluir este curso online, os participantes devem ser capazes de: acessar o SAP-ODS online; navegar pelas páginas do SAP-ODS e seus componentes críticos, e usar o SAP-ODS para gerar e analisar evidências sobre o progresso nacional e o ambiente propício para a realização do ODS 6.
 
