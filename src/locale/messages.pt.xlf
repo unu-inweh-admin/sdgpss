@@ -682,6 +682,18 @@ Lendo através do quadro de evidências, cada componente crítico do SAP-ODS é 
           <context context-type="linenumber">16</context>
         </context-group>
       </trans-unit>
+
+<trans-unit id="3d3892566219a0525249f155bde26d484e9effad" datatype="html">
+        <source>​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> User Guide.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​</source>
+        <target>​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> Guia do Usuário.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+
+
+
       <trans-unit id="6472fe3f812344f00cb58c145e4a177cb50ae55d" datatype="html">
         <source>Key feature within each SDG-PSS component</source>
         <target>Éléments principaux du SAD-ODD</target>
