@@ -724,7 +724,7 @@ var en_to_es = {
 "Policy & Institutional": "Gobernabilidad",
 "Target": "Meta",
 "Overall Progress": "Progreso general",
-"Overall current capacity": "Capacidad general",
+"Overall current capacity": "Capacidad actual",
 "Strengthening mechanisms": "Mecanismos de fortalecimiento",
 "Information and Assessments": "Mecanismos de financiación",
 // "Infrastructure": "Infraestructuras",
