@@ -32,6 +32,9 @@ export class LangChangeComponent implements OnInit {
     else if (window.location.href.indexOf("/es/") > -1)
       {$(".lang_active").removeClass("lang_active")
       $(".es-click").addClass("lang_active")}
+    else if (window.location.href.indexOf("/pt/") > -1)
+      {$(".lang_active").removeClass("lang_active")
+      $(".pt-click").addClass("lang_active")}
     else if (window.location.href.indexOf("/ko/") > -1)
       {$(".lang_active").removeClass("lang_active")
       $(".ko-click").addClass("lang_active")}
