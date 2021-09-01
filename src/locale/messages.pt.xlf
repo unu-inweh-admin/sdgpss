@@ -1434,7 +1434,7 @@ For more information and description of this component, please go to the
               Este questionário é organizado sistematicamente. Entretanto, a entrada de dados pode ser demorada e complexa. Na parte inferior da página, um botão permite ao usuário salvar as respostas já inseridas no questionário.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
 
 
-Mais informações e descrição deste componente estão disponíveis no Guia do Usuário.
+Mais informações e descrição deste componente estão disponíveis no
 </target>
 
 
@@ -1900,7 +1900,7 @@ Mais informações e descrição deste componente estão disponíveis no Guia do
         <source>
                 Supporting Information
               </source>
-              <target>Renseignements à l'appui</target>
+              <target>Informações de apoio</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
           <context context-type="linenumber">95</context>
