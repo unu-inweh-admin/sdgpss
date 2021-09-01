@@ -1906,6 +1906,13 @@ For more information and description of this component, please go to the
           <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="41e1fbb99c35e05479fe954073ef5cc5437f82ff" datatype="html">
+        <source>Portuguese</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>
