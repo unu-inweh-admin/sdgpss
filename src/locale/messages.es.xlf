@@ -2144,22 +2144,28 @@ Para más información y descripción de este componente, consulte la
         <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Access to online course<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
         <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>To access the online course, please click on the buttons below.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
       </source>
-      <target> <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>To address capacity building for systematic and effective use of SDG-PSS, the online course provides training and teaching on how to use this system to produce evidence and data on the enabling environment for achieving SDG 6. Filling the SDG-PSS with data may require significant efforts from various government agencies and may be time-consuming, as data may not be promptly available for all targets and indicators of SDG 6. Nevertheless, the efforts required by the SDG-PSS to get all the evidence together is an essential step for countries to better evaluate which data is missing and where gaps in policy-making exist.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
-        The SDG-PSS e-course consists of the following modules: introduction to SDG-PSS; accessing SDG-PSS and registering in the system; SDG-PSS components; entering data in the SDG-PSS; and reporting in the SDG-PSS. Each module consists of video lectures, reading supplements, graded evaluations. Anyone engaged in this course will be able to share their questions and comments about the e-course. The project team will follow up on these questions/comments.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
-        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Key learnings<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
-        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>Upon completion of this self-paced online course, the participants should be able to navigate through SDG-PSS pages and its components; use SDG-PSS to generate and analyze critical evidence on the enabling environment of the achievement of SDG 6.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
-        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Intended users<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
-        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>The online course is designed for water-focused policy makers, practitioners, and researchers.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
-        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Module Subjects<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
+
+
+      <target>
+
+      <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>Con el fin de abordar el desarrollo de capacidades para el uso sistemático y eficaz del SDG-PSS, el curso en línea ofrece formación y enseñanza sobre cómo utilizar este sistema para producir pruebas y datos sobre el entorno propicio para alcanzar el ODS 6. Llenar el SDG-PSS con datos puede requerir esfuerzos significativos por parte de varios organismos gubernamentales y puede llevar mucho tiempo, ya que los datos pueden no estar disponibles rápidamente para todas las metas e indicadores del ODS 6. Sin embargo, los esfuerzos requeridos por el SDG-PSS para reunir todas las pruebas es un paso esencial para que los países puedan evaluar mejor qué datos faltan y dónde existen lagunas en la elaboración de políticas.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+        El curso electrónico del SDG-PSS consta de los siguientes módulos: introducción al SDG-PSS; acceso al SDG-PSS y registro en el sistema; componentes del SDG-PSS; introducción de datos en el SDG-PSS; y elaboración de informes en el SDG-PSS. Cada módulo consta de conferencias en vídeo, suplementos de lectura y evaluaciones calificadas. Cualquier persona que participe en este curso podrá compartir sus preguntas y comentarios sobre el curso en línea. El equipo del proyecto hará un seguimiento de estas preguntas/comentarios.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Aprendizajes clave<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>Una vez completado este curso en línea de autoaprendizaje, los participantes deberán ser capaces de navegar por las páginas del SDG-PSS y sus componentes; utilizar el SDG-PSS para generar y analizar pruebas críticas sobre el entorno propicio para la consecución del ODS 6.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Usuarios previstos<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>El curso en línea está diseñado para los responsables de las políticas, los profesionales y los investigadores del sector del agua.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Temas del curso<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
         <x id="START_ORDERED_LIST" ctype="x-ol" equiv-text="&lt;ol&gt;"/>
-        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Introduction to SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
-        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Accessing and registering in the tool<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
-        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>SDG-PSS critical components<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
-        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Entering data in the SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
-        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Reporting in the SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Introducción al SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Acceso y registro en la herramienta<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Componentes críticos del SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Introducción de datos en el SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Presentación de informes en el SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
         <x id="CLOSE_ORDERED_LIST" ctype="x-ol" equiv-text="&lt;/ol&gt;"/> <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
-        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Access to online course<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
-        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>To access the online course, please click on the buttons below.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/></target>
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Acceso al curso en línea<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>Para acceder al curso en línea, haga clic en los botones siguientes.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+
+        </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
           <context context-type="linenumber">7</context>
@@ -2184,6 +2190,14 @@ Para más información y descripción de este componente, consulte la
       <trans-unit id="1b2fa65763b744291e832a3c5fa0ce8641da2911" datatype="html">
         <source>Spanish</source>
         <target>Español</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="41e1fbb99c35e05479fe954073ef5cc5437f82ff" datatype="html">
+        <source>Portuguese</source>
+        <target>Portugués</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
           <context context-type="linenumber">33</context>
