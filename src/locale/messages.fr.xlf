@@ -2188,6 +2188,14 @@ Pour plus d'informations et une description de cette composante, veuillez consul
           <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
+       <trans-unit id="41e1fbb99c35e05479fe954073ef5cc5437f82ff" datatype="html">
+        <source>Portuguese</source>
+        <target>Portugais</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>
