@@ -824,9 +824,9 @@ exportBtnClick(){
        let y = (210/2) - (height/2);
        doc.addImage(canvas[i].toDataURL("image/png"), "PNG",0,y,297,height);
        doc.setFillColor(35,149,97);  //green
-       doc.rect(230, 90, 6, 6, 'F');
-       var ade=this.translation['Adequate'];
-       doc.text(ade,240,95);
+        doc.rect(230, 90, 6, 6, 'F');
+        var ade=this.translation['Adequate'];
+        doc.text(ade,240,95);
        doc.setFillColor(171,217,214);  //blue
        doc.rect(230, 100, 6, 6, 'F');
        var ind=this.translation['In development'];

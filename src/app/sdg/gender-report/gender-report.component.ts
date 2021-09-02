@@ -1631,8 +1631,10 @@ export class GenderReportComponent implements OnInit, OnDestroy {
          doc.setPage(5);
          doc.setPage(6);
 
-         var ade=this.translation['Adequate'];
-         doc.text(ade,240,95);
+         doc.setFillColor(35,149,97);  //green
+        doc.rect(230, 90, 6, 6, 'F');
+        var ade=this.translation['Adequate'];
+        doc.text(ade,240,95);
          doc.setFillColor(171,217,214);  //blue
          doc.rect(230, 100, 6, 6, 'F');
          var ind=this.translation['In development'];
