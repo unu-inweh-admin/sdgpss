@@ -4,7 +4,7 @@
     <body>
       <trans-unit id="994363f08f9fbfa3b3994ff7b35c6904fdff18d8" datatype="html">
         <source>Profile</source>
-        <target>Profil</target>
+        <target>Profile</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -133,7 +133,7 @@
       </trans-unit>
       <trans-unit id="559d4fcc76496db081849e014954cf9a917557b2" datatype="html">
         <source>Summary <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>View</source>
-        <target>Résumé</target>
+        <source>Quadro de <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>evidências</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">35</context>
@@ -141,7 +141,8 @@
       </trans-unit>
       <trans-unit id="83620dd051ef26eaeed803430e959207ae857677" datatype="html">
         <source>Online <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>course</source>
-        <target>Cours en <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>ligne</target>        <context-group purpose="location">
+        <target>Curso <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>on-line</target>
+        <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">36</context>
         </context-group>
@@ -232,7 +233,7 @@
       </trans-unit>
       <trans-unit id="cab468dd7303f0863af969989f3c1a1475740415" datatype="html">
         <source>First Name is required</source>
-        <target>Le prénom est requis</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">10</context>
@@ -272,7 +273,7 @@
       </trans-unit>
       <trans-unit id="cc2e75a51145dfc8b511b8a47175f9b65f82d9c7" datatype="html">
         <source>Last Name is required</source>
-        <target>Nom de famille requis</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">17</context>
@@ -332,7 +333,7 @@
       </trans-unit>
       <trans-unit id="18280fd7c30c26d3cc033e13de819b0c80fc602a" datatype="html">
         <source>Select a role</source>
-        <target>Sélectionnez un rôle</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">29</context>
@@ -340,7 +341,7 @@
       </trans-unit>
       <trans-unit id="84d64470a1b405bdd7edeab8bf38d4d39b96069f" datatype="html">
         <source>Please select a role</source>
-        <target>Veuillez sélectionner un rôle</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">32</context>
@@ -356,7 +357,7 @@
       </trans-unit>
       <trans-unit id="08aafeb99eab21c181b2a3653b0ed5ce9e3a428b" datatype="html">
         <source>Select a country</source>
-        <target>Choisissez un pays</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">39</context>
@@ -412,7 +413,7 @@
       </trans-unit>
       <trans-unit id="30a35c6d84db6d6fc3e79ed627ecc48c18c41135" datatype="html">
         <source>Password is required, it should have 8 characters, atleast 1 alphabet and 1 digit</source>
-        <target>Mot de passe requis</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">60</context>
@@ -570,7 +571,7 @@ Lendo através do quadro de evidências, cada componente crítico do SAP-ODS é 
       </trans-unit>
       <trans-unit id="678484b2f6ad2d6f6d2f1287bb4fc3d8a5beb465" datatype="html">
         <source>Figure 3	Colour codes used to identify progress across SDG 6 indicators.</source>
-        <target>Code de couleur utilisé pour identifier les progrès réalisés par les indicateurs de l'ODD 6.</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
           <context context-type="linenumber">14</context>
@@ -637,7 +638,7 @@ Lendo através do quadro de evidências, cada componente crítico do SAP-ODS é 
             <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Water in the World We Want’.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
 
         <target>O Sistema de Apoio às Políticas do Objetivo de Desenvolvimento Sustentável 6 (SAP-ODS) foi desenvolvido pela Universidade das Nações Unidas Instituto para Água, Meio Ambiente e Saúde (UNU-INWEH), o Escritório das Nações Unidas para o Desenvolvimento Sustentável (UNOSD), o Ministério do Meio Ambiente da República da Coréia (MOE), a Korea Environment Corporation (K-eco) e parceiros nacionais da Costa Rica, Paquistão e Tunísia como parte do projeto
-            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Água no Mundo que Queremos.’.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></target>
+            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Água no Mundo que Queremos<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.</target>
 
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
@@ -658,8 +659,8 @@ Lendo através do quadro de evidências, cada componente crítico do SAP-ODS é 
         <source>Click <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Next’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to continue to the overview page with general information about SDG-PSS or click
             <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Home’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to navigate directly through different components of SDG-PSS.</source>
 
-          <target>Clique em <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Próximo’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> para continuar para a página de resumo com informações gerais sobre o SAP-ODS ou clique em
-            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Home’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> para navegar diretamente através de diferentes componentes do SAP-ODS.</target>
+          <target>Clique em <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Próximo<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> para continuar para a página de resumo com informações gerais sobre o SAP-ODS ou clique em
+            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Home<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> para navegar diretamente através de diferentes componentes do SAP-ODS.</target>
 
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
@@ -731,7 +732,7 @@ Lendo através do quadro de evidências, cada componente crítico do SAP-ODS é 
       </trans-unit>
       <trans-unit id="11ee3ee1d798fe0b775e690e7c129983b42eccfd" datatype="html">
         <source>    Reporting </source>
-                <target>Comunicando</target>
+                <target>Relatórios</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
           <context context-type="linenumber">34</context>
@@ -776,7 +777,7 @@ inclus dans les ressources du SAD-ODD ont été choisis à partir des critères 
 
 
 <target>
-O SAP-ODS visa capacitar especialistas em água, pesquisadores e atores governamentais com evidências críticas (quando disponíveis) para definir e desenvolver políticas nacionais sobre os ambientes habilitadores do ODS 6. Para atingir este objetivo, esta ferramenta fornece aos usuários uma página automática de relatórios. 
+O SAP-ODS visa capacitar especialistas em água, pesquisadores e atores governamentais com evidências críticas (quando disponíveis) para definir e desenvolver políticas nacionais sobre os ambientes habilitadores do ODS 6. Para atingir este objetivo, esta ferramenta fornece aos usuários uma página automática de relatórios.
               <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
             A página de relatórios consiste de uma série de gráficos desenvolvidos usando os dados pelos usuários para cada componente crítico da política e cada indicador do ODS 6. O exemplo de gráfico produzido pela SAP-ODS mostra como as evidências são exibidas na página de relatório (Figura 2). A ferramenta mostra todas as evidências no nível do indicador e usa um código de cores para identificar facilmente o progresso em quatro classificações (ou seja, progresso adequado, em desenvolvimento, progresso inadequado e dados desconhecidos/não conhecidos).
 
@@ -836,7 +837,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="5fed517c491af305d8bd2ea0e8e5db1430b765d1" datatype="html">
         <source>Figure 2	Example of a chart produced in the reporting page of SDG-PSS.</source>
-        <target>Code de couleur utilisé pour identifier les progrès réalisés par les indicateurs de l'ODD 6.</target>
+        <target>Componentes críticos do SAD-ODD.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
           <context context-type="linenumber">118</context>
@@ -944,7 +945,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="4a7f8de91feeab609c1eb589c514f0467c76d715" datatype="html">
         <source>Functional user</source>
-        <target>Utilisateur fonctionnel</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/admin/admin.component.ts</context>
           <context context-type="linenumber">12</context>
@@ -952,7 +953,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="ba18419475f3064e3d8541cfca96aea9c147ba3f" datatype="html">
         <source>Viewer user</source>
-        <target>Observateur</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/admin/admin.component.ts</context>
           <context context-type="linenumber">13</context>
@@ -960,7 +961,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="d5de36d2d62166c6d57ca294d837ed34636a43b8" datatype="html">
         <source>Technical user</source>
-        <target>Utilisateur technique</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/admin/admin.component.ts</context>
           <context context-type="linenumber">14</context>
@@ -968,7 +969,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="ca2283fc765b9f44b69f0175d685dc2443da6011" datatype="html">
         <source>Administrator</source>
-        <target>Administrateur</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/admin/admin.component.ts</context>
           <context context-type="linenumber">15</context>
@@ -1056,7 +1057,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="452ef1b96854fe05618303ee601f8fed3b866c9f" datatype="html">
         <source>Resources</source>
-        <target>Ressources</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-resource/capacity-resource.component.ts</context>
           <context context-type="linenumber">14</context>
@@ -1232,7 +1233,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="5ad4eecbd0fe09c34678fefce317a052af39dc96" datatype="html">
         <source>Data</source>
-        <target>Afficher les données</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-resource/capacity-resource.component.ts</context>
           <context context-type="linenumber">20</context>
@@ -1292,7 +1293,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="b3d233979eca90dd4e9d9050a1e67f1299928043" datatype="html">
         <source>Reporting</source>
-        <target>Afficher le Comunicando</target>
+        <target>Relatórios</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-resource/capacity-resource.component.ts</context>
           <context context-type="linenumber">23</context>
@@ -1472,7 +1473,8 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="9b2fd2a81342b5821f47ce0e6f2383b1403fd659" datatype="html">
         <source>Email is required</source>
-        <target>Email est Envoyer, vérifiez votre boîte de réception</target>        <context-group purpose="location">
+        <target></target>
+                <context-group purpose="location">
           <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
           <context context-type="linenumber">9</context>
         </context-group>
@@ -1503,7 +1505,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="dbf17235245d8ff9b959789fcbe8a2d788c8ccc3" datatype="html">
         <source>A link to reset your password was sent.</source>
-        <target>Un lien pour réinitialiser votre mot de passe a été envoyé.</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
           <context context-type="linenumber">17</context>
@@ -1511,7 +1513,9 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="e80c9311fde2460c52897d238e4af026c85170e7" datatype="html">
         <source>Status - Resources</source>
-        <target>Un lien pour réinitialiser votre mot de passe a été envoyé.</target>        <context-group purpose="location">
+        <target></target>
+
+            <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">10</context>
         </context-group>
@@ -1526,7 +1530,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="56fa3b5903c8b17d50550d2140939b24a4cdc210" datatype="html">
         <source> Link to tool/resource </source>
-        <target> Lien vers outil/resources </target>
+        <target> </target>
                 <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">41</context>
@@ -1534,7 +1538,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="9625428befd6626285ddc568371b1f465c3f31d9" datatype="html">
         <source> Data source  </source>
-        <target>Source des données</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">46</context>
@@ -1542,7 +1546,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="5b731d0a807726223e6ce457dd2ca3fbca0d614c" datatype="html">
         <source> Link to data source </source>
-        <target> Source des données </target>
+        <target>  </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">51</context>
@@ -1558,7 +1562,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="56ca278d3b67aafc4b34fb4b72d667100d7d0807" datatype="html">
         <source> Used in SDG-PSS </source>
-        <target> Utilisé dans SDG-PSS </target>
+        <target>  </target>
          <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">61</context>
@@ -1566,7 +1570,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="1568f05d5dfe6c7d5120e8ada1d8bd5b41ac5107" datatype="html">
         <source> Indicator title </source>
-        <target> Titre de l'indicateur </target>
+        <target>  </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">66</context>
@@ -1574,7 +1578,8 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="37530381135b8be80d0d2e5c722fc2ae4bc3e6d7" datatype="html">
         <source> Measure/Question/Sub-indicator</source>
-        <target> Mesure/Question/Sous-indicateur </target>        <context-group purpose="location">
+        <target> </target>  
+              <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">71</context>
         </context-group>
@@ -1629,7 +1634,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="046ca94125e816ed5c0fa77bdc0a5ee67a206b3e" datatype="html">
         <source>Capacity - Reporting</source>
-        <target>Capacitação - Comunicando</target>
+        <target>Capacitação - Relatórios</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
           <context context-type="linenumber">11</context>
@@ -1637,7 +1642,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="e698cf11a7fc42e2aa8aa59018e123f806ecd5db" datatype="html">
         <source>Generate<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>PDF</source>
-        <target>Générer un<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>Comunicando (PDF)</target>
+        <target>Générer un<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>Relatórios (PDF)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
           <context context-type="linenumber">28</context>
@@ -1669,7 +1674,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="2c80ef7829988a9ac8d0003eff26bbcbe9f962e1" datatype="html">
         <source>Finance - Reporting</source>
-        <target>Finanças - Comunicando</target>
+        <target>Finanças - Relatórios</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/finance-report/finance-report.component.ts</context>
           <context context-type="linenumber">10</context>
@@ -1709,7 +1714,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="3a94f51f31a44f8de5ab3d8854a2960c0f1c0845" datatype="html">
         <source>Policy &amp; Institutional - Reporting</source>
-        <target>Politique et Évaluation Institutionnelle - Comunicando</target>
+        <target>Politique et Évaluation Institutionnelle - Relatórios</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/policy-report/policy-report.component.ts</context>
           <context context-type="linenumber">10</context>
@@ -1725,7 +1730,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="e3a2617431aa1ccbd3902e954f70b621e125f335" datatype="html">
         <source>Gender - Questionnaire</source>
-        <target>Integração de gênero - Questionnaire</target>
+        <target>Integração de gênero - Questionário</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/gender-quest/gender-quest.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -1733,7 +1738,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="edd437a5c5fad7d7f57faea52c10cfa4bf2a23b9" datatype="html">
         <source>Gender - Reporting</source>
-        <target>Integração de gênero - Comunicando</target>
+        <target>Integração de gênero - Relatórios</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/gender-report/gender-report.component.ts</context>
           <context context-type="linenumber">10</context>
@@ -1757,7 +1762,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="9d07c569a68832fa90275d86a34633d053c014c3" datatype="html">
         <source>DRR/Resilience - Reporting</source>
-        <target>Redução de risco de desastre e resiliência - Comunicando</target>
+        <target>Redução de risco de desastre e resiliência - Relatórios</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/resilience-report/resilience-report.component.ts</context>
           <context context-type="linenumber">11</context>
@@ -1789,7 +1794,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="fe5baa9f5be1a0828ae89faec126785e7f4957af" datatype="html">
         <source>Integrity - Reporting</source>
-        <target>Integridade - Comunicando</target>
+        <target>Integridade - Relatórios</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/transparency-report/transparency-report.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -1797,7 +1802,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="ab37258d87fd398a63d10ea34d77171b237b6135" datatype="html">
         <source>Status - Reporting</source>
-        <target>Estado - Comunicando</target>
+        <target>Estado - Relatórios</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -1829,7 +1834,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="9310eb7d161a1cd56607033f696ab6039337e609" datatype="html">
         <source>Measure</source>
-        <target>Mesure</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
           <context context-type="linenumber">44</context>
@@ -1837,7 +1842,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="4cf0728fcf2b0af16de94c2f57dafddcc0ff1a59" datatype="html">
         <source>Unit</source>
-        <target>Unité</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
           <context context-type="linenumber">45</context>
@@ -1845,7 +1850,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="014a15d4ebbce4df1fde8e5c1a120bed613cb028" datatype="html">
         <source>Baseline</source>
-        <target>Base</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
           <context context-type="linenumber">51</context>
@@ -1853,7 +1858,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="bd5a3b1c5a3c185c7bbb0e09a061d4cdc88ce5ad" datatype="html">
         <source>Current</source>
-        <target>Actuel</target>
+        <target></target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
           <context context-type="linenumber">52</context>
