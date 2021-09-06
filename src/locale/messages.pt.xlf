@@ -1642,7 +1642,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="e698cf11a7fc42e2aa8aa59018e123f806ecd5db" datatype="html">
         <source>Generate<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>PDF</source>
-        <target>Générer un<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>Relatórios (PDF)</target>
+        <target>Gerar<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>PDF</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
           <context context-type="linenumber">28</context>
