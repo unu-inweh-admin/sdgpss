@@ -1,6 +1,6 @@
 export default{
 
-  'Unknown/No Data':'Desconocida',
+  'Unknown/No Data':'Ausência de dados',
   'baseline':'Referência',
   'current':'Atual',
   'aspiration (2030)':'Previsão 2030',
