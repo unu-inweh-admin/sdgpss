@@ -4,7 +4,7 @@
     <body>
       <trans-unit id="994363f08f9fbfa3b3994ff7b35c6904fdff18d8" datatype="html">
         <source>Profile</source>
-        <target>Profile</target>
+        <target>Perfil</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -24,7 +24,7 @@
       </trans-unit>
       <trans-unit id="bf6a12fbbfe88cde468b5d328c527e3cb09bdd60" datatype="html">
         <source>Manage Team</source>
-        <target>Manage Team</target>
+        <target>Gerenciar a equipe</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">10</context>
@@ -233,7 +233,7 @@
       </trans-unit>
       <trans-unit id="cab468dd7303f0863af969989f3c1a1475740415" datatype="html">
         <source>First Name is required</source>
-        <target></target>
+        <target>O primeiro nome é obrigatório</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">10</context>
@@ -273,7 +273,7 @@
       </trans-unit>
       <trans-unit id="cc2e75a51145dfc8b511b8a47175f9b65f82d9c7" datatype="html">
         <source>Last Name is required</source>
-        <target></target>
+        <target>O sobrenome é obrigatório</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">17</context>
@@ -317,7 +317,7 @@
       </trans-unit>
       <trans-unit id="e5e46e30a9f59991b860a8e2b47f2e623cb51dea" datatype="html">
         <source>Please enter a valid email</source>
-        <target>Please enter a valid email</target>
+        <target>Por favor, digite um e-mail válido</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">23</context>
@@ -333,7 +333,7 @@
       </trans-unit>
       <trans-unit id="18280fd7c30c26d3cc033e13de819b0c80fc602a" datatype="html">
         <source>Select a role</source>
-        <target></target>
+        <target>Selecione uma função</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">29</context>
@@ -341,7 +341,7 @@
       </trans-unit>
       <trans-unit id="84d64470a1b405bdd7edeab8bf38d4d39b96069f" datatype="html">
         <source>Please select a role</source>
-        <target></target>
+        <target>Por favor, selecione um papel</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">32</context>
@@ -357,7 +357,7 @@
       </trans-unit>
       <trans-unit id="08aafeb99eab21c181b2a3653b0ed5ce9e3a428b" datatype="html">
         <source>Select a country</source>
-        <target></target>
+        <target>Selecione um país</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">39</context>
@@ -413,7 +413,7 @@
       </trans-unit>
       <trans-unit id="30a35c6d84db6d6fc3e79ed627ecc48c18c41135" datatype="html">
         <source>Password is required, it should have 8 characters, atleast 1 alphabet and 1 digit</source>
-        <target></target>
+        <target>A senha é necessária, ela deve ter 8 caracteres, pelo menos 1 alfabeto e 1 dígito </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">60</context>
@@ -571,7 +571,7 @@ Lendo através do quadro de evidências, cada componente crítico do SAP-ODS é 
       </trans-unit>
       <trans-unit id="678484b2f6ad2d6f6d2f1287bb4fc3d8a5beb465" datatype="html">
         <source>Figure 3	Colour codes used to identify progress across SDG 6 indicators.</source>
-        <target></target>
+        <target>Figura 3 Códigos de cores usados para identificar o progresso entre os indicadores do ODS 6 </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
           <context context-type="linenumber">14</context>
@@ -1473,7 +1473,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="9b2fd2a81342b5821f47ce0e6f2383b1403fd659" datatype="html">
         <source>Email is required</source>
-        <target></target>
+        <target>E-mail é necessário</target>
                 <context-group purpose="location">
           <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -1505,7 +1505,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="dbf17235245d8ff9b959789fcbe8a2d788c8ccc3" datatype="html">
         <source>A link to reset your password was sent.</source>
-        <target></target>
+        <target>Um link foi enviado para redefinir sua senha.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
           <context context-type="linenumber">17</context>
@@ -1513,7 +1513,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="e80c9311fde2460c52897d238e4af026c85170e7" datatype="html">
         <source>Status - Resources</source>
-        <target></target>
+        <target>Status - Recursos </target>
 
             <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
@@ -1522,7 +1522,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="b6c9f41d49b5a5d21ea1a44bbdaab2ec5959ce75" datatype="html">
         <source> Tool/Resource </source>
-        <target> Outil/Ressources </target>
+        <target> Ferramenta/Recurso </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">36</context>
@@ -1562,7 +1562,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="56ca278d3b67aafc4b34fb4b72d667100d7d0807" datatype="html">
         <source> Used in SDG-PSS </source>
-        <target>  </target>
+        <target>Usado no ODS-SAD </target>
          <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">61</context>
@@ -1570,7 +1570,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="1568f05d5dfe6c7d5120e8ada1d8bd5b41ac5107" datatype="html">
         <source> Indicator title </source>
-        <target>  </target>
+        <target>Indicador</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">66</context>
@@ -1578,7 +1578,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="37530381135b8be80d0d2e5c722fc2ae4bc3e6d7" datatype="html">
         <source> Measure/Question/Sub-indicator</source>
-        <target> </target>  
+        <target>Medida</target>  
               <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">71</context>
@@ -1858,7 +1858,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="bd5a3b1c5a3c185c7bbb0e09a061d4cdc88ce5ad" datatype="html">
         <source>Current</source>
-        <target></target>
+        <target>Atual</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
           <context context-type="linenumber">52</context>
@@ -1995,7 +1995,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="0b08a166a70f67233271903fa455fbfbb004a351" datatype="html">
         <source>Please enter a valid Email</source>
-        <target>Please enter a valid Email</target>
+        <target>Favor digitar um e-mail válido</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
           <context context-type="linenumber">22</context>
@@ -2019,7 +2019,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="71c77bb8cecdf11ec3eead24dd1ba506573fa9cd" datatype="html">
         <source>Submit</source>
-        <target>Submit</target>
+        <target>Enviar</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
           <context context-type="linenumber">32</context>
