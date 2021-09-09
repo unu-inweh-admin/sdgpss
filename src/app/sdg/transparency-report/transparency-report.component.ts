@@ -215,7 +215,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               if(r.value=="Unknown"){
                 chart1_labels_count_test[5]=r.value_weight;
               }
-              if(r.value=="In Development"){
+              if(r.value=="In development"){
                 chart1_labels_count_test[5]=r.value_weight;
                }
             }
@@ -271,7 +271,6 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
                 chart1_labels_count_test[8]=r.value_weight;
                }
             }
-
 
             if (r.question_category==616 && res[i].question_type_name=='t2a' )
             {
@@ -369,7 +368,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               if(r.value=="Unknown"){
                 chart2_labels_count_test[5]=r.value_weight;
               }
-              if(r.value=="In Development"){
+              if(r.value=="In development"){
                 chart2_labels_count_test[5]=r.value_weight;
                }
             }
@@ -525,7 +524,7 @@ export class TransparencyReportComponent implements OnInit, OnDestroy {
               if(r.value=="Unknown"){
                 chart3_labels_count_test[5]=r.value_weight;
               }
-              if(r.value=="In Development"){
+              if(r.value=="In development"){
                 chart3_labels_count_test[5]=r.value_weight;
                }
             }
@@ -729,7 +728,7 @@ if (r.question_category==737 && res[i].question_type_name=='t7a' )
               if(r.value=="Unknown"){
                 chart4_labels_count_test[5]=r.value_weight;
               }
-              if(r.value=="In Development"){
+              if(r.value=="In development"){
                 chart4_labels_count_test[5]=r.value_weight;
                }
             }
@@ -932,7 +931,7 @@ if (r.question_category==737 && res[i].question_type_name=='t7a' )
               if(r.value=="Unknown"){
                 chart5_labels_count_test[5]=r.value_weight;
               }
-              if(r.value=="In Development"){
+              if(r.value=="In development"){
                 chart5_labels_count_test[5]=r.value_weight;
                }
             }
@@ -1142,7 +1141,7 @@ if (r.question_category==737 && res[i].question_type_name=='t7a' )
             }
 
           });
-// console.log('chart1',chart1_labels_count_test_new);
+//  console.log('chart1',chart1_labels_count_test);
 
           chart2_labels_count_test=chart2_labels_count_test.map(item=>arr[item-1]);
           this.chart2 = new Chart('canvas2', {
@@ -1213,7 +1212,7 @@ if (r.question_category==737 && res[i].question_type_name=='t7a' )
               },
             }
           });
-          // console.log('chart2',chart2_labels_count_test_new);
+          //  console.log('chart2',chart2_labels_count_test);
 
           chart3_labels_count_test = chart3_labels_count_test.map(item=>arr[item-1]);
           this.chart3 = new Chart('canvas3', {
@@ -1284,7 +1283,7 @@ if (r.question_category==737 && res[i].question_type_name=='t7a' )
               },
             }
           });
-
+// console.log(chart3_labels_count_test,'chart3');
 
           chart4_labels_count_test=chart4_labels_count_test.map(item=>arr[item-1]);
           this.chart4 = new Chart('canvas4', {
@@ -1355,7 +1354,7 @@ if (r.question_category==737 && res[i].question_type_name=='t7a' )
               },
             }
           });
-          // console.log('chart4',chart4_labels_count_test_new);
+          //  console.log('chart4',chart4_labels_count_test);
 
 
           chart5_labels_count_test = chart5_labels_count_test.map(item=>arr[item-1]);
@@ -1427,7 +1426,14 @@ if (r.question_category==737 && res[i].question_type_name=='t7a' )
                   },
                 }
               });
-              // console.log('chart5',chart5_labels_count_test_new);
+              //  console.log('chart5',chart5_labels_count_test);
+
+
+              //  console.log(chart1_labels_count_test.length);
+              //  console.log(chart2_labels_count_test.length);
+              //  console.log(chart3_labels_count_test.length);
+              //  console.log(chart4_labels_count_test.length);
+              //  console.log(chart5_labels_count_test.length);
 
           setInterval(() => {
             this.loading = false;
