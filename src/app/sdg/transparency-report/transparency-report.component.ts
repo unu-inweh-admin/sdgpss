@@ -644,7 +644,7 @@ if (r.question_category==737 && res[i].question_type_name=='t7a' )
               if(r.value=="Unknown"){
                 chart4_labels_count_test[0]=r.value_weight;;
               }
-              if(r.value=="In development"){
+              if(r.value=="In Development"){
                 chart4_labels_count_test[0]=r.value_weight;;
                }
   
@@ -1354,7 +1354,7 @@ if (r.question_category==737 && res[i].question_type_name=='t7a' )
               },
             }
           });
-          //  console.log('chart4',chart4_labels_count_test);
+           console.log('chart4',chart4_labels_count_test);
 
 
           chart5_labels_count_test = chart5_labels_count_test.map(item=>arr[item-1]);
@@ -1429,11 +1429,11 @@ if (r.question_category==737 && res[i].question_type_name=='t7a' )
               //  console.log('chart5',chart5_labels_count_test);
 
 
-              //  console.log(chart1_labels_count_test.length);
-              //  console.log(chart2_labels_count_test.length);
-              //  console.log(chart3_labels_count_test.length);
-              //  console.log(chart4_labels_count_test.length);
-              //  console.log(chart5_labels_count_test.length);
+               console.log(chart1_labels_count_test.length);
+               console.log(chart2_labels_count_test.length);
+               console.log(chart3_labels_count_test.length);
+               console.log(chart4_labels_count_test.length);
+               console.log(chart5_labels_count_test.length);
 
           setInterval(() => {
             this.loading = false;
