@@ -2043,7 +2043,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="91a3d78db831834977395533437ebe6765c90f92" datatype="html">
         <source>The SDG-PSS is designed as part of the project <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘​Water in the World We Want​’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to enable water experts, researchers, and government actors to collaborate and produce national-level evidence on the enabling environment to achieve SDG 6.</source>
-         <target>O SAP-ODS foi projetado como parte do projeto <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>« Água no Mundo que Queremos<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> para permitir que especialistas em água, pesquisadores e atores governamentais colaborem e produzam provas em nível nacional sobre os ambientes favoráveis para a realização do ODS 6.</target>
+         <target>O SAP-ODS foi projetado como parte do projeto <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Água no Mundo que Queremos<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> para permitir que especialistas em água, pesquisadores e atores governamentais colaborem e produzam provas em nível nacional sobre os ambientes favoráveis para a realização do ODS 6.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/landing/landing.component.ts</context>
           <context context-type="linenumber">19</context>
