@@ -440,8 +440,8 @@ export class StatusReportComponent implements OnInit, OnDestroy {
       var chart6_bar_ytitle = this.translation['Percentage'];
 
       var chart7_bar_xlabels = [[this.translation['Enabling'],this.translation['environment score']],
-        [this.translation['participation score']],
-        [this.translation['instruments score']],
+        [this.translation['Institutions and'],this.translation['participation score']],
+        [this.translation['Management'],this.translation['instruments score']],
         this.translation['Financing score']];
       var b1=rows1[28].baseline;
       var c1=rows1[28].current;
