@@ -1659,7 +1659,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="e698cf11a7fc42e2aa8aa59018e123f806ecd5db" datatype="html">
         <source>Generate<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>PDF</source>
-        <target>Generar informe (PDF)</target>
+        <target>Generar (PDF)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
           <context context-type="linenumber">28</context>
@@ -1932,7 +1932,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="54da20d3b2edef57b1458a11d3bf30e8e8002167" datatype="html">
         <source>Generate PDF</source>
-        <target>Generar informe (PDF)</target>
+        <target>Generar (PDF)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/view-summary/view-summary.component.ts</context>
           <context context-type="linenumber">9</context>
