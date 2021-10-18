@@ -1013,7 +1013,7 @@ var en_to_fr = {
     'Formulation of new policies': 'Formulation des nouvelles politiques',
     'Implementation of existing regulations': 'Mise en œuvre des réglementations existantes',
     "No evidence": "Absence de données",
-    "Significant": "Significant",
+    "Significant": "Significatif",
     "Adequate": "Adéquat",
     "Inadequate": "Inadéquat",
     "In progress": "En cours",
