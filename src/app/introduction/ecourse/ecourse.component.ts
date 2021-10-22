@@ -19,6 +19,8 @@ export class EcourseComponent implements OnInit {
     this.src_url="https://sdgpss.net/es/online-course";}
     else if (window.location.href.indexOf("/pt/") > -1){
       this.src_url="https://sdgpss.net/pt/online-course";}
+      else if (window.location.href.indexOf("/ko/") > -1){
+        this.src_url="http://138.68.163.84/ko/online-course";}
   else {
     this.src_url="https://sdgpss.net/en/online-course";}
 

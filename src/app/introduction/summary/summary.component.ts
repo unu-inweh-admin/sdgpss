@@ -20,7 +20,10 @@ img:string;
     this.img="./assets/img/sumsp.png";}
     else if (window.location.href.indexOf("/pt/") > -1){
       this.img="./assets/img/sumpt.png";}
-  else {
+  else if(window.location.href.indexOf("/ko/")>-1){
+    this.img="./assets/img/sumko.png";
+  }
+      else {
     this.img="./assets/img/colorcodes.png";}
 
 

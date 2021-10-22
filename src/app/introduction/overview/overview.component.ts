@@ -13,7 +13,7 @@ export class OverviewComponent implements OnInit {
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")
-    $(".intro-overview").addClass("header_active")   
+    $(".intro-overview").addClass("header_active")
 
 
     if (window.location.href.indexOf("/fr/") > -1) {
@@ -22,6 +22,9 @@ export class OverviewComponent implements OnInit {
     this.img="./assets/img/Components_SP.png";}
     else if (window.location.href.indexOf("/pt/") > -1){
       this.img="./assets/img/Components_PT.png";}
+
+      else if (window.location.href.indexOf("/ko/") > -1){
+        this.img="./assets/img/Components_KO.png";}
   else {
     this.img="./assets/img/polcritcomp.png";}
 
