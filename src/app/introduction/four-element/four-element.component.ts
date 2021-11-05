@@ -12,12 +12,19 @@ export class FourElementComponent implements OnInit {
   hide_enterdata_text = false;
   hide_seedata_text = true;
   hide_reporting_text = true;
+  img : string;
 
   constructor() { }
 
   ngOnInit() {
     $(".header_active").removeClass("header_active")
-    $(".intro-four").addClass("header_active")  
+    $(".intro-four").addClass("header_active")
+    if(window.location.href.indexOf("/ko/")>-1){
+      this.img="./assets/img/samplechart_ko.png";
+    }
+    else{
+      this.img="./assets/img/samplechart.png";
+    }
   }
 
   hide_all() {
