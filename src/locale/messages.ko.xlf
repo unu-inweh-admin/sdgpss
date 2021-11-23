@@ -4,10 +4,10 @@
     <body>
       <trans-unit id="994363f08f9fbfa3b3994ff7b35c6904fdff18d8" datatype="html">
         <source>Profile</source>
-        <target>Profile</target>
+                <target>Profile</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
-          <context context-type="linenumber">9</context>
+          <context context-type="linenumber">15</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/header/header.component.ts</context>
@@ -24,10 +24,10 @@
       </trans-unit>
       <trans-unit id="bf6a12fbbfe88cde468b5d328c527e3cb09bdd60" datatype="html">
         <source>Manage Team</source>
-        <target>Manage Team</target>
+                <target>Manage Team</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
-          <context context-type="linenumber">10</context>
+          <context context-type="linenumber">16</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/header/header.component.ts</context>
@@ -44,10 +44,12 @@
       </trans-unit>
       <trans-unit id="e9b20820eab2b7caad859fd12f5e211cdb4eae88" datatype="html">
         <source>Feedback</source>
-        <target>Feedback</target>
+        <target>
+					Feedback
+				</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
-          <context context-type="linenumber">11</context>
+          <context context-type="linenumber">17</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/header/header.component.ts</context>
@@ -64,10 +66,13 @@
       </trans-unit>
       <trans-unit id="bb694b49d408265c91c62799c2b3a7e3151c824d" datatype="html">
         <source>Logout</source>
-        <target>Logout</target>
+       <target>
+					Logout
+				</target>
+
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
-          <context context-type="linenumber">12</context>
+          <context context-type="linenumber">18</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/header/header.component.ts</context>
@@ -84,31 +89,39 @@
       </trans-unit>
       <trans-unit id="446ded550c1681644a10ce890cb8965d76f9ccfe" datatype="html">
         <source>SDG 6 Policy Support System (SDG-PSS)</source>
-        <target>SDG 6 정책지원시스템 (SDG-PSS)</target>
+       <target>
+					SDG 6 정책지원시스템 (SDG-PSS)
+				</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
-          <context context-type="linenumber">25</context>
+          <context context-type="linenumber">31</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/landing/landing.component.ts</context>
-          <context context-type="linenumber">18</context>
+          <context context-type="linenumber">28</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cb1b1bfe729181f1c5fa5d4a9d7c3cb7e4e254e7" datatype="html">
         <source>SDG-PSS is designed as part of the project <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘​Water in the World We Want​’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to enable government actors and stakeholders to better collaborate to create national-level evidence around SDG 6, its targets and indicators.</source>
-        <target>SDG-PSS는 <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>'우리가 원하는 세계의 물'<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> 프로젝트의 일환으로 물 전문가, 연구자 및 정부 관계자가 협력하여 SDG 6를 달성할 수 있는 환경을 위한 국가 차원의 근거를 마련할 수 있도록 설계되었습니다.</target>
+       <target>
+					SDG-PSS는 정부 관계자 및 이해관계자가 협력하여 SDG 6의 목표와 지표에 대한 국가 수준의 근거를 얻기 위해 ‘우리가 원하는
+					<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />
+					‘세계의 물’
+					<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />
+					이라는 프로젝트의 부분으로써 고안되었습니다.
+				</target>
 
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
-          <context context-type="linenumber">26</context>
+          <context context-type="linenumber">32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5499b81e5db6d551e39b1731b360d787148bfea2" datatype="html">
         <source>Introduction</source>
-        <target>소개</target>
+                <target>소개</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">39</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
@@ -121,10 +134,12 @@
       </trans-unit>
       <trans-unit id="16f48e8858552177f3da7a0ccf2449b2522ebe14" datatype="html">
         <source>Components</source>
-        <target>평가항목</target>
+      <target>
+					평가항목
+				</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">40</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/online-course-header/online-course-header.component.ts</context>
@@ -133,18 +148,19 @@
       </trans-unit>
       <trans-unit id="559d4fcc76496db081849e014954cf9a917557b2" datatype="html">
         <source>Summary <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>View</source>
-        <target>요약<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>보기</target>
+        <target>요약 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>보기</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="83620dd051ef26eaeed803430e959207ae857677" datatype="html">
         <source>Online <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>course</source>
-        <target>온라인 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>코스</target>
+         <target>온라인 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>코스</target>
+
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="register button" datatype="html">
@@ -157,7 +173,7 @@
       </trans-unit>
       <trans-unit id="08c74dc9762957593b91f6eb5d65efdfc975bf48" datatype="html">
         <source>Username</source>
-        <target>사용자 이름</target>
+                <target>사용자 이름</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/login/login.component.ts</context>
           <context context-type="linenumber">11</context>
@@ -177,7 +193,7 @@
       </trans-unit>
       <trans-unit id="c32ef07f8803a223a83ed17024b38e8d82292407" datatype="html">
         <source>Password</source>
-        <target>비밀번호</target>
+                <target>비밀번호</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/login/login.component.ts</context>
           <context context-type="linenumber">16</context>
@@ -189,7 +205,7 @@
       </trans-unit>
       <trans-unit id="login button" datatype="html">
         <source>Login</source>
-        <target>로그인</target>
+                <target>로그인</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/login/login.component.ts</context>
           <context context-type="linenumber">21</context>
@@ -197,7 +213,7 @@
       </trans-unit>
       <trans-unit id="6255a8674662e55d6ccc3ad46cc1dd0dd6394d75" datatype="html">
         <source>Forgot Password?</source>
-        <target>비밀번호를 잊어버리셨습니까?</target>
+                <target>비밀번호를 잊어버리셨습니까?</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/login/login.component.ts</context>
           <context context-type="linenumber">25</context>
@@ -233,7 +249,7 @@
       </trans-unit>
       <trans-unit id="cab468dd7303f0863af969989f3c1a1475740415" datatype="html">
         <source>First Name is required</source>
-        <target>이름 is required</target>
+                <target>이름 is required</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">10</context>
@@ -253,7 +269,7 @@
       </trans-unit>
       <trans-unit id="166b2cc65003221ff5f3ec05d5baca41e6821396" datatype="html">
         <source>Last Name</source>
-        <target>성</target>
+                <target>성</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">15</context>
@@ -341,7 +357,7 @@
       </trans-unit>
       <trans-unit id="84d64470a1b405bdd7edeab8bf38d4d39b96069f" datatype="html">
         <source>Please select a role</source>
-        <target>Please select a role</target>
+                <target>Please select a role</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">32</context>
@@ -421,18 +437,18 @@
       </trans-unit>
       <trans-unit id="cfc2f436ec2beffb042e7511a73c89c372e86a6c" datatype="html">
         <source>Register</source>
-        <target>회원가입</target>
+                <target>회원가입</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">64</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/admin/admin.component.ts</context>
-          <context context-type="linenumber">10</context>
+          <context context-type="linenumber">14</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/landing/landing.component.ts</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="d7b35c384aecd25a516200d6921836374613dfe7" datatype="html">
@@ -470,7 +486,8 @@
 
             </source>
 
-        <target>SDG-PSS는 온라인에서 무료로 제공되는 도구로써, 국가가 SDG 6를 달성할 수 있는 환경에 필요한 근거를 마련하도록 지원하기 위해 개발되었습니다. SDG-PSS는 다양한 영역의 물 전문가와 연구자들이 SDG 6에 필수적인 근거를 마련하도록 협력할 수 있는 협업 플랫폼을 제공하여 의사 결정 및 정책 결정 과정에 정보를 제공하고 행동할 수 있도록 합니다.
+
+            <target>SDG-PSS는 온라인에서 무료로 제공되는 도구로써, 국가가 SDG 6를 달성할 수 있는 환경에 필요한 근거를 마련하도록 지원하기 위해 개발되었습니다. SDG-PSS는 다양한 영역의 물 전문가와 연구자들이 SDG 6에 필수적인 근거를 마련하도록 협력할 수 있는 협업 플랫폼을 제공하여 의사 결정 및 정책 결정 과정에 정보를 제공하고 행동할 수 있도록 합니다.
                 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
          SDG-PSS만의 특징은 한정된 데이터 환경에서 SDG 6에 대한 근거 기반의 의사 결정 및 정책 결정을 지원하는 능력에 있습니다. 향후 몇 년 안에 데이터 격차가 줄어들 가능성이 존재하는 가운데, SDG-PSS를 이미 사용하고 있는 국가의 경험이 시사하는 바는 SDG 6 이행을 위한 신규 정책과 의사 결정이 이뤄지는 과정에서 결정적인 근거는 여전히 누락될 것이라는 점입니다. 이러한 한계를 극복하기 위해 SDG-PSS는 물 전문가, 연구자 및 정부 관계자가 제한된 데이터에서나마 이미 생성된 근거로 진행 상황을 평가할 수 있도록 하는 한편, SDG 6 목표 및 지표의 주요 정책간 격차를 시각화 할 수 있도록 합니다.
                 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
@@ -478,7 +495,6 @@
 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
        주요 정책요소 선정에는 2가지 기준이 사용되었습니다. 첫 번째는 국가별 SDG 6 달성 가능 환경 조성을 장려하는 능력, 두 번째는 권위 있는 기관이 개발한 도구, 시스템 또는 프레임워크 중 최소 한가지 이상이 해당 구성요소를 뒷받침하는지 여부입니다.
             </target>
-
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
           <context context-type="linenumber">7</context>
@@ -489,7 +505,7 @@
         <target>그림 1 SDG-PSS의 주요 정책 구성요소</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
-          <context context-type="linenumber">20</context>
+          <context context-type="linenumber">21</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cda31dbd724cf5f4fa7a4274d9120651490c8a8c" datatype="html">
@@ -497,7 +513,7 @@
         <target>돌아가기</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
-          <context context-type="linenumber">23</context>
+          <context context-type="linenumber">24</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
@@ -517,7 +533,7 @@
         <target>다음</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">25</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
@@ -553,8 +569,6 @@ Reading across the summary view, each policy critical component of SDG-PSS is su
 <x id="TAG_IMG" ctype="image" equiv-text="&lt;img/&gt;"/>
 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
 </source>
-
-
 <target>요약 보기는 SDG-PSS의 모든 주요 정책 구성요소의 전반을 보여주는 가장 높은 단계로, 주요 정책 구성요소에 입력된 데이터를 사용 가능한 근거로 변환하여 보여줍니다. 요약 보기에서는 데이터셋을 종합하고 분석해 국가 차원에서 각 SDG 6 목표 및 지표에 대한 진행 상황을 가장 잘 평가할 수 있는 주요 근거를 제시합니다.
 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
 요약 보기에서 SDG-PSS의 각 주요 정책 구성요소는 하위 구성요소 아래에 요약되어 있습니다. 이 체계는 지표 차원에서 모든 근거를 보여주며, 좋음, 개발 중, 부족, 알수없음/자료없음 네 가지 분류에 따라 색상표를 부여해 진행 상황을 잘 파악할 수 있도록 하였고, 요약 보기와 보고 페이지 내 근거 간의 상호 연관성을 쉽게 확인할 수 있도록 하였습니다 (그림3).
@@ -591,7 +605,7 @@ Reading across the summary view, each policy critical component of SDG-PSS is su
       </trans-unit>
       <trans-unit id="intro header Introduction" datatype="html">
         <source>Introduction</source>
-        <target>소개</target>
+                <target>소개</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/header/header.component.ts</context>
           <context context-type="linenumber">31</context>
@@ -599,7 +613,7 @@ Reading across the summary view, each policy critical component of SDG-PSS is su
       </trans-unit>
       <trans-unit id="intro header Overview" datatype="html">
         <source>Overview</source>
-        <target>개요: 일반 정보</target>
+        <target>개요 일반 정보</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/header/header.component.ts</context>
           <context context-type="linenumber">34</context>
@@ -634,21 +648,18 @@ Reading across the summary view, each policy critical component of SDG-PSS is su
         </context-group>
       </trans-unit>
       <trans-unit id="4a789ce14a517c384f8ebd82e04dd1c1a6b666c5" datatype="html">
-        <source>
-
-        The Sustainable Development Goal 6 Policy Support System (SDG-PSS) was developed by the United Nations University Institute for Water, Environment and Health (UNU-INWEH), the United Nations Office for Sustainable Development (UNOSD), the Ministry of Environment, Republic of Korea (MOE), the Korea Environment Corporation (K-eco) and national partners from Costa Rica, Pakistan, and Tunisia as part of the project
-            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Water in the World We Want’.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
-
-            </source>
+        <source>The Sustainable Development Goal 6 Policy Support System (SDG-PSS) was developed by the United Nations University Institute for Water, Environment and Health (UNU-INWEH), the United Nations Office for Sustainable Development (UNOSD), the Ministry of Environment, Republic of Korea (MOE), the Korea Environment Corporation (K-eco) and national partners from Costa Rica, Pakistan, and Tunisia as part of the project
+            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Water in the World We Want’.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
 
         <target>
 
         지속가능발전목표(SDG) 6 정책지원시스템 (SDG-PSS)은 <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>'우리가 원하는 세계의 물'<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
 
 
-          프로젝트의 일환으로 유엔대학 물·환경·보건연구소 (UNU-INWEH), 유엔지속가능발전센터 (UNOSD), 대한민국 환경부 (Ministry of Environment, Republic of Korea), 한국환경공단 (K-eco) 및 코스타리카, 파키스탄, 튀니지와 협력하여 공동으로 개발되었습니다.
+          프로젝트의 일환으로 유엔대학 물·환경·보건연구소 (UNU-INWEH), 유엔지속가능발전센터 (UNOSD), 대한민국 환경부 (Ministry of Environment, Republic of Korea), 한국환경공단 (K-eco) 및 코스타리카, 파키스탄, 튀니지가 협력하여 공동으로 개발되었습니다.
 
           </target>
+
 
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
@@ -656,9 +667,10 @@ Reading across the summary view, each policy critical component of SDG-PSS is su
         </context-group>
       </trans-unit>
       <trans-unit id="b1d935ce1f6e68fa41a8c1b7627f28cb6b9f0697" datatype="html">
-        <source>The SDG-PSS was created to investigate options to support decision and policymaking on the enabling environments of SDG 6. This tool was designed to help navigate limited-data conditions while providing a collaborative platform to its users – allowing them to exchange knowledge, promote evidence-based solutions and contribute to achieving SDG 6. It was planned to enable water experts and researchers to create one national-level evidence base for SDG 6.</source>
+        <source>The SDG-PSS was created to investigate options to support decision and policymaking on the enabling environments of SDG 6. This tool was designed to help navigate limited-data conditions while providing a collaborative platform to its users – allowing them to exchange knowledge, promote evidence-based solutions and contribute to achieving SDG 6. It was planned to enable water experts and researchers to create one national-level evidence base for SDG 6.              </source>
 
-        <target>SDG-PSS는 SDG 6 달성 가능한 환경을 위한 의사 결정 및 정책 결정을 지원하는 요소들을 살펴보기 위해 만들어졌습니다. SDG-PSS는 사용자에게 협업 플랫폼을 제공해 지식을 공유하고 근거 기반 해결책을 도모하며, SDG 6를 달성하는데 기여할 수 있도록 하는 한편, 데이터가 제한적인 상황을 다루는데 도움을 주기 위해 설계되었습니다. 또한 물 전문가와 연구자들이 SDG 6를 위한 국가 차원의 근거 기반을 만들 수 있도록 고안되었습니다.</target>
+      <target>SDG-PSS는 SDG 6 달성 가능한 환경을 위한 의사 결정 및 정책 결정을 지원하는 요소들을 살펴보기 위해 만들어졌습니다. SDG-PSS는 사용자에게 협업 플랫폼을 제공해 지식을 공유하고 근거 기반 해결책을 도모하며, SDG 6를 달성하는데 기여할 수 있도록 하는 한편, 데이터가 제한적인 상황을 다루는데 도움을 주기 위해 설계되었습니다. 또한 물 전문가와 연구자들이 SDG 6를 위한 국가 차원의 근거 기반을 만들 수 있도록 고안되었습니다.</target>
+
 
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
@@ -669,7 +681,8 @@ Reading across the summary view, each policy critical component of SDG-PSS is su
         <source>Click <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Next’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to continue to the overview page with general information about SDG-PSS or click
             <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Home’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to navigate directly through different components of SDG-PSS.</source>
 
-          <target>SDG-PSS에 대한 기본 정보가 포함된 개요 페이지로 이동하려면<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>'다음'<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>을 클릭하고, SDG-PSS의 다양한 구성 요소를 직접 탐색하려면
+
+    <target>SDG-PSS에 대한 기본 정보가 포함된 개요 페이지로 이동하려면<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>'다음'<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>을 클릭하고, SDG-PSS의 다양한 구성 요소를 직접 탐색하려면
             <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>'홈'<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>을 클릭하십시오.</target>
 
         <context-group purpose="location">
@@ -693,18 +706,6 @@ Reading across the summary view, each policy critical component of SDG-PSS is su
           <context context-type="linenumber">16</context>
         </context-group>
       </trans-unit>
-
-<trans-unit id="3d3892566219a0525249f155bde26d484e9effad" datatype="html">
-        <source>​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> User Guide.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​</source>
-        <target>​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> 사용 설명서.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
-          <context context-type="linenumber">37</context>
-        </context-group>
-      </trans-unit>
-
-
-
       <trans-unit id="6472fe3f812344f00cb58c145e4a177cb50ae55d" datatype="html">
         <source>Key feature within each SDG-PSS component</source>
         <target>SDG-PSS의 주요 기능</target>
@@ -720,12 +721,11 @@ Reading across the summary view, each policy critical component of SDG-PSS is su
                   description of these elements, please read the ​​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>User Guide.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​
               </source>
 
-          <target>SDG-PSS의 각 구성요소는 ‘설문’과 ‘보고’ 두 가지 주요 요소로 구성되어 있습니다.
+              <target>SDG-PSS의 각 구성요소는 ‘설문’과 ‘보고’ 두 가지 주요 요소로 구성되어 있습니다.
                 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
                 각 요소에 대한 간단한 설명을 보려면 아래 버튼을 클릭하십시오. 해당 요소에 대한 자세한 내용과 설명은 ​​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>사용 설명서<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​
               를 참조하십시오.
               </target>
-
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
           <context context-type="linenumber">11</context>
@@ -742,7 +742,9 @@ Reading across the summary view, each policy critical component of SDG-PSS is su
         </context-group>
       </trans-unit>
       <trans-unit id="11ee3ee1d798fe0b775e690e7c129983b42eccfd" datatype="html">
-        <source>    Reporting </source>
+        <source>
+                  Reporting
+                </source>
                 <target>보고</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
@@ -758,16 +760,16 @@ water-related management at the national and international levels.
 considered for each component of the SDG-PSS. This is based on specific criteria to decide
 whether an indicator or measure would be included in SDG-PSS.
           </source>
-<target>
-          Le SAD-ODD s'appuie sur plusieurs années de travail dans les questions d'eau et
-d'assainissement. Le système a été construit à partir des outils et ressources déjà bien établis,
-couramment utilisés dans la gestion de l’eau à l’échelle nationale et internationale.
-            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
-            L'élément « Ressources » répertorie les principales informations sur tous les outils et
-ressources pris en compte pour chaque composante du SAD-ODD. Les indicateurs ou mesures
-inclus dans les ressources du SAD-ODD ont été choisis à partir des critères spécifiques.
-          </target>
-
+          <target>
+					The SDG-PSS builds upon several years of work around water and sanitation issues and draws on
+					the already well-established tools, frameworks, and resources that are commonly used for
+					water-related management at the national and international levels.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					The resource element lists the critical information about all the tools, frameworks, and resources
+					considered for each component of the SDG-PSS. This is based on specific criteria to decide
+					whether an indicator or measure would be included in SDG-PSS.
+				</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
           <context context-type="linenumber">42</context>
@@ -785,9 +787,7 @@ inclus dans les ressources du SAD-ODD ont été choisis à partir des critères 
               <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
 
           </source>
-
-
-<target>
+          <target>
 SDG-PSS의 주요 목적은 SDG 6에 대한 근거를 마련하기 위해 다양한 데이터베이스에서 충분한 자료를 수집하는 것입니다. 하지만 데이터 입력 과정에는 오류가 발생할 수 있고, 시간이 오래 걸리며, 작업에 익숙하지 않은 경우에는 어려움이 따를 수 있습니다. 이에 따라, SDG-PSS는 설문지를 사용하여 보다 쉽고 체계적이며 정확하게 데이터를 입력할 수 있도록 합니다.
               <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
             각 국가는 인적 자원과 재원에 따라 SDG-PSS에 대해 다양한 접근 방식을 선택할 수 있습니다. SDG-PSS 사용에 관심있는 국가 파트너 간의 논의와 결정을 통해 프로세스를 선택하는 것이 중요합니다. 다만, SDG 6 목표와 지표는 물과 관련한 광범위한 영역을 포함하므로 국가 내의 여러 다른 기관 및 조직의 물 전문가들이 각 주요 정책 구성요소에 필요한 데이터 생산에 기여할 것으로 예상됩니다. 전문가 한 명이 다른 물 전문가들과 협력해 특정 구성요소에 대한 설문지를 작성할 수도 있습니다.
@@ -797,10 +797,6 @@ SDG-PSS의 주요 목적은 SDG 6에 대한 근거를 마련하기 위해 다양
               <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
 
           </target>
-
-
-
-
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
           <context context-type="linenumber">83</context>
@@ -817,14 +813,15 @@ component. Therefore, to change a value in the data element, the user must go ba
 questionnaire and revise the specific value there.
           </source>
           <target>
-            L’élément « Données » consiste d’un tableau qui contient toutes les données et informations -
-mesures, valeurs et réponses - entrées dans le questionnaire pour chaque composante du
-SAD-ODD. Il existe un tableau pour chaque composante du système.
-            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
-L'élément « Données » est créé automatiquement lorsque les usagers répondent au
-questionnaire pour chaque composante. Par conséquent, pour modifier une valeur dans le
-tableau, l’usager doit revenir au questionnaire et y réviser la valeur spécifique.
-          </target>
+					The ‘Data’ element consists of a table that holds all the data, information, trends – the measures,
+					values, and responses – that were entered into the questionnaire for each component of the
+					SDG-PSS. There is one table for each component of the system.
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+					The data element is automatically created as the users answer the questionnaire for each
+					component. Therefore, to change a value in the data element, the user must go back to the
+					questionnaire and revise the specific value there.
+				</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
           <context context-type="linenumber">95</context>
@@ -832,7 +829,7 @@ tableau, l’usager doit revenir au questionnaire et y réviser la valeur spéci
       </trans-unit>
       <trans-unit id="a07c184609ff943aa2cef930428b81705cb6d086" datatype="html">
         <source>
-              The SDG-PSS aims to empower water experts, researchers, and government actors with critical evidence, where available, to define and develop national policies on the enabling environment to achieve SDG 6. The tool provides users with an automatic reporting page.
+              TThe SDG-PSS aims to empower water experts, researchers, and government actors with critical evidence, where available, to define and develop national policies on the enabling environment to achieve SDG 6. The tool provides users with an automatic reporting page.
 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
 The reporting page consists of a series of charts developed using the national level data for each policy critical component and each SDG 6 indicator. The example of chart produced by the SDG-PSS (Figure 2) shows how evidence is displayed in the reporting page. The tool shows all evidence at the indicator level and uses a colour code to easily identify progress across four classifications, i.e., adequate progress, in development, inadequate progress, and unknown/no data).
             </source>
@@ -904,7 +901,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="003d4f5e4909ccf01b6a204c688fd6dab15c20bd" datatype="html">
         <source>Gender</source>
-        <target>양성평등</target>
+        <target>성평등</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
           <context context-type="linenumber">42</context>
@@ -916,7 +913,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="1bf8f12b4ec5c926520b8f9122639584aaf83f93" datatype="html">
         <source>DRR/Resilience</source>
-        <target>재해위험경감/회복력</target>
+        <target>재난위험경감/대응</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
           <context context-type="linenumber">45</context>
@@ -928,7 +925,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="732607878131a975bacba6aaa752c43e94dde43e" datatype="html">
         <source>Integrity</source>
-        <target>투명성</target>
+        <target>윤리</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
           <context context-type="linenumber">48</context>
@@ -948,7 +945,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="Policy round" datatype="html">
         <source>Policy &amp; Institutional</source>
-        <target>정책 및 제도</target>
+       <target>정책 및 제도</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
           <context context-type="linenumber">24</context>
@@ -956,34 +953,36 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="4a7f8de91feeab609c1eb589c514f0467c76d715" datatype="html">
         <source>Functional user</source>
-        <target></target>
+        <target>
+					Functional user
+				</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/admin/admin.component.ts</context>
-          <context context-type="linenumber">12</context>
+          <context context-type="linenumber">16</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ba18419475f3064e3d8541cfca96aea9c147ba3f" datatype="html">
         <source>Viewer user</source>
-        <target></target>
+        <target>Viewer user</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/admin/admin.component.ts</context>
-          <context context-type="linenumber">13</context>
+          <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="d5de36d2d62166c6d57ca294d837ed34636a43b8" datatype="html">
         <source>Technical user</source>
-        <target></target>
+        <target>Technical user</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/admin/admin.component.ts</context>
-          <context context-type="linenumber">14</context>
+          <context context-type="linenumber">18</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ca2283fc765b9f44b69f0175d685dc2443da6011" datatype="html">
         <source>Administrator</source>
-        <target></target>
+        <target>Administrator</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/admin/admin.component.ts</context>
-          <context context-type="linenumber">15</context>
+          <context context-type="linenumber">19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="c60b9467190df31ff3d8275721fde4e1618615cb" datatype="html">
@@ -1003,11 +1002,11 @@ The reporting page consists of a series of charts developed using the national l
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
-          <context context-type="linenumber">10</context>
+          <context context-type="linenumber">15</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/finance-report/finance-report.component.ts</context>
-          <context context-type="linenumber">9</context>
+          <context context-type="linenumber">10</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/finance-quest/finance-quest.component.ts</context>
@@ -1019,7 +1018,7 @@ The reporting page consists of a series of charts developed using the national l
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/policy-report/policy-report.component.ts</context>
-          <context context-type="linenumber">9</context>
+          <context context-type="linenumber">10</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/gender-quest/gender-quest.component.ts</context>
@@ -1027,7 +1026,7 @@ The reporting page consists of a series of charts developed using the national l
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/gender-report/gender-report.component.ts</context>
-          <context context-type="linenumber">9</context>
+          <context context-type="linenumber">10</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/resilience-quest/resilience-quest.component.ts</context>
@@ -1043,7 +1042,7 @@ The reporting page consists of a series of charts developed using the national l
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/transparency-report/transparency-report.component.ts</context>
-          <context context-type="linenumber">8</context>
+          <context context-type="linenumber">10</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
@@ -1068,7 +1067,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="452ef1b96854fe05618303ee601f8fed3b866c9f" datatype="html">
         <source>Resources</source>
-        <target></target>
+        <target>Resources</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-resource/capacity-resource.component.ts</context>
           <context context-type="linenumber">14</context>
@@ -1128,7 +1127,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="a3610afa5244d3e0c2ae5c88648d637f5080d0d5" datatype="html">
         <source>Questionnaire</source>
-        <target>설문</target>
+                 <target>설문</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-resource/capacity-resource.component.ts</context>
           <context context-type="linenumber">17</context>
@@ -1163,11 +1162,11 @@ The reporting page consists of a series of charts developed using the national l
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
-          <context context-type="linenumber">18</context>
+          <context context-type="linenumber">23</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/finance-report/finance-report.component.ts</context>
-          <context context-type="linenumber">17</context>
+          <context context-type="linenumber">18</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/finance-quest/finance-quest.component.ts</context>
@@ -1187,7 +1186,7 @@ The reporting page consists of a series of charts developed using the national l
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/policy-report/policy-report.component.ts</context>
-          <context context-type="linenumber">17</context>
+          <context context-type="linenumber">18</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/gender-data/gender-data.component.ts</context>
@@ -1199,7 +1198,7 @@ The reporting page consists of a series of charts developed using the national l
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/gender-report/gender-report.component.ts</context>
-          <context context-type="linenumber">17</context>
+          <context context-type="linenumber">18</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/resilience-data/resilience-data.component.ts</context>
@@ -1227,7 +1226,7 @@ The reporting page consists of a series of charts developed using the national l
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/transparency-report/transparency-report.component.ts</context>
-          <context context-type="linenumber">16</context>
+          <context context-type="linenumber">18</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
@@ -1244,7 +1243,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="5ad4eecbd0fe09c34678fefce317a052af39dc96" datatype="html">
         <source>Data</source>
-        <target></target>
+        <target>Data</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-resource/capacity-resource.component.ts</context>
           <context context-type="linenumber">20</context>
@@ -1304,7 +1303,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="b3d233979eca90dd4e9d9050a1e67f1299928043" datatype="html">
         <source>Reporting</source>
-        <target>보고</target>
+                <target>보고</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-resource/capacity-resource.component.ts</context>
           <context context-type="linenumber">23</context>
@@ -1339,11 +1338,11 @@ The reporting page consists of a series of charts developed using the national l
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">29</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/finance-report/finance-report.component.ts</context>
-          <context context-type="linenumber">23</context>
+          <context context-type="linenumber">24</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/finance-quest/finance-quest.component.ts</context>
@@ -1363,7 +1362,7 @@ The reporting page consists of a series of charts developed using the national l
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/policy-report/policy-report.component.ts</context>
-          <context context-type="linenumber">23</context>
+          <context context-type="linenumber">24</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/gender-data/gender-data.component.ts</context>
@@ -1375,7 +1374,7 @@ The reporting page consists of a series of charts developed using the national l
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/gender-report/gender-report.component.ts</context>
-          <context context-type="linenumber">23</context>
+          <context context-type="linenumber">24</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/resilience-data/resilience-data.component.ts</context>
@@ -1403,7 +1402,7 @@ The reporting page consists of a series of charts developed using the national l
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/transparency-report/transparency-report.component.ts</context>
-          <context context-type="linenumber">22</context>
+          <context context-type="linenumber">24</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
@@ -1420,7 +1419,7 @@ The reporting page consists of a series of charts developed using the national l
       </trans-unit>
       <trans-unit id="721735707075e53e31a14b719a34553ca364b8d0" datatype="html">
         <source>Capacity - Questionnaire</source>
-        <target>역량 – 설문</target>
+                <target>역량 – 설문</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -1436,7 +1435,6 @@ The reporting page consists of a series of charts developed using the national l
 
 For more information and description of this component, please go to the
 </source>
-
 <target>본 설문에 대한 답변을 통해 SDG-PSS는 물 관련 정책에 해당하는 주요 우선순위와 수요, 격차에 대한 포괄적인 관점을 제시합니다. 해당 설문에 답변하는 접근 방식 및 과정은 국가마다 다를 수 있지만, 본 설문 응답의 요점은 데이터 수집에 참여한 다양한 물 전문가들이 높은 수준의 토론을 진행하고 합의에 도달하는 것입니다.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
 
              SDG 6 목표 및 지표는 물과 관련된 광범위한 영역을 다루기 때문에, 여러 기관과 조직의 물 전문가들이 특정 SDG 6 목표 및 지표에 따라 다르게 답변할 수 있습니다.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
@@ -1445,9 +1443,6 @@ For more information and description of this component, please go to the
 
 
 해당 구성요소에 대한 자세한 설명은 사용 설명서를 참조하십시오</target>
-
-
-
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
           <context context-type="linenumber">27</context>
@@ -1473,9 +1468,41 @@ For more information and description of this component, please go to the
           <context context-type="linenumber">31</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="3d3892566219a0525249f155bde26d484e9effad" datatype="html">
+        <source><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>User Guide<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​​.
+            </source>
+            <target><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>사용 설명서<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​​.
+            </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-quest/finance-quest.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-quest/gender-quest.component.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-quest/resilience-quest.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-quest/transparency-quest.component.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="34557152cff7bc7db72a2a8706794d7fba4bac86" datatype="html">
         <source>Reset Password</source>
-                <target>비밀번호 재설정</target>
+        <target>
+					비밀번호 재설정
+				</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
           <context context-type="linenumber">4</context>
@@ -1483,8 +1510,10 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="9b2fd2a81342b5821f47ce0e6f2383b1403fd659" datatype="html">
         <source>Email is required</source>
-        <target>Email is required</target>
-                <context-group purpose="location">
+        <target>
+					Email is required
+				</target>
+        <context-group purpose="location">
           <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
           <context context-type="linenumber">9</context>
         </context-group>
@@ -1524,8 +1553,7 @@ For more information and description of this component, please go to the
       <trans-unit id="e80c9311fde2460c52897d238e4af026c85170e7" datatype="html">
         <source>Status - Resources</source>
         <target>Status - Resources</target>
-
-            <context-group purpose="location">
+        <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">10</context>
         </context-group>
@@ -1540,15 +1568,15 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="56fa3b5903c8b17d50550d2140939b24a4cdc210" datatype="html">
         <source> Link to tool/resource </source>
-        <target> Link to tool/resource </target>
-                <context-group purpose="location">
+       <target> Link to tool/resource </target>
+        <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9625428befd6626285ddc568371b1f465c3f31d9" datatype="html">
         <source> Data source  </source>
-        <target></target>
+        <target> Data source  </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">46</context>
@@ -1556,7 +1584,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="5b731d0a807726223e6ce457dd2ca3fbca0d614c" datatype="html">
         <source> Link to data source </source>
-        <target>  </target>
+        <target> Link to data source </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">51</context>
@@ -1564,7 +1592,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="190e575c0f5878c9aeae01b7c476af4909eb12c7" datatype="html">
         <source> Indicator number in tool/resource </source>
-        <target> Numéro d'Indicador dans l'outil/ressource </target>
+       <target> Indicator number in tool/resource </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">56</context>
@@ -1572,15 +1600,15 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="56ca278d3b67aafc4b34fb4b72d667100d7d0807" datatype="html">
         <source> Used in SDG-PSS </source>
-        <target>Usado no ODS-SAD </target>
-         <context-group purpose="location">
+        <target> Used in SDG-PSS </target>
+        <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1568f05d5dfe6c7d5120e8ada1d8bd5b41ac5107" datatype="html">
         <source> Indicator title </source>
-        <target>Indicador</target>
+        <target> Indicator title </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">66</context>
@@ -1588,23 +1616,23 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="37530381135b8be80d0d2e5c722fc2ae4bc3e6d7" datatype="html">
         <source> Measure/Question/Sub-indicator</source>
-        <target>Medida</target>
-              <context-group purpose="location">
+        <target> Measure/Question/Sub-indicator</target>
+        <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4742dbf4632afedf99234e1524046f644f4342bf" datatype="html">
         <source> Data description </source>
-        <target> Description des données </target>
-                <context-group purpose="location">
+       <target> Data description </target>
+        <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">91</context>
         </context-group>
       </trans-unit>
       <trans-unit id="494331ec2616140d51ac6d4f1a324cdfd39dfd38" datatype="html">
         <source>Finance - Resources</source>
-        <target>Finanças - Resources</target>
+        <target>Finance - Resources</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/finance/finance.component.ts</context>
           <context context-type="linenumber">10</context>
@@ -1612,7 +1640,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="8e40eca1b86a78aa1161e0901730d4fc38f2ce80" datatype="html">
         <source>Gender - Resources</source>
-        <target>Integração de gênero - Resources</target>
+        <target>Gender - Resources</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/gender/gender.component.ts</context>
           <context context-type="linenumber">10</context>
@@ -1628,7 +1656,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="cce7b6958d384b116f95d6e6e170a5b2f08f62e9" datatype="html">
         <source>DRR/Resilience - Resources</source>
-        <target>DRR/Resilience - Resources</target>
+         <target>DRR/Resilience - Resources</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/resilience/resilience.component.ts</context>
           <context context-type="linenumber">10</context>
@@ -1636,7 +1664,8 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="77de8f1e5fbfff92b8072339424043e1fc1917d7" datatype="html">
         <source>Capacity - Data </source>
-        <target>Capacitação - Data </target>
+        <target>Capacity - Data </target>
+
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-data/capacity-data.component.ts</context>
           <context context-type="linenumber">11</context>
@@ -1644,30 +1673,30 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="046ca94125e816ed5c0fa77bdc0a5ee67a206b3e" datatype="html">
         <source>Capacity - Reporting</source>
-        <target>Capacitação - Relatórios</target>
+        <target>Capacity - Reporting</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
-          <context context-type="linenumber">11</context>
+          <context context-type="linenumber">16</context>
         </context-group>
       </trans-unit>
       <trans-unit id="e698cf11a7fc42e2aa8aa59018e123f806ecd5db" datatype="html">
         <source>Generate<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>PDF</source>
-        <target>Gerar<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>PDF</target>
+        <target>생성<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>PDF</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
-          <context context-type="linenumber">28</context>
+          <context context-type="linenumber">33</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/finance-report/finance-report.component.ts</context>
-          <context context-type="linenumber">27</context>
+          <context context-type="linenumber">28</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/policy-report/policy-report.component.ts</context>
-          <context context-type="linenumber">27</context>
+          <context context-type="linenumber">28</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/gender-report/gender-report.component.ts</context>
-          <context context-type="linenumber">27</context>
+          <context context-type="linenumber">28</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/resilience-report/resilience-report.component.ts</context>
@@ -1675,7 +1704,7 @@ For more information and description of this component, please go to the
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/transparency-report/transparency-report.component.ts</context>
-          <context context-type="linenumber">27</context>
+          <context context-type="linenumber">29</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
@@ -1684,10 +1713,10 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="2c80ef7829988a9ac8d0003eff26bbcbe9f962e1" datatype="html">
         <source>Finance - Reporting</source>
-        <target>Finanças - Relatórios</target>
+        <target>Finance - Reporting</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/finance-report/finance-report.component.ts</context>
-          <context context-type="linenumber">10</context>
+          <context context-type="linenumber">11</context>
         </context-group>
       </trans-unit>
       <trans-unit id="c8dccf5d07e50f7b1db923b6077d7bb5beaa37fd" datatype="html">
@@ -1700,7 +1729,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="4aaea2ecae791b9f41f9e13da4f8ccf4461d7607" datatype="html">
         <source>Finance - Data</source>
-        <target>Finanças - Data</target>
+        <target>Finance - Data</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/finance-data/finance-data.component.ts</context>
           <context context-type="linenumber">10</context>
@@ -1708,7 +1737,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="a5efa08bceb81a17f7fb3320295c4f69b262ada8" datatype="html">
         <source>Policy &amp; Institutional - Data</source>
-        <target>Politique et Évaluation Institutionnelle - Questionnaire</target>
+         <target>Policy &amp; Institutional - Data</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/policy-data/policy-data.component.ts</context>
           <context context-type="linenumber">10</context>
@@ -1717,7 +1746,7 @@ For more information and description of this component, please go to the
       <trans-unit id="17f4b9e05d5096385a69043b34b0d139688903a4" datatype="html">
         <source>Policy &amp; Institutional - Questionnaire</source>
         <target>정책 및 제도 – 설문</target>
-              <context-group purpose="location">
+        <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.ts</context>
           <context context-type="linenumber">9</context>
         </context-group>
@@ -1727,7 +1756,7 @@ For more information and description of this component, please go to the
         <target>Policy &amp; Institutional - Reporting</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/policy-report/policy-report.component.ts</context>
-          <context context-type="linenumber">10</context>
+          <context context-type="linenumber">11</context>
         </context-group>
       </trans-unit>
       <trans-unit id="201c456cba5ee09c49b3c77363b5c453039653e5" datatype="html">
@@ -1751,7 +1780,7 @@ For more information and description of this component, please go to the
         <target>Gender - Reporting</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/gender-report/gender-report.component.ts</context>
-          <context context-type="linenumber">10</context>
+          <context context-type="linenumber">11</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a880393e3962b3d3d5bff64a5cd1d11dfaa63205" datatype="html">
@@ -1807,7 +1836,7 @@ For more information and description of this component, please go to the
         <target>Integrity - Reporting</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/transparency-report/transparency-report.component.ts</context>
-          <context context-type="linenumber">9</context>
+          <context context-type="linenumber">11</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ab37258d87fd398a63d10ea34d77171b237b6135" datatype="html">
@@ -1828,7 +1857,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="3ee04bf4fa2729305086bf1cd965353004e33919" datatype="html">
         <source> Target </source>
-        <target>목표</target>
+                <target>목표</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
           <context context-type="linenumber">38</context>
@@ -1860,7 +1889,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="014a15d4ebbce4df1fde8e5c1a120bed613cb028" datatype="html">
         <source>Baseline</source>
-        <target>Baseline</target>
+                <target>Baseline</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
           <context context-type="linenumber">51</context>
@@ -1876,8 +1905,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="22f63a001a7b7b8f4d371c7f90463603e95d6119" datatype="html">
         <source>Aspiration (2030)</source>
-        <target>포부
- (2030)</target>
+        <target>Aspiration (2030)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
           <context context-type="linenumber">53</context>
@@ -1885,7 +1913,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="e5dee82f5b89e6efcf70ff4e60901f3d5c992160" datatype="html">
         <source>Status - Questionnaire</source>
-        <target>현황 – 설문</target>
+                <target>현황 – 설문</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -1897,7 +1925,7 @@ For more information and description of this component, please go to the
               For more information and description of this component, please go to the
               ​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> User Guide<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​.</source>
 
-        <target>
+<target>
         구성요소 ‘현황’에 관한 설문 목적은 2030 목표를 고려해 SDG 6의 각 목표 및 지표를 평가할 수 있는 데이터를 제시하는 것입니다. 설문지는 체계적으로 구성되어 있으며, 페이지 하단에 있는 버튼을 통해 사용자가 이미 입력한 답변을 저장할 수 있습니다.
               <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
               해당 구성요소에 대한 자세한 설명은
@@ -1914,18 +1942,76 @@ For more information and description of this component, please go to the
         <source>
                 Supporting Information
               </source>
-              <target>Supporting Information</target>
+              <target>추가정보</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
-          <context context-type="linenumber">95</context>
+          <context context-type="linenumber">100</context>
         </context-group>
       </trans-unit>
+
+      <trans-unit id="f262f88413608960abb5afc1d681121d30754aa1" datatype="html">
+        <source>Submit Form</source>
+        <target>제출</target>
+        <context-group purpose="location">
+        <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.html</context>
+          <context context-type="linenumber">211</context>
+        </context-group>
+      </trans-unit>
+
+
+<trans-unit id="305525ffe20709e4a7c37d906948cd0fd6c43870" datatype="html">
+        <source>Save</source>
+        <target>저장</target>
+        <context-group purpose="location">
+         <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.html</context>
+          <context context-type="linenumber">214</context>
+        </context-group>
+      </trans-unit>
+
+
+<trans-unit id="b274c6c4865723765e0d770e05d6f7fd62c52b64" datatype="html">
+        <source>Submit Form</source>
+         <target>제출</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.html</context>
+          <context context-type="linenumber">474</context>
+        </context-group>
+      </trans-unit>
+
+
+<trans-unit id="e3ecba3be2508083e789456a53060281e1108771" datatype="html">
+        <source>Save</source>
+                <target>저장</target>
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.html</context>
+          <context context-type="linenumber">477</context>
+        </context-group>
+      </trans-unit>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       <trans-unit id="54da20d3b2edef57b1458a11d3bf30e8e8002167" datatype="html">
         <source>Generate PDF</source>
         <target>PDF 생성</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/view-summary/view-summary.component.ts</context>
-          <context context-type="linenumber">9</context>
+          <context context-type="linenumber">13</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4c0712994d75340b02bd2c4c56504431a1c7854b" datatype="html">
@@ -1946,7 +2032,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="ba3a9d0c38db7d7eb07d421b19fac4b1bc5a71a6" datatype="html">
         <source>SPANISH |</source>
-        <target>스페인어 |</target>
+       <target>스페인어 |</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
           <context context-type="linenumber">7</context>
@@ -1970,7 +2056,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="20f627274295eb97f4d6f9c8d9e7a9036b5f4eb0" datatype="html">
         <source>organization is required</source>
-        <target>organization is required</target>
+                <target>organization is required</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/profile/profile.component.ts</context>
           <context context-type="linenumber">34</context>
@@ -1982,7 +2068,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="047f50bc5b5d17b5bec0196355953e1a5c590ddb" datatype="html">
         <source>Update</source>
-        <target>Update</target>
+                <target>Update</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/profile/profile.component.ts</context>
           <context context-type="linenumber">38</context>
@@ -1990,7 +2076,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="73a83c0db2dbf61230eba62e1d22a6da3d190c4c" datatype="html">
         <source>Approve</source>
-        <target>Approve</target>
+                <target>Approve</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
           <context context-type="linenumber">66</context>
@@ -1998,7 +2084,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="826b25211922a1b46436589233cb6f1a163d89b7" datatype="html">
         <source>Delete</source>
-        <target>Delete</target>
+                <target>Delete</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
           <context context-type="linenumber">67</context>
@@ -2006,7 +2092,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="0b08a166a70f67233271903fa455fbfbb004a351" datatype="html">
         <source>Please enter a valid Email</source>
-        <target>Please enter a valid Email</target>
+                <target>Please enter a valid Email</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
           <context context-type="linenumber">22</context>
@@ -2022,7 +2108,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="3de4e335896abee7fd55232858feb953d3042a28" datatype="html">
         <source>Feedback is required</source>
-        <target>Feedback is required</target>
+                <target>Feedback is required</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
           <context context-type="linenumber">28</context>
@@ -2030,7 +2116,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="71c77bb8cecdf11ec3eead24dd1ba506573fa9cd" datatype="html">
         <source>Submit</source>
-        <target>Submit</target>
+                <target>Submit</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
           <context context-type="linenumber">32</context>
@@ -2041,7 +2127,7 @@ For more information and description of this component, please go to the
         <target>회원가입 |</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/landing/landing.component.ts</context>
-          <context context-type="linenumber">7</context>
+          <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6c893eefa8909712f5ea6bd1cc8e5ced60de5dcd" datatype="html">
@@ -2049,36 +2135,38 @@ For more information and description of this component, please go to the
         <target>로그인</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/landing/landing.component.ts</context>
-          <context context-type="linenumber">8</context>
+          <context context-type="linenumber">18</context>
         </context-group>
       </trans-unit>
       <trans-unit id="91a3d78db831834977395533437ebe6765c90f92" datatype="html">
         <source>The SDG-PSS is designed as part of the project <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘​Water in the World We Want​’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to enable water experts, researchers, and government actors to collaborate and produce national-level evidence on the enabling environment to achieve SDG 6.</source>
-         <target>SDG-PSS는 <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>'우리가 원하는 세계의 물'<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> 프로젝트의 일환으로 물 전문가, 연구자 및 정부 관계자가 협력하여 SDG 6를 달성할 수 있는 환경을 위한 국가 차원의 근거를 마련할 수 있도록 설계되었습니다.</target>
+
+        <target>SDG-PSS는 <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>'우리가 원하는 세계의 물'<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> 프로젝트의 일환으로 물 전문가, 연구자 및 정부 관계자가 협력하여 SDG 6를 달성할 수 있는 환경을 위한 국가 차원의 근거를 마련할 수 있도록 설계되었습니다.</target>
+
         <context-group purpose="location">
           <context context-type="sourcefile">app/landing/landing.component.ts</context>
-          <context context-type="linenumber">19</context>
+          <context context-type="linenumber">29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="287d3301a32a65a1b31116bda5d3a6463158c42a" datatype="html">
         <source>Sign in</source>
-        <target>로그인</target>
+                <target>로그인</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/landing/landing.component.ts</context>
-          <context context-type="linenumber">37</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="f443b5a4c8e48c6b845d7b52289aa98f5c7c6e7a" datatype="html">
         <source>© UNU-INWEH and UNOSD 2017</source>
-        <target>© UNU-INWEH and UNOSD 2017</target>
+                <target>© UNU-INWEH and UNOSD 2017</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/landing/landing.component.ts</context>
-          <context context-type="linenumber">60</context>
+          <context context-type="linenumber">74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="20f12bd91ee6b9f820e3b5372d87470f9fd9ff98" datatype="html">
         <source>Online course for capacity building</source>
-        <target>역량 강화를 위한 온라인 교육 과정</target>
+                <target>역량 강화를 위한 온라인 교육 과정</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context>
           <context context-type="linenumber">6</context>
@@ -2091,16 +2179,13 @@ For more information and description of this component, please go to the
                 On completion of this self-paced online course, participants should be able to access the SDG-PSS online, navigate through the SDG-PSS pages and its critical components, and use the SDG-PSS to generate and analyze evidence on the national progress towards the achievement of SDG 6.
 
               </source>
-
-
-      <target>SDG-PSS는 온라인 사용자들이 사용하기 쉽게 설계되었습니다. 사용자들은 해당 도구의 주요 기능들에 대한 사용법과 작동 방법을 습득할 것으로 예상하지만, 일부 전문가들은 SDG-PSS에 데이터를 입력하는데 시간이 많이 걸리거나 복잡하게 느낄 수 있습니다. 따라서 시스템을 체계적이고 효과적으로 사용할 수 있도록 온라인 교육 과정을 제공하며, 이는
+              <target>SDG-PSS는 온라인 사용자들이 사용하기 쉽게 설계되었습니다. 사용자들은 해당 도구의 주요 기능들에 대한 사용법과 작동 방법을 습득할 것으로 예상하지만, 일부 전문가들은 SDG-PSS에 데이터를 입력하는데 시간이 많이 걸리거나 복잡하게 느낄 수 있습니다. 따라서 시스템을 체계적이고 효과적으로 사용할 수 있도록 온라인 교육 과정을 제공하며, 이는
                 <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>물 학습 센터<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
                 를 클릭하여 접속할 수 있습니다.
                 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
             참가자들은 자기주도형 온라인 교육 과정을 마치면 SDG-PSS 웹사이트에 접속하여, SDG-PSS 페이지 및 주요 구성요소를 탐색하며, SDG-PSS를 사용해 SDG 6 달성까지의 국가적 진행 상황에 대한 근거를 생성하고 분석할 수 있습니다.
 
               </target>
-
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context>
           <context context-type="linenumber">7</context>
@@ -2111,10 +2196,10 @@ For more information and description of this component, please go to the
         <target>SDG-PSS온라인 코스</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
-          <context context-type="linenumber">6</context>
+          <context context-type="linenumber">12</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="be4594c6f2eca5773f3a88edeed852065ce0abc6" datatype="html">
+      <trans-unit id="cf5d1f8b104cd82101584e29faebbdbc9d82333d" datatype="html">
         <source>
         <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>To address capacity building for systematic and effective use of SDG-PSS, the online course provides training and teaching on how to use this system to produce evidence and data on the enabling environment for achieving SDG 6. Filling the SDG-PSS with data may require significant efforts from various government agencies and may be time-consuming, as data may not be promptly available for all targets and indicators of SDG 6. Nevertheless, the efforts required by the SDG-PSS to get all the evidence together is an essential step for countries to better evaluate which data is missing and where gaps in policy-making exist.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
         The SDG-PSS e-course consists of the following modules: introduction to SDG-PSS; accessing SDG-PSS and registering in the system; SDG-PSS components; entering data in the SDG-PSS; and reporting in the SDG-PSS. Each module consists of video lectures, reading supplements, graded evaluations. Anyone engaged in this course will be able to share their questions and comments about the e-course. The project team will follow up on these questions/comments.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
@@ -2134,7 +2219,7 @@ For more information and description of this component, please go to the
         <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>To access the online course, please click on the buttons below.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
       </source>
 
-      <target>
+     <target>
 				<x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>SDG-PSS를 체계적이고 효과적으로 사용하기 위해 시스템 사용법에 대한 온라인 교육을 제공합니다. SDG 6의 모든 목표 및 지표에 대한 데이터를 즉시 이용할 수 없기 때문에, SDG-PSS 데이터를 수집하는 것은 다양한 정부 기관으로부터 상당한 노력과 시간 소요가 요구될 수 있습니다. SDG-PSS를 사용하기 위한 노력은 누락된 데이터의 종류와 정책 입안에 있어 존재하는 격차를 더욱 잘 평가할 수 있는 필수적인 단계입니다.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
 				SDG-PSS e-course는 다음 모듈로 구성됩니다. SDG-PSS 소개; SDG-PSS 액세스 및 시스템 등록 단계; SDG-PSS 평가 항목; SDG-PSS 데이터 입력 단계; SDG-PSS 보고. 각 모듈은 비디오 강의, 보충 자료, 등급 평가로 구성됩니다. 이 과정의 참여자는 누구나 온라인 과정에 대한 질문과 의견을 공유할 수 있습니다. 프로젝트 팀은 이러한 질문 / 의견에 대해 응답할 것입니다.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
 				<x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>주요 학습<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
@@ -2152,55 +2237,41 @@ For more information and description of this component, please go to the
 				<x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>온라인 코스 이용<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
 				<x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>온라인 과정에 액세스하려면 아래 버튼을 클릭하십시오.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
 			</target>
-
-
         <context-group purpose="location">
           <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
-          <context context-type="linenumber">7</context>
+          <context context-type="linenumber">13</context>
         </context-group>
       </trans-unit>
       <trans-unit id="a0843de0a64adcc7ee6a946408b6876cd8abdcae" datatype="html">
         <source>English</source>
-        <target>프랑스어</target>
+                <target>프랑스어</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
-          <context context-type="linenumber">31</context>
+          <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8293a584b57b870aca184a23bb8039c829acc4cf" datatype="html">
         <source>French</source>
-        <target>프랑스어</target>
+                <target>프랑스어</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
-          <context context-type="linenumber">32</context>
+          <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1b2fa65763b744291e832a3c5fa0ce8641da2911" datatype="html">
         <source>Spanish</source>
-        <target>스페인어</target>
+                <target>스페인어</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">39</context>
         </context-group>
       </trans-unit>
-
-      <trans-unit id="cf5d1f8b104cd82101584e29faebbdbc9d82333d" datatype="html">
-        <source></source>
-        <target></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
-          <context context-type="linenumber"></context>
-        </context-group>
-      </trans-unit>
-
-
-       <trans-unit id="41e1fbb99c35e05479fe954073ef5cc5437f82ff" datatype="html">
+      <trans-unit id="41e1fbb99c35e05479fe954073ef5cc5437f82ff" datatype="html">
         <source>Portuguese</source>
-        <target>포르투갈 인
-</target>
+        <target>Portuguese</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
     </body>
