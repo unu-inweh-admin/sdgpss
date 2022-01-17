@@ -13,7 +13,8 @@
     "en": "ng serve --aot --port 4201 --host 0.0.0.0",
     "fr": "ng serve --aot --i18nFile=src/locale/messages.fr.xlf --i18nFormat=xlf --locale=fr --base-href /fr/ --port 4202 --host 0.0.0.0",
     "es": "ng serve --aot --i18nFile=src/locale/messages.es.xlf --i18nFormat=xlf --locale=es --base-href /es/ --port 4203 --host 0.0.0.0",
-    "ko": "ng serve --aot --i18nFile=src/locale/messages.ko.xlf --i18nFormat=xlf --locale=ko --base-href /ko/ --port 4204 --host 0.0.0.0"
+    "ko": "ng serve --aot --i18nFile=src/locale/messages.ko.xlf --i18nFormat=xlf --locale=ko --base-href /ko/ --port 4204 --host 0.0.0.0",
+    "pt": "ng serve --aot --i18nFile=src/locale/messages.pt.xlf --i18nFormat=xlf --locale=pt --base-href /pt/ --port 4205 --host 0.0.0.0"
   },
   "private": true,
   "dependencies": {
@@ -32,6 +33,7 @@
     "chartjs-plugin-datalabels": "^0.3.0",
     "chartjs-plugin-labels": "^1.1.0",
     "core-js": "^2.4.1",
+    "font": "0.0.4",
     "hammerjs": "^2.0.8",
     "html2canvas": "1.0.0-rc.1",
     "jquery": "^3.3.1",
