@@ -1442,7 +1442,7 @@ For more information and description of this component, please go to the
               설문지는 체계적으로 구성되어 있으며, 페이지 하단에 있는 버튼을 통해 사용자가 이미 입력한 답변을 저장할 수 있습니다.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
 
 
-해당 구성요소에 대한 자세한 설명은 사용 설명서를 참조하십시오</target>
+해당 구성요소에 대한 자세한 설명은 사용 설명서를 참조하십시오.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
           <context context-type="linenumber">27</context>
@@ -1471,7 +1471,7 @@ For more information and description of this component, please go to the
       <trans-unit id="3d3892566219a0525249f155bde26d484e9effad" datatype="html">
         <source><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>User Guide<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​​.
             </source>
-            <target><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>사용 설명서<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​​.
+            <target><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>(사용 설명서)<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​​
             </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
@@ -1769,7 +1769,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="e3a2617431aa1ccbd3902e954f70b621e125f335" datatype="html">
         <source>Gender - Questionnaire</source>
-        <target>양성평등 – 설문</target>
+        <target>성평등 – 설문</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/gender-quest/gender-quest.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -1817,7 +1817,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="4698132fd785274f164258921c420028166ceb29" datatype="html">
         <source>Integrity - Questionnaire</source>
-        <target>윤리성 – 설문</target>
+        <target>윤리 – 설문</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/transparency-quest/transparency-quest.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -1929,7 +1929,7 @@ For more information and description of this component, please go to the
         구성요소 ‘현황’에 관한 설문 목적은 2030 목표를 고려해 SDG 6의 각 목표 및 지표를 평가할 수 있는 데이터를 제시하는 것입니다. 설문지는 체계적으로 구성되어 있으며, 페이지 하단에 있는 버튼을 통해 사용자가 이미 입력한 답변을 저장할 수 있습니다.
               <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
               해당 구성요소에 대한 자세한 설명은
-              ​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> 사용 설명서<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​.
+              ​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> 사용 설명서<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​
           를 참조하십시오
               </target>
 
@@ -1992,6 +1992,15 @@ For more information and description of this component, please go to the
 
 
 
+<trans-unit id="dff11c9e24231530cc0e9ca9b0269e9a92ec984d" datatype="html">
+        <source>Save</source>
+                <target>저장</target>
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.html</context>
+          <context context-type="linenumber">477</context>
+        </context-group>
+      </trans-unit>
 
 
 
@@ -2040,7 +2049,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="23f7f00b16bf6ebe5ed2780d00b10d047bde72ad" datatype="html">
         <source>PORTUGUESE |</source>
-        <target>포르투갈 인 |</target>
+        <target>포르투갈어 |</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
           <context context-type="linenumber">8</context>
@@ -2048,7 +2057,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="e27a2c5490f33c582822211470f99fe72e745ba1" datatype="html">
         <source>KOREAN |</source>
-        <target>KOREAN |</target>
+        <target>한국어 |</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
           <context context-type="linenumber">9</context>
@@ -2180,7 +2189,7 @@ For more information and description of this component, please go to the
 
               </source>
               <target>SDG-PSS는 온라인 사용자들이 사용하기 쉽게 설계되었습니다. 사용자들은 해당 도구의 주요 기능들에 대한 사용법과 작동 방법을 습득할 것으로 예상하지만, 일부 전문가들은 SDG-PSS에 데이터를 입력하는데 시간이 많이 걸리거나 복잡하게 느낄 수 있습니다. 따라서 시스템을 체계적이고 효과적으로 사용할 수 있도록 온라인 교육 과정을 제공하며, 이는
-                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>물 학습 센터<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>물 학습 센터<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
                 를 클릭하여 접속할 수 있습니다.
                 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
             참가자들은 자기주도형 온라인 교육 과정을 마치면 SDG-PSS 웹사이트에 접속하여, SDG-PSS 페이지 및 주요 구성요소를 탐색하며, SDG-PSS를 사용해 SDG 6 달성까지의 국가적 진행 상황에 대한 근거를 생성하고 분석할 수 있습니다.

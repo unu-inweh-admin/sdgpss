@@ -842,9 +842,9 @@ questionnaire and revise the specific value there.
 The reporting page consists of a series of charts developed using the national level data for each policy critical component and each SDG 6 indicator. The example of chart produced by the SDG-PSS (Figure 2) shows how evidence is displayed in the reporting page. The tool shows all evidence at the indicator level and uses a colour code to easily identify progress across four classifications, i.e., adequate progress, in development, inadequate progress, and unknown/no data).
             </source>
            <target>
-              TThe SDG-PSS aims to empower water experts, researchers, and government actors with critical evidence, where available, to define and develop national policies on the enabling environment to achieve SDG 6. The tool provides users with an automatic reporting page.
-<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
-The reporting page consists of a series of charts developed using the national level data for each policy critical component and each SDG 6 indicator. The example of chart produced by the SDG-PSS (Figure 2) shows how evidence is displayed in the reporting page. The tool shows all evidence at the indicator level and uses a colour code to easily identify progress across four classifications, i.e., adequate progress, in development, inadequate progress, and unknown/no data).
+           El SSP-ODS tiene como objetivo capacitar a los expertos en agua, a los investigadores y a los actores gubernamentales con pruebas críticas (cuando estén disponibles) para definir y desarrollar políticas nacionales sobre los entornos propicios del ODS 6. Para lograr este objetivo, esta herramienta proporciona a los usuarios una página de informes automática.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>La página de informes consiste en una serie de gráficos elaborados con los datos por los usuarios para cada componente crítico de las políticas y cada indicador del ODS 6. El ejemplo de gráfico elaborado por el SSP-ODS muestra cómo se muestran las pruebas en la página de informes. La herramienta muestra todas las pruebas a nivel de indicador y utiliza un código de colores para identificar fácilmente el progreso en cuatro clasificaciones (es decir, progreso adecuado, en desarrollo, progreso inadecuado y desconocido/sin datos).<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Estos gráficos pueden copiarse y pegarse simplemente para la elaboración de informes. La herramienta también genera un PDF con todos los gráficos producidos en la página de informes.
             </target>
 
 
@@ -1930,6 +1930,59 @@ Para más información y descripción de este componente, consulte la
           <context context-type="linenumber">95</context>
         </context-group>
       </trans-unit>
+
+
+     <trans-unit id="305525ffe20709e4a7c37d906948cd0fd6c43870" datatype="html">
+        <source>Save</source>
+        <target>Save</target>
+        <context-group purpose="location">
+         <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.html</context>
+          <context context-type="linenumber">214</context>
+        </context-group>
+      </trans-unit>
+
+
+      <trans-unit id="f262f88413608960abb5afc1d681121d30754aa1" datatype="html">
+        <source>Submit Form</source>
+        <target>Submit Form</target>
+        <context-group purpose="location">
+        <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.html</context>
+          <context context-type="linenumber">211</context>
+        </context-group>
+      </trans-unit>
+
+      <trans-unit id="b274c6c4865723765e0d770e05d6f7fd62c52b64" datatype="html">
+        <source>Submit Form</source>
+         <target>Submit Form</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.html</context>
+          <context context-type="linenumber">474</context>
+        </context-group>
+      </trans-unit>
+
+        <trans-unit id="e3ecba3be2508083e789456a53060281e1108771" datatype="html">
+        <source>Save</source>
+                <target>Save</target>
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.html</context>
+          <context context-type="linenumber">477</context>
+        </context-group>
+      </trans-unit>
+
+
+      <trans-unit id="dff11c9e24231530cc0e9ca9b0269e9a92ec984d" datatype="html">
+        <source>Save</source>
+                <target>Save</target>
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.html</context>
+          <context context-type="linenumber">477</context>
+        </context-group>
+      </trans-unit>
+
+
+
       <trans-unit id="54da20d3b2edef57b1458a11d3bf30e8e8002167" datatype="html">
         <source>Generate PDF</source>
         <target>Generar (PDF)</target>
@@ -2125,7 +2178,7 @@ Para más información y descripción de este componente, consulte la
           <context context-type="linenumber">6</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="be4594c6f2eca5773f3a88edeed852065ce0abc6" datatype="html">
+      <trans-unit id="cf5d1f8b104cd82101584e29faebbdbc9d82333d" datatype="html">
         <source>
         <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>To address capacity building for systematic and effective use of SDG-PSS, the online course provides training and teaching on how to use this system to produce evidence and data on the enabling environment for achieving SDG 6. Filling the SDG-PSS with data may require significant efforts from various government agencies and may be time-consuming, as data may not be promptly available for all targets and indicators of SDG 6. Nevertheless, the efforts required by the SDG-PSS to get all the evidence together is an essential step for countries to better evaluate which data is missing and where gaps in policy-making exist.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
         The SDG-PSS e-course consists of the following modules: introduction to SDG-PSS; accessing SDG-PSS and registering in the system; SDG-PSS components; entering data in the SDG-PSS; and reporting in the SDG-PSS. Each module consists of video lectures, reading supplements, graded evaluations. Anyone engaged in this course will be able to share their questions and comments about the e-course. The project team will follow up on these questions/comments.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>

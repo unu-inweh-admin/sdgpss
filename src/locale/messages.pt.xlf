@@ -826,9 +826,9 @@ tableau, l’usager doit revenir au questionnaire et y réviser la valeur spéci
 The reporting page consists of a series of charts developed using the national level data for each policy critical component and each SDG 6 indicator. The example of chart produced by the SDG-PSS (Figure 2) shows how evidence is displayed in the reporting page. The tool shows all evidence at the indicator level and uses a colour code to easily identify progress across four classifications, i.e., adequate progress, in development, inadequate progress, and unknown/no data).
             </source>
             <target>
-              The SDG-PSS aims to empower water experts, researchers, and government actors with critical evidence, where available, to define and develop national policies on the enabling environment to achieve SDG 6. The tool provides users with an automatic reporting page.
-<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
-The reporting page consists of a series of charts developed using the national level data for each policy critical component and each SDG 6 indicator. The example of chart produced by the SDG-PSS (Figure 2) shows how evidence is displayed in the reporting page. The tool shows all evidence at the indicator level and uses a colour code to easily identify progress across four classifications, i.e., adequate progress, in development, inadequate progress, and unknown/no data).
+            O SAP-ODS visa capacitar especialistas em água, pesquisadores e atores governamentais com evidências críticas (quando disponíveis) para definir e desenvolver políticas nacionais sobre os ambientes habilitadores do ODS 6. Para atingir este objetivo, esta ferramenta fornece aos usuários uma página automática de relatórios.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>A página de relatórios consiste de uma série de gráficos desenvolvidos usando os dados pelos usuários para cada componente crítico da política e cada indicador do ODS 6. O exemplo de gráfico produzido pela SAP-ODS mostra como as evidências são exibidas na página de relatório (Figura 2). A ferramenta mostra todas as evidências no nível do indicador e usa um código de cores para identificar facilmente o progresso em quatro classificações (ou seja, progresso adequado, em desenvolvimento, progresso inadequado e dados desconhecidos/não conhecidos).<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Estes gráficos podem ser simplesmente copiados e colados para fins de relatórios. A ferramenta também gera um PDF de todos os gráficos produzidos na página de relatório.
             </target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
@@ -1578,7 +1578,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="37530381135b8be80d0d2e5c722fc2ae4bc3e6d7" datatype="html">
         <source> Measure/Question/Sub-indicator</source>
-        <target>Medida</target>  
+        <target>Medida</target>
               <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
           <context context-type="linenumber">71</context>
@@ -1909,6 +1909,60 @@ Mais informações e descrição deste componente estão disponíveis no
           <context context-type="linenumber">95</context>
         </context-group>
       </trans-unit>
+
+<trans-unit id="305525ffe20709e4a7c37d906948cd0fd6c43870" datatype="html">
+        <source>Save</source>
+        <target>Save</target>
+        <context-group purpose="location">
+         <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.html</context>
+          <context context-type="linenumber">214</context>
+        </context-group>
+      </trans-unit>
+
+
+      <trans-unit id="f262f88413608960abb5afc1d681121d30754aa1" datatype="html">
+        <source>Submit Form</source>
+        <target>Submit Form</target>
+        <context-group purpose="location">
+        <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.html</context>
+          <context context-type="linenumber">211</context>
+        </context-group>
+      </trans-unit>
+
+      <trans-unit id="b274c6c4865723765e0d770e05d6f7fd62c52b64" datatype="html">
+        <source>Submit Form</source>
+         <target>Submit Form</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.html</context>
+          <context context-type="linenumber">474</context>
+        </context-group>
+      </trans-unit>
+
+        <trans-unit id="e3ecba3be2508083e789456a53060281e1108771" datatype="html">
+        <source>Save</source>
+                <target>Save</target>
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.html</context>
+          <context context-type="linenumber">477</context>
+        </context-group>
+      </trans-unit>
+
+
+      <trans-unit id="dff11c9e24231530cc0e9ca9b0269e9a92ec984d" datatype="html">
+        <source>Save</source>
+                <target>Save</target>
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.html</context>
+          <context context-type="linenumber">477</context>
+        </context-group>
+      </trans-unit>
+
+
+
+
+
       <trans-unit id="54da20d3b2edef57b1458a11d3bf30e8e8002167" datatype="html">
         <source>Generate PDF</source>
         <target>Gerar PDF</target>
@@ -2102,7 +2156,7 @@ Mais informações e descrição deste componente estão disponíveis no
           <context context-type="linenumber">6</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="be4594c6f2eca5773f3a88edeed852065ce0abc6" datatype="html">
+      <trans-unit id="cf5d1f8b104cd82101584e29faebbdbc9d82333d" datatype="html">
         <source>
         <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>To address capacity building for systematic and effective use of SDG-PSS, the online course provides training and teaching on how to use this system to produce evidence and data on the enabling environment for achieving SDG 6. Filling the SDG-PSS with data may require significant efforts from various government agencies and may be time-consuming, as data may not be promptly available for all targets and indicators of SDG 6. Nevertheless, the efforts required by the SDG-PSS to get all the evidence together is an essential step for countries to better evaluate which data is missing and where gaps in policy-making exist.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
         The SDG-PSS e-course consists of the following modules: introduction to SDG-PSS; accessing SDG-PSS and registering in the system; SDG-PSS components; entering data in the SDG-PSS; and reporting in the SDG-PSS. Each module consists of video lectures, reading supplements, graded evaluations. Anyone engaged in this course will be able to share their questions and comments about the e-course. The project team will follow up on these questions/comments.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
