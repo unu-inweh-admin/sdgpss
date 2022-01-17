@@ -111,7 +111,7 @@ export class PolicyQuestComponent implements OnInit, OnDestroy {
   ngOnInit() {
     $(".header_active").removeClass("header_active")
     $(".policy-click").addClass("header_active")
-    
+
     this.lang = GlobalVariables.findTranslationOptionsIndex(window);
 
     if (window.location.href.indexOf("/fr/") > -1) {
