@@ -50,7 +50,7 @@
                target="_blank">edit</a>
             <!-- {lang, plural, =2 {{{cat.name_fr}}} =3 {{{cat.name_es}}} =4 {{{cat.name_ko}}} other {{{cat.name}}} } -->
 
-            {lang, plural, =2 {{{cat.name_fr}}} =3 {{{cat.name_es}}} =4 {{{cat.name_pt}}} =5 {{{cat.name_ko}}} other {{{cat.name}}} }
+            {lang, plural, =2 {{{cat.name_fr}}} =3 {{{cat.name_es}}} =4 {{{cat.name_pt}}} =5 {{{cat.name_ko}}} =6 {{{cat.name_ar}}} other {{{cat.name}}} }
           </div>
         </div>
       </div>
@@ -76,7 +76,7 @@
                  target="_blank">edit</a>
               <!-- {lang, plural, =2 {{{subcat.name_fr}}} =3 {{{subcat.name_es}}} =4 {{{subcat.name_ko}}} other {{{subcat.name}}} } -->
 
-              {lang, plural, =2 {{{subcat.name_fr}}} =3 {{{subcat.name_es}}} =4 {{{subcat.name_pt}}} =5 {{{subcat.name_ko}}} other {{{subcat.name}}} }
+              {lang, plural, =2 {{{subcat.name_fr}}} =3 {{{subcat.name_es}}} =4 {{{subcat.name_pt}}} =5 {{{subcat.name_ko}}} =6 {{{subcat.name_ar}}} other {{{subcat.name}}} }
 
             </div>
           </div>
@@ -126,6 +126,8 @@
                     <p *ngIf="lang==3" [innerHTML]="ques.question_text_es"></p>
                     <p *ngIf="lang==4" [innerHTML]="ques.question_text_pt"></p>
                     <p *ngIf="lang==5" [innerHTML]="ques.question_text_ko"></p>
+                    <p *ngIf="lang==6" [innerHTML]="ques.question_text_ar"></p>
+
                   </div>
                 </div>
                 <div class="col-md-4">
