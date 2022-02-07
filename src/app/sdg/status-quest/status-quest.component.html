@@ -1,9 +1,9 @@
 <!-- Intro Header -->
 <header class="sdg-status">
-  <div class="intro-body">
+  <div class="intro-body"  dir="rtl">
     <div class="container">
       <div class="col-md-12">
-        <div class="row">
+        <div class="row"  dir="rtl">
           <div class="col-sm-6 title">
             <h4 class="page-heading" i18n>Water-Related Sustainable Development Goals</h4>
             <h2 class="intro-text" i18n>Status - Questionnaire</h2>
@@ -27,7 +27,7 @@
               <span i18n>Reporting</span>
             </a>
           </div>
-          <div class="content-section">
+          <div class="content-section" dir="rtl" >
             <p i18n>The questionnaire for the ‘Status’ component aims to present the data that will allow assessment of each SDG 6 target and indicator while considering aspiration in 2030. This questionnaire is organised systematically. At the bottom of the page, a button allows the user to save the answers already entered in the questionnaire.
               <br>
               For more information and description of this component, please go to the
@@ -42,7 +42,7 @@
 <form name="form" (ngSubmit)="submitForm(f.form.valid)" #f="ngForm" *ngIf="sdgcomponent$ | async as sdgcomponent">
 
   <section class="content-section" *ngFor="let cat of status_comp.category; let i = index">
-    <div class="container">
+    <div class="container" dir="rtl">
       <div class="row" *ngIf="cat.name!='6.0'">
         <div class="col-md-12">
           <div class="table-h1 text-center">
@@ -69,7 +69,7 @@
 
       <div *ngFor="let subcat of cat.sub_category; let j = index">
 
-        <div class="row" *ngIf="subcat.name!='6.0.1'">
+        <div class="row" dir="rtl" *ngIf="subcat.name!='6.0.1'">
           <div class="col-md-12">
             <div class="table-h2 text-center">
               <a href="{{admin_url}}admin/pss_app/subcategory/{{subcat.id}}/change/" *ngIf="testmode" class="edit-link"
@@ -95,7 +95,7 @@
               </div>-->
 
         <div *ngFor="let quecat of subcat.question_category; let k = index">
-          <div class="row" *ngIf="quecat.name=='6.0.1.0'">
+          <div class="row"  dir="rtl" *ngIf="quecat.name=='6.0.1.0'">
             <div class="col-md-12">
               <div class="table-h1 text-center" i18n>
                 Supporting Information
@@ -103,7 +103,7 @@
             </div>
           </div>
           <div class="table-h1">
-            <div class="row" *ngIf="!(quecat.name=='6.0.1.0')">
+            <div class="row"  dir="rtl" *ngIf="!(quecat.name=='6.0.1.0')">
               <div class="col-md-4 col-md-offset-8">
                 <div class="answers-section3eq input-section" *ngIf="quecat.question_type=='Tabular'">
                   <div class="column">{{option_translation(quecat.option1, lang)}}</div>
@@ -116,9 +116,9 @@
 
           <div *ngFor="let ques of quecat.question; let l = index">
             <div *ngIf="quecat.question_type=='Tabular' && ques && ques.question_type!='Year'" class="question-section">
-              <div class="row" *ngIf="ques.grp">
+              <div class="row" dir="rtl" *ngIf="ques.grp">
                 <div class="col-md-8">
-                  <div class="questions">
+                  <div class="questions" dir="rtl">
                     <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link"
                        target="_blank">edit</a>
                     <p *ngIf="lang==1" [innerHTML]="ques.question_text"></p>
@@ -133,7 +133,7 @@
                 <div class="col-md-4">
                   <div class="input-section-status">
 
-                    <div class="column">
+                    <div class="column" dir="rtl">
                       <div *ngFor="let q1 of [questions[quesid_grp[ques.question_grp][0]]]">
                         <input name="name{{q1.id}}" class="form-control"
                                [(ngModel)]="values[quesid_grp[ques.question_grp][0]].value"
@@ -198,7 +198,7 @@
     </div>
   </section>
 
-  <div class="container">
+  <div class="container" >
     <div class="form-group col-md-6 col-md-offset-6" style="margin-top: 15px;">
       <div class="pull-right"><span *ngIf="this.last_saved">Last Saved On: {{this.last_saved | date:'medium'}}</span>
         <button (click)="this.is_partial='false'" [disabled]="loading" class="btn btn-floating btn-default" i18n>Submit Form

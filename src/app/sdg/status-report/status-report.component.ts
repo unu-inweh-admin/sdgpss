@@ -428,7 +428,7 @@ export class StatusReportComponent implements OnInit, OnDestroy {
       var c=rows1[23].current;
       var a=rows1[23].aspiration;
       var chart5_bar_values = [b,c,a];
-      var chart5_bar_ytitle = 'USD/m3';
+      var chart5_bar_ytitle = this.translation['USD/m3'];
 
 
       var chart6_bar_xlabels = [this.translation['baseline'], this.translation['current'], '2030'];

@@ -1,5 +1,5 @@
 export const environment = {
-  production: true,
+  production: false,
   // url_django: 'https://api.sdgpss.net/',
   url_django : 'http://138.68.163.84:8000/',
   component: {
