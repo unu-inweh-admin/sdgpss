@@ -1872,6 +1872,17 @@ Mais informações e descrição deste componente estão disponíveis no
           <context context-type="linenumber">53</context>
         </context-group>
       </trans-unit>
+
+<trans-unit id="00529be12767107cd016454bdd3d62a9f79ac54e" datatype="html">
+        <source>ARABIC |</source>
+        <target>العربية |</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+
+
       <trans-unit id="e5dee82f5b89e6efcf70ff4e60901f3d5c992160" datatype="html">
         <source>Status - Questionnaire</source>
         <target>Estado – Questionário</target>
