@@ -266,7 +266,8 @@ a:hover, a:focus {
 }
 .sdg-status .intro-body .title {
     padding: 10px 0 0;
-}
+  float: right;
+  }
 .sdg-status .intro-body .title .page-heading {
     font-size: 20px;
     color: #1f497d;
@@ -497,6 +498,7 @@ table#summaryTable tbody td
 }
 .content-section .questions-section-alt {
     padding: 10px 12px;
+    font-size: 17px;
 }
 .dark_blue {
     background: #a2c8f7;
@@ -550,7 +552,7 @@ table#summaryTable tbody td
 .content-section .input-section .column {
     text-align: center;
     padding: 5px 5px;
-    font-size: 12px;
+    font-size: 17px;
 }
 .content-section .input-section-status {
     display: grid;
@@ -776,7 +778,7 @@ body {
  position: relative;
 }
 /* .chartAreaWrapper {
-   overflow-x: scroll; 
+   overflow-x: scroll;
 } */
 
 
@@ -1090,15 +1092,15 @@ background: #1f487c;
 #lang a {
     text-transform: capitalize;
     }
-   
+
     @media (max-width: 1360px) {
         .nav > li > a {
             padding: 10px 8px !important;
-            font-size: 12px !important; 
+            font-size: 12px !important;
             letter-spacing: -0.5px !important;
         }
     }
-        
+
         @media (max-width: 1170px) {
         #lang a {
         font-size: 10px;
@@ -1111,9 +1113,9 @@ background: #1f487c;
         font-size: 10px !important;
         }
     }
-    
+
     @media (max-width: 768px){
-    
+
         .intro-body1 {
             margin: 0;
             position: relative;
@@ -1144,7 +1146,7 @@ background: #1f487c;
     font-size: 18px;
     line-height: 1.5;
     }
-    
+
     .course_online ol {
     margin-top: 15px;
     }
