@@ -1176,3 +1176,8 @@ background: #1f487c;
     section.content-section.course_online .container div {
         text-align: justify;
     }
+
+    app-finance-quest .col-md-6.pl{
+      padding-right:0px !important;
+      padding-left:20px !important;
+      }
