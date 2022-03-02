@@ -23,8 +23,8 @@ export class RegisterComponent {
         private alertService: AlertService) { }
 
     ngOnInit() {
-      //this.rolelist = [{id:1,name:'National Team Member'},{id:2,name:'Generic User'}];
-      this.rolelist = [{id:2,name:'Generic User'}];
+      this.rolelist = [{id:1,name:'National Team Member'},{id:2,name:'Generic User'}];
+      //this.rolelist = [{id:2,name:'Generic User'}];
       this.teams$ = this.userService.getTeams();
       this.teams$
       .subscribe(
@@ -48,7 +48,7 @@ export class RegisterComponent {
             if (error.error['username']){
               // var msgcount = error.error['username'].length;
               error.error['username'].forEach(function(err){
-                msg = msg + err + '\n'; 
+                msg = msg + err + '\n';
                 // msgcount--;
               //   if(msgcount==0)
               //     svc.error(msg);
