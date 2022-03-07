@@ -335,7 +335,7 @@
       </trans-unit>
       <trans-unit id="c36a66f2107e8da5371ebc9d15c2008dff567f46" datatype="html">
         <source>Role</source>
-        <target>المهمة / المهنة</target>
+        <target>الدّور/ العضوية</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">27</context>
@@ -343,12 +343,22 @@
       </trans-unit>
       <trans-unit id="18280fd7c30c26d3cc033e13de819b0c80fc602a" datatype="html">
         <source>Select a role</source>
-        <target>حدد المهمة أو المهنة</target>
+        <target>عضو الفريق الوطني</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">29</context>
         </context-group>
       </trans-unit>
+
+    <trans-unit id="d38cb9d9a08a11a86046f71a6c65921002798c25" datatype="html">
+        <source>Generic User</source>
+        <target>مستخدم عام</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+
       <trans-unit id="84d64470a1b405bdd7edeab8bf38d4d39b96069f" datatype="html">
         <source>Please select a role</source>
         <target>حدد المهمة أو المهنة</target>

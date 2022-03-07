@@ -27,7 +27,7 @@
             <label for="userrole" i18n>Role</label>
             <select [(ngModel)]="model.role" required id="userrole" class="form-control" name="second" #userrole="ngModel">
                 <option [ngValue]="undefined" selected i18n>Select a role</option>
-                <option *ngFor="let role of rolelist" [value]="role.id">{{role.name}}</option>
+                <option *ngFor="let role of rolelist" [value]="role.id" i18n>{{role.name}}</option>
             </select>
             <div *ngIf="f.submitted && !userrole.valid" dir="rtl" class="help-block" i18n>Please select a role</div>
         </div>
