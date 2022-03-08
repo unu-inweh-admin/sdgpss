@@ -776,7 +776,7 @@ body {
  position: relative;
 }
 /* .chartAreaWrapper {
-   overflow-x: scroll; 
+   overflow-x: scroll;
 } */
 
 
@@ -1090,15 +1090,15 @@ background: #1f487c;
 #lang a {
     text-transform: capitalize;
     }
-   
+
     @media (max-width: 1360px) {
         .nav > li > a {
             padding: 10px 8px !important;
-            font-size: 12px !important; 
+            font-size: 12px !important;
             letter-spacing: -0.5px !important;
         }
     }
-        
+
         @media (max-width: 1170px) {
         #lang a {
         font-size: 10px;
@@ -1111,9 +1111,9 @@ background: #1f487c;
         font-size: 10px !important;
         }
     }
-    
+
     @media (max-width: 768px){
-    
+
         .intro-body1 {
             margin: 0;
             position: relative;
@@ -1144,7 +1144,7 @@ background: #1f487c;
     font-size: 18px;
     line-height: 1.5;
     }
-    
+
     .course_online ol {
     margin-top: 15px;
     }
@@ -1174,3 +1174,7 @@ background: #1f487c;
     section.content-section.course_online .container div {
         text-align: justify;
     }
+   .reduce-height {
+      width: 100%;
+    object-fit: cover;
+  }
