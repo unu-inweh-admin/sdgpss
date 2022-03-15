@@ -8,8 +8,7 @@ import { Router } from '@angular/router';
 })
 export class LandingComponent implements OnInit {
 
-  public url: string = "./assets/img/pss_landing.mp4";
-
+  public url: string = "./assets/landing_video/landing_latest.mp4";
   constructor(private router: Router) { }
 
   ngOnInit() {
@@ -18,7 +17,7 @@ export class LandingComponent implements OnInit {
     else if (window.location.href.indexOf("/es/") > -1)
       this.url="https://www.youtube.com/embed/tm-RmTs_yiA";
     else
-      this.url="./assets/img/pss_landing.mp4";
+      this.url="./assets/landing_video/landing_latest.mp4";
   }
 
   registerClick(){
