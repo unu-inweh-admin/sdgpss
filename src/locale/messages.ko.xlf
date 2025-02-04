@@ -1919,6 +1919,17 @@ For more information and description of this component, please go to the
           <context context-type="linenumber">9</context>
         </context-group>
       </trans-unit>
+
+<trans-unit id="00529be12767107cd016454bdd3d62a9f79ac54e" datatype="html">
+        <source>ARABIC |</source>
+        <target>العربية |</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+
+
       <trans-unit id="48cff5f40f1ddbe4581b98cf86ddde3713b1ae31" datatype="html">
         <source>The questionnaire for the ‘Status’ component aims to present the data that will allow assessment of each SDG 6 target and indicator while considering aspiration in 2030. This questionnaire is organised systematically. At the bottom of the page, a button allows the user to save the answers already entered in the questionnaire.
               <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>

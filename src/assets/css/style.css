@@ -1186,3 +1186,7 @@ background: #1f487c;
         float: left !important;
         margin-left: 0px !important;
     }
+   .reduce-height {
+      width: 100%;
+    object-fit: cover;
+  }
