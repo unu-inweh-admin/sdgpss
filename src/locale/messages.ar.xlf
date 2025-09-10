@@ -1,0 +1,2327 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="994363f08f9fbfa3b3994ff7b35c6904fdff18d8" datatype="html">
+        <source>Profile</source>
+        <target>الملف الشخصي</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/header/header.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/online-course-header/online-course-header.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bf6a12fbbfe88cde468b5d328c527e3cb09bdd60" datatype="html">
+        <source>Manage Team</source>
+        <target>إدارة الفريق</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/header/header.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/online-course-header/online-course-header.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="e9b20820eab2b7caad859fd12f5e211cdb4eae88" datatype="html">
+        <source>Feedback</source>
+        <target>ردود فعل</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/header/header.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/online-course-header/online-course-header.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+
+<trans-unit id="91d172bae74bb7d3d66acb55e1dddfd1035eef1d" datatype="html">
+        <source>Feedback</source>
+        <target>ردود فعل </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+
+
+      <trans-unit id="bb694b49d408265c91c62799c2b3a7e3151c824d" datatype="html">
+        <source>Logout</source>
+        <target>خروج </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/header/header.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/online-course-header/online-course-header.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="446ded550c1681644a10ce890cb8965d76f9ccfe" datatype="html">
+        <source>SDG 6 Policy Support System (SDG-PSS)</source>
+        <target>نظام دعم السياسات للهدف 6 من أهداف التنمية المستدامة</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/landing/landing.component.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="cb1b1bfe729181f1c5fa5d4a9d7c3cb7e4e254e7" datatype="html">
+        <source>SDG-PSS is designed as part of the project <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘​Water in the World We Want​’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to enable government actors and stakeholders to better collaborate to create national-level evidence around SDG 6, its targets and indicators.</source>
+      <target>تم تصميم نظام دعم السياسات للهدف 6 في نطاق مشروع <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> « المياه في العالم الذي نريده » <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>  لتمكين الجهات الحكومية الفاعلة و خبراء المياه والباحثين من التعاون وإنتاج أدلة على المستوى الوطني بشأن البيئات التمكينية للهدف 6 من أهداف التنمية المستدامة</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5499b81e5db6d551e39b1731b360d787148bfea2" datatype="html">
+        <source>Introduction</source>
+        <target>المقدمة</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/online-course-header/online-course-header.component.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="16f48e8858552177f3da7a0ccf2449b2522ebe14" datatype="html">
+        <source>Components</source>
+        <target>المكوّنات  </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/online-course-header/online-course-header.component.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="559d4fcc76496db081849e014954cf9a917557b2" datatype="html">
+        <source>Summary <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>View</source>
+<target> الملخّص <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>الشامل</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="83620dd051ef26eaeed803430e959207ae857677" datatype="html">
+        <source>Online <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>course</source>
+        <target>تدريب <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>إلكتروني</target>
+                <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register button" datatype="html">
+        <source>Register</source>
+        <target>تسجيل</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/login/login.component.ts</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="08c74dc9762957593b91f6eb5d65efdfc975bf48" datatype="html">
+        <source>Username</source>
+        <target>إسم المستخدم</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/login/login.component.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="c32ef07f8803a223a83ed17024b38e8d82292407" datatype="html">
+        <source>Password</source>
+        <target>كلمة العبور</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/login/login.component.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="login button" datatype="html">
+        <source>Login</source>
+        <target >  الدخول </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/login/login.component.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6255a8674662e55d6ccc3ad46cc1dd0dd6394d75" datatype="html">
+        <source>Forgot Password?</source>
+        <target>استعادة كلمة العبور؟</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/login/login.component.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="c73a0dcbea512ca613e72aa4ca635ecd31c386ee" datatype="html">
+        <source> Register</source>
+        <target>تسجيل</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="c83b838d845690bcb897f775f53b5316535306dc" datatype="html">
+        <source>First Name</source>
+        <target>الإسم</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="cab468dd7303f0863af969989f3c1a1475740415" datatype="html">
+        <source>First Name is required</source>
+        <target>الاسم</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="166b2cc65003221ff5f3ec05d5baca41e6821396" datatype="html">
+        <source>Last Name</source>
+        <target>اللقب</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="cc2e75a51145dfc8b511b8a47175f9b65f82d9c7" datatype="html">
+        <source>Last Name is required</source>
+        <target>مطلوب اللقب</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="244aae9346da82b0922506c2d2581373a15641cc" datatype="html">
+        <source>Email</source>
+        <target>البريد الإلكتروني</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="e5e46e30a9f59991b860a8e2b47f2e623cb51dea" datatype="html">
+        <source>Please enter a valid email</source>
+        <target>ادخل البريد الالكتروني</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="c36a66f2107e8da5371ebc9d15c2008dff567f46" datatype="html">
+        <source>Role</source>
+        <target>الدّور/ العضوية</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="18280fd7c30c26d3cc033e13de819b0c80fc602a" datatype="html">
+        <source>Select a role</source>
+        <target>عضو الفريق الوطني</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+
+    <trans-unit id="d38cb9d9a08a11a86046f71a6c65921002798c25" datatype="html">
+        <source>Generic User</source>
+        <target>مستخدم عام</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+
+      <trans-unit id="84d64470a1b405bdd7edeab8bf38d4d39b96069f" datatype="html">
+        <source>Please select a role</source>
+        <target>حدد المهمة أو المهنة</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="632168853816bae4675566778cffcead1db7f13d" datatype="html">
+        <source>Country (Team)</source>
+        <target>البلد</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="08aafeb99eab21c181b2a3653b0ed5ce9e3a428b" datatype="html">
+        <source>Select a country</source>
+        <target>حدد البلد</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="63a0fbc927d60c9e57d515971230c1963306819e" datatype="html">
+        <source>Please select a country</source>
+        <target>حدد البلد</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="f3a58c8a81b9ffda26a154eae25a422c9f7de37b" datatype="html">
+        <source>Organization</source>
+        <target>المنظمة</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="51acbed9146dfd137a7e09c173c29d844fa3d6a9" datatype="html">
+        <source>Organization is required</source>
+        <target>المنظمة مطلوبة</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+      </trans-unit>
+
+  <trans-unit id="2a385b95fb87d814316c694b1c4546b1aafc2c38" datatype="html">
+        <source>User Profile</source>
+<target>ملف تعريفي للمستخدم</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+
+      </trans-unit>
+
+      <trans-unit id="0070e83d11da39d6f4bb95065c2675db1610b419" datatype="html">
+        <source>Username is required</source>
+        <target>اسم المستخدم مطلوب</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="30a35c6d84db6d6fc3e79ed627ecc48c18c41135" datatype="html">
+        <source>Password is required, it should have 8 characters, atleast 1 alphabet and 1 digit</source>
+        <target>كلمة العبور مطلوبة، يجب أن تتكون من 8 أحرف، وحروف أبجدية واحدة على الأقل، ورقم واحد</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">60</context>
+        </context-group>
+      </trans-unit>
+       <trans-unit id="1e20f8b8a4706526c9024cc2f39d568345d100dc" datatype="html">
+        <source>Password is required</source>
+        <target>كلمة العبور مطلوبة</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/login/login.component.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+
+      <trans-unit id="cfc2f436ec2beffb042e7511a73c89c372e86a6c" datatype="html">
+        <source>Register</source>
+        <target>تسجيل</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/admin/admin.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/landing/landing.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="d7b35c384aecd25a516200d6921836374613dfe7" datatype="html">
+        <source>Cancel</source>
+        <target>إلغاء</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="41bd1bd83c18fe4b2b4f2506417d9d3320df8ea4" datatype="html">
+        <source>Working with limited data on SDG 6</source>
+        <target>العمل على الهدف 6 بِبيانات محدودة</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="58ad0ffbc80e2eceb8cd24295eb609d476a609d6" datatype="html">
+        <source>The SDG-PSS is a free tool available online designed to support countries to generate evidence on the enabling environment to achieve SDG 6. The tool provides countries with a collaborative platform where water experts and researchers from different sectors can work together to generate evidence critically needed on SDG 6 to inform and act on decision and policymaking processes.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                The unique aspect of SDG-PSS is in its ability to support evidence-based decision and policymaking for SDG 6 under limited data circumstances. As data gaps may be potentially narrowed over the next years, experience from countries already using this tool suggests that critical evidence will be still missing at the same time as new policies are implemented and decisions are taken to deliver on SDG 6. To overcome these limitations, the SDG-PSS allows water experts, researchers, and government actors to visualize gaps across key policy dimensions of SDG 6 targets and indicators, while assessing the progress from the evidence already available from limited data.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                The tool is organized around six policy critical components (Figure 1). These policy critical components of SDG-PSS were defined during the conceptualization of the tool with water experts from the SDG-PSS Regional Hub countries – Republic of Korea, Pakistan, Tunisia, and Costa Rica. In addition to the six policy critical components, the SDG-PSS has a component ‘Status’ to present data trends on different targets and indicators of SDG 6. This component helps the users of the tool in visualizing water-related datasets, and presenting different aspirational outcomes for SDG 6 targets and indicators.
+
+                Two criteria were used for the selection of these components: first, their ability to encourage the creation of national enabling environments to achieve SDG 6, and second, the support of the component by at least one tool, system or framework developed by an authoritative body.
+
+            </source>
+            <target>نظام دعم السياسات هو أداة مجانية متوفّرة على شبكة الإنترنات وهي مصمّمَة لدعم الدول لِانتاج الأدلة المتعلّقة بالبيئات التمكينيّة لهدف التنمية المستدامة السادس. توفر هذه الأداة للدول و الحكومات منصة تعاونية حيث يمكن لخبراء المياه والباحثين من مختلف القطاعات العمل معًا على انتاج الأدلة اللازمة، لهدف ابلاغ صنّاع القرار و تفعيل عمليات صنع القرار والسياسات.
+                           <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+
+                                      في نهاية المطاف ، يهدف نظام دعم السياسات إلى دعم القرار القائم على الأدلة و إلى صنع السياسات في ظلّ محدودية المعلومات و المعطيات المتعلّقة بالهدف-6. بالرّغم من انه من المتوقع ان تتقلص الثغرات المتعلقة بالمعطيات في السنوات القادمة، ، تشير خبرة الدول التي استخدمت هذا النظام إلى أن الأدلة الأساسية ستظل مفقودة او محدودة في نفس الوقت الذي يتم فيه تنفيذ سياسات جديدة أو عند اتخاذ القرارات لتحقيق الهدف السادس من أهداف التنمية المستدامة. للتغلب على هذه القيود، يسمح نظام دعم السياسات لخبراء المياه والباحثين والجهات الحكومية الفاعلة،  بتحديد فجوات الأبعاد السياسات ألأساسية و المتعلقة بغايات ومؤشرات الهدف 6 من أهداف التنمية المستدامة ، و في نفس الوقت تقييم التقدم المحرز من خلال الأدلة المتوفرة من قبل.
+                          <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+
+
+تم تنظيم نظام دعم السياسات حول ستة مكوِّنات سياسيّة حاسمة (الشكل 1) التي تمًّ تحديدها، أثناء التخطيط للأداة بمساعدة خبراء المياه المنخرطين و المساهمين في المشروع . تم استخدام معيارين لاختيار هذه المكونات: أولاً ، قدرتها على تشجيع و إنشاء بيئات وطنية تمكينية لتحقيق الهدف 6 من أهداف التنمية المستدامة ، وثانيًا ، أن يكون االمكوِّن مدعوما بأداة أو نظام أو إطار واحد على الأقل و الذي تم تطويره سابقا بواسطة جهة رسمية.
+                          <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+
+          بالإضافة إلى هذه المكونات السياسية الحاسمة الستة ، فإن نظام دعم السياسات له مكون اضافي وهو "الحالة" الذي يعكس الاتجاه العام للبيانات المتعلقة بالأهداف والمؤشرات المختلفة للهدف 6. يساعد هذا المكون مستخدمي االنظام على الرؤية الشاملة للمعطيات المتعلقة بالمياه ، و في تقديم مختلف النتائج المطموحة لتحقيق الهدف 6 من أهداف التنمية المستدامة.
+            </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dfade1774bc04743620cc6769d3144a6aff66676" datatype="html">
+        <source>Figure 1	Policy critical components of the SDG-SSS</source>
+        <target>Componentes políticos críticos del SSP-ODS.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+
+      <trans-unit id="17f45e452a19c7b596e0e59b32bad8a9425d9d98" datatype="html">
+        <source>Figure 1	Policy critical components of the SDG-PSS</source>
+        <target>الشكل 1 : المكونات الحاسمة السياسية لِنظام دعم السِّياسات</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+
+      <trans-unit id="3d3892566219a0525249f155bde26d484e9effad" datatype="html">
+        <source>​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> User Guide.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​</source>
+        <target>​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> دليل المستخدم. <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+
+
+
+      <trans-unit id="cda31dbd724cf5f4fa7a4274d9120651490c8a8c" datatype="html">
+        <source>Back</source>
+        <target>السابق</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">124</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="f732c304c7433e5a83ffcd862c3dce709a0f4982" datatype="html">
+        <source>Next</source>
+        <target>التالي</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/overview/overview.component.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">125</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="feb5d3c00a7df4045e9a59a0314d5a90431ee772" datatype="html">
+        <source>Summary View</source>
+        <target>الملخّص الشامل</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/online-course-header/online-course-header.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="0d7360627514629c41c4676f8d2682e9db4efb5e" datatype="html">
+        <source>The summary view is the highest-level overview of all policy critical components of SDG-PSS where data entered in the policy critical components is transformed into useable evidence. In the summary view, the datasets are synthesised and analysed to present key evidence that best assesses the progress against each SDG 6 target and indicator at the national level.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Reading across the summary view, each policy critical component of SDG-PSS is summarised under sub-components. The framework shows all evidence at the indicator-level and uses colour coding to easily identify progress across four classifications (adequate progress, in development, inadequate progress, and unknown/no data), and facilitates the identification of interlinkages between evidence in the summary view and the reporting pages (Figure 3).
+
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+<x id="TAG_IMG" ctype="image" equiv-text="&lt;img/&gt;"/>
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+</source>
+
+
+<target>الملخص الشامل يقدم نظرة شاملة وعلى أعلى مستوى لجميع المكونات السياسية الحاسمة لنظام دعم السياسات حيث أنّ المعطيات التي يُتم إدخالها في المكونات السياسية الحاسمة ، تتحوّل الى أدلّة قابلة للاستخدام. في الملخّص الشامل، يتم جمع كلّ المعطيات وتحليلها لتقديم أهمّ الأدلة التي يمكن ان تقيّم على أفضل وجه، التقدم المحرز لكلّ غاية أو مؤشر للهدف6 على المستوى الوطني.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+من خلال الاطلاع على الملخّص الشامل ، يتم تلخيص كل مكون سياسي حاسم في نظام دعم السياسات في مكونات فرعية. و لكل مؤشر، تظهر جميع الأدلة و ذلك باستخدام رمز لونيً موحّد لتسهيل تصنيف درجة التقدم الى:  تقدم جيد ، في تطوّر ، تقدم غير كافي ، معطيات غير متوفرة أومجهولة ، وهوما يسهل تحديد العلاقة بين الأدلة المُتحصل عليها في الملخص الشامل وصفحات التقرير.
+
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+<x id="TAG_IMG" ctype="image" equiv-text="&lt;img/&gt;"/>
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+</target>
+
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="678484b2f6ad2d6f6d2f1287bb4fc3d8a5beb465" datatype="html">
+        <source>Figure 3	Colour codes used to identify progress across SDG 6 indicators.</source>
+        <target>الشكل 3: رموز الألوان المستخدمة لتحديد مدى التقدم في مؤشرات الهدف السادس</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/summary/summary.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="intro header Home" datatype="html">
+        <source>Home</source>
+        <target>الصفحة الرئيسية</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/header/header.component.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/online-course-header/online-course-header.component.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="intro header Introduction" datatype="html">
+        <source>Introduction</source>
+        <target>المقدمة</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/header/header.component.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="intro header Overview" datatype="html">
+        <source>Overview</source>
+        <target>نظرة عامة</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/header/header.component.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="intro header Four Elements" datatype="html">
+        <source>Two Elements</source>
+        <target>العنصران الاثنان</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/header/header.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="Summary View short" datatype="html">
+        <source>Summary View</source>
+        <target>الملخّص الشامل</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/header/header.component.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="Ecourse short" datatype="html">
+        <source>Online course</source>
+        <target>تدريب إلكتروني</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/header/header.component.ts</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="e3ed1b19e346dcdae8e77841ccddb800b2817c08" datatype="html">
+        <source>The Sustainable Development Goal 6 Policy Support System (SDG-PSS) was developed by the United Nations University Institute for Water, Environment and Health (UNU-INWEH), the United Nations Office for Sustainable Development (UNOSD), the Ministry of Environment, Republic of Korea (MOE), the Korea Environment Corporation (K-eco) and national partners from Costa Rica, Pakistan, and Tunisia as part of the project
+            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Water in the World We Want’.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
+<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>"المياه في العالم الذي نريده"<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
+</source>
+<target>تمّ تطويرنظام دعم السياسات الخاص بالهدف السادس من أهداف التنمية المستدامة، من قبل معهد جامعة الأمم المتحدة للمياه والبيئة و الصحة،  مكتب الأمم المتّحدة للتنمية المستدامة وزارة البيئة لجمهورية كوريا ، المؤسسة الكورية للبيئة و وشركاء وطنيون من كوستاريكا و باكستان و تونس في اطار مشروع
+            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>"المياه في العالم الذي نريده"<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
+            </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+
+
+
+      <trans-unit id="b1d935ce1f6e68fa41a8c1b7627f28cb6b9f0697" datatype="html">
+        <source>The SDG-PSS was created to investigate options to support decision and policymaking on the enabling environments of SDG 6. This tool was designed to help navigate limited-data conditions while providing a collaborative platform to its users – allowing them to exchange knowledge, promote evidence-based solutions and contribute to achieving SDG 6. It was planned to enable water experts and researchers to create one national-level evidence base for SDG 6.              </source>
+        <target>تم إنشاء نظام دعم السياسات كأداة للبحث في الخيارات المتاحة اللتي تمكّن من دعم اتخاذ القرار وصنع السياسات المتعلقة بصفات البيئة التمكينية و المناسبة لتحقيق الهدف-6 للتنمية المستدامة. وقد تم تصميم هذا البرنامج للمساعدة في العمل في ظروف البيانات المحدودة مع توفير فضاء تشاركي لمستعمليه الّذي يمكّنهم من تبادل المعرفة وتعزيزالحلول القائمة على الاثباتات، للمساهمة في تحقيق الهدف 6 من أهداف التنمية المستدامة . وقد صمّم هذا البرنامج بطريقة تمكّن خبراء المياه والباحثين من انشاء قاعدة بيانات موحدة على المستوى الوطني واللتي تخص الهدف 6 من أهداف التنمية المستدامة.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3c1a351c39556d221eb266a4eb91d0f5a4e7b719" datatype="html">
+        <source>Click <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Next’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to continue to the overview page with general information about SDG-PSS or click
+            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Home’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to navigate directly through different components of SDG-PSS.</source>
+
+
+
+       <target>أنقر فوق<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>"التالي"<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> للمتابعة إلى صفحة النظرة العامة التي تحتوي على معلومات عامة حول نظام دعم السياسات
+       أو أنقر فوق  <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>"الصفحة الرئيسية"<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> للتنقل مباشرة عبر المكونات المختلفة لِنظام دعم السياسات.</target>
+
+
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="92eee6be6de0b11c924e3ab27db30257159c0a7c" datatype="html">
+        <source>Home</source>
+        <target>الصفحة الرئيسية</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6472fe3f812344f00cb58c145e4a177cb50ae55d" datatype="html">
+        <source>Key feature within each SDG-PSS component</source>
+        <target>العناصرالرئيسية لمكونات نظام دعم السياسات</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="13af9572046549164cb0ac6a9eedf650df56e581" datatype="html">
+        <source>Each component of the SDG-PSS is organized around two main features: Questionnaire and Reporting.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                  Click on the buttons below to see a short description of each element. For more information and
+                  description of these elements, please read the ​​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>User Guide.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​
+              </source>
+
+
+            <target>                          كل مكوّن من نظام دعم السياسات يتضمّن عنصرين رئيسيّين : الإستبيان و التقرير.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                    انقر فوق الأزرار أدناه لمشاهدة وصف موجز لكل عنصر. لمزيد من المعلومات ووصف هذه العناصر ، يرجى​​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> الاطلاع على دليل المستخدم <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​
+              </target>
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="42ffd2ce9f460b7dd1d788716cfee8775de240d3" datatype="html">
+        <source>
+                  Questionnaire
+                </source>
+                <target>إستبيان</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="11ee3ee1d798fe0b775e690e7c129983b42eccfd" datatype="html">
+        <source>
+                  Reporting
+                </source>
+                <target>تقرير</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="d7b29d7cc05e2baf5c6052884a29a98f635fe555" datatype="html">
+        <source>The SDG-PSS builds upon several years of work around water and sanitation issues and draws on
+the already well-established tools, frameworks, and resources that are commonly used for
+water-related management at the national and international levels.
+            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+            The resource element lists the critical information about all the tools, frameworks, and resources
+considered for each component of the SDG-PSS. This is based on specific criteria to decide
+whether an indicator or measure would be included in SDG-PSS.
+          </source>
+          <target>The SDG-PSS builds upon several years of work around water and sanitation issues and draws on
+the already well-established tools, frameworks, and resources that are commonly used for
+water-related management at the national and international levels.
+            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+The resource element lists the critical information about all the tools, frameworks, and resources
+considered for each component of the SDG-PSS. This is based on specific criteria to decide
+whether an indicator or measure would be included in SDG-PSS.
+
+</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3907bc933be64636ec651b3ed61a79aeda89f911" datatype="html">
+        <source>
+            The aim of the SDG-PSS is to bring together sufficient resources from different databases to produce evidence on SDG 6. Data entry, however, can be prone to error, time-consuming, and difficult for professionals not used to the task. Therefore, the SDG-PSS uses questionnaires to make data entry easier, systematic, and more accurate.
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              Countries may choose different approaches for working with the SDG-PSS according to their available human capacity and resources. It is important that the process adopted by countries is discussed and decided between national partners interested in using the SDG-PSS. However, it is anticipated that water experts from different agencies and organizations may contribute to producing the data needed for each policy critical component of this tool, as SDG 6 targets and indicators cover a broad range of water-related dimensions. One professional might be responsible for filling in the questionnaire for a specific component in collaboration with other water professionals in the country.
+
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              It is also anticipated that some questions might be easily answered, while others might take some time and discussions with specific professionals. It is possible to use the SDG-PSS without having all the data available – the answer to a specific question can be left blank whenever the answer is unknown, or no data is available. Questionnaires should be answered annually to create an increasing evidence base to assess progress on SDG 6 targets and indicators during the SDG campaign until 2030.
+
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+
+          </source>
+
+          <target>
+
+
+
+من الأهداف الرئيسية لنظام دعم السياسات هو تجميع موارد كافية مثل المعطيات، المعلومات والتوجهات المختلفة للتحصيل على الأدلة المتعلّقة بالهدف 6. ومع ذلك، يمكن أن يكون إدخال المعطيات عرضة للخطأ أو قد يستغرق وقتًا طويلاً أو قد يكون تجميعها صعبا على بعض المهنيين، خاصّة ان كانو غير معتادين على مثل هذه المهام. لذلك، يستخدم نظام دعم السياسات الإستبيانات لجعل إدخال المعطيات أسهل ومُمنهجة وأكثر دقة.
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+
+يمكن للدول أن تختار مناهجا مختلفة للعمل على نظام دعم السياسات، و ذلك حسب قدراتها البشرية و الموارد المتاحة لها. و يجب على كل دولة مناقشة المنهج والعملية التي قرّراعتمادها مع الشركاء الوطنيين المهتمين باستخدام هذا النظام.
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+ ومن االمتوقع أيضا، أن يساهم خبراء المياه من مختلف الوكالات والمنظمات في إنتاج البيانات اللازمة لكل مكون سياسي حاسم لهذه الأداة بما أن غايات ومؤشرات الهدف 6 من أهداف التنمية المستدامة تغطي مجموعة واسعة من الأبعاد التقنية المتعلقة بالمياه. فعلى سبيل المثال، يمكن لأحد المهنيين أن يتولى مسؤلية تعمير الإستبيان الخاص بمكون معين بالتعاون مع متخصصين آخرين في مجال المياه في ذلك البلد.
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+ومن المتوقع أيضًا أنه يمكن الاجابة على بعض الأسئلة بسهولة، بينما قد يستغرق البعض الآخر المزيد من الوقت وقد يتطلّب مناقشات اضافيّة مع بعض المخّتصّين. من الممكن استخدام االنظام، حتى  في صورة عدم توفّر جميع المعطيات و ذلك بترك الإجابة على سؤال معين فارغة ان لم تتوفّر المعلومة أو عندما تكون الإجابة مجهولة. و من المفترض ان  يتمّ توفيرالإجابة على الإستبيانات بصفة سنويًة لإنشاء قاعدة أدلة  تنمو تدريجيا للتمكّن من التقدم في غايات ومؤشرات الهدف 6  من أهداف التنمية المستدامة.
+و يجدربالاشارة الى ملاحظة تخص الاستبيان المتعلّق بمكون "الحالة": كل سؤال من هذا المكون يتطلب ثلاثة إجابات: العدد المرجعي أو الأساس ، والعدد الحالي ، والعدد المطموح أو المتوقع. ربما تسبب المناقشات على المستويين الدولي والوطني بعض التأخيرات ، مما يعني أنه يمكن اختيارسنة مرجعية مختلفة لبعض الغايات والمؤشرات الهدف 6 من أهداف التنمية المستدامة.  مثلا، يمكن للمستخدم تغيير السنة المرجعية من 2015 إلى سنة أخرى. علاوة على ذلك ، قد لا تكون أرقام الأساس للعديد من المؤشرات معروفة حتى الآن. في مثل هذه الحالات، يجب تركها فارغة، وعندما يكون عدد الأساس معروفا في سنة معينة ، فإن تلك السنة ستصبح سنة الأساس لتلك الغاية أو المؤشر. العدد المطموح أو المتوقع هو مقياس لمؤشر متفق عليه وطنياً ليكون قابلاً للتحقيق ومرغوبا فيه بحلول عام 2030.
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+
+          </target>
+
+
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">83</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5ad66738d04bc339f91f02e9f25f657cc752f0bb" datatype="html">
+        <source>
+            The ‘Data’ element consists of a table that holds all the data, information, trends – the measures,
+values, and responses – that were entered into the questionnaire for each component of the
+SDG-PSS. There is one table for each component of the system.
+            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+The data element is automatically created as the users answer the questionnaire for each
+component. Therefore, to change a value in the data element, the user must go back to the
+questionnaire and revise the specific value there.
+          </source>
+          <target>The ‘Data’ element consists of a table that holds all the data, information, trends – the measures,
+values, and responses – that were entered into the questionnaire for each component of the
+SDG-PSS. There is one table for each component of the system.
+            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+
+The data element is automatically created as the users answer the questionnaire for each
+component. Therefore, to change a value in the data element, the user must go back to the
+questionnaire and revise the specific value there.
+
+</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="a07c184609ff943aa2cef930428b81705cb6d086" datatype="html">
+        <source>
+              TThe SDG-PSS aims to empower water experts, researchers, and government actors with critical evidence, where available, to define and develop national policies on the enabling environment to achieve SDG 6. The tool provides users with an automatic reporting page.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+The reporting page consists of a series of charts developed using the national level data for each policy critical component and each SDG 6 indicator. The example of chart produced by the SDG-PSS (Figure 2) shows how evidence is displayed in the reporting page. The tool shows all evidence at the indicator level and uses a colour code to easily identify progress across four classifications, i.e., adequate progress, in development, inadequate progress, and unknown/no data).
+            </source>
+           <target>
+
+يهدف نظام دعم السياسات إلى تمكين خبراء المياه والباحثين والجهات الحكومية من الأدلة الحاسمة (عند توفرها) لتحديد السياسات الوطنية وتطويرها بشأن البيئات اللتي تمكن من تحقيق هدف التنمية المستدامة 6.
+ولتحقيق هذا الهدف ، تولّد هذه الأداة  تلقائيا صفحة  تقاريرللمستخدمين.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+تتكون صفحة التقرير من سلسلة من الرسوم البيانية التي تم تطويرها باستخدام المعطيات المضافة من قبل المستخدمين، و ذلك لكل مكون سياسي حاسم ولكل مؤشر من مؤشرات الهدف 6 من أهداف التنمية المستدامة. يوضح مثال الرسم البياني (الشكل 2) الذي تم إنتاجه بواسطة نظام دعم السياسات، كيفية عرض الأدلة في صفحة التقارير.
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+تُظهر الأداة جميع الأدلة على مستوى المؤشر وتستخدم رموزًا لونيًة موحدة التي تعكس درجة التقدم عبرأربعة تصنيفات (مثلا : جيد ، في تطور، غير كافي ،مجهول). يمكن ببساطة نسخ هذه الرسوم البيانية ولصقها لهدف إعداد مراجع أو تقارير أخرى. تقوم الأداة أيضًا بإنشاء ملف " بي-دي-اف " لجميع الرسوم البيانية التي تم إنتاجها في صفحة التقارير.
+            </target>
+
+
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">110</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5fed517c491af305d8bd2ea0e8e5db1430b765d1" datatype="html">
+        <source>Figure 2	Example of a chart produced in the reporting page of SDG-PSS.</source>
+        <target>الشكل ٢ :مثال على الرسم البياني الذي تم إنتاجه في صفحة التقاريرلنظام دعم السياسات</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/four-element/four-element.component.ts</context>
+          <context context-type="linenumber">118</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="81b97b8ea996ad1e4f9fca8415021850214884b1" datatype="html">
+        <source>Status</source>
+        <target>الحالة</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ce9dfdc6dccb28dc75a78c704e09dc18fb02dcfa" datatype="html">
+        <source>Capacity</source>
+        <target>القدرات</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5681458deed6abb82231868ade8d1aabd30e2547" datatype="html">
+        <source>Finance</source>
+        <target>التمويل</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="Policy Header" datatype="html">
+        <source>Policy &amp; Institutional</source>
+        <target>السياسات والمؤسسات</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="003d4f5e4909ccf01b6a204c688fd6dab15c20bd" datatype="html">
+        <source>Gender</source>
+        <target>النوع الإجتماعي</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">42</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1bf8f12b4ec5c926520b8f9122639584aaf83f93" datatype="html">
+        <source>DRR/Resilience</source>
+        <target>الحد من مخاطر الكوارث/ الصمود</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="732607878131a975bacba6aaa752c43e94dde43e" datatype="html">
+        <source>Integrity</source>
+        <target>النزاهة</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ef0ae9df6bf6023f3502044d0b1db205016fd69c" datatype="html">
+        <source>SDG 6 Policy Support System</source>
+        <target>نظام دعم السياسات للهدف 6 من أهداف التنمية المستدامة</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="Policy round" datatype="html">
+        <source>Policy &amp; Institutional</source>
+        <target>السياسات والمؤسسات</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4a7f8de91feeab609c1eb589c514f0467c76d715" datatype="html">
+        <source>Functional user</source>
+        <target>مستخدم عام</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/admin/admin.component.ts</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ba18419475f3064e3d8541cfca96aea9c147ba3f" datatype="html">
+        <source>Viewer user</source>
+        <target>المستخدم المشاهد</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/admin/admin.component.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="d5de36d2d62166c6d57ca294d837ed34636a43b8" datatype="html">
+        <source>Technical user</source>
+        <target>المستخدم الفني</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/admin/admin.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ca2283fc765b9f44b69f0175d685dc2443da6011" datatype="html">
+        <source>Administrator</source>
+        <target>المسؤول</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/admin/admin.component.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="c60b9467190df31ff3d8275721fde4e1618615cb" datatype="html">
+        <source>Water-Related Sustainable Development Goals</source>
+        <target>هدف التنمية المستدامة المتعلق بالمياه – الهدف السادس-</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-resource/capacity-resource.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-report/finance-report.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-quest/finance-quest.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-report/policy-report.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-quest/gender-quest.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-report/gender-report.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-quest/resilience-quest.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-report/resilience-report.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-quest/transparency-quest.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-report/transparency-report.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="0e7952a0beacfcaffa98a690342d50df8b3c47e2" datatype="html">
+        <source>Capacity - Resources</source>
+        <target>Capacity - Resources</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-resource/capacity-resource.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="452ef1b96854fe05618303ee601f8fed3b866c9f" datatype="html">
+        <source>Resources</source>
+        <target>الموارد</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-resource/capacity-resource.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance/finance.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender/gender.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy/policy.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience/resilience.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-data/capacity-data.component.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-data/finance-data.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-data/policy-data.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-data/gender-data.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-data/resilience-data.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency/transparency.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-data/transparency-data.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="a3610afa5244d3e0c2ae5c88648d637f5080d0d5" datatype="html">
+        <source>Questionnaire</source>
+        <target>استبيان</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-resource/capacity-resource.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance/finance.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender/gender.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy/policy.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience/resilience.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-data/capacity-data.component.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-report/finance-report.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-quest/finance-quest.component.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-data/finance-data.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-data/policy-data.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-report/policy-report.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-data/gender-data.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-quest/gender-quest.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-report/gender-report.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-data/resilience-data.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-quest/resilience-quest.component.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-report/resilience-report.component.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency/transparency.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-quest/transparency-quest.component.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-data/transparency-data.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-report/transparency-report.component.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5ad4eecbd0fe09c34678fefce317a052af39dc96" datatype="html">
+        <source>Data</source>
+        <target>البيانات</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-resource/capacity-resource.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance/finance.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender/gender.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy/policy.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience/resilience.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-data/capacity-data.component.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-data/finance-data.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-data/policy-data.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-data/gender-data.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-data/resilience-data.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency/transparency.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-data/transparency-data.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="b3d233979eca90dd4e9d9050a1e67f1299928043" datatype="html">
+        <source>Reporting</source>
+        <target>تقرير</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-resource/capacity-resource.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance/finance.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender/gender.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy/policy.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience/resilience.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-data/capacity-data.component.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-report/finance-report.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-quest/finance-quest.component.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-data/finance-data.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-data/policy-data.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-report/policy-report.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-data/gender-data.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-quest/gender-quest.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-report/gender-report.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-data/resilience-data.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-quest/resilience-quest.component.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-report/resilience-report.component.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency/transparency.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-quest/transparency-quest.component.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-data/transparency-data.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-report/transparency-report.component.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="721735707075e53e31a14b719a34553ca364b8d0" datatype="html">
+        <source>Capacity - Questionnaire</source>
+        <target>ادخال البيانات – مكون " تقييم القدرات"</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="328ebccc75fd0b78f0a4093b4297a11f82226200" datatype="html">
+        <source>The answers to this questionnaire will allow the SDG-PSS to present an overarching perspective of the critical priorities, needs and gaps concerning water-related policies. The approach and process used to answer this questionnaire may vary between countries. However, the key to answer this questionnaire is to conduct a high-level discussion and reach an agreement with different water experts involved in the collection of the data for this component.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+
+              Since SDG 6 targets and indicators cover a wide range of water-related dimensions, water experts from different agencies and institutions may answer these questions differently based on a specific SDG 6 target or indicator.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+
+              This questionnaire is organised systematically. At the bottom of the page, a button allows the user to save the answers already entered in the questionnaire.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+
+
+For more information and description of this component, please go to the
+</source>
+
+<target>الأجوبة المتحصل عليها في هذا الإستبيان، تمكّن نظام دعم السياسات من تقديم منظور شامل للأولويات والفجوات والضروريات الحرجة بما يتعلّق بالسياسات المرتبطة بالهدف السادس من أهداف التنمية المستدامة. قد تختلف الطريقة والعملية المستخدمة للإجابة على هذا الإستبيان بين الدول، و لكن مفتاح الإجابة عليه يكمن في إجراء مناقشات رفيعة المستوى و في التوصل إلى اتفاق مع مختلف خبراء المياه المشاركين في جمع البيانات لهذا المكون السياسي الحاسم.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+
+نظرًا لأن غايات ومؤشرات الهدف-6 تغطي مجموعة واسعة من المجالات المتعلقة بالمياه ، فانه يمكن لخبراء المياه من الوكالات والمؤسسات المتنوعة أن يجيبواعلى هذه الأسئلة بشكل مختلف حسب غاية أومؤشر محدد للهدف 6 من أهداف التنمية المستدامة.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+
+تم تنظيم هذا الإستبيان بشكل ممنهج. ومع ذلك ، يمكن أن يكون إدخال المعطيات مستهلكًا للوقت ومعقدًا. في أسفل الصفحة ،هناك زر يتيح حفظ الإجابات اللتي تم إدخالها من قبل المستخدم في الإستبيان. <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+
+
+للمزيد من المعلومات حول هذا المكون ، يرجى الاطلاع على
+
+</target>
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-quest/finance-quest.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-quest/gender-quest.component.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-quest/resilience-quest.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-quest/transparency-quest.component.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="34557152cff7bc7db72a2a8706794d7fba4bac86" datatype="html">
+        <source>Reset Password</source>
+        <target>إعادة تعيين كلمة العبور</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9b2fd2a81342b5821f47ce0e6f2383b1403fd659" datatype="html">
+        <source>Email is required</source>
+        <target>البريد الإلكتروني مطلوب</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="06c663bf1474713f57551123a46b34318543b67d" datatype="html">
+        <source>Reset</source>
+        <target>إعادة ضبط</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6765b4c916060f6bc42d9bb69e80377dbcb5e4e9" datatype="html">
+        <source>Login</source>
+        <target>الدخول</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dbf17235245d8ff9b959789fcbe8a2d788c8ccc3" datatype="html">
+        <source>A link to reset your password was sent.</source>
+        <target>A link to reset your password was sent.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/forgot-password/forgot-password.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="e80c9311fde2460c52897d238e4af026c85170e7" datatype="html">
+        <source>Status - Resources</source>
+        <target>Status - Resources</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="b6c9f41d49b5a5d21ea1a44bbdaab2ec5959ce75" datatype="html">
+        <source> Tool/Resource </source>
+        <target>Tool/Resource</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="56fa3b5903c8b17d50550d2140939b24a4cdc210" datatype="html">
+        <source> Link to tool/resource </source>
+        <target>Link to tool/resource</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9625428befd6626285ddc568371b1f465c3f31d9" datatype="html">
+        <source> Data source  </source>
+        <target>Data source</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5b731d0a807726223e6ce457dd2ca3fbca0d614c" datatype="html">
+        <source> Link to data source </source>
+        <target>Link to data source</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="190e575c0f5878c9aeae01b7c476af4909eb12c7" datatype="html">
+        <source> Indicator number in tool/resource </source>
+        <target>Indicator number in tool/resource</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="56ca278d3b67aafc4b34fb4b72d667100d7d0807" datatype="html">
+        <source> Used in SDG-PSS </source>
+        <target>المستخدمة في نظام دعم السياسات</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1568f05d5dfe6c7d5120e8ada1d8bd5b41ac5107" datatype="html">
+        <source> Indicator title </source>
+        <target>Indicator title</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="37530381135b8be80d0d2e5c722fc2ae4bc3e6d7" datatype="html">
+        <source> Measure/Question/Sub-indicator</source>
+        <target>Measure/Question/Sub-indicator</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4742dbf4632afedf99234e1524046f644f4342bf" datatype="html">
+        <source> Data description </source>
+        <target>Data description</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status/status.component.ts</context>
+          <context context-type="linenumber">91</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="494331ec2616140d51ac6d4f1a324cdfd39dfd38" datatype="html">
+        <source>Finance - Resources</source>
+        <target>Finance - Resources</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance/finance.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8e40eca1b86a78aa1161e0901730d4fc38f2ce80" datatype="html">
+        <source>Gender - Resources</source>
+        <target>Gender - Resources</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender/gender.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="95cf31e2175332e24e005b3990267c3432c757c6" datatype="html">
+        <source>Policy and Institutional - Resources</source>
+        <target>Policy and Institutional - Resources</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy/policy.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="cce7b6958d384b116f95d6e6e170a5b2f08f62e9" datatype="html">
+        <source>DRR/Resilience - Resources</source>
+        <target>DRR/Resilience - Resources</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience/resilience.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="77de8f1e5fbfff92b8072339424043e1fc1917d7" datatype="html">
+        <source>Capacity - Data </source>
+        <target>Capacity - Data </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-data/capacity-data.component.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="046ca94125e816ed5c0fa77bdc0a5ee67a206b3e" datatype="html">
+        <source>Capacity - Reporting</source>
+        <target>تقرير-القدرات</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="e698cf11a7fc42e2aa8aa59018e123f806ecd5db" datatype="html">
+        <source>Generate<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>PDF</source>
+        <target> توليد بي-دي-اف </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-report/finance-report.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-report/policy-report.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-report/gender-report.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-report/resilience-report.component.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-report/transparency-report.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2c80ef7829988a9ac8d0003eff26bbcbe9f962e1" datatype="html">
+        <source>Finance - Reporting</source>
+        <target>  التمويل-تقرير</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-report/finance-report.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="c8dccf5d07e50f7b1db923b6077d7bb5beaa37fd" datatype="html">
+        <source>Finance - Questionnaire</source>
+        <target>ادخال البيانات – مكون " التقييم المالي " </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-quest/finance-quest.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4aaea2ecae791b9f41f9e13da4f8ccf4461d7607" datatype="html">
+        <source>Finance - Data</source>
+        <target>Finance - Data</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-data/finance-data.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="a5efa08bceb81a17f7fb3320295c4f69b262ada8" datatype="html">
+        <source>Policy &amp; Institutional - Data</source>
+        <target>Policy &amp; Institutional - Data</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-data/policy-data.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="17f4b9e05d5096385a69043b34b0d139688903a4" datatype="html">
+        <source>Policy &amp; Institutional - Questionnaire</source>
+        <target>ادخال البيانات – مكون " تقييم السياسات والمؤسسات"</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3a94f51f31a44f8de5ab3d8854a2960c0f1c0845" datatype="html">
+        <source>Policy &amp; Institutional - Reporting</source>
+        <target>تقرير-السياسات والمؤسسات </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-report/policy-report.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="201c456cba5ee09c49b3c77363b5c453039653e5" datatype="html">
+        <source>Gender - Data</source>
+        <target>Gender - Data</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-data/gender-data.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="e3a2617431aa1ccbd3902e954f70b621e125f335" datatype="html">
+        <source>Gender - Questionnaire</source>
+        <target>ادخال البيانات – مكون "النوع الإجتماعي "</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-quest/gender-quest.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="edd437a5c5fad7d7f57faea52c10cfa4bf2a23b9" datatype="html">
+        <source>Gender - Reporting</source>
+        <target>تقرير-النوع الإجتماعي</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-report/gender-report.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="a880393e3962b3d3d5bff64a5cd1d11dfaa63205" datatype="html">
+        <source>DRR/Resilience - Data</source>
+        <target>DRR/Resilience - Data</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-data/resilience-data.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="d8cbd48785d0cb748c71ab3ee8176b7a1478659f" datatype="html">
+        <source>DRR/Resilience - Questionnaire</source>
+        <target>ادخال البيانات–مكون"الحدمن مخاطرالكوارث والصمود"</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-quest/resilience-quest.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9d07c569a68832fa90275d86a34633d053c014c3" datatype="html">
+        <source>DRR/Resilience - Reporting</source>
+        <target>تقرير-الحد من مخاطر الكوارث/ الصمود</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-report/resilience-report.component.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5299c926db5e37a1a621f81135f58e43e9e29520" datatype="html">
+        <source>Integrity - Resources</source>
+        <target>Integrity - Resources</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency/transparency.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4698132fd785274f164258921c420028166ceb29" datatype="html">
+        <source>Integrity - Questionnaire</source>
+        <target>ادخال البيانات – مكون " تقييم النزاهة"</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-quest/transparency-quest.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="b1a05a4dca4368f77071e38a999f0eabef65a1ec" datatype="html">
+        <source>Integrity - Data</source>
+        <target>Integrity - Data</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-data/transparency-data.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="fe5baa9f5be1a0828ae89faec126785e7f4957af" datatype="html">
+        <source>Integrity - Reporting</source>
+        <target>النزاهة - تقرير</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-report/transparency-report.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ab37258d87fd398a63d10ea34d77171b237b6135" datatype="html">
+        <source>Status - Reporting</source>
+        <target>تقرير الحالة</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-report/status-report.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="79ab3a0b4b34763f55467358e0828e900bbbc87e" datatype="html">
+        <source>Status - Data</source>
+        <target>Status - Data</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3ee04bf4fa2729305086bf1cd965353004e33919" datatype="html">
+        <source> Target </source>
+        <target>الغاية</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1bdc4819285a8798c6da0ee2ea37d80562319c4a" datatype="html">
+        <source> Indicator </source>
+        <target>المؤشر</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9310eb7d161a1cd56607033f696ab6039337e609" datatype="html">
+        <source>Measure</source>
+        <target>Measure</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4cf0728fcf2b0af16de94c2f57dafddcc0ff1a59" datatype="html">
+        <source>Unit</source>
+        <target>Unit</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="014a15d4ebbce4df1fde8e5c1a120bed613cb028" datatype="html">
+        <source>Baseline</source>
+        <target>Baseline</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="bd5a3b1c5a3c185c7bbb0e09a061d4cdc88ce5ad" datatype="html">
+        <source>Current</source>
+        <target>Current</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="22f63a001a7b7b8f4d371c7f90463603e95d6119" datatype="html">
+        <source>Aspiration (2030)</source>
+        <target>Aspiration (2030)</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
+          <context context-type="linenumber">53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="e5dee82f5b89e6efcf70ff4e60901f3d5c992160" datatype="html">
+        <source>Status - Questionnaire</source>
+        <target>ادخال البيانات – مكون "الحالة"</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="48cff5f40f1ddbe4581b98cf86ddde3713b1ae31" datatype="html">
+        <source>
+        The questionnaire for the ‘Status’ component aims to present the data that will allow assessment of each SDG 6 target and indicator while considering aspiration in 2030. This questionnaire is organised systematically. At the bottom of the page, a button allows the user to save the answers already entered in the questionnaire.
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              For more information and description of this component, please go to the
+              ​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> User Guide<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​.
+
+              </source>
+
+<target>
+يهدف الإستبيان الخاص بمكون "الحالة" إلى تقديم المعطيات التي ستسمح بتقييم كل غاية أومؤشر من الهدف-6 من أهداف التنمية المستدامة، مع الاخذ بعين الاعتبار الطموحات المنشودة لسنة 2030.
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+             تم تنظيم هذا الإستبيان بشكل منهجي. ومع ذلك ، يمكن أن يكون إدخال البيانات مستهلكًا للوقت ومع قدًا. لذلك  يمكن للمستخدمن حفظ الإجابات التي يتم إدخالها بواسطة الزرالمتواجد في أسفل الصفحة.
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+
+             للمزيد من المعلومات حول هذا المكون ، يرجى الاطلاع على
+              ​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> دليل المستخدم.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​</target>
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1b5f5bc432015f3eff11c80905ed3555d1a65be8" datatype="html">
+        <source>
+                Supporting Information
+              </source>
+              <target>دعم المعلومات</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">95</context>
+        </context-group>
+      </trans-unit>
+
+
+     <trans-unit id="305525ffe20709e4a7c37d906948cd0fd6c43870" datatype="html">
+        <source>Save</source>
+        <target>حفظ</target>
+        <context-group purpose="location">
+         <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.html</context>
+          <context context-type="linenumber">214</context>
+        </context-group>
+      </trans-unit>
+
+
+      <trans-unit id="f262f88413608960abb5afc1d681121d30754aa1" datatype="html">
+        <source>Submit Form</source>
+        <target>تقديم الاستمارة</target>
+        <context-group purpose="location">
+        <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.html</context>
+          <context context-type="linenumber">211</context>
+        </context-group>
+      </trans-unit>
+
+      <trans-unit id="b274c6c4865723765e0d770e05d6f7fd62c52b64" datatype="html">
+        <source>Submit Form</source>
+         <target>تقديم الاستمارة</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.html</context>
+          <context context-type="linenumber">474</context>
+        </context-group>
+      </trans-unit>
+
+        <trans-unit id="e3ecba3be2508083e789456a53060281e1108771" datatype="html">
+        <source>Save</source>
+                <target>حفظ</target>
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.html</context>
+          <context context-type="linenumber">477</context>
+        </context-group>
+      </trans-unit>
+
+
+      <trans-unit id="dff11c9e24231530cc0e9ca9b0269e9a92ec984d" datatype="html">
+        <source>Save</source>
+                <target>حفظ</target>
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.html</context>
+          <context context-type="linenumber">477</context>
+        </context-group>
+      </trans-unit>
+
+
+
+      <trans-unit id="54da20d3b2edef57b1458a11d3bf30e8e8002167" datatype="html">
+        <source>Generate PDF</source>
+        <target>توليد بي-دي-اف</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/view-summary/view-summary.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4c0712994d75340b02bd2c4c56504431a1c7854b" datatype="html">
+        <source>| ENGLISH</source>
+        <target>| الإنجليزية </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="58e7cfacd1cde30466db1d05ed7494707b2ec226" datatype="html">
+        <source>| FRENCH |</source>
+        <target>| الفرنسية |</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ba3a9d0c38db7d7eb07d421b19fac4b1bc5a71a6" datatype="html">
+        <source>SPANISH |</source>
+        <target>الإسبانية |</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="23f7f00b16bf6ebe5ed2780d00b10d047bde72ad" datatype="html">
+        <source>PORTUGUESE |</source>
+        <target>البرتغالية |</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="e27a2c5490f33c582822211470f99fe72e745ba1" datatype="html">
+        <source>KOREAN |</source>
+        <target>الكورية |</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+
+      <trans-unit id="00529be12767107cd016454bdd3d62a9f79ac54e" datatype="html">
+        <source>ARABIC |</source>
+        <target>العربية |</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+
+      <trans-unit id="20f627274295eb97f4d6f9c8d9e7a9036b5f4eb0" datatype="html">
+        <source>organization is required</source>
+        <target>المنظمة مطلوبة</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="047f50bc5b5d17b5bec0196355953e1a5c590ddb" datatype="html">
+        <source>Update</source>
+        <target>تحديث</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="73a83c0db2dbf61230eba62e1d22a6da3d190c4c" datatype="html">
+        <source>Approve</source>
+        <target>Approve</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="826b25211922a1b46436589233cb6f1a163d89b7" datatype="html">
+        <source>Delete</source>
+        <target>Delete</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
+          <context context-type="linenumber">67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="0b08a166a70f67233271903fa455fbfbb004a351" datatype="html">
+        <source>Please enter a valid Email</source>
+        <target>Please enter a valid Email</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="c6ab23b42faa43ed9cb09f9168566c86611c9a44" datatype="html">
+        <source>Your feedback</source>
+        <target>ردود فعل</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3de4e335896abee7fd55232858feb953d3042a28" datatype="html">
+        <source>Feedback is required</source>
+        <target>التعليقات مطلوبة</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="71c77bb8cecdf11ec3eead24dd1ba506573fa9cd" datatype="html">
+        <source>Submit</source>
+        <target>تقديم</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="d94b596e6271206965c70eeb5316044b56f2a3b1" datatype="html">
+        <source>REGISTER |</source>
+        <target>تسجيل |</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/landing/landing.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6c893eefa8909712f5ea6bd1cc8e5ced60de5dcd" datatype="html">
+        <source>SIGN IN</source>
+        <target>دخول</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/landing/landing.component.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="91a3d78db831834977395533437ebe6765c90f92" datatype="html">
+        <source>The SDG-PSS is designed as part of the project <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘​Water in the World We Want​’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to enable water experts, researchers, and government actors to collaborate and produce national-level evidence on the enabling environment to achieve SDG 6.</source>
+
+
+ <target>تم تصميم نظام دعم السياسات للهدف 6 في نطاق مشروع <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>« المياه في العالم الذي نريده »<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>  لتمكين الجهات الحكومية الفاعلة و خبراء المياه والباحثين من التعاون وإنتاج أدلة على المستوى الوطني بشأن البيئات التمكينية للهدف 6 من أهداف التنمية المستدامة</target>
+
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/landing/landing.component.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="287d3301a32a65a1b31116bda5d3a6463158c42a" datatype="html">
+        <source>Sign in</source>
+        <target>دخول</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/landing/landing.component.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="f443b5a4c8e48c6b845d7b52289aa98f5c7c6e7a" datatype="html">
+        <source>© UNU-INWEH and UNOSD 2017</source>
+        <target>© UNU-INWEH and UNOSD 2017</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/landing/landing.component.ts</context>
+          <context context-type="linenumber">60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="20f12bd91ee6b9f820e3b5372d87470f9fd9ff98" datatype="html">
+        <source>Online course for capacity building</source>
+        <target>تدريب إلكتروني على نظام دعم السياسات</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="fd81227c7e1596c97318ab802862e04ea47c7797" datatype="html">
+        <source>The SDG-PSS is designed as an online user-friendly tool. Users are expected to learn how to use and operate the main features of the tool. However, filling the SDG-PSS with data may be time-consuming and complex for some professionals. An online course is available to provide training on how to use the tool in a systematic and effective approach manner. The online course can be accessed at the
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>Water Learning Center<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                On completion of this self-paced online course, participants should be able to access the SDG-PSS online, navigate through the SDG-PSS pages and its critical components, and use the SDG-PSS to generate and analyze evidence on the national progress towards the achievement of SDG 6.
+
+              </source>
+
+             <target>تم تصميم نظام دعم السياسات كأداة سهلة الاستخدام عبر الإنترنات. من المتوقع أن يتعلم المستخدمون بسرعة، كيفية استخدام الخاصيات الرئيسية للأداة وتفعيلها. ومع ذلك ، فإن تعمير نظام دعم السياسات بالمعطيات قد يستغرق وقتًا طويلاً ومعقدًا. لذلك ، تم إنشاء دورة  متوفرة عبرالإنترنت للتدريب على كيفية استخدام الأداة بطريقة منظمة وفعالة. يمكن التحصل على هذه الدورة  التدريبية عبرالرابط المتعلق
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>بمركز التعليم الخاص بالمياه<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                عند الانتهاء من هذا التدريب الاكتروني ، يكون المشاركون قادرين على التحصل على نظام دعم السياسات عبر الانترنات و تصفح صفحاته و مكوناته الحاسمة ، واستخدامه لانتاج وتحليل الأدلة التي تعكس مدى التقدم في تحقيق الهدف 6 من أهداف التنمية المستدامة، على الصعيد الوطني.
+
+              </target>
+
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4e81ade8953e33cb5c0114dde1cf637a70768fee" datatype="html">
+        <source>The online course</source>
+        <target>تدريب إلكتروني</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="cf5d1f8b104cd82101584e29faebbdbc9d82333d" datatype="html">
+        <source>
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>To address capacity building for systematic and effective use of SDG-PSS, the online course provides training and teaching on how to use this system to produce evidence and data on the enabling environment for achieving SDG 6. Filling the SDG-PSS with data may require significant efforts from various government agencies and may be time-consuming, as data may not be promptly available for all targets and indicators of SDG 6. Nevertheless, the efforts required by the SDG-PSS to get all the evidence together is an essential step for countries to better evaluate which data is missing and where gaps in policy-making exist.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+        The SDG-PSS e-course consists of the following modules: introduction to SDG-PSS; accessing SDG-PSS and registering in the system; SDG-PSS components; entering data in the SDG-PSS; and reporting in the SDG-PSS. Each module consists of video lectures, reading supplements, graded evaluations. Anyone engaged in this course will be able to share their questions and comments about the e-course. The project team will follow up on these questions/comments.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Key learnings<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>Upon completion of this self-paced online course, the participants should be able to navigate through SDG-PSS pages and its components; use SDG-PSS to generate and analyze critical evidence on the enabling environment of the achievement of SDG 6.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Intended users<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>The online course is designed for water-focused policy makers, practitioners, and researchers.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Module Subjects<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
+        <x id="START_ORDERED_LIST" ctype="x-ol" equiv-text="&lt;ol&gt;"/>
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Introduction to SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Accessing and registering in the tool<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>SDG-PSS critical components<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Entering data in the SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Reporting in the SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+        <x id="CLOSE_ORDERED_LIST" ctype="x-ol" equiv-text="&lt;/ol&gt;"/> <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Access to online course<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>To access the online course, please click on the buttons below.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+      </source>
+
+      <target>
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>لمعالجة بناء القدرات من أجل الاستخدام المنهجي والفعال لنظام دعم السياسات، توفر الدورة الإلكترونية التدريب والتعليم حول كيفية استخدام هذا النظام لإنتاج الأدلة والبيانات حول البيئة التمكينية لتحقيق الهدف-6. قد يتطلب ملئ نظام دعم السياسات بالبيانات جهودًا كبيرة من مختلف الوكالات الحكومية وقد يستغرق وقتًا طويلاً ، حيث قد لا تكون البيانات متاحة على الفور لجميع غايات ومؤشرات الهدف السادس من التنمية المستدامة . ومع ذلك ، فإن الجهود المطلوبة من قبل نظام دعم السياسات لجمع جميع الأدلة معًا هي خطوة أساسية للبلدان من أجل تقييم أفضل لمعرفة ايّ البيانات مفقودة وأين توجد الثغرات في صنع السياسات.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+        تتكون الدورة الإلكترونية لنظام دعم السياسات من الوحدات التالية: تقديم النظام ،  طريقة الوصول، طريقة التسجيل، شرح مكوّنات النظام، إدخال البيانات و إخيرا التقارير. تتكون كل وحدة من محاضرات مسجلة، وقراءات إضافية وتقييمات متدرجة. يمكن لأي شخص يشارك في هذه الدورة، من مشاركة أسئلته وتعليقاته حول التدريب الإلكتروني. يتم متابعة هذه الأسئلة أو التعليقات من قبل فريق المشروع. <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>الدروس الأساسية<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>عند الانتهاء من هذه الدورة الإلكترونية ، من المتوقع أن يكون المشاركون قادرين على التنقل عبر صفحات جهاز دعم السياسات و مكوناته و استخدامه لتوليد وتحليل الأدلة الهامة على البيئة التمكينية لتحقيق الهدف 6 من أهداف التنمية المستدامة. <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>المستخدمين المستهدفين<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>الدورة الإلكترونية مخصصة لصانعي القرار والممارسين والباحثين المتخصصين في مجال المياه.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>مواضيع الدورة الإلكترونية<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
+        <x id="START_ORDERED_LIST" ctype="x-ol" equiv-text="&lt;ol&gt;"/>
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>مقدمة لنظام دعم السياسات<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>الوصول والتسجيل في الأداة <x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>المكونات الحاسمة لـنظام دعم السياسات<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>إدخال البيانات في نظام دعم السياسات<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>الحصول على تقاريرنظام دعم السياسات<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
+        <x id="CLOSE_ORDERED_LIST" ctype="x-ol" equiv-text="&lt;/ol&gt;"/> <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>لتحصل على التدريب الإلكتروني<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>للتحصل على الدورة التدريبية، يرجي النقر فوق الأزرار تحت.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+      </target>
+
+
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="a0843de0a64adcc7ee6a946408b6876cd8abdcae" datatype="html">
+        <source>English</source>
+        <target>الانغليزية</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8293a584b57b870aca184a23bb8039c829acc4cf" datatype="html">
+        <source>French</source>
+        <target>الفرنسية</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1b2fa65763b744291e832a3c5fa0ce8641da2911" datatype="html">
+        <source>Spanish</source>
+        <target>الإسبانية</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="41e1fbb99c35e05479fe954073ef5cc5437f82ff" datatype="html">
+        <source>Portuguese</source>
+        <target>البرتغالية</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
