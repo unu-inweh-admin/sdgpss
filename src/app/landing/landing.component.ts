@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-landing',
@@ -7,24 +8,38 @@ import { Router } from '@angular/router';
   styleUrls: ['./landing.component.css']
 })
 export class LandingComponent implements OnInit {
+  public videoUrl: string;
+  public isYouTubeEmbed = false;
 
-  public url: string = "./assets/landing_video/landing_latest.mp4";
-  constructor(private router: Router) { }
+  constructor(
+    private router: Router,
+    private sanitizer: DomSanitizer
+  ) { }
 
   ngOnInit() {
-    if (window.location.href.indexOf("/fr/") > -1)
-      this.url="https://www.youtube.com/embed/9SHx3abT8ro";
-    else if (window.location.href.indexOf("/es/") > -1)
-      this.url="https://www.youtube.com/embed/tm-RmTs_yiA";
-    else
-      this.url="./assets/landing_video/landing_latest.mp4";
+    if (window.location.href.indexOf("/fr/") > -1) {
+      this.videoUrl = "https://www.youtube.com/embed/9SHx3abT8ro";
+      this.isYouTubeEmbed = true;
+    } else if (window.location.href.indexOf("/es/") > -1) {
+      this.videoUrl = "https://www.youtube.com/embed/tm-RmTs_yiA";
+      this.isYouTubeEmbed = true;
+    } else {
+      // Default to local video for English
+      this.videoUrl = "/assets/landing_video/landing_latest.mp4";
+      this.isYouTubeEmbed = false;
+    }
+
+    if (this.isYouTubeEmbed) {
+      this.videoUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.videoUrl) as string;
+    }
   }
 
-  registerClick(){
-    this.router.navigateByUrl('/register')
+  registerClick() {
+    this.router.navigateByUrl('/register');
   }
-  loginClick(){
-  this.router.navigateByUrl('/login')
+
+  loginClick() {
+    this.router.navigateByUrl('/login');
   }
 
 }
