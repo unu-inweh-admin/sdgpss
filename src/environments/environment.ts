@@ -5,9 +5,9 @@
 
 export const environment = {
   production: false,
-  // url_django: 'http://127.0.0.1:8000/',
+   url_django: 'http://127.0.0.1:8000/',
   // url_django: 'http://46.101.93.149:8000/',
-  url_django: 'http://138.68.163.84:8000/',
+ // url_django: 'http://138.68.163.84:8000/',
   component: {
     capacity: 1,
     policy: 2,

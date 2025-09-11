@@ -1,7 +1,7 @@
 <lang-change></lang-change>
 <div class="container login-container">
-    <div class="card card-container"> 
-        <p id="profile-name" class="profile-name-card"> Feedback </p>
+    <div class="card card-container">
+        <p id="profile-name" class="profile-name-card" i18n> Feedback </p>
     <form name="form" (ngSubmit)="f.form.valid && submitFeedback()" #f="ngForm" novalidate>
 
         <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !first_name.valid }">

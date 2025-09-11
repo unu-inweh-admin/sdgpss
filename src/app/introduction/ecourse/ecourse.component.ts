@@ -21,8 +21,12 @@ export class EcourseComponent implements OnInit {
       this.src_url="http://138.68.163.84/pt/online-course";}
       else if (window.location.href.indexOf("/ko/") > -1){
         this.src_url="http://138.68.163.84/ko/online-course";}
+        else if(window.location.href.indexOf("/ar/")>-1){
+          this.src_url="https://wlc.unu.edu/courses/course-v1:UNU-INWEH+INWEH-03+2019/about";
+
+        }
   else {
-    this.src_url="http://138.68.163.84/en/online-course";}
+    this.src_url="https://wlc.unu.edu/courses/course-v1:UNU-INWEH+INWEH-03+2019/about";}
 
   }
 

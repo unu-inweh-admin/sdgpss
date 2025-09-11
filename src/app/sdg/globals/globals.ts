@@ -1,5 +1,6 @@
 import en_to_ko from "./en_to_ko";
 import en_to_pt from "./en_to_pt";
+import en_to_ar from "./en_to_ar";
 
 export const ChartConfig = {
     chart_title : {
@@ -938,9 +939,9 @@ var en_to_fr = {
     'Mechanisms to reach specific population groups for SDG 6' :["Mécanismes pour atteindre des groupes de population spécifiques pour les","indicateurs de l'ODD 6"],
     'Mechanisms for the allocation of responsibilities among lead': ["Mécanismes de répartition des responsabilités entre les" ,"ministères / institutions chefs de file pour les indicateurs de l'ODD 6"],
     'Mechanisms adopted to address the lack of reliable data for': ["Mécanismes adoptés pour remédier au manque de données fiables pour les " , "indicateurs de l'ODD 6"],
-    
+
     "Independent reviews of the implementation of DRR":["Évaluations indépendantes de la mise en œuvre des stratégies de RRC" , "pour les indicateurs de l'ODD 6"],
-    
+
     'Cooperation with private sector to achieve SDG 6' : ["Coopération avec le secteur privé pour atteindre les","indicateurs de l'ODD 6"],
     'Cooperation with the development partners (international organizations, donors, NGOs)':["Coopération avec les partenaires au développement (organisations internationales, donateurs, ONG) pour atteindre","les indicateurs de l'ODD 6"],
     'Level of cooperation and exchange of information with other':["Niveau de coopération et d'échange d'informations avec d'autres pays pour","les indicateurs de l'ODD 6"],
@@ -1399,9 +1400,12 @@ export function findTranslationOptionsIndex(window: Window) {
   else if (href.indexOf("/ko/") > -1) {
     return 5;
   }
+  else if (href.indexOf("/ar/") > -1) {
+    return 6;
+  }
   else {
     return 1;
   }
 }
 
-export const option_translations = [{}, en_to_en, en_to_fr, en_to_es,en_to_pt, en_to_ko ];
+export const option_translations = [{}, en_to_en, en_to_fr, en_to_es,en_to_pt, en_to_ko,en_to_ar ];

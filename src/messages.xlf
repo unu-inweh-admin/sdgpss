@@ -364,6 +364,18 @@
           <context context-type="linenumber">48</context>
         </context-group>
       </trans-unit>
+
+    <trans-unit id="2a385b95fb87d814316c694b1c4546b1aafc2c38" datatype="html">
+        <source>User Profile</source>
+
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+
+      </trans-unit>
+
+
       <trans-unit id="0070e83d11da39d6f4bb95065c2675db1610b419" datatype="html">
         <source>Username is required</source>
         <context-group purpose="location">
@@ -379,6 +391,7 @@
           <context context-type="linenumber">10</context>
         </context-group>
       </trans-unit>
+
       <trans-unit id="30a35c6d84db6d6fc3e79ed627ecc48c18c41135" datatype="html">
         <source>Password is required, it should have 8 characters, atleast 1 alphabet and 1 digit</source>
         <context-group purpose="location">
@@ -565,7 +578,7 @@ Reading across the summary view, each policy critical component of SDG-PSS is su
           <context context-type="linenumber">43</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="4a789ce14a517c384f8ebd82e04dd1c1a6b666c5" datatype="html">
+      <trans-unit id="e3ed1b19e346dcdae8e77841ccddb800b2817c08" datatype="html">
         <source>The Sustainable Development Goal 6 Policy Support System (SDG-PSS) was developed by the United Nations University Institute for Water, Environment and Health (UNU-INWEH), the United Nations Office for Sustainable Development (UNOSD), the Ministry of Environment, Republic of Korea (MOE), the Korea Environment Corporation (K-eco) and national partners from Costa Rica, Pakistan, and Tunisia as part of the project
             <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Water in the World We Want’.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
         <context-group purpose="location">
@@ -1819,6 +1832,13 @@ For more information and description of this component, please go to the
         <context-group purpose="location">
           <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
           <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ef4d445c136d7078717187d9c909df9015bacaf4" datatype="html">
+        <source>ARABIC |</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
+          <context context-type="linenumber">10</context>
         </context-group>
       </trans-unit>
       <trans-unit id="20f627274295eb97f4d6f9c8d9e7a9036b5f4eb0" datatype="html">

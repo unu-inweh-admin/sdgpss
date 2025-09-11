@@ -24,7 +24,13 @@ export class OverviewComponent implements OnInit {
       this.img="./assets/img/Components_PT.png";}
 
       else if (window.location.href.indexOf("/ko/") > -1){
+
         this.img="./assets/img/Components_KO.png";}
+
+        else if (window.location.href.indexOf("/ar/") > -1){
+
+          this.img="./assets/img/Component_ar.png";}
+
   else {
     this.img="./assets/img/polcritcomp.png";}
 

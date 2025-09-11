@@ -19,29 +19,39 @@
         </div>
         <!-- Collect the nav links, forms, and other content for toggling -->
         <div class="collapse navbar-collapse navbar-main-collapse">
-            <ul class="nav navbar-nav">
+            <ul class="nav navbar-nav" dir="rtl">
                 <!-- Hidden li included to remove active class from introduction link when scrolled up past introduction section -->
                 <li class="hidden">
                     <a href="#page-top"></a>
                 </li>
                 <li>
+                  <a class="page-scroll intro-ecourse" (click) = "courseButtonClick()" i18n="@@Ecourse short">Online course</a>
+              </li>
+
+              <li>
+                <a class="page-scroll intro-summary" (click) = "summaryButtonClick()" i18n="@@Summary View short">Summary View</a>
+            </li>
+
+            <li>
+              <a class="page-scroll intro-four" (click) = "fourElementButtonClick()" i18n="@@intro header Four Elements">Two Elements</a>
+          </li>
+
+
+          <li>
+            <a class="page-scroll intro-overview" (click) = "overviewButtonClick()" i18n="@@intro header Overview">Overview</a>
+        </li>
+
+
+        <li>
+          <a class="page-scroll intro-intro header_active" (click) = "introButtonClick()" i18n="@@intro header Introduction">Introduction</a>
+      </li>
+
+                <li>
                     <a class="page-scroll intro-home" (click) = "homeButtonClick()" i18n="@@intro header Home">Home</a>
                 </li>
-                <li>
-                    <a class="page-scroll intro-intro header_active" (click) = "introButtonClick()" i18n="@@intro header Introduction">Introduction</a>
-                </li>
-                <li>
-                    <a class="page-scroll intro-overview" (click) = "overviewButtonClick()" i18n="@@intro header Overview">Overview</a>
-                </li>
-                 <li>
-                    <a class="page-scroll intro-four" (click) = "fourElementButtonClick()" i18n="@@intro header Four Elements">Two Elements</a>
-                </li>
-                <li>
-                    <a class="page-scroll intro-summary" (click) = "summaryButtonClick()" i18n="@@Summary View short">Summary View</a>
-                </li>
-                <li>
-                    <a class="page-scroll intro-ecourse" (click) = "courseButtonClick()" i18n="@@Ecourse short">Online course</a>
-                </li>
+
+
+
             </ul>
         </div>
         <!-- /.navbar-collapse -->

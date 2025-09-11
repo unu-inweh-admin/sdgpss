@@ -3,7 +3,7 @@
   <div class="intro-body">
     <div class="container">
       <div class="col-md-12">
-        <div class="row">
+        <div class="row" dir="rtl">
           <div class="col-sm-6 title">
             <h4 class="page-heading" i18n>Water-Related Sustainable Development Goals</h4>
             <h2 class="intro-text" i18n>Capacity - Questionnaire</h2>
@@ -23,7 +23,7 @@
             </a>
 
           </div>
-          <div class="content-section">
+          <div class="content-section" >
             <p i18n>The answers to this questionnaire will allow the SDG-PSS to present an overarching perspective of the critical priorities, needs and gaps concerning water-related policies. The approach and process used to answer this questionnaire may vary between countries. However, the key to answer this questionnaire is to conduct a high-level discussion and reach an agreement with different water experts involved in the collection of the data for this component.<br><br>
 
               Since SDG 6 targets and indicators cover a wide range of water-related dimensions, water experts from different agencies and institutions may answer these questions differently based on a specific SDG 6 target or indicator.<br><br>
@@ -48,9 +48,9 @@ For more information and description of this component, please go to the
     <div class="container">
       <div class="row">
         <div class="col-md-12">
-          <div class="table-h1 text-center">
+          <div class="table-h1 text-center" >
             <a href="{{admin_url}}admin/pss_app/category/{{cat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-            {lang, plural, =2 {{{cat.name_fr}}} =3 {{{cat.name_es}}} =4 {{{cat.name_pt}}} =5 {{{cat.name_ko}}} other {{{cat.name}}} }
+            {lang, plural, =2 {{{cat.name_fr}}} =3 {{{cat.name_es}}} =4 {{{cat.name_pt}}} =5 {{{cat.name_ko}}} =6 {{{cat.name_ar}}} other {{{cat.name}}} }
             <!-- Access, Target 6.1: By 2030, achieve universal and equitable access to safe and affordable drinking water for all -->
           </div>
         </div>
@@ -58,9 +58,9 @@ For more information and description of this component, please go to the
       <div *ngFor="let subcat of cat.sub_category; let j = index">
         <div class="row">
           <div class="col-md-12">
-            <div class="table-h2 text-center">
+            <div class="table-h2 text-center" >
           <a href="{{admin_url}}admin/pss_app/subcategory/{{subcat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-          {lang, plural, =2 {{{subcat.name_fr}}} =3 {{{subcat.name_es}}} =4 {{{subcat.name_pt}}} =5 {{{subcat.name_ko}}} other {{{subcat.name}}} }
+          {lang, plural, =2 {{{subcat.name_fr}}} =3 {{{subcat.name_es}}} =4 {{{subcat.name_pt}}} =5 {{{subcat.name_ko}}} =6 {{{subcat.name_ar}}} other {{{subcat.name}}} }
           <!-- Indicator 6.1.1 Proportion of population using safely managed drinking water services. -->
             </div>
           </div>
@@ -71,11 +71,11 @@ For more information and description of this component, please go to the
           <!-- If not a  pool question -->
           <div *ngIf="quecat.question_type!='Empty'">
             <div *ngIf="quecat.visible">
-            <div class="row" *ngIf="quecat.itself_question==false">
+            <div class="row"  *ngIf="quecat.itself_question==false">
               <div class="col-md-6 pr">
                 <div class="questions-section-alt" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
               <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-              {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_pt}}} =5 {{{quecat.name_ko}}} other {{{quecat.name}}} }
+              {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_pt}}} =5 {{{quecat.name_ko}}} =6 {{{quecat.name_ar}}} other {{{quecat.name}}} }
             </div>
               </div>
               <div class="col-md-6 pl">
@@ -87,12 +87,11 @@ For more information and description of this component, please go to the
                 </div>
               </div>
             </div>
-
-            <div class="row" *ngIf="quecat.itself_question">
+            <div class="row" dir="rtl" *ngIf="quecat.itself_question">
               <div class="col-md-6 pr">
                 <div class="questions-section-alt single_que" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
               <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-              {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_pt}}} =5 {{{quecat.name_ko}}} other {{{quecat.name}}} }
+              {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_pt}}} =5 {{{quecat.name_ko}}}  =6 {{{quecat.name_ar}}} other {{{quecat.name}}} }
             </div>
               </div>
               <div  *ngIf="quecat.question_type=='RadioButtons3'" class="col-md-6 pl">
@@ -133,7 +132,7 @@ For more information and description of this component, please go to the
                 <div class="col-md-6 pr">
                   <div class="questions-alt" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
                       <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-                      {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} =4 {{{ques.question_text_pt}}} =5 {{{ques.question_text_ko}}} other {{{ques.question_text}}} }
+                      {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} =4 {{{ques.question_text_pt}}} =5 {{{ques.question_text_ko}}} =6 {{{ques.question_text_ar}}} other {{{ques.question_text}}} }
                     </div>
                 </div>
                 <div *ngIf="ques.question_type_name!='Details' && quecat.itself_question==false" class="col-md-6 pl">
@@ -162,7 +161,7 @@ For more information and description of this component, please go to the
               <div class="col-md-6 pr">
                 <div class="questions-section-alt" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
               <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-              {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_pt}}} =5 {{{quecat.name_ko}}} other {{{quecat.name}}} }
+              {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_pt}}} =5 {{{quecat.name_ko}}} =6 {{{quecat.name_ar}}} other {{{quecat.name}}} }
             </div>
               </div>
               <div class="col-md-6 pl">
@@ -176,7 +175,7 @@ For more information and description of this component, please go to the
                 <div class="col-md-6 pr">
                   <div class="questions-alt single_que" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
                       <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
-                      {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} =4 {{{ques.question_text_pt}}} =5 {{{ques.question_text_ko}}} other {{{ques.question_text}}} }
+                      {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} =4 {{{ques.question_text_pt}}} =5 {{{ques.question_text_ko}}} =6 {{{ques.question_text_ar}}} other {{{ques.question_text}}} }
                     </div>
                 </div>
                 <div *ngIf="ques.question_options!='1'" class="col-md-6 pl">

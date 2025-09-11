@@ -22,6 +22,9 @@ export class FourElementComponent implements OnInit {
     if(window.location.href.indexOf("/ko/")>-1){
       this.img="./assets/img/samplechart_ko.png";
     }
+    else if (window.location.href.indexOf("/ar/")>-1){
+      this.img="./assets/img/samplechart_ar.png"
+    }
     else{
       this.img="./assets/img/samplechart.png";
     }

@@ -23,6 +23,9 @@ img:string;
   else if(window.location.href.indexOf("/ko/")>-1){
     this.img="./assets/img/sumko.png";
   }
+  else if(window.location.href.indexOf("/ar/")>-1){
+    this.img="./assets/img/sumar.png";
+  }
       else {
     this.img="./assets/img/colorcodes.png";}
 
