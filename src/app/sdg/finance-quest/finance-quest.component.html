@@ -3,7 +3,7 @@
   <div class="intro-body">
     <div class="container">
       <div class="col-md-12">
-        <div class="row" dir="rtl">
+        <div class="row" appDynamicDirection>
           <div class="col-sm-6 title">
             <h4 class="page-heading" i18n>Water-Related Sustainable Development Goals</h4>
             <h2 class="intro-text" i18n>Finance - Questionnaire</h2>
@@ -75,7 +75,7 @@ For more information and description of this component, please go to the
           <div *ngIf="quecat.question_type!='Empty'">
             <div *ngIf="quecat.visible">
             <div *ngIf="quecat.itself_question">
-              <div class="row" dir="rtl">
+              <div class="row" appDynamicDirection>
                 <div class="col-md-6 pr" *ngIf="quecat.question_type=='TextField' || quecat.question_type=='NumberField'">
                   <div class="questions-section-alt" [class.light_blue]="quecat.k%2==1" [class.dark_blue]="quecat.k%2==0">
               <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>

@@ -1,12 +1,9 @@
-<div id='lang' class="homemenu" style="float: right;margin:10px 15px 0 0;">
-<!--<a href="/en{{url}}">| ENGLISH</a>
-<a href="/fr{{url}}">| FRENCH |</a>
-<a href="/es{{url}}">SPANISH |</a>-->
-<a href="/en{{url}}" class="eng-click" i18n>| ENGLISH</a>
-<a href="/fr{{url}}" class="fr-click" i18n>| FRENCH |</a>
-<a href="/es{{url}}" class="es-click" i18n>SPANISH |</a>
-<a href="/pt{{url}}" class="pt-click" i18n>PORTUGUESE |</a>
-<a href="/ko{{url}}"  class="ko-click" i18n>KOREAN |</a>
-<a href="/ar{{url}}"  class="ar-click" i18n>ARABIC |</a>
-<!-- <a [attr.href]="username == 'gubagg' ? '/es'+url : null" class="es-click" i18n>SPANISH |</a> -->
+<!-- src/app/lang-change/lang-change.component.html -->
+<div id='lang' class="homemenu" style="float: right;margin:10px 15px 0 0;" appDynamicDirection>
+    <a href="/en{{url}}" class="eng-click" [class.lang_active]="currentLang === 'en'" i18n>| ENGLISH</a>
+    <a href="/fr{{url}}" class="fr-click" [class.lang_active]="currentLang === 'fr'" i18n>| FRENCH |</a>
+    <a href="/es{{url}}" class="es-click" [class.lang_active]="currentLang === 'es'" i18n>SPANISH |</a>
+    <a href="/pt{{url}}" class="pt-click" [class.lang_active]="currentLang === 'pt'" i18n>PORTUGUESE |</a>
+    <a href="/ko{{url}}" class="ko-click" [class.lang_active]="currentLang === 'ko'" i18n>KOREAN |</a>
+    <a href="/ar{{url}}" class="ar-click" [class.lang_active]="currentLang === 'ar'" i18n>ARABIC |</a>
 </div>

@@ -83,6 +83,8 @@ import { EcourseComponent } from './introduction/ecourse/ecourse.component';
 import { SafePipe } from './_pipes/safe.pipe';
 import { OnlineCourseComponent } from './online-course/online-course.component';
 import { OnlineCourseHeaderComponent } from './online-course-header/online-course-header.component';
+import { DirectionDirective } from './_directives/direction.directive';
+import { LanguageDirectionService } from './_services/language-direction.service';
 @NgModule({
     imports: [
         BrowserModule,
@@ -159,6 +161,7 @@ import { OnlineCourseHeaderComponent } from './online-course-header/online-cours
         SafePipe,
         OnlineCourseComponent,
         OnlineCourseHeaderComponent,
+        DirectionDirective,
 //        IntegrityQuestComponent,
 //        IntegrityDataComponent,
 //        IntegrityReportComponent,
@@ -180,6 +183,7 @@ import { OnlineCourseHeaderComponent } from './online-course-header/online-cours
         StatusService,
         FeedbackService,
         TeamMembersService,
+        LanguageDirectionService,
 //        {
 //            provide: XSRFStrategy,
 //            useValue: new CookieXSRFStrategy('csrftoken', 'X-CSRFToken')

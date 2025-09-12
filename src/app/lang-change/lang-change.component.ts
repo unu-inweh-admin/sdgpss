@@ -1,49 +1,66 @@
+// src/app/lang-change/lang-change.component.ts
 import { Component, OnInit } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
+import { LanguageDirectionService } from '../_services/language-direction.service';
 import 'rxjs/add/operator/filter';
-import * as $ from 'jquery';
 
 @Component({
   selector: 'lang-change',
   templateUrl: './lang-change.component.html',
-  styleUrls: ['./lang-change.component.css']
+  styleUrls: ['./lang-change.component.css'],
 })
 export class LangChangeComponent implements OnInit {
-  url = "";
-  username = "";
+  url = '';
+  username = '';
+  currentLang = 'en';
 
-  constructor(private router: Router) {
-    router.events.filter((event: any) => event instanceof NavigationEnd)
-        .subscribe(event => {
-          this.url = event.url;
-        });
+  constructor(
+    private router: Router,
+    private directionService: LanguageDirectionService
+  ) {
+    router.events
+      .filter((event): event is NavigationEnd => event instanceof NavigationEnd)
+      .subscribe((event: NavigationEnd) => {
+        console.log(`Navigation to URL: ${event.url}`); // Debug log
+        this.url = event.url;
+        this.updateCurrentLanguage();
+      });
   }
 
   ngOnInit() {
-
     if (localStorage.getItem('currentUserId')) {
-        this.username = JSON.parse(localStorage.getItem('currentUserId')).username;
+      this.username = JSON.parse(localStorage.getItem('currentUserId')!).username;
     }
     this.url = this.router.url;
-
-    if (window.location.href.indexOf("/fr/") > -1)
-      {$(".lang_active").removeClass("lang_active")
-      $(".fr-click").addClass("lang_active")}
-    else if (window.location.href.indexOf("/es/") > -1)
-      {$(".lang_active").removeClass("lang_active")
-      $(".es-click").addClass("lang_active")}
-    else if (window.location.href.indexOf("/pt/") > -1)
-      {$(".lang_active").removeClass("lang_active")
-      $(".pt-click").addClass("lang_active")}
-    else if (window.location.href.indexOf("/ko/") > -1)
-      {$(".lang_active").removeClass("lang_active")
-      $(".ko-click").addClass("lang_active")}
-    else if (window.location.href.indexOf("/ar/") > -1)
-      {$(".lang_active").removeClass("lang_active")
-      $(".ar-click").addClass("lang_active")}
-    else
-      {$(".lang_active").removeClass("lang_active")
-      $(".eng-click").addClass("lang_active")}
+    console.log(`Initial URL: ${this.url}`); // Debug log
+    this.updateCurrentLanguage();
   }
 
+  private updateCurrentLanguage() {
+    console.log(`Processing URL for language detection: ${window.location.pathname}`); // Debug log
+    const lang = this.getLanguageFromUrl();
+    console.log(`Detected language from URL: ${lang}`); // Debug log
+    this.currentLang = lang;
+    this.directionService.setLanguage(lang);
+  }
+
+  private getLanguageFromUrl(): string {
+    // Use window.location.pathname to get the path after the hostname and port
+    const path = window.location.pathname;
+    console.log(`Cleaned path for detection: ${path}`); // Debug log
+
+    // Split the path into segments and filter out empty ones
+    const segments = path.split('/').filter(segment => segment && segment.length > 0);
+    console.log(`URL segments: ${segments}`); // Debug log
+
+    // The first segment (index 0) should be the language
+    const lang = segments[0] || 'en'; // Use the first segment as the language, fallback to 'en'
+    console.log(`Extracted language segment: ${lang}`); // Debug log
+
+    // Validate against known languages
+    if (['fr', 'es', 'pt', 'ko', 'ar', 'en'].includes(lang)) {
+      return lang;
+    }
+    return 'en'; // Default to 'en' if no match
+  }
 }

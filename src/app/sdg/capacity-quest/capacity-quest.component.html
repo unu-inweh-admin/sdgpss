@@ -3,7 +3,7 @@
   <div class="intro-body">
     <div class="container">
       <div class="col-md-12">
-        <div class="row" dir="rtl">
+        <div class="row" appDynamicDirection>
           <div class="col-sm-6 title">
             <h4 class="page-heading" i18n>Water-Related Sustainable Development Goals</h4>
             <h2 class="intro-text" i18n>Capacity - Questionnaire</h2>
@@ -87,7 +87,7 @@ For more information and description of this component, please go to the
                 </div>
               </div>
             </div>
-            <div class="row" dir="rtl" *ngIf="quecat.itself_question">
+            <div class="row" appDynamicDirection *ngIf="quecat.itself_question">
               <div class="col-md-6 pr">
                 <div class="questions-section-alt single_que" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
               <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>

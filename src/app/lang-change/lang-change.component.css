@@ -1,0 +1,55 @@
+/* src/styles.css */
+[dir="ltr"] .homemenu,
+[dir="ltr"] .nav.navbar-nav,
+[dir="ltr"] .form-group {
+    float: right;
+    /* Match your inline style, but ensure left alignment */
+    text-align: left;
+    /* Explicitly set left alignment for LTR */
+    flex-direction: row;
+    /* Default LTR flow */
+}
+
+[dir="rtl"] .homemenu,
+[dir="rtl"] .nav.navbar-nav,
+[dir="rtl"] .form-group {
+    float: left;
+    /* Adjust float for RTL */
+    text-align: right;
+    /* Right alignment for RTL */
+    flex-direction: row-reverse;
+    /* Reverse flow for RTL */
+}
+
+.homemenu a.lang_active {
+    font-weight: bold;
+    color: #007bff;
+}
+
+/* Reset any inherited styles that might cause issues */
+body,
+html,
+div,
+ul,
+li,
+a,
+p,
+span {
+    direction: ltr;
+    /* Default to LTR unless overridden by dir attribute */
+    text-align: left;
+    /* Default left alignment */
+    float: none;
+    /* Reset float unless specified */
+}
+
+/* Optional: Ensure form inputs and text align correctly */
+[dir="ltr"] input,
+[dir="ltr"] textarea {
+    text-align: left;
+}
+
+[dir="rtl"] input,
+[dir="rtl"] textarea {
+    text-align: right;
+}

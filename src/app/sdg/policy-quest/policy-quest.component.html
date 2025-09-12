@@ -3,7 +3,7 @@
   <div class="intro-body">
     <div class="container">
       <div class="col-md-12">
-        <div class="row" dir="rtl">
+        <div class="row" appDynamicDirection>
           <div class="col-sm-6 title">
             <h4 class="page-heading" i18n>Water-Related Sustainable Development Goals</h4>
             <h2 class="intro-text" i18n>Policy & Institutional - Questionnaire</h2>
@@ -76,7 +76,7 @@ For more information and description of this component, please go to the
         <div *ngIf="quecat.question_type!='Empty'">
 
           <!--row:Question Category-->
-          <div class="row" dir="rtl"  *ngIf="quecat.visible">
+          <div class="row" appDynamicDirection *ngIf="quecat.visible">
             <!--Left:Question Category Name-->
             <div class="col-md-6 pr">
               <div class="questions-section-alt" [class.light_blue]="quecat.k%2==1" [class.dark_blue]="quecat.k%2==0" [class.single_que]="quecat.itself_question">
@@ -288,7 +288,7 @@ For more information and description of this component, please go to the
             <ng-container *ngIf="ques.visible">
             <div *ngIf="!quecat.itself_question || (quecat.itself_question && ques.question_text!='Default')">
               <div *ngIf="quecat.question_type=='Tabular'">
-                <div class="row" dir="rtl" *ngIf="ques.grp">
+                <div class="row" appDynamicDirection *ngIf="ques.grp">
                   <div class="col-md-6 pr">
                     <div class="questions-alt" [class.light_blue]="quecat.k%2==1" [class.dark_blue]="quecat.k%2==0">
                         <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
@@ -317,7 +317,7 @@ For more information and description of this component, please go to the
               </div>
 
               <div *ngIf="quecat.question_type!='Tabular'">
-                <div class="row" dir="rtl">
+                <div class="row" appDynamicDirection>
 
                   <div class="col-md-6 pr">
                     <div class="questions-alt" [class.light_blue]="quecat.k%2==1" [class.dark_blue]="quecat.k%2==0">
@@ -413,7 +413,7 @@ For more information and description of this component, please go to the
         <!-- If a pool question -->
         <div *ngIf="quecat.question_type=='Empty'">
 
-        <div class="row" dir="rtl" *ngIf="team_pool_questions>0">
+        <div class="row" appDynamicDirection *ngIf="team_pool_questions>0">
           <div class="col-md-6 pr">
             <div class="questions-section-alt" [class.light_blue]="quecat.k%2==1" [class.dark_blue]="quecat.k%2==0">
               <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
@@ -432,7 +432,7 @@ For more information and description of this component, please go to the
         </div>
 
         <div *ngFor="let ques of quecat.question; let l = index">
-          <div class="row" dir="rtl" *ngIf="ques.team==team">
+          <div class="row" appDynamicDirection *ngIf="ques.team==team">
             <div class="col-md-6 pr">
               <div class="questions-alt single_que" [class.light_blue]="quecat.k%2==1" [class.dark_blue]="quecat.k%2==0">
                   <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
@@ -468,7 +468,7 @@ For more information and description of this component, please go to the
 </div>
 </div>
 </section>
-<div class="container" dir="rtl">
+<div class="container" appDynamicDirection>
   <div class="form-group col-md-6 col-md-offset-6" style="margin-top: 15px;">
     <div class="pull-right"><span *ngIf="this.last_saved">Last Saved On: {{this.last_saved | date:'medium'}}</span>
       <button (click)="this.is_partial='false'" [disabled]="loading" class="btn btn-default" i18n>Submit Form
