@@ -21,7 +21,6 @@ export class LangChangeComponent implements OnInit {
     router.events
       .filter((event): event is NavigationEnd => event instanceof NavigationEnd)
       .subscribe((event: NavigationEnd) => {
-        console.log(`Navigation to URL: ${event.url}`); // Debug log
         this.url = event.url;
         this.updateCurrentLanguage();
       });
@@ -32,14 +31,11 @@ export class LangChangeComponent implements OnInit {
       this.username = JSON.parse(localStorage.getItem('currentUserId')!).username;
     }
     this.url = this.router.url;
-    console.log(`Initial URL: ${this.url}`); // Debug log
     this.updateCurrentLanguage();
   }
 
   private updateCurrentLanguage() {
-    console.log(`Processing URL for language detection: ${window.location.pathname}`); // Debug log
     const lang = this.getLanguageFromUrl();
-    console.log(`Detected language from URL: ${lang}`); // Debug log
     this.currentLang = lang;
     this.directionService.setLanguage(lang);
   }
@@ -47,15 +43,12 @@ export class LangChangeComponent implements OnInit {
   private getLanguageFromUrl(): string {
     // Use window.location.pathname to get the path after the hostname and port
     const path = window.location.pathname;
-    console.log(`Cleaned path for detection: ${path}`); // Debug log
 
     // Split the path into segments and filter out empty ones
     const segments = path.split('/').filter(segment => segment && segment.length > 0);
-    console.log(`URL segments: ${segments}`); // Debug log
 
     // The first segment (index 0) should be the language
     const lang = segments[0] || 'en'; // Use the first segment as the language, fallback to 'en'
-    console.log(`Extracted language segment: ${lang}`); // Debug log
 
     // Validate against known languages
     if (['fr', 'es', 'pt', 'ko', 'ar', 'en'].includes(lang)) {

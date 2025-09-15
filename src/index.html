@@ -43,11 +43,9 @@
 
             // Add or remove .rtl-layout class based on language
             if (lang === 'ar') {
-                document.documentElement.classList.add('rtl-layout');
-                console.log('Added rtl-layout class for Arabic');
+              document.documentElement.classList.add('rtl-layout');
             } else {
-                document.documentElement.classList.remove('rtl-layout');
-                console.log('Removed rtl-layout class for non-Arabic language: ' + lang);
+              document.documentElement.classList.remove('rtl-layout');
             }
         });
 
@@ -58,11 +56,9 @@
             const lang = segments[0] || '';
 
             if (lang === 'ar') {
-                document.documentElement.classList.add('rtl-layout');
-                console.log('Added rtl-layout class for Arabic on navigation');
+              document.documentElement.classList.add('rtl-layout');
             } else {
-                document.documentElement.classList.remove('rtl-layout');
-                console.log('Removed rtl-layout class for non-Arabic language: ' + lang);
+              document.documentElement.classList.remove('rtl-layout');
             }
         });
     </script>

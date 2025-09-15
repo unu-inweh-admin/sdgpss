@@ -19,8 +19,7 @@ export class LanguageDirectionService {
     direction$: Observable<string> = this.directionSubject.asObservable();
 
     setLanguage(lang: string) {
-        const direction = this.directionMap[lang] || 'ltr';
-        console.log(`Setting direction for language ${lang} to ${direction}`); // Debug log
+      const direction = this.directionMap[lang] || 'ltr';
         this.directionSubject.next(direction);
     }
 
