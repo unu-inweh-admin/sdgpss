@@ -13,10 +13,60 @@
   	<!-- Custom Fonts -->
   	<link href="/assets/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
   	<link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-  </head>
+  	<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
 
+    <style>
+        /* Apply RTL styles globally when .rtl-layout is present */
+        .rtl-layout .col-lg-1, .rtl-layout .col-lg-10, .rtl-layout .col-lg-11, .rtl-layout .col-lg-12, .rtl-layout .col-lg-2, .rtl-layout .col-lg-3, .rtl-layout .col-lg-4, .rtl-layout .col-lg-5, .rtl-layout .col-lg-6, .rtl-layout .col-lg-7, .rtl-layout .col-lg-8, .rtl-layout .col-lg-9,
+        .rtl-layout .col-md-1, .rtl-layout .col-md-10, .rtl-layout .col-md-11, .rtl-layout .col-md-12, .rtl-layout .col-md-2, .rtl-layout .col-md-3, .rtl-layout .col-md-4, .rtl-layout .col-md-5, .rtl-layout .col-md-6, .rtl-layout .col-md-7, .rtl-layout .col-md-8, .rtl-layout .col-md-9,
+        .rtl-layout .col-sm-1, .rtl-layout .col-sm-10, .rtl-layout .col-sm-11, .rtl-layout .col-sm-12, .rtl-layout .col-sm-2, .rtl-layout .col-sm-3, .rtl-layout .col-sm-4, .rtl-layout .col-sm-5, .rtl-layout .col-sm-6, .rtl-layout .col-sm-7, .rtl-layout .col-sm-8, .rtl-layout .col-sm-9,
+        .rtl-layout .col-xs-1, .rtl-layout .col-xs-10, .rtl-layout .col-xs-11, .rtl-layout .col-xs-12, .rtl-layout .col-xs-2, .rtl-layout .col-xs-3, .rtl-layout .col-xs-4, .rtl-layout .col-xs-5, .rtl-layout .col-xs-6, .rtl-layout .col-xs-7, .rtl-layout .col-xs-8, .rtl-layout .col-xs-9 {
+            float: right;
+        }
 
+        .rtl-layout [class*="col-"] {
+            padding-right: 20px;
+        }
+
+        .rtl-layout app-status-quest [class*="col-"] {
+            padding-right: 15px;
+        }
+
+    </style>
+
+    <script>
+        // Run on page load
+        window.addEventListener('load', function() {
+            const path = window.location.pathname;
+            const segments = path.split('/').filter(segment => segment && segment.length > 0);
+            const lang = segments[0] || '';
+
+            // Add or remove .rtl-layout class based on language
+            if (lang === 'ar') {
+                document.documentElement.classList.add('rtl-layout');
+                console.log('Added rtl-layout class for Arabic');
+            } else {
+                document.documentElement.classList.remove('rtl-layout');
+                console.log('Removed rtl-layout class for non-Arabic language: ' + lang);
+            }
+        });
+
+        // Handle navigation without full reload (e.g., Angular routing)
+        window.addEventListener('popstate', function() {
+            const path = window.location.pathname;
+            const segments = path.split('/').filter(segment => segment && segment.length > 0);
+            const lang = segments[0] || '';
+
+            if (lang === 'ar') {
+                document.documentElement.classList.add('rtl-layout');
+                console.log('Added rtl-layout class for Arabic on navigation');
+            } else {
+                document.documentElement.classList.remove('rtl-layout');
+                console.log('Removed rtl-layout class for non-Arabic language: ' + lang);
+            }
+        });
+    </script>
+</head>
 <body>
     <app>Loading...</app>
 </body>
