@@ -29,6 +29,9 @@ export class LandingComponent implements OnInit {
     } else if (window.location.href.indexOf("/pt/") > -1) {
       this.videoUrl = "https://www.youtube.com/embed/zoHYo4QBztg";
       this.isYouTubeEmbed = true;
+    } else if (window.location.href.indexOf("/ar/") > -1) {
+      this.videoUrl = "https://www.youtube.com/embed/zoHYo4QBztg";
+      this.isYouTubeEmbed = true;
     } else {
       // Default to local video for English
       this.videoUrl = "/assets/landing_video/landing_latest.mp4";
