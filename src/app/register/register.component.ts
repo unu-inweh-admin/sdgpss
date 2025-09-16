@@ -1,8 +1,9 @@
-﻿import { Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { AlertService, UserService } from '../_services/index';
 import { Observable } from 'rxjs/Observable';
 import * as _ from 'underscore';
+import * as GlobalVariables from '../sdg/globals/globals';
 
 @Component({
     moduleId: module.id.toString(),
@@ -16,6 +17,8 @@ export class RegisterComponent {
     teams$: Observable<Object[]>;
     teamlist: Array<Object>=[];
     rolelist: Array<Object>=[];
+    lang = 1;
+    translation: any;
 
     constructor(
         private router: Router,
@@ -23,7 +26,9 @@ export class RegisterComponent {
         private alertService: AlertService) { }
 
     ngOnInit() {
-      this.rolelist = [{id:1,name:'National Team Member'},{id:2,name:'Generic User'}];
+      this.lang = GlobalVariables.findTranslationOptionsIndex(window);
+      this.translation = GlobalVariables.option_translations[this.lang];
+      this.rolelist = [{ id: 1, name: this.translation['National Team Member'] }, { id: 2, name: this.translation['Generic User'] }];
       //this.rolelist = [{id:2,name:'Generic User'}];
       this.teams$ = this.userService.getTeams();
       this.teams$

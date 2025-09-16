@@ -20,7 +20,7 @@ export default{
   'unknown':'مجهول',
   'Unknown':'مجهول',
   'Generic User': 'مستخدم عام',
-  'generic user': 'مستخدم عام',
+  'National Team Member': 'عضو الفريق الوطني',
   'other':'Otro',
   'not applicable':'No aplica',
   'in development':'في تطور',
