@@ -18,6 +18,8 @@ export default{
   'no':'Não',
   'unknown':'Desconhecido',
   'Unknown':'Desconhecido',
+  'Generic User': 'Generic User',
+  'National Team Member': 'National Team Member',
   'other':'Otro',
   'not applicable':'No aplica',
   'in development':'Em desenvolvimento',

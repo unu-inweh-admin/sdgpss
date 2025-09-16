@@ -16,6 +16,8 @@ export default {
   'No':'아니오',
   'unknown': '알수없음',
   'Unknown': '알수없음',
+  'Generic User': 'Generic User',
+  'National Team Member': 'National Team Member',
   'other': '기타',
   'not applicable': 'Not Applicable',
   'in development': '개발 중',
