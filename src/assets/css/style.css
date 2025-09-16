@@ -1185,3 +1185,15 @@ background: #1f487c;
     object-fit: cover;
   }
 }
+
+.nav > li {
+    position: relative;
+    display: block;
+    float: right !important;
+}
+
+app-online-course .nav > li {
+    position: relative;
+    display: block;
+    float: left !important;
+}
