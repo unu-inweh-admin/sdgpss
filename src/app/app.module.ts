@@ -188,12 +188,11 @@ import { LanguageDirectionService } from './_services/language-direction.service
 //            provide: XSRFStrategy,
 //            useValue: new CookieXSRFStrategy('csrftoken', 'X-CSRFToken')
 //        }
-/*        {
+        {
             provide: HTTP_INTERCEPTORS,
-            //useClass: JwtInterceptor,
+            useClass: JwtInterceptor,
             multi: true
         },
-*/
         // provider used to create fake backend
         fakeBackendProvider,
         CanDeactivateGuard
