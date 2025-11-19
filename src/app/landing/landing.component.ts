@@ -8,7 +8,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
   styleUrls: ['./landing.component.css']
 })
 export class LandingComponent implements OnInit {
-  public videoUrl: string;
+  public videoUrl: string | SafeResourceUrl;
   public isYouTubeEmbed = false;
 
   constructor(
@@ -18,28 +18,24 @@ export class LandingComponent implements OnInit {
 
   ngOnInit() {
     if (window.location.href.indexOf("/fr/") > -1) {
-      this.videoUrl = "https://www.youtube.com/embed/9SHx3abT8ro";
+      this.videoUrl = this.sanitizer.bypassSecurityTrustResourceUrl("https://www.youtube.com/embed/9SHx3abT8ro");
       this.isYouTubeEmbed = true;
     } else if (window.location.href.indexOf("/es/") > -1) {
-      this.videoUrl = "https://www.youtube.com/embed/tm-RmTs_yiA";
+      this.videoUrl = this.sanitizer.bypassSecurityTrustResourceUrl("https://www.youtube.com/embed/tm-RmTs_yiA");
       this.isYouTubeEmbed = true;
     } else if (window.location.href.indexOf("/ko/") > -1) {
-      this.videoUrl = "https://www.youtube.com/embed/zoHYo4QBztg";
+      this.videoUrl = this.sanitizer.bypassSecurityTrustResourceUrl("https://www.youtube.com/embed/zoHYo4QBztg");
       this.isYouTubeEmbed = true;
     } else if (window.location.href.indexOf("/pt/") > -1) {
-      this.videoUrl = "https://www.youtube.com/embed/zoHYo4QBztg";
+      this.videoUrl = this.sanitizer.bypassSecurityTrustResourceUrl("https://www.youtube.com/embed/zoHYo4QBztg");
       this.isYouTubeEmbed = true;
     } else if (window.location.href.indexOf("/ar/") > -1) {
-      this.videoUrl = "https://www.youtube.com/embed/zoHYo4QBztg";
+      this.videoUrl = this.sanitizer.bypassSecurityTrustResourceUrl("https://www.youtube.com/embed/zoHYo4QBztg");
       this.isYouTubeEmbed = true;
     } else {
       // Default to local video for English
       this.videoUrl = "/assets/landing_video/landing_latest.mp4";
       this.isYouTubeEmbed = false;
-    }
-
-    if (this.isYouTubeEmbed) {
-      this.videoUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.videoUrl) as string;
     }
   }
 
