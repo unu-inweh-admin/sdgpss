@@ -26,8 +26,8 @@
         <div class="form-group" appDynamicDirection [ngClass]="{ 'has-error': f.submitted && !userrole.valid }">
             <label for="userrole" i18n>Role</label>
             <select [(ngModel)]="model.role" required id="userrole" class="form-control" name="second" #userrole="ngModel">
-                <option [ngValue]="undefined" selected i18n>Select a role</option>
-                <option *ngFor="let role of rolelist" [value]="role.id" i18n>{{role.name}}</option>
+                <option [ngValue]="undefined" selected disabled i18n>Select a role</option>
+                <option *ngFor="let role of rolelist" [value]="role.id">{{role.name}}</option>
             </select>
             <div *ngIf="f.submitted && !userrole.valid" appDynamicDirection class="help-block" i18n>Please select a role</div>
         </div>
@@ -36,7 +36,7 @@
         <div class="form-group" appDynamicDirection [ngClass]="{ 'has-error': f.submitted && !userteam.valid }">
             <label for="userteam" i18n>Country (Team)</label>
             <select [(ngModel)]="model.team" class="form-control" required id="userteam" name="first" #userteam="ngModel">
-                <option [ngValue]="undefined" selected="true" i18n>Select a country</option>
+                <option [ngValue]="undefined" selected="true" disabled i18n>Select a country</option>
                 <option *ngFor="let team of teamlist" [value]="team.id">{{team.name}}</option>
             </select>
             <div *ngIf="f.submitted && !userteam.valid" appDynamicDirection class="help-block" i18n>Please select a country</div>
