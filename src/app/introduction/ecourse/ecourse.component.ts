@@ -14,19 +14,19 @@ export class EcourseComponent implements OnInit {
     $(".header_active").removeClass("header_active")
     $(".intro-ecourse").addClass("header_active")
     if (window.location.href.indexOf("/fr/") > -1) {
-      this.src_url="http://138.68.163.84/fr/online-course";}
+      this.src_url="https://lc.unu.edu/courses/course-v1:UNU-INWEH+INWEH-13+2019/about";}
   else if (window.location.href.indexOf("/es/") > -1){
-    this.src_url="http://138.68.163.84/es/online-course";}
+    this.src_url="https://lc.unu.edu/courses/course-v1:UNU-INWEH+INWEH-14+2020/about";}
     else if (window.location.href.indexOf("/pt/") > -1){
-      this.src_url="http://138.68.163.84/pt/online-course";}
+      this.src_url="https://lc.unu.edu/courses/course-v1:UNU-INWEH+INWEH-03+2019/about";}
       else if (window.location.href.indexOf("/ko/") > -1){
-        this.src_url="http://138.68.163.84/ko/online-course";}
+        this.src_url="https://lc.unu.edu/courses/course-v1:UNU-INWEH+INWEH-03+2019/about";}
         else if(window.location.href.indexOf("/ar/")>-1){
-          this.src_url="https://wlc.unu.edu/courses/course-v1:UNU-INWEH+INWEH-03+2019/about";
+          this.src_url="https://lc.unu.edu/courses/course-v1:UNU-INWEH+INWEH-03+2019/about";
 
         }
   else {
-    this.src_url="https://wlc.unu.edu/courses/course-v1:UNU-INWEH+INWEH-03+2019/about";}
+    this.src_url="https://lc.unu.edu/courses/course-v1:UNU-INWEH+INWEH-03+2019/about";}
 
   }
 
