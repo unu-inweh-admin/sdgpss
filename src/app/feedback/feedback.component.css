@@ -1,35 +1,181 @@
-
-
 .login-container {
-    height: 100%;
-    width: 100% !important;
-    background: url(../../assets/img/background.jpg) no-repeat bottom center scroll;
-    -webkit-background-size: cover; 
-    -moz-background-size: cover; 
-    -o-background-size: cover; 
-    background-size: cover;
-    position: fixed;
-    overflow: auto;
+  height: 100%;
+  width: 100% !important;
+  background: url(../../assets/img/background.jpg) no-repeat bottom center scroll;
+  -webkit-background-size: cover;
+  -moz-background-background-size: cover;
+  -o-background-size: cover;
+  background-size: cover;
+  position: fixed;
+  overflow: auto;
 }
+
 .card-container.card {
-    background-color: #F7F7F7;
-    /* just in case there no content*/
-    max-width: 400px;
-    padding: 20px 40px;
-    margin: 0 auto 25px;
-    margin-top: 15px;
-    /* shadows and rounded borders */
-    -moz-border-radius: 2px;
-    -webkit-border-radius: 2px;
-    border-radius: 2px;
-    -moz-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
-    -webkit-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
-    box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+  background-color: white;
+  /* Increased max-width from 600px to 650px to make form wider */
+  max-width: 650px;
+  padding: 20px 40px;
+  margin: 0 auto 25px;
+  margin-top: 15px;
+  -moz-border-radius: 2px;
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+  -moz-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+  -webkit-box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+  box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
 }
+
 .profile-name-card {
-    font-size: 16px;
-    font-weight: bold;
-    text-align: center;
-    margin: 10px 0 0;
-    min-height: 1em;
+  font-size: 21px;
+  font-weight: bold;
+  text-align: center;
+  margin: 10px 0 15px 0;
+  min-height: 1em;
+}
+
+.description-text {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.sdg-two-column-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.sdg-field-column {
+  flex: 1;
+}
+
+/* Reduced gap from 30px to 20px between country field and message label */
+.sdg-country-row {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Keep message label close to textarea */
+.sdg-message-label-row {
+  margin-bottom: 3px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sdg-field-row {
+  /* Reduced margin-bottom from 15px to 5px to bring "Your Message" label closer to textarea */
+  margin-bottom: 5px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sdg-label {
+  /* Added black border around labels and increased width to 150px */
+  /* Removed fixed width and flex-shrink for better column layout */
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 3px;
+  font-weight: normal;
+}
+
+.sdg-input {
+  /* Removed black border from inputs and increased width to 260px */
+  /* Made width 100% for column layout, specific width for country field */
+  width: 100%;
+  height: 25px;
+  border: 1px solid #ccc;
+  /* Changed background from light blue to grey */
+  background-color: #f7f7f7;
+  padding: 3px 6px;
+  font-size: 14px;
+  /* Added slight border-radius for rounded edges */
+  border-radius: 4px;
+}
+
+/* Added specific styling for country input field */
+.sdg-input-full {
+  /* Changed width from 200px to 100% to match other input fields */
+  width: calc(50% - 7.5px);
+  height: 25px;
+  border: 1px solid #ccc;
+  /* Changed background from light blue to grey */
+  background-color: #f7f7f7;
+  padding: 3px 6px;
+  font-size: 14px;
+  /* Added slight border-radius for rounded edges */
+  border-radius: 4px;
+}
+
+.sdg-textarea-row {
+  /* Reduced margin-bottom from 20px to 10px to bring textarea closer to label */
+  margin-bottom: 20px;
+}
+
+.sdg-textarea {
+  width: 100%;
+  height: 100px;
+  /* Removed thick black border from textarea */
+  border: 1px solid #ccc;
+  /* Changed background from light blue to grey */
+  background-color: #f7f7f7;
+  padding: 6px;
+  font-size: 14px;
+  resize: vertical;
+  /* Added slight border-radius for rounded edges */
+  border-radius: 4px;
+}
+
+.help-block {
+  color: red;
+  font-size: 12px;
+  margin-top: 5px;
+  width: 100%;
+}
+
+/* Increased button width from 200px to 240px to make them slightly wider */
+.btn {
+  display: inline-block;
+  padding: 10px 30px;
+  margin: 5px 0;
+  font-size: 14px;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 25px;
+  cursor: pointer;
+  border: none;
+  width: auto;
+  max-width: 280px;
+}
+
+.btn-primary {
+  background-color: #337ab7;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #286090;
+}
+
+.btn-default {
+  background-color: white;
+  color: #333;
+  border: 1px solid #ccc;
+}
+
+.btn-default:hover {
+  background-color: #f5f5f5;
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  margin: 8px auto;
+}
+
+.btn-radius {
+  border-radius: 25px;
 }

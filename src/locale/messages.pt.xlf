@@ -2069,7 +2069,7 @@ Mais informações e descrição deste componente estão disponíveis no
       </trans-unit>
       <trans-unit id="0b08a166a70f67233271903fa455fbfbb004a351" datatype="html">
         <source>Please enter a valid Email</source>
-        <target>Favor digitar um e-mail válido</target>
+        <target>Por favor, insira um e-mail válido</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
           <context context-type="linenumber">22</context>
@@ -2253,6 +2253,80 @@ Mais informações e descrição deste componente estão disponíveis no
           <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="b7b5d74990ff34ecc8c297e30496166e33caa5d6" datatype="html">
+        <source>Comments and Questions on SDG-PSS</source>
+        <target>Comentários e perguntas sobre SDG-PSS</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="c30e985f22be0e7c83e42781897e798c0ee63b18" datatype="html">
+        <source>While using SDG-PSS, you may have a question, or a comment related to a specific aspect of the tool. Please use the space below. A member of the project team will follow-up.</source>
+        <target>Ao usar o SDG-PSS, você pode ter uma pergunta ou comentário relacionado a um aspecto específico da ferramenta. Por favor, use o espaço abaixo. Um membro da equipe do projeto fará o acompanhamento.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9020f397e4e81fe631c2bb4868ebb90c3cdb8c4a" datatype="html">
+        <source>Your Full Name</source>
+        <target>Seu nome completo</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="a568a2a7a20541327d07232a7f5a2119bdcd9d6f" datatype="html">
+        <source>Your Full Name is required</source>
+        <target>Seu nome completo é obrigatório</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="d3681f30ce1d11745bc569b995c9fd9bc2ead4ce" datatype="html">
+        <source>Your E-mail Address</source>
+        <target>Seu endereço de e-mail</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+
+      <trans-unit id="fd70dd27ec61c6e45235d311dffa8bbc51f1e2e2" datatype="html">
+        <source>Your Country</source>
+        <target>Seu país</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="61c6b487330ed1cf183b79eecbfa81a2f447700f" datatype="html">
+        <source>Country is required</source>
+        <target>O país é obrigatório</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="150cb7d2c90c8991742c8655e9bf1d39021f6e8e" datatype="html">
+        <source>Your Comment</source>
+        <target>Seu comentário</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ed16b8ff1b423a94e6bac78ea84876b8fd2daf46" datatype="html">
+        <source>Comment is required</source>
+        <target>O comentário é obrigatório</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+
     </body>
   </file>
 </xliff>

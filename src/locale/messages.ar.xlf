@@ -2124,7 +2124,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="0b08a166a70f67233271903fa455fbfbb004a351" datatype="html">
         <source>Please enter a valid Email</source>
-        <target>Please enter a valid Email</target>
+        <target>يرجى إدخال بريد إلكتروني صالح</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
           <context context-type="linenumber">22</context>
@@ -2148,7 +2148,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="71c77bb8cecdf11ec3eead24dd1ba506573fa9cd" datatype="html">
         <source>Submit</source>
-        <target>تقديم</target>
+        <target>إرسال</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
           <context context-type="linenumber">32</context>
@@ -2313,6 +2313,80 @@ For more information and description of this component, please go to the
           <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="b7b5d74990ff34ecc8c297e30496166e33caa5d6" datatype="html">
+        <source>Comments and Questions on SDG-PSS</source>
+        <target>تعليقات وأسئلة حول SDG-PSS</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="c30e985f22be0e7c83e42781897e798c0ee63b18" datatype="html">
+        <source>While using SDG-PSS, you may have a question, or a comment related to a specific aspect of the tool. Please use the space below. A member of the project team will follow-up.</source>
+        <target>أثناء استخدام SDG-PSS، قد يكون لديك سؤال أو تعليق يتعلق بجانب معين من الأداة. يرجى استخدام المساحة أدناه. سيقوم أحد أعضاء فريق المشروع بالمتابعة.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9020f397e4e81fe631c2bb4868ebb90c3cdb8c4a" datatype="html">
+        <source>Your Full Name</source>
+        <target>اسمك الكامل</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="a568a2a7a20541327d07232a7f5a2119bdcd9d6f" datatype="html">
+        <source>Your Full Name is required</source>
+        <target>اسمك الكامل مطلوب</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="d3681f30ce1d11745bc569b995c9fd9bc2ead4ce" datatype="html">
+        <source>Your E-mail Address</source>
+        <target>عنوان بريدك الإلكتروني</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+
+      <trans-unit id="fd70dd27ec61c6e45235d311dffa8bbc51f1e2e2" datatype="html">
+        <source>Your Country</source>
+        <target>بلدك</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="61c6b487330ed1cf183b79eecbfa81a2f447700f" datatype="html">
+        <source>Country is required</source>
+        <target>البلد مطلوب</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="150cb7d2c90c8991742c8655e9bf1d39021f6e8e" datatype="html">
+        <source>Your Comment</source>
+        <target>تعليقك</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ed16b8ff1b423a94e6bac78ea84876b8fd2daf46" datatype="html">
+        <source>Comment is required</source>
+        <target>التعليق مطلوب</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+
     </body>
   </file>
 </xliff>
