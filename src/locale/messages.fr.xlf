@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
   <file source-language="en" datatype="plaintext" original="ng2.template">
     <body>
       <trans-unit id="994363f08f9fbfa3b3994ff7b35c6904fdff18d8" datatype="html">
@@ -44,7 +44,7 @@
       </trans-unit>
       <trans-unit id="e9b20820eab2b7caad859fd12f5e211cdb4eae88" datatype="html">
         <source>Feedback</source>
-        <target>Feedback</target>
+        <target>Commentaires</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">11</context>
@@ -95,9 +95,9 @@
         </context-group>
       </trans-unit>
       <trans-unit id="cb1b1bfe729181f1c5fa5d4a9d7c3cb7e4e254e7" datatype="html">
-        <source>SDG-PSS is designed as part of the project <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘​Water in the World We Want​’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to enable government actors and stakeholders to better collaborate to create national-level evidence around SDG 6, its targets and indicators.</source>
+        <source>SDG-PSS is designed as part of the project <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />‘​Water in the World We Want​’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /> to enable government actors and stakeholders to better collaborate to create national-level evidence around SDG 6, its targets and indicators.</source>
 
-        <target>Le SAD-ODD a été conçu dans le cadre du projet <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>L’eau dans le monde que nous voulons <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> pour permettre aux experts de l'eau, aux chercheurs et aux acteurs gouvernementaux de collaborer et de produire des preuves à l’échelle nationale sur les environnements favorables pour atteindre l'ODD 6.</target>
+        <target>Le SAD-ODD a été conçu dans le cadre du projet <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />L’eau dans le monde que nous voulons <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /> pour permettre aux experts de l'eau, aux chercheurs et aux acteurs gouvernementaux de collaborer et de produire des preuves à l’échelle nationale sur les environnements favorables pour atteindre l'ODD 6.</target>
 
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
@@ -133,7 +133,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="559d4fcc76496db081849e014954cf9a917557b2" datatype="html">
-        <source>Summary <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>View</source>
+        <source>Summary <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />View</source>
         <target>Résumé</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
@@ -141,8 +141,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="83620dd051ef26eaeed803430e959207ae857677" datatype="html">
-        <source>Online <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>course</source>
-        <target>Cours en <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>ligne</target>        <context-group purpose="location">
+        <source>Online <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />course</source>
+        <target>Cours en <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />ligne</target>        <context-group purpose="location">
           <context context-type="sourcefile">app/home/home.component.ts</context>
           <context context-type="linenumber">36</context>
         </context-group>
@@ -461,9 +461,9 @@
       </trans-unit>
       <trans-unit id="58ad0ffbc80e2eceb8cd24295eb609d476a609d6" datatype="html">
         <source>The SDG-PSS is a free tool available online designed to support countries to generate evidence on the enabling environment to achieve SDG 6. The tool provides countries with a collaborative platform where water experts and researchers from different sectors can work together to generate evidence critically needed on SDG 6 to inform and act on decision and policymaking processes.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
                 The unique aspect of SDG-PSS is in its ability to support evidence-based decision and policymaking for SDG 6 under limited data circumstances. As data gaps may be potentially narrowed over the next years, experience from countries already using this tool suggests that critical evidence will be still missing at the same time as new policies are implemented and decisions are taken to deliver on SDG 6. To overcome these limitations, the SDG-PSS allows water experts, researchers, and government actors to visualize gaps across key policy dimensions of SDG 6 targets and indicators, while assessing the progress from the evidence already available from limited data.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
                 The tool is organized around six policy critical components (Figure 1). These policy critical components of SDG-PSS were defined during the conceptualization of the tool with water experts from the SDG-PSS Regional Hub countries – Republic of Korea, Pakistan, Tunisia, and Costa Rica. In addition to the six policy critical components, the SDG-PSS has a component ‘Status’ to present data trends on different targets and indicators of SDG 6. This component helps the users of the tool in visualizing water-related datasets, and presenting different aspirational outcomes for SDG 6 targets and indicators.
 
                 Two criteria were used for the selection of these components: first, their ability to encourage the creation of national enabling environments to achieve SDG 6, and second, the support of the component by at least one tool, system or framework developed by an authoritative body.
@@ -471,11 +471,11 @@
             </source>
 
         <target>Le SAD-ODD est un outil gratuit disponible en ligne conçu pour aider les pays à générer des preuves sur les environnements favorables pour l'ODD 6. Cet outil fournit aux pays une plateforme collaborative où les experts de l'eau et les chercheurs de différents secteurs peuvent travailler ensemble pour générer des preuves indispensables à l'ODD 6 afin d'informer et d'agir sur les processus de décision et d'élaboration des politiques.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
                 En fin de compte, le SAD-ODD vise à soutenir la prise de décision et l'élaboration de politiques fondées sur des preuves pour l'ODD 6 dans des circonstances de données limitées. Alors que les lacunes en matière de données seront potentiellement réduites au cours des prochaines années, l'expérience des pays qui utilisent déjà cet outil suggère que des preuves essentielles manqueront encore au moment où de nouvelles politiques seront mises en œuvre et où des décisions seront prises pour atteindre l'ODD 6. Pour surmonter ces limitations, le SAD-ODD permet aux experts de l'eau, aux chercheurs et aux acteurs gouvernementaux de visualiser les lacunes dans les dimensions politiques clés pour tous les indicateurs de l'ODD 6, tout en évaluant les progrès à partir des preuves déjà disponibles.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
                 L'outil est organisé autour de six composantes politiques critiques du SAD-ODD (Figure 1). Ces composantes politiques critiques ont été définies lors de la conceptualisation de l'outil avec des experts de l'eau des partenaires engagés dans le projet. Deux critères ont été utilisés pour la sélection de ces composantes : premièrement, leur capacité à encourager la création d'environnements nationaux favorables à la réalisation de l'ODD 6, et deuxièmement, le soutien de la composante par au moins un outil, système ou cadre développé par un organisme faisant autorité.
-              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
               En plus des six composants critiques, le SAD-ODD a un composant « Statut » pour présenter les tendances des données pour les différents indicateurs de l'ODD 6. Ce composant aide les utilisateurs de l'outil à visualiser les ensembles de données liées à l'eau, et à présenter les différents résultats souhaités pour l'ODD 6.
             </target>
 
@@ -556,22 +556,22 @@
       </trans-unit>
       <trans-unit id="0d7360627514629c41c4676f8d2682e9db4efb5e" datatype="html">
         <source>The summary view is the highest-level overview of all policy critical components of SDG-PSS where data entered in the policy critical components is transformed into useable evidence. In the summary view, the datasets are synthesised and analysed to present key evidence that best assesses the progress against each SDG 6 target and indicator at the national level.
-<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 Reading across the summary view, each policy critical component of SDG-PSS is summarised under sub-components. The framework shows all evidence at the indicator-level and uses colour coding to easily identify progress across four classifications (adequate progress, in development, inadequate progress, and unknown/no data), and facilitates the identification of interlinkages between evidence in the summary view and the reporting pages (Figure 3).
 
-<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
-<x id="TAG_IMG" ctype="image" equiv-text="&lt;img/&gt;"/>
-<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+<x id="TAG_IMG" ctype="image" equiv-text="&lt;img/&gt;" />
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 </source>
 
 
 <target>Le Résumé est la vue d'ensemble au plus haut niveau de toutes les composantes critiques du SAD-ODD où les données saisies dans les composantes critiques deviennent des preuves utilisables. Dans le résumé, les ensembles de données sont analysés pour présenter les preuves clés qui évaluent le mieux les progrès par rapport à chaque cible et indicateur de l'ODD 6 au niveau national.
-<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 En lisant le résumé, chaque composante politique essentielle de SAD-ODD est résumée en sous-composantes. Le cadre montre toutes les preuves pour les indicateurs de l’ODD 6 et utilise un code de couleur pour identifier facilement les progrès à travers quatre classifications (c'est-à-dire progrès adéquat, en développement, progrès inadéquat, et inconnu/aucune donnée), facilitant l'identification des liens entre les preuves montrées dans le résumé et les pages de rapport.
 
-<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
-<x id="TAG_IMG" ctype="image" equiv-text="&lt;img/&gt;"/>
-<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+<x id="TAG_IMG" ctype="image" equiv-text="&lt;img/&gt;" />
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 
 </target>
         <context-group purpose="location">
@@ -645,10 +645,10 @@ En lisant le résumé, chaque composante politique essentielle de SAD-ODD est r�
       </trans-unit>
       <trans-unit id="e3ed1b19e346dcdae8e77841ccddb800b2817c08" datatype="html">
         <source>The Sustainable Development Goal 6 Policy Support System (SDG-PSS) was developed by the United Nations University Institute for Water, Environment and Health (UNU-INWEH), the United Nations Office for Sustainable Development (UNOSD), the Ministry of Environment, Republic of Korea (MOE), the Korea Environment Corporation (K-eco) and national partners from Costa Rica, Pakistan, and Tunisia as part of the project
-            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Water in the World We Want’.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></source>
+            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />‘Water in the World We Want’.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /></source>
 
         <target>Le Système d'Appui à la Décision de l’Objectif de Développement Durable 6 (SAD-ODD) a été mis au point par l’Université des Nations Unies, Institut pour l'eau, l'environnement et la santé (UNU-INWEH), le Bureau des Nations Unies pour le développement durable (UNOSD), le ministère de l'environnement de la République de Corée (MOE), le Korea Environment Corporation (K-eco) et des partenaires nationaux du Costa Rica, du Pakistan et de la Tunisie dans le cadre du projet
-            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>« L'eau dans le monde que nous voulons ».<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/></target>
+            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />« L'eau dans le monde que nous voulons ».<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /></target>
 
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
@@ -666,13 +666,13 @@ En lisant le résumé, chaque composante politique essentielle de SAD-ODD est r�
         </context-group>
       </trans-unit>
       <trans-unit id="3c1a351c39556d221eb266a4eb91d0f5a4e7b719" datatype="html">
-        <source>Click <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Next’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to continue to the overview page with general information about SDG-PSS or click
-            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘Home’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to navigate directly through different components of SDG-PSS.</source>
+        <source>Click <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />‘Next’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /> to continue to the overview page with general information about SDG-PSS or click
+            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />‘Home’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /> to navigate directly through different components of SDG-PSS.</source>
 
 
 
-            <target>Cliquez sur <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Suivant<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> pour continuer à la page d'aperçu avec des informations générales sur SAD-ODD ou cliquez sur
-            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Accueil<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> pour naviguer directement à travers les différents composants de SAD-ODD.</target>
+            <target>Cliquez sur <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />Suivant<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /> pour continuer à la page d'aperçu avec des informations générales sur SAD-ODD ou cliquez sur
+            <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />Accueil<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /> pour naviguer directement à travers les différents composants de SAD-ODD.</target>
 
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/intro-home/intro-home.component.ts</context>
@@ -705,14 +705,14 @@ En lisant le résumé, chaque composante politique essentielle de SAD-ODD est r�
       </trans-unit>
       <trans-unit id="13af9572046549164cb0ac6a9eedf650df56e581" datatype="html">
         <source>Each component of the SDG-PSS is organized around two main features: Questionnaire and Reporting.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
                   Click on the buttons below to see a short description of each element. For more information and
-                  description of these elements, please read the ​​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>User Guide.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​
+                  description of these elements, please read the ​​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" /><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />User Guide.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />​
               </source>
 
           <target>Chaque composante du SAD-ODD est organisée autour de deux éléments principaux: le questionnaire et le rapport.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
-                 Cliquez sur les boutons ci-dessous pour voir une courte description de chaque élément. Pour plus d'informations et la description de ces éléments, veuillez consulter le ​​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Guide de l'utilisateur.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+                 Cliquez sur les boutons ci-dessous pour voir une courte description de chaque élément. Pour plus d'informations et la description de ces éléments, veuillez consulter le ​​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" /><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />Guide de l'utilisateur.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />​
               </target>
 
         <context-group purpose="location">
@@ -744,7 +744,7 @@ En lisant le résumé, chaque composante politique essentielle de SAD-ODD est r�
         <source>The SDG-PSS builds upon several years of work around water and sanitation issues and draws on
 the already well-established tools, frameworks, and resources that are commonly used for
 water-related management at the national and international levels.
-            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
             The resource element lists the critical information about all the tools, frameworks, and resources
 considered for each component of the SDG-PSS. This is based on specific criteria to decide
 whether an indicator or measure would be included in SDG-PSS.
@@ -753,7 +753,7 @@ whether an indicator or measure would be included in SDG-PSS.
           Le SAD-ODD s'appuie sur plusieurs années de travail dans les questions d'eau et
 d'assainissement. Le système a été construit à partir des outils et ressources déjà bien établis,
 couramment utilisés dans la gestion de l’eau à l’échelle nationale et internationale.
-            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
             L'élément « Ressources » répertorie les principales informations sur tous les outils et
 ressources pris en compte pour chaque composante du SAD-ODD. Les indicateurs ou mesures
 inclus dans les ressources du SAD-ODD ont été choisis à partir des critères spécifiques.
@@ -767,25 +767,25 @@ inclus dans les ressources du SAD-ODD ont été choisis à partir des critères 
       <trans-unit id="3907bc933be64636ec651b3ed61a79aeda89f911" datatype="html">
         <source>
             The aim of the SDG-PSS is to bring together sufficient resources from different databases to produce evidence on SDG 6. Data entry, however, can be prone to error, time-consuming, and difficult for professionals not used to the task. Therefore, the SDG-PSS uses questionnaires to make data entry easier, systematic, and more accurate.
-              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
               Countries may choose different approaches for working with the SDG-PSS according to their available human capacity and resources. It is important that the process adopted by countries is discussed and decided between national partners interested in using the SDG-PSS. However, it is anticipated that water experts from different agencies and organizations may contribute to producing the data needed for each policy critical component of this tool, as SDG 6 targets and indicators cover a broad range of water-related dimensions. One professional might be responsible for filling in the questionnaire for a specific component in collaboration with other water professionals in the country.
 
-              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
               It is also anticipated that some questions might be easily answered, while others might take some time and discussions with specific professionals. It is possible to use the SDG-PSS without having all the data available – the answer to a specific question can be left blank whenever the answer is unknown, or no data is available. Questionnaires should be answered annually to create an increasing evidence base to assess progress on SDG 6 targets and indicators during the SDG campaign until 2030.
 
-              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 
           </source>
 
 
 <target>
             Le SAD-ODD vise à donner aux experts de l'eau, aux chercheurs et aux acteurs gouvernementaux les moyens de disposer de preuves critiques (lorsqu'elles sont disponibles) pour définir et développer des politiques nationales sur les environnements favorables à l'ODD 6. Pour atteindre cet objectif, cet outil fournit aux utilisateurs une page de rapport automatique.
-              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
             La page de rapport consiste en une série de graphiques développés à partir des données pour chaque composante critique et chaque indicateur de l'ODD 6. L'exemple de graphique produit par le SAD-ODD montre comment les preuves sont affichées dans la page de rapport. L'outil montre toutes les preuves pour les indicateurs et utilise un code couleur pour identifier facilement les progrès à travers quatre classifications (c'est-à-dire progrès adéquat, en développement, progrès inadéquat, et inconnu/aucune donnée).
 
-              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 Ces graphiques peuvent être simplement copiés et collés à des fins de rapport. L'outil génère également un PDF de tous les graphiques produits dans la page de rapport.
-              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 
           </target>
 
@@ -802,7 +802,7 @@ Ces graphiques peuvent être simplement copiés et collés à des fins de rappor
             The ‘Data’ element consists of a table that holds all the data, information, trends – the measures,
 values, and responses – that were entered into the questionnaire for each component of the
 SDG-PSS. There is one table for each component of the system.
-            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 The data element is automatically created as the users answer the questionnaire for each
 component. Therefore, to change a value in the data element, the user must go back to the
 questionnaire and revise the specific value there.
@@ -811,7 +811,7 @@ questionnaire and revise the specific value there.
             L’élément « Données » consiste d’un tableau qui contient toutes les données et informations -
 mesures, valeurs et réponses - entrées dans le questionnaire pour chaque composante du
 SAD-ODD. Il existe un tableau pour chaque composante du système.
-            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+            <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 L'élément « Données » est créé automatiquement lorsque les usagers répondent au
 questionnaire pour chaque composante. Par conséquent, pour modifier une valeur dans le
 tableau, l’usager doit revenir au questionnaire et y réviser la valeur spécifique.
@@ -824,12 +824,12 @@ tableau, l’usager doit revenir au questionnaire et y réviser la valeur spéci
       <trans-unit id="a07c184609ff943aa2cef930428b81705cb6d086" datatype="html">
         <source>
               The SDG-PSS aims to empower water experts, researchers, and government actors with critical evidence, where available, to define and develop national policies on the enabling environment to achieve SDG 6. The tool provides users with an automatic reporting page.
-<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 The reporting page consists of a series of charts developed using the national level data for each policy critical component and each SDG 6 indicator. The example of chart produced by the SDG-PSS (Figure 2) shows how evidence is displayed in the reporting page. The tool shows all evidence at the indicator level and uses a colour code to easily identify progress across four classifications, i.e., adequate progress, in development, inadequate progress, and unknown/no data).
             </source>
             <target>
               Le SAD-ODD vise à donner aux experts de l'eau, aux chercheurs et aux acteurs gouvernementaux les moyens de disposer de preuves critiques (lorsqu'elles sont disponibles) pour définir et développer des politiques nationales sur les environnements favorables à l'ODD 6. Pour atteindre cet objectif, cet outil fournit aux utilisateurs une page de rapport automatique.
-<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>La page de rapport consiste en une série de graphiques développés à partir des données pour chaque composante critique et chaque indicateur de l'ODD 6. L'exemple de graphique produit par le SAD-ODD montre comment les preuves sont affichées dans la page de rapport. L'outil montre toutes les preuves pour les indicateurs et utilise un code couleur pour identifier facilement les progrès à travers quatre classifications (c'est-à-dire progrès adéquat, en développement, progrès inadéquat, et inconnu/aucune donnée).<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />La page de rapport consiste en une série de graphiques développés à partir des données pour chaque composante critique et chaque indicateur de l'ODD 6. L'exemple de graphique produit par le SAD-ODD montre comment les preuves sont affichées dans la page de rapport. L'outil montre toutes les preuves pour les indicateurs et utilise un code couleur pour identifier facilement les progrès à travers quatre classifications (c'est-à-dire progrès adéquat, en développement, progrès inadéquat, et inconnu/aucune donnée).<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 Ces graphiques peuvent être simplement copiés et collés à des fins de rapport. L'outil génère également un PDF de tous les graphiques produits dans la page de rapport.
             </target>
         <context-group purpose="location">
@@ -1119,8 +1119,8 @@ Ces graphiques peuvent être simplement copiés et collés à des fins de rappor
       </trans-unit>
 
       <trans-unit id="3d3892566219a0525249f155bde26d484e9effad" datatype="html">
-        <source>​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> User Guide.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​</source>
-        <target>​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> Guide de l'utilisateur.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​</target>
+        <source>​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" /><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /> User Guide.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />​</source>
+        <target>​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" /><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /> Guide de l'utilisateur.<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />​</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
           <context context-type="linenumber">37</context>
@@ -1429,11 +1429,11 @@ Ces graphiques peuvent être simplement copiés et collés à des fins de rappor
         </context-group>
       </trans-unit>
       <trans-unit id="328ebccc75fd0b78f0a4093b4297a11f82226200" datatype="html">
-        <source>The answers to this questionnaire will allow the SDG-PSS to present an overarching perspective of the critical priorities, needs and gaps concerning water-related policies. The approach and process used to answer this questionnaire may vary between countries. However, the key to answer this questionnaire is to conduct a high-level discussion and reach an agreement with different water experts involved in the collection of the data for this component.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+        <source>The answers to this questionnaire will allow the SDG-PSS to present an overarching perspective of the critical priorities, needs and gaps concerning water-related policies. The approach and process used to answer this questionnaire may vary between countries. However, the key to answer this questionnaire is to conduct a high-level discussion and reach an agreement with different water experts involved in the collection of the data for this component.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 
-              Since SDG 6 targets and indicators cover a wide range of water-related dimensions, water experts from different agencies and institutions may answer these questions differently based on a specific SDG 6 target or indicator.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              Since SDG 6 targets and indicators cover a wide range of water-related dimensions, water experts from different agencies and institutions may answer these questions differently based on a specific SDG 6 target or indicator.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 
-              This questionnaire is organised systematically. At the bottom of the page, a button allows the user to save the answers already entered in the questionnaire.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              This questionnaire is organised systematically. At the bottom of the page, a button allows the user to save the answers already entered in the questionnaire.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 
 
 For more information and description of this component, please go to the
@@ -1447,11 +1447,11 @@ For more information and description of this component, please go to the
       </trans-unit>
 </source>
 
-<target>Les réponses à ce questionnaire permettront au SAD-ODD de présenter une perspective globale des priorités, besoins et lacunes critiques concernant les politiques liées à l’ODD 6. L'approche et le processus utilisés pour répondre à ce questionnaire peuvent varier selon les pays. Cependant, la clé pour répondre à ce questionnaire est de mener une discussion de haut niveau et de parvenir à un accord avec les différents experts de l'eau impliqués dans la collecte des données pour cette composante politique critique.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+<target>Les réponses à ce questionnaire permettront au SAD-ODD de présenter une perspective globale des priorités, besoins et lacunes critiques concernant les politiques liées à l’ODD 6. L'approche et le processus utilisés pour répondre à ce questionnaire peuvent varier selon les pays. Cependant, la clé pour répondre à ce questionnaire est de mener une discussion de haut niveau et de parvenir à un accord avec les différents experts de l'eau impliqués dans la collecte des données pour cette composante politique critique.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 
-Étant donné que les cibles et indicateurs de l'ODD 6 couvrent un large éventail de dimensions liées à l'eau, les experts de différentes organisations peuvent répondre à ces questions différemment en fonction d'une cible ou d'un indicateur spécifique de l'ODD 6.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Étant donné que les cibles et indicateurs de l'ODD 6 couvrent un large éventail de dimensions liées à l'eau, les experts de différentes organisations peuvent répondre à ces questions différemment en fonction d'une cible ou d'un indicateur spécifique de l'ODD 6.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 
-Ce questionnaire est organisé de manière systématique. Cependant, la saisie des données peut être longue et complexe. En bas de la page, un bouton permet à l'utilisateur de sauvegarder les réponses déjà saisies dans le questionnaire.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+Ce questionnaire est organisé de manière systématique. Cependant, la saisie des données peut être longue et complexe. En bas de la page, un bouton permet à l'utilisateur de sauvegarder les réponses déjà saisies dans le questionnaire.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 
 
 Pour plus d'informations et une description de cette composante, veuillez consulter le
@@ -1657,8 +1657,8 @@ Pour plus d'informations et une description de cette composante, veuillez consul
         </context-group>
       </trans-unit>
       <trans-unit id="e698cf11a7fc42e2aa8aa59018e123f806ecd5db" datatype="html">
-        <source>Generate<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>PDF</source>
-        <target>Générer un<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>rapport (PDF)</target>
+        <source>Generate<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />PDF</source>
+        <target>Générer un<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />rapport (PDF)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-report/capacity-report.component.ts</context>
           <context context-type="linenumber">28</context>
@@ -1909,17 +1909,17 @@ Pour plus d'informations et une description de cette composante, veuillez consul
 
       <trans-unit id="48cff5f40f1ddbe4581b98cf86ddde3713b1ae31" datatype="html">
         <source>The questionnaire for the ‘Status’ component aims to present the data that will allow assessment of each SDG 6 target and indicator while considering aspiration in 2030. This questionnaire is organised systematically. At the bottom of the page, a button allows the user to save the answers already entered in the questionnaire.
-              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
               For more information and description of this component, please go to the
-              ​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> User Guide<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​.</source>
+              ​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" /><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /> User Guide<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />​.</source>
 
         <target>Le questionnaire de la composante « État » vise à présenter les données qui permettront d'évaluer chaque cible et indicateur de l'ODD 6 tout en considérant l'aspiration en 2030. Cette composante devrait présenter SAD-ODD comme un outil de collaboration, permettant à différents experts de l'eau de visualiser ensemble tous les ensembles de données liés à l'eau et différents résultats souhaités pour chaque indicateur de l'ODD 6.
-              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
               Ce questionnaire est organisé de manière systématique. Cependant, la saisie des données peut être longue et complexe. En bas de la page, un bouton permet à l'utilisateur de sauvegarder les réponses déjà saisies dans le questionnaire.
-              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+              <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
 
              Pour plus d'informations et une description de cette composante, veuillez consulter le
-              ​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> Guide de l'utilisateur<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/>​.</target>
+              ​<x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" /><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /> Guide de l'utilisateur<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" />​.</target>
 
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
@@ -2106,7 +2106,7 @@ Pour plus d'informations et une description de cette composante, veuillez consul
       </trans-unit>
       <trans-unit id="71c77bb8cecdf11ec3eead24dd1ba506573fa9cd" datatype="html">
         <source>Submit</source>
-        <target>Soumettre</target>
+        <target>Commentaires</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
           <context context-type="linenumber">32</context>
@@ -2129,8 +2129,8 @@ Pour plus d'informations et une description de cette composante, veuillez consul
         </context-group>
       </trans-unit>
       <trans-unit id="91a3d78db831834977395533437ebe6765c90f92" datatype="html">
-        <source>The SDG-PSS is designed as part of the project <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>‘​Water in the World We Want​’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to enable water experts, researchers, and government actors to collaborate and produce national-level evidence on the enabling environment to achieve SDG 6.</source>
-         <target>Le SAD-ODD a été conçu dans le cadre du projet <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/> ‘​L’eau dans le monde que nous voulons​’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> pour permettre aux experts de l'eau, aux chercheurs et aux acteurs gouvernementaux de collaborer et de produire des preuves à l’échelle nationale sur les environnements favorables pour atteindre l'ODD 6.</target>
+        <source>The SDG-PSS is designed as part of the project <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" />‘​Water in the World We Want​’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /> to enable water experts, researchers, and government actors to collaborate and produce national-level evidence on the enabling environment to achieve SDG 6.</source>
+         <target>Le SAD-ODD a été conçu dans le cadre du projet <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /> ‘​L’eau dans le monde que nous voulons​’<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" /> pour permettre aux experts de l'eau, aux chercheurs et aux acteurs gouvernementaux de collaborer et de produire des preuves à l’échelle nationale sur les environnements favorables pour atteindre l'ODD 6.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/landing/landing.component.ts</context>
           <context context-type="linenumber">19</context>
@@ -2162,16 +2162,16 @@ Pour plus d'informations et une description de cette composante, veuillez consul
       </trans-unit>
       <trans-unit id="fd81227c7e1596c97318ab802862e04ea47c7797" datatype="html">
         <source>The SDG-PSS is designed as an online user-friendly tool. Users are expected to learn how to use and operate the main features of the tool. However, filling the SDG-PSS with data may be time-consuming and complex for some professionals. An online course is available to provide training on how to use the tool in a systematic and effective approach manner. The online course can be accessed at the
-                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>UNU Online Learning Center<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />UNU Online Learning Center<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" /><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
                 On completion of this self-paced online course, participants should be able to access the SDG-PSS online, navigate through the SDG-PSS pages and its critical components, and use the SDG-PSS to generate and analyze evidence on the national progress towards the achievement of SDG 6.
 
               </source>
 
 
       <target>Le SAD-ODD a été conçu comme un outil convivial en ligne. Les utilisateurs sont censés apprendre rapidement à utiliser les principales fonctionnalités de l'outil. Cependant, remplir le SAD-ODD avec des données peut être long et complexe. Un cours en ligne a donc été créé pour fournir une formation sur la façon d'utiliser l'outil d'une manière systématique et efficace. Le cours en ligne est accessible dans le
-                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>Water Learning Centre<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />Water Learning Centre<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" /><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
                 À l'issue de ce cours en ligne, les participants devraient être en mesure d'accéder au SAD-ODD en ligne, de naviguer dans les pages de l’outil et de ses composants essentiels, et d'utiliser le SAD-ODD pour générer et analyser des données sur les progrès dans les environnements favorables pour atteindre l'ODD 6.
 
               </target>
@@ -2191,41 +2191,41 @@ Pour plus d'informations et une description de cette composante, veuillez consul
       </trans-unit>
       <trans-unit id="cf5d1f8b104cd82101584e29faebbdbc9d82333d" datatype="html">
         <source>
-        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>To address capacity building for systematic and effective use of SDG-PSS, the online course provides training and teaching on how to use this system to produce evidence and data on the enabling environment for achieving SDG 6. Filling the SDG-PSS with data may require significant efforts from various government agencies and may be time-consuming, as data may not be promptly available for all targets and indicators of SDG 6. Nevertheless, the efforts required by the SDG-PSS to get all the evidence together is an essential step for countries to better evaluate which data is missing and where gaps in policy-making exist.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
-        The SDG-PSS e-course consists of the following modules: introduction to SDG-PSS; accessing SDG-PSS and registering in the system; SDG-PSS components; entering data in the SDG-PSS; and reporting in the SDG-PSS. Each module consists of video lectures, reading supplements, graded evaluations. Anyone engaged in this course will be able to share their questions and comments about the e-course. The project team will follow up on these questions/comments.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
-        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Key learnings<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
-        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>Upon completion of this self-paced online course, the participants should be able to navigate through SDG-PSS pages and its components; use SDG-PSS to generate and analyze critical evidence on the enabling environment of the achievement of SDG 6.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
-        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Intended users<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
-        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>The online course is designed for water-focused policy makers, practitioners, and researchers.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
-        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Module Subjects<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
-        <x id="START_ORDERED_LIST" ctype="x-ol" equiv-text="&lt;ol&gt;"/>
-        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Introduction to SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
-        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Accessing and registering in the tool<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
-        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>SDG-PSS critical components<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
-        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Entering data in the SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
-        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Reporting in the SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
-        <x id="CLOSE_ORDERED_LIST" ctype="x-ol" equiv-text="&lt;/ol&gt;"/> <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
-        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Access to online course<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
-        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>To access the online course, please click on the buttons below.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;" />To address capacity building for systematic and effective use of SDG-PSS, the online course provides training and teaching on how to use this system to produce evidence and data on the enabling environment for achieving SDG 6. Filling the SDG-PSS with data may require significant efforts from various government agencies and may be time-consuming, as data may not be promptly available for all targets and indicators of SDG 6. Nevertheless, the efforts required by the SDG-PSS to get all the evidence together is an essential step for countries to better evaluate which data is missing and where gaps in policy-making exist.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+        The SDG-PSS e-course consists of the following modules: introduction to SDG-PSS; accessing SDG-PSS and registering in the system; SDG-PSS components; entering data in the SDG-PSS; and reporting in the SDG-PSS. Each module consists of video lectures, reading supplements, graded evaluations. Anyone engaged in this course will be able to share their questions and comments about the e-course. The project team will follow up on these questions/comments.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;" />
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;" />Key learnings<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;" />
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;" />Upon completion of this self-paced online course, the participants should be able to navigate through SDG-PSS pages and its components; use SDG-PSS to generate and analyze critical evidence on the enabling environment of the achievement of SDG 6.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;" />
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;" />Intended users<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;" />
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;" />The online course is designed for water-focused policy makers, practitioners, and researchers.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;" />
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;" />Module Subjects<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;" />
+        <x id="START_ORDERED_LIST" ctype="x-ol" equiv-text="&lt;ol&gt;" />
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />Introduction to SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />Accessing and registering in the tool<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />SDG-PSS critical components<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />Entering data in the SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />Reporting in the SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+        <x id="CLOSE_ORDERED_LIST" ctype="x-ol" equiv-text="&lt;/ol&gt;" /> <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;" />
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;" />Access to online course<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;" />
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;" />To access the online course, please click on the buttons below.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
       </source>
 
       <target>
-        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>Afin d'aborder le renforcement des capacités pour une utilisation systématique et efficace de SDG-PSS, le cours en ligne fournit une formation et un enseignement sur la façon d'utiliser ce système pour produire des preuves et des données sur l'environnement favorable à la réalisation de l'ODD 6. Remplir le SDG-PSS avec des données peut nécessiter des efforts importants de la part de divers organismes gouvernementaux et peut prendre du temps, car les données peuvent ne pas être rapidement disponibles pour toutes les cibles et tous les indicateurs de l'ODD 6. Néanmoins, les efforts requis par le SDG-PSS pour rassembler toutes les preuves sont une étape essentielle pour que les pays puissent mieux évaluer quelles données manquent et où il existe des lacunes dans l'élaboration des politiques.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
-        Le cours en ligne SDG-PSS comprend les modules suivants : introduction à SDG-PSS ; accès à SDG-PSS et enregistrement dans le système ; composants de SDG-PSS ; saisie des données dans SDG-PSS ; et rapports dans SDG-PSS. Chaque module est composé de conférences vidéo, de compléments de lecture et d'évaluations notées. Toute personne engagée dans ce cours pourra partager ses questions et commentaires sur le cours en ligne. L'équipe du projet assurera le suivi de ces questions/commentaires.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
-        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Apprentissages clés<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
-        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>A l'issue de ce cours en ligne, les participants devraient être en mesure de naviguer sur les pages de SDG-PSS et ses composants ; d'utiliser SDG-PSS pour générer et analyser des preuves critiques sur l'environnement favorable à la réalisation de l'ODD 6.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
-        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Utilisateurs visés<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
-        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>Le cours en ligne est destiné aux décideurs, praticiens et chercheurs spécialisés dans le domaine de l'eau.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
-        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Sujets du cours<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
-        <x id="START_ORDERED_LIST" ctype="x-ol" equiv-text="&lt;ol&gt;"/>
-        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Introduction à SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
-        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Accès et enregistrement dans l'outil<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
-        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Composants critiques de SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
-        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Saisie des données dans le SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
-        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;"/>Établir des rapports dans le SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;"/>
-        <x id="CLOSE_ORDERED_LIST" ctype="x-ol" equiv-text="&lt;/ol&gt;"/> <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/>
-        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;"/>Accès au cours en ligne<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;"/>
-        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;"/>Pour accéder au cours en ligne, veuillez cliquer sur les boutons ci-dessous.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;" />Afin d'aborder le renforcement des capacités pour une utilisation systématique et efficace de SDG-PSS, le cours en ligne fournit une formation et un enseignement sur la façon d'utiliser ce système pour produire des preuves et des données sur l'environnement favorable à la réalisation de l'ODD 6. Remplir le SDG-PSS avec des données peut nécessiter des efforts importants de la part de divers organismes gouvernementaux et peut prendre du temps, car les données peuvent ne pas être rapidement disponibles pour toutes les cibles et tous les indicateurs de l'ODD 6. Néanmoins, les efforts requis par le SDG-PSS pour rassembler toutes les preuves sont une étape essentielle pour que les pays puissent mieux évaluer quelles données manquent et où il existe des lacunes dans l'élaboration des politiques.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
+        Le cours en ligne SDG-PSS comprend les modules suivants : introduction à SDG-PSS ; accès à SDG-PSS et enregistrement dans le système ; composants de SDG-PSS ; saisie des données dans SDG-PSS ; et rapports dans SDG-PSS. Chaque module est composé de conférences vidéo, de compléments de lecture et d'évaluations notées. Toute personne engagée dans ce cours pourra partager ses questions et commentaires sur le cours en ligne. L'équipe du projet assurera le suivi de ces questions/commentaires.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;" />
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;" />Apprentissages clés<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;" />
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;" />A l'issue de ce cours en ligne, les participants devraient être en mesure de naviguer sur les pages de SDG-PSS et ses composants ; d'utiliser SDG-PSS pour générer et analyser des preuves critiques sur l'environnement favorable à la réalisation de l'ODD 6.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;" />
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;" />Utilisateurs visés<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;" />
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;" />Le cours en ligne est destiné aux décideurs, praticiens et chercheurs spécialisés dans le domaine de l'eau.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;" />
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;" />Sujets du cours<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;" />
+        <x id="START_ORDERED_LIST" ctype="x-ol" equiv-text="&lt;ol&gt;" />
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />Introduction à SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />Accès et enregistrement dans l'outil<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />Composants critiques de SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />Saisie des données dans le SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+        <x id="START_LIST_ITEM" ctype="x-li" equiv-text="&lt;li&gt;" />Établir des rapports dans le SDG-PSS<x id="CLOSE_LIST_ITEM" ctype="x-li" equiv-text="&lt;/li&gt;" />
+        <x id="CLOSE_ORDERED_LIST" ctype="x-ol" equiv-text="&lt;/ol&gt;" /> <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;" />
+        <x id="START_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;h2&gt;" />Accès au cours en ligne<x id="CLOSE_HEADING_LEVEL2" ctype="x-h2" equiv-text="&lt;/h2&gt;" />
+        <x id="START_PARAGRAPH" ctype="x-p" equiv-text="&lt;p&gt;" />Pour accéder au cours en ligne, veuillez cliquer sur les boutons ci-dessous.<x id="CLOSE_PARAGRAPH" ctype="x-p" equiv-text="&lt;/p&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
       </target>
 
 
@@ -2268,7 +2268,7 @@ Pour plus d'informations et une description de cette composante, veuillez consul
       </trans-unit>
       <trans-unit id="b7b5d74990ff34ecc8c297e30496166e33caa5d6" datatype="html">
         <source>Comments and Questions on SDG-PSS</source>
-        <target>Commentaires et questions sur SDG-PSS</target>
+        <target>Commentaires et Questions sur SDG-PSS</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
           <context context-type="linenumber">4</context>
@@ -2276,7 +2276,7 @@ Pour plus d'informations et une description de cette composante, veuillez consul
       </trans-unit>
       <trans-unit id="c30e985f22be0e7c83e42781897e798c0ee63b18" datatype="html">
         <source>While using SDG-PSS, you may have a question, or a comment related to a specific aspect of the tool. Please use the space below. A member of the project team will follow-up.</source>
-        <target>Lors de l'utilisation de SDG-PSS, vous pouvez avoir une question ou un commentaire concernant un aspect spécifique de l'outil. Veuillez utiliser l'espace ci-dessous. Un membre de l'équipe du projet assurera le suivi.</target>
+        <target>Lors de l'utilisation de SDG-PSS, vous pourriez avoir une question ou un commentaire sur un aspect spécifique de l'outil. Veuillez utiliser l'espace ci-dessous. Un membre de l'équipe du projet vous répondra.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
           <context context-type="linenumber">5</context>
@@ -2300,7 +2300,7 @@ Pour plus d'informations et une description de cette composante, veuillez consul
       </trans-unit>
       <trans-unit id="d3681f30ce1d11745bc569b995c9fd9bc2ead4ce" datatype="html">
         <source>Your E-mail Address</source>
-        <target>Votre adresse e-mail</target>
+        <target>Votre adresse courriel (e-mail)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
           <context context-type="linenumber">17</context>
@@ -2325,7 +2325,7 @@ Pour plus d'informations et une description de cette composante, veuillez consul
       </trans-unit>
       <trans-unit id="150cb7d2c90c8991742c8655e9bf1d39021f6e8e" datatype="html">
         <source>Your Comment</source>
-        <target>Votre commentaire</target>
+        <target>Votre message</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
           <context context-type="linenumber">30</context>

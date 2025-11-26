@@ -47,6 +47,10 @@
           <context context-type="linenumber">17</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">app/home/home.component.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">app/header/header.component.ts</context>
           <context context-type="linenumber">9</context>
         </context-group>
@@ -162,6 +166,25 @@
           <context context-type="linenumber">8</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="0070e83d11da39d6f4bb95065c2675db1610b419" datatype="html">
+        <source>Username is required</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/login/login.component.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/register/register.component.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="c32ef07f8803a223a83ed17024b38e8d82292407" datatype="html">
         <source>Password</source>
         <context-group purpose="location">
@@ -171,6 +194,13 @@
         <context-group purpose="location">
           <context context-type="sourcefile">app/register/register.component.ts</context>
           <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1e20f8b8a4706526c9024cc2f39d568345d100dc" datatype="html">
+        <source>Password is required</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/login/login.component.ts</context>
+          <context context-type="linenumber">18</context>
         </context-group>
       </trans-unit>
       <trans-unit id="login button" datatype="html">
@@ -208,10 +238,6 @@
           <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
           <context context-type="linenumber">14</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
-          <context context-type="linenumber">8</context>
-        </context-group>
       </trans-unit>
       <trans-unit id="cab468dd7303f0863af969989f3c1a1475740415" datatype="html">
         <source>First Name is required</source>
@@ -226,10 +252,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
           <context context-type="linenumber">16</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
-          <context context-type="linenumber">10</context>
         </context-group>
       </trans-unit>
       <trans-unit id="166b2cc65003221ff5f3ec05d5baca41e6821396" datatype="html">
@@ -246,10 +268,6 @@
           <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
           <context context-type="linenumber">20</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
-          <context context-type="linenumber">14</context>
-        </context-group>
       </trans-unit>
       <trans-unit id="cc2e75a51145dfc8b511b8a47175f9b65f82d9c7" datatype="html">
         <source>Last Name is required</source>
@@ -264,10 +282,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
           <context context-type="linenumber">22</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
-          <context context-type="linenumber">16</context>
         </context-group>
       </trans-unit>
       <trans-unit id="244aae9346da82b0922506c2d2581373a15641cc" datatype="html">
@@ -287,10 +301,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
           <context context-type="linenumber">26</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
-          <context context-type="linenumber">20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="e5e46e30a9f59991b860a8e2b47f2e623cb51dea" datatype="html">
@@ -364,34 +374,6 @@
           <context context-type="linenumber">48</context>
         </context-group>
       </trans-unit>
-
-    <trans-unit id="2a385b95fb87d814316c694b1c4546b1aafc2c38" datatype="html">
-        <source>User Profile</source>
-
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/profile/profile.component.ts</context>
-          <context context-type="linenumber">4</context>
-        </context-group>
-
-      </trans-unit>
-
-
-      <trans-unit id="0070e83d11da39d6f4bb95065c2675db1610b419" datatype="html">
-        <source>Username is required</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/register/register.component.ts</context>
-          <context context-type="linenumber">54</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/profile/profile.component.ts</context>
-          <context context-type="linenumber">10</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/user-approval/user-approval.component.ts</context>
-          <context context-type="linenumber">10</context>
-        </context-group>
-      </trans-unit>
-
       <trans-unit id="30a35c6d84db6d6fc3e79ed627ecc48c18c41135" datatype="html">
         <source>Password is required, it should have 8 characters, atleast 1 alphabet and 1 digit</source>
         <context-group purpose="location">
@@ -411,7 +393,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/landing/landing.component.ts</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="d7b35c384aecd25a516200d6921836374613dfe7" datatype="html">
@@ -426,7 +408,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="41bd1bd83c18fe4b2b4f2506417d9d3320df8ea4" datatype="html">
@@ -528,54 +510,54 @@ Reading across the summary view, each policy critical component of SDG-PSS is su
           <context context-type="linenumber">14</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="intro header Home" datatype="html">
-        <source>Home</source>
+      <trans-unit id="Ecourse short" datatype="html">
+        <source>Online course</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/header/header.component.ts</context>
           <context context-type="linenumber">28</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/online-course-header/online-course-header.component.ts</context>
-          <context context-type="linenumber">28</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="intro header Introduction" datatype="html">
-        <source>Introduction</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/header/header.component.ts</context>
-          <context context-type="linenumber">31</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="intro header Overview" datatype="html">
-        <source>Overview</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/header/header.component.ts</context>
-          <context context-type="linenumber">34</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="intro header Four Elements" datatype="html">
-        <source>Two Elements</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/header/header.component.ts</context>
-          <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="Summary View short" datatype="html">
         <source>Summary View</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/header/header.component.ts</context>
-          <context context-type="linenumber">40</context>
+          <context context-type="linenumber">32</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
           <context context-type="linenumber">42</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="Ecourse short" datatype="html">
-        <source>Online course</source>
+      <trans-unit id="intro header Four Elements" datatype="html">
+        <source>Two Elements</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/header/header.component.ts</context>
-          <context context-type="linenumber">43</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="intro header Overview" datatype="html">
+        <source>Overview</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/header/header.component.ts</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="intro header Introduction" datatype="html">
+        <source>Introduction</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/header/header.component.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="intro header Home" datatype="html">
+        <source>Home</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/header/header.component.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/online-course-header/online-course-header.component.ts</context>
+          <context context-type="linenumber">28</context>
         </context-group>
       </trans-unit>
       <trans-unit id="e3ed1b19e346dcdae8e77841ccddb800b2817c08" datatype="html">
@@ -609,7 +591,7 @@ Reading across the summary view, each policy critical component of SDG-PSS is su
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
-          <context context-type="linenumber">27</context>
+          <context context-type="linenumber">51</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context>
@@ -716,11 +698,73 @@ The reporting page consists of a series of charts developed using the national l
           <context context-type="linenumber">118</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="732607878131a975bacba6aaa752c43e94dde43e" datatype="html">
+        <source>Integrity</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1bf8f12b4ec5c926520b8f9122639584aaf83f93" datatype="html">
+        <source>DRR/Resilience</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="003d4f5e4909ccf01b6a204c688fd6dab15c20bd" datatype="html">
+        <source>Gender</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="Policy Header" datatype="html">
+        <source>Policy &amp; Institutional</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5681458deed6abb82231868ade8d1aabd30e2547" datatype="html">
+        <source>Finance</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ce9dfdc6dccb28dc75a78c704e09dc18fb02dcfa" datatype="html">
+        <source>Capacity</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="81b97b8ea996ad1e4f9fca8415021850214884b1" datatype="html">
         <source>Status</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
-          <context context-type="linenumber">30</context>
+          <context context-type="linenumber">47</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
@@ -729,68 +773,6 @@ The reporting page consists of a series of charts developed using the national l
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/status-data/status-data.component.ts</context>
           <context context-type="linenumber">46</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="ce9dfdc6dccb28dc75a78c704e09dc18fb02dcfa" datatype="html">
-        <source>Capacity</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
-          <context context-type="linenumber">33</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
-          <context context-type="linenumber">16</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="5681458deed6abb82231868ade8d1aabd30e2547" datatype="html">
-        <source>Finance</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
-          <context context-type="linenumber">36</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
-          <context context-type="linenumber">20</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="Policy Header" datatype="html">
-        <source>Policy &amp; Institutional</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
-          <context context-type="linenumber">39</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="003d4f5e4909ccf01b6a204c688fd6dab15c20bd" datatype="html">
-        <source>Gender</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
-          <context context-type="linenumber">42</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
-          <context context-type="linenumber">28</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="1bf8f12b4ec5c926520b8f9122639584aaf83f93" datatype="html">
-        <source>DRR/Resilience</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
-          <context context-type="linenumber">45</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
-          <context context-type="linenumber">32</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="732607878131a975bacba6aaa752c43e94dde43e" datatype="html">
-        <source>Integrity</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/sdg-header/sdg-header.component.ts</context>
-          <context context-type="linenumber">48</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/sdg-home/sdg-home.component.ts</context>
-          <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ef0ae9df6bf6023f3502044d0b1db205016fd69c" datatype="html">
@@ -1278,61 +1260,6 @@ The reporting page consists of a series of charts developed using the national l
 
 For more information and description of this component, please go to the
 </source>
-
-<trans-unit id="b274c6c4865723765e0d770e05d6f7fd62c52b64" datatype="html">
-        <source>Submit Form</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.html</context>
-          <context context-type="linenumber">474</context>
-        </context-group>
-      </trans-unit>
-
-<trans-unit id="e3ecba3be2508083e789456a53060281e1108771" datatype="html">
-        <source>Save</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.html</context>
-          <context context-type="linenumber">477</context>
-        </context-group>
-      </trans-unit>
-
-
-
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.html</context>
-          <context context-type="linenumber">211</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.html</context>
-          <context context-type="linenumber">214</context>
-        </context-group>
-
-<context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.html</context>
-          <context context-type="linenumber">474</context>
-        </context-group>
-
-
-<context-group purpose="location">
-          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.html</context>
-          <context context-type="linenumber">477</context>
-        </context-group>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         <context-group purpose="location">
           <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
           <context context-type="linenumber">27</context>
@@ -1386,25 +1313,44 @@ For more information and description of this component, please go to the
           <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
-
       <trans-unit id="f262f88413608960abb5afc1d681121d30754aa1" datatype="html">
-        <source>Submit Form</source>
+        <source>Submit Form
+          <x id="TAG_IMG" ctype="image" equiv-text="&lt;img/&gt;"/>
+        </source>
         <context-group purpose="location">
-         <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.html</context>
-          <context context-type="linenumber">211</context>
+          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
+          <context context-type="linenumber">210</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-quest/finance-quest.component.ts</context>
+          <context context-type="linenumber">318</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-quest/transparency-quest.component.ts</context>
+          <context context-type="linenumber">239</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">204</context>
         </context-group>
       </trans-unit>
-
-
-<trans-unit id="305525ffe20709e4a7c37d906948cd0fd6c43870" datatype="html">
-        <source>Save</source>
+      <trans-unit id="305525ffe20709e4a7c37d906948cd0fd6c43870" datatype="html">
+        <source>Save
+          <x id="TAG_IMG" ctype="image" equiv-text="&lt;img/&gt;"/>
+        </source>
         <context-group purpose="location">
-         <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.html</context>
-          <context context-type="linenumber">214</context>
+          <context context-type="sourcefile">app/sdg/capacity-quest/capacity-quest.component.ts</context>
+          <context context-type="linenumber">213</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/finance-quest/finance-quest.component.ts</context>
+          <context context-type="linenumber">321</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/transparency-quest/transparency-quest.component.ts</context>
+          <context context-type="linenumber">243</context>
         </context-group>
       </trans-unit>
-
-
       <trans-unit id="34557152cff7bc7db72a2a8706794d7fba4bac86" datatype="html">
         <source>Reset Password</source>
         <context-group purpose="location">
@@ -1626,6 +1572,40 @@ For more information and description of this component, please go to the
           <context context-type="linenumber">9</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="b274c6c4865723765e0d770e05d6f7fd62c52b64" datatype="html">
+        <source>Submit Form
+        <x id="TAG_IMG" ctype="image" equiv-text="&lt;img/&gt;"/>
+      </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.ts</context>
+          <context context-type="linenumber">474</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-quest/gender-quest.component.ts</context>
+          <context context-type="linenumber">219</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-quest/resilience-quest.component.ts</context>
+          <context context-type="linenumber">230</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="e3ecba3be2508083e789456a53060281e1108771" datatype="html">
+        <source>Save
+        <x id="TAG_IMG" ctype="image" equiv-text="&lt;img/&gt;"/>
+      </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/policy-quest/policy-quest.component.ts</context>
+          <context context-type="linenumber">477</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/gender-quest/gender-quest.component.ts</context>
+          <context context-type="linenumber">222</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/resilience-quest/resilience-quest.component.ts</context>
+          <context context-type="linenumber">233</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="3a94f51f31a44f8de5ab3d8854a2960c0f1c0845" datatype="html">
         <source>Policy &amp; Institutional - Reporting</source>
         <context-group purpose="location">
@@ -1792,6 +1772,16 @@ For more information and description of this component, please go to the
           <context context-type="linenumber">100</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="dff11c9e24231530cc0e9ca9b0269e9a92ec984d" datatype="html">
+        <source>
+          Save
+          <x id="TAG_IMG" ctype="image" equiv-text="&lt;img/&gt;"/>
+        </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/sdg/status-quest/status-quest.component.ts</context>
+          <context context-type="linenumber">208</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="54da20d3b2edef57b1458a11d3bf30e8e8002167" datatype="html">
         <source>Generate PDF</source>
         <context-group purpose="location">
@@ -1799,46 +1789,11 @@ For more information and description of this component, please go to the
           <context context-type="linenumber">13</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="4c0712994d75340b02bd2c4c56504431a1c7854b" datatype="html">
-        <source>| ENGLISH</source>
+      <trans-unit id="2a385b95fb87d814316c694b1c4546b1aafc2c38" datatype="html">
+        <source> User Profile </source>
         <context-group purpose="location">
-          <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
-          <context context-type="linenumber">5</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="58e7cfacd1cde30466db1d05ed7494707b2ec226" datatype="html">
-        <source>| FRENCH |</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
-          <context context-type="linenumber">6</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="ba3a9d0c38db7d7eb07d421b19fac4b1bc5a71a6" datatype="html">
-        <source>SPANISH |</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
-          <context context-type="linenumber">7</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="23f7f00b16bf6ebe5ed2780d00b10d047bde72ad" datatype="html">
-        <source>PORTUGUESE |</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
-          <context context-type="linenumber">8</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="e27a2c5490f33c582822211470f99fe72e745ba1" datatype="html">
-        <source>KOREAN |</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
-          <context context-type="linenumber">9</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="ef4d445c136d7078717187d9c909df9015bacaf4" datatype="html">
-        <source>ARABIC |</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/lang-change/lang-change.component.ts</context>
-          <context context-type="linenumber">10</context>
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">4</context>
         </context-group>
       </trans-unit>
       <trans-unit id="20f627274295eb97f4d6f9c8d9e7a9036b5f4eb0" datatype="html">
@@ -1873,32 +1828,81 @@ For more information and description of this component, please go to the
           <context context-type="linenumber">67</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="feedbackHeading" datatype="html">
+        <source>Comments and Questions on SDG-PSS</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="feedbackDescription" datatype="html">
+        <source>While using SDG-PSS, you may have a question, or a comment related to a specific aspect of the tool. Please use the space below. A member of the project team will follow-up.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9020f397e4e81fe631c2bb4868ebb90c3cdb8c4a" datatype="html">
+        <source>Your Full Name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="a568a2a7a20541327d07232a7f5a2119bdcd9d6f" datatype="html">
+        <source>Your Full Name is required</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="feedbackEmail" datatype="html">
+        <source>Your E-mail Address</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="0b08a166a70f67233271903fa455fbfbb004a351" datatype="html">
         <source>Please enter a valid Email</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
-          <context context-type="linenumber">22</context>
+          <context context-type="linenumber">19</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="c6ab23b42faa43ed9cb09f9168566c86611c9a44" datatype="html">
-        <source>Your feedback</source>
+      <trans-unit id="fd70dd27ec61c6e45235d311dffa8bbc51f1e2e2" datatype="html">
+        <source>Your Country</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="61c6b487330ed1cf183b79eecbfa81a2f447700f" datatype="html">
+        <source>Country is required</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
           <context context-type="linenumber">26</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="3de4e335896abee7fd55232858feb953d3042a28" datatype="html">
-        <source>Feedback is required</source>
+      <trans-unit id="feedbackMessage" datatype="html">
+        <source>Your Message</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
-          <context context-type="linenumber">28</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ed16b8ff1b423a94e6bac78ea84876b8fd2daf46" datatype="html">
+        <source>Comment is required</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="71c77bb8cecdf11ec3eead24dd1ba506573fa9cd" datatype="html">
         <source>Submit</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
-          <context context-type="linenumber">32</context>
+          <context context-type="linenumber">39</context>
         </context-group>
       </trans-unit>
       <trans-unit id="d94b596e6271206965c70eeb5316044b56f2a3b1" datatype="html">
@@ -1926,14 +1930,14 @@ For more information and description of this component, please go to the
         <source>Sign in</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/landing/landing.component.ts</context>
-          <context context-type="linenumber">47</context>
+          <context context-type="linenumber">53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="f443b5a4c8e48c6b845d7b52289aa98f5c7c6e7a" datatype="html">
         <source>© UNU-INWEH and UNOSD 2017</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/landing/landing.component.ts</context>
-          <context context-type="linenumber">74</context>
+          <context context-type="linenumber">80</context>
         </context-group>
       </trans-unit>
       <trans-unit id="20f12bd91ee6b9f820e3b5372d87470f9fd9ff98" datatype="html">
@@ -1943,9 +1947,9 @@ For more information and description of this component, please go to the
           <context context-type="linenumber">6</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="fd81227c7e1596c97318ab802862e04ea47c7797" datatype="html">
+      <trans-unit id="4b76e4106b867a76022a1de0faedcffbfc0e54a5" datatype="html">
         <source>The SDG-PSS is designed as an online user-friendly tool. Users are expected to learn how to use and operate the main features of the tool. However, filling the SDG-PSS with data may be time-consuming and complex for some professionals. An online course is available to provide training on how to use the tool in a systematic and effective approach manner. The online course can be accessed at the
-                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>Water Learning Center<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>UNU Online Learning Center<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
                 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
                 On completion of this self-paced online course, participants should be able to access the SDG-PSS online, navigate through the SDG-PSS pages and its critical components, and use the SDG-PSS to generate and analyze evidence on the national progress towards the achievement of SDG 6.
 
@@ -2005,13 +2009,6 @@ For more information and description of this component, please go to the
         <context-group purpose="location">
           <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
           <context context-type="linenumber">39</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="41e1fbb99c35e05479fe954073ef5cc5437f82ff" datatype="html">
-        <source>Portuguese</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/online-course/online-course.component.ts</context>
-          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
     </body>
