@@ -1828,14 +1828,14 @@ For more information and description of this component, please go to the
           <context context-type="linenumber">67</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="feedbackHeading" datatype="html">
+      <trans-unit id="b7b5d74990ff34ecc8c297e30496166e33caa5d6" datatype="html">
         <source>Comments and Questions on SDG-PSS</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
           <context context-type="linenumber">4</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="feedbackDescription" datatype="html">
+      <trans-unit id="c30e985f22be0e7c83e42781897e798c0ee63b18" datatype="html">
         <source>While using SDG-PSS, you may have a question, or a comment related to a specific aspect of the tool. Please use the space below. A member of the project team will follow-up.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
@@ -1856,7 +1856,7 @@ For more information and description of this component, please go to the
           <context context-type="linenumber">13</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="feedbackEmail" datatype="html">
+      <trans-unit id="d3681f30ce1d11745bc569b995c9fd9bc2ead4ce" datatype="html">
         <source>Your E-mail Address</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
@@ -1884,7 +1884,7 @@ For more information and description of this component, please go to the
           <context context-type="linenumber">26</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="feedbackMessage" datatype="html">
+      <trans-unit id="2c87c5b937fda814bba8d1f0b4b69bea26509b7d" datatype="html">
         <source>Your Message</source>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>

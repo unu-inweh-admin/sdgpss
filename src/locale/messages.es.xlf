@@ -2348,6 +2348,14 @@ Para más información y descripción de este componente, consulte la
         </context-group>
       </trans-unit>
 
+          <trans-unit id="2c87c5b937fda814bba8d1f0b4b69bea26509b7d" datatype="html">
+        <source>Your Message</source>
+        <target>Su mensaje</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/feedback/feedback.component.html</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>
