@@ -2384,6 +2384,25 @@ For more information and description of this component, please go to the
           <context context-type="linenumber">30</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="4b76e4106b867a76022a1de0faedcffbfc0e54a5" datatype="html">
+        <source>The SDG-PSS is designed as an online user-friendly tool. Users are expected to learn how to use and operate the main features of the tool. However, filling the SDG-PSS with data may be time-consuming and complex for some professionals. An online course is available to provide training on how to use the tool in a systematic and effective approach manner. The online course can be accessed at the
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>UNU Online Learning Center<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                On completion of this self-paced online course, participants should be able to access the SDG-PSS online, navigate through the SDG-PSS pages and its critical components, and use the SDG-PSS to generate and analyze evidence on the national progress towards the achievement of SDG 6.
+
+              </source>
+        <target>SDG-PSS는 사용자 친화적인 온라인 도구로 설계되었습니다. 사용자는 도구의 주요 기능을 사용하고 운영하는 방법을 배워야 합니다. 그러나 SDG-PSS에 데이터를 입력하는 것은 일부 전문가에게 시간이 많이 걸리고 복잡할 수 있습니다. 체계적이고 효과적인 방식으로 도구를 사용하는 방법에 대한 교육을 제공하는 온라인 과정이 제공됩니다. 온라인 과정은
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>UNU 온라인 학습 센터<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>에서 액세스할 수 있습니다.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                이 자기 주도형 온라인 과정을 완료하면 참가자는 SDG-PSS에 온라인으로 액세스하고 SDG-PSS 페이지와 중요한 구성 요소를 탐색하며 SDG-PSS를 사용하여 SDG 6 달성을 위한 국가 진행 상황에 대한 증거를 생성하고 분석할 수 있어야 합니다.
+
+              </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+
     </body>
   </file>
 </xliff>

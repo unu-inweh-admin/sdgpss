@@ -27,12 +27,13 @@ export class FeedbackComponent implements OnInit {
 	    this.feedbackService.create(this.model)
 	        .subscribe(
 	            data => {
+	                this.loading = false;
 	                this.alertService.success('Feedback Submitted', true);
 	                this.router.navigate(['/home']);
 	            },
 	            error => {
-	                this.alertService.error("Something went wrong, please try again.");
 	                this.loading = false;
+	                this.alertService.error("Something went wrong, please try again.");
 	            });
 
 	}
