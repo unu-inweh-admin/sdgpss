@@ -2206,27 +2206,6 @@ For more information and description of this component, please go to the
           <context context-type="linenumber">6</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="fd81227c7e1596c97318ab802862e04ea47c7797" datatype="html">
-        <source>The SDG-PSS is designed as an online user-friendly tool. Users are expected to learn how to use and operate the main features of the tool. However, filling the SDG-PSS with data may be time-consuming and complex for some professionals. An online course is available to provide training on how to use the tool in a systematic and effective approach manner. The online course can be accessed at the
-                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />UNU Online Learning Center<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" /><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-                On completion of this self-paced online course, participants should be able to access the SDG-PSS online, navigate through the SDG-PSS pages and its critical components, and use the SDG-PSS to generate and analyze evidence on the national progress towards the achievement of SDG 6.
-
-              </source>
-
-             <target>تم تصميم نظام دعم السياسات كأداة سهلة الاستخدام عبر الإنترنات. من المتوقع أن يتعلم المستخدمون بسرعة، كيفية استخدام الخاصيات الرئيسية للأداة وتفعيلها. ومع ذلك ، فإن تعمير نظام دعم السياسات بالمعطيات قد يستغرق وقتًا طويلاً ومعقدًا. لذلك ، تم إنشاء دورة  متوفرة عبرالإنترنت للتدريب على كيفية استخدام الأداة بطريقة منظمة وفعالة. يمكن التحصل على هذه الدورة  التدريبية عبرالرابط المتعلق
-                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />بمركز التعليم الخاص بالمياه<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" /><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-                عند الانتهاء من هذا التدريب الاكتروني ، يكون المشاركون قادرين على التحصل على نظام دعم السياسات عبر الانترنات و تصفح صفحاته و مكوناته الحاسمة ، واستخدامه لانتاج وتحليل الأدلة التي تعكس مدى التقدم في تحقيق الهدف 6 من أهداف التنمية المستدامة، على الصعيد الوطني.
-
-              </target>
-
-
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context>
-          <context context-type="linenumber">7</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="4e81ade8953e33cb5c0114dde1cf637a70768fee" datatype="html">
         <source>The online course</source>
         <target>تدريب إلكتروني</target>
@@ -2397,14 +2376,14 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="4b76e4106b867a76022a1de0faedcffbfc0e54a5" datatype="html">
         <source>The SDG-PSS is designed as an online user-friendly tool. Users are expected to learn how to use and operate the main features of the tool. However, filling the SDG-PSS with data may be time-consuming and complex for some professionals. An online course is available to provide training on how to use the tool in a systematic and effective approach manner. The online course can be accessed at the
-                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>UNU Online Learning Center<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />UNU Online Learning Center<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" /><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
                 On completion of this self-paced online course, participants should be able to access the SDG-PSS online, navigate through the SDG-PSS pages and its critical components, and use the SDG-PSS to generate and analyze evidence on the national progress towards the achievement of SDG 6.
 
               </source>
         <target>تم تصميم نظام دعم السياسات لأهداف التنمية المستدامة (SDG-PSS) كأداة إلكترونية سهلة الاستخدام. من المتوقع أن يتعلم المستخدمون كيفية استخدام وتشغيل الميزات الرئيسية للأداة. ومع ذلك، قد يستغرق ملء نظام دعم السياسات بالبيانات وقتاً طويلاً ويكون معقداً لبعض المهنيين. يتوفر تدريب إلكتروني لتوفير التدريب على كيفية استخدام الأداة بطريقة منهجية وفعالة. يمكن الوصول إلى الدورة التدريبية عبر الإنترنت على
-                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>مركز التعلم الإلكتروني بجامعة الأمم المتحدة<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />مركز التعلم الإلكتروني بجامعة الأمم المتحدة<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" /><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
                 عند الانتهاء من هذه الدورة التدريبية ذاتية السرعة عبر الإنترنت، يجب أن يكون المشاركون قادرين على الوصول إلى SDG-PSS عبر الإنترنت، والتنقل عبر صفحات SDG-PSS ومكوناته الحرجة، واستخدام SDG-PSS لتوليد وتحليل الأدلة على التقدم الوطني نحو تحقيق الهدف 6 من أهداف التنمية المستدامة.
 
               </target>
@@ -2414,6 +2393,16 @@ For more information and description of this component, please go to the
         </context-group>
       </trans-unit>
 
-    </body>
+    <trans-unit id="93e7bbd5cc0ee598abb1bc52d3b5a0ba4e22b892" datatype="html"><source>The SDG-PSS is designed as an online user-friendly tool. Users are expected to learn how to use and operate the main features of the tool. However, filling the SDG-PSS with data may be time-consuming and complex for some professionals. An online course is available to provide training on how to use the tool in a systematic and effective approach manner. The online course can be accessed at the
+                &lt;x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&amp;lt;strong&amp;gt;"/&gt;UNU Online &lt;x id="START_LINK" ctype="x-a" equiv-text="&amp;lt;a&amp;gt;"/&gt;Learning Center&lt;x id="CLOSE_LINK" ctype="x-a" equiv-text="&amp;lt;/a&amp;gt;"/&gt;&lt;x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&amp;lt;/strong&amp;gt;"/&gt;.
+                &lt;x id="LINE_BREAK" ctype="lb" equiv-text="&amp;lt;br/&amp;gt;"/&gt;&lt;x id="LINE_BREAK" ctype="lb" equiv-text="&amp;lt;br/&amp;gt;"/&gt;
+                On completion of this self-paced online course, participants should be able to access the SDG-PSS online, navigate through the SDG-PSS pages and its critical components, and use the SDG-PSS to generate and analyze evidence on the national progress towards the achievement of SDG 6.
+
+              </source><target>تم تصميم SAP-ODS كأداة سهلة الاستخدام عبر الإنترنت. من المتوقع أن يتعلم المستخدمون كيفية استخدام وتشغيل الميزات الرئيسية للأداة. ومع ذلك، قد يستغرق ملء SAP-ODS بالبيانات وقتًا طويلاً ومعقدًا بالنسبة لبعض المهنيين. تتوفر دورة تدريبية عبر الإنترنت لتوفير التدريب على كيفية استخدام الأداة بطريقة منهجية وفعالة. يمكن الوصول إلى الدورة التدريبية عبر الإنترنت على
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>مركز التعلم عبر الإنترنت<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> التابع لجامعة الأمم المتحدة<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                عند الانتهاء من هذه الدورة التدريبية عبر الإنترنت، يجب أن يكون المشاركون قادرين على الوصول إلى SAP-ODS عبر الإنترنت، والتنقل عبر صفحات SAP-ODS ومكوناته الحيوية، واستخدام SAP-ODS لتوليد وتحليل الأدلة على التقدم الوطني نحو تحقيق الهدف 6 من أهداف التنمية المستدامة.
+
+              </target><context-group purpose="location"><context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context><context context-type="linenumber">7</context></context-group></trans-unit></body>
   </file>
 </xliff>

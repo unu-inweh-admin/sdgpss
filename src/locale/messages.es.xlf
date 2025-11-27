@@ -2167,27 +2167,6 @@ Para más información y descripción de este componente, consulte la
           <context context-type="linenumber">6</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="fd81227c7e1596c97318ab802862e04ea47c7797" datatype="html">
-        <source>The SDG-PSS is designed as an online user-friendly tool. Users are expected to learn how to use and operate the main features of the tool. However, filling the SDG-PSS with data may be time-consuming and complex for some professionals. An online course is available to provide training on how to use the tool in a systematic and effective approach manner. The online course can be accessed at the
-                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />UNU Online Learning Center<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" /><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-                On completion of this self-paced online course, participants should be able to access the SDG-PSS online, navigate through the SDG-PSS pages and its critical components, and use the SDG-PSS to generate and analyze evidence on the national progress towards the achievement of SDG 6.
-
-              </source>
-
-             <target>El SSP-ODS fue diseñado como una herramienta en línea de fácil uso. Se espera que los usuarios aprendan rápidamente a utilizar y manejar las principales funciones de la herramienta. Sin embargo, rellenar el SSP-ODS con datos puede llevar mucho tiempo y ser complejo. Por lo tanto, se creó un curso en línea para proporcionar formación sobre cómo utilizar la herramienta de forma sistemática y eficaz. Se puede acceder al curso en línea en el
-                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />Water Learning Centre.<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" /><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-                Una vez completado este curso en línea a su propio ritmo, los participantes deberían ser capaces de: acceder al SSP-ODS en línea; navegar por las páginas del SSP-ODS y sus componentes críticos, y utilizar el SSP-ODS para generar y analizar pruebas sobre el progreso nacional y los entornos propicios del ODS 6.
-
-              </target>
-
-
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context>
-          <context context-type="linenumber">7</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="4e81ade8953e33cb5c0114dde1cf637a70768fee" datatype="html">
         <source>The online course</source>
         <target>The online course</target>
@@ -2358,14 +2337,14 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="4b76e4106b867a76022a1de0faedcffbfc0e54a5" datatype="html">
         <source>The SDG-PSS is designed as an online user-friendly tool. Users are expected to learn how to use and operate the main features of the tool. However, filling the SDG-PSS with data may be time-consuming and complex for some professionals. An online course is available to provide training on how to use the tool in a systematic and effective approach manner. The online course can be accessed at the
-                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>UNU Online Learning Center<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />UNU Online Learning Center<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" /><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
                 On completion of this self-paced online course, participants should be able to access the SDG-PSS online, navigate through the SDG-PSS pages and its critical components, and use the SDG-PSS to generate and analyze evidence on the national progress towards the achievement of SDG 6.
 
               </source>
         <target>El SDG-PSS está diseñado como una herramienta en línea fácil de usar. Se espera que los usuarios aprendan a utilizar y operar las características principales de la herramienta. Sin embargo, completar el SDG-PSS con datos puede llevar mucho tiempo y ser complejo para algunos profesionales. Hay un curso en línea disponible para proporcionar capacitación sobre cómo usar la herramienta de manera sistemática y efectiva. El curso en línea se puede acceder en el
-                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>Centro de aprendizaje en línea de UNU<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />Centro de aprendizaje en línea de UNU<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" /><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
                 Al completar este curso en línea a su propio ritmo, los participantes deberían poder acceder al SDG-PSS en línea, navegar por las páginas del SDG-PSS y sus componentes críticos, y usar el SDG-PSS para generar y analizar evidencia sobre el progreso nacional hacia el logro del ODS 6.
 
               </target>
@@ -2375,6 +2354,16 @@ Para más información y descripción de este componente, consulte la
         </context-group>
       </trans-unit>
 
-    </body>
+    <trans-unit id="93e7bbd5cc0ee598abb1bc52d3b5a0ba4e22b892" datatype="html"><source>The SDG-PSS is designed as an online user-friendly tool. Users are expected to learn how to use and operate the main features of the tool. However, filling the SDG-PSS with data may be time-consuming and complex for some professionals. An online course is available to provide training on how to use the tool in a systematic and effective approach manner. The online course can be accessed at the
+                &lt;x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&amp;lt;strong&amp;gt;"/&gt;UNU Online &lt;x id="START_LINK" ctype="x-a" equiv-text="&amp;lt;a&amp;gt;"/&gt;Learning Center&lt;x id="CLOSE_LINK" ctype="x-a" equiv-text="&amp;lt;/a&amp;gt;"/&gt;&lt;x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&amp;lt;/strong&amp;gt;"/&gt;.
+                &lt;x id="LINE_BREAK" ctype="lb" equiv-text="&amp;lt;br/&amp;gt;"/&gt;&lt;x id="LINE_BREAK" ctype="lb" equiv-text="&amp;lt;br/&amp;gt;"/&gt;
+                On completion of this self-paced online course, participants should be able to access the SDG-PSS online, navigate through the SDG-PSS pages and its critical components, and use the SDG-PSS to generate and analyze evidence on the national progress towards the achievement of SDG 6.
+
+              </source><target>El SAP-ODS está diseñado como una herramienta en línea fácil de usar. Se espera que los usuarios aprendan cómo usar y operar las características principales de la herramienta. Sin embargo, llenar el SAP-ODS con datos puede ser largo y complejo para algunos profesionales. Hay un curso en línea disponible para proporcionar capacitación sobre cómo usar la herramienta de manera sistemática y efectiva. Se puede acceder al curso en línea en el
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>Centro de Aprendizaje en Línea<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/> de la UNU<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                Al completar este curso en línea, los participantes deberían poder acceder al SAP-ODS en línea, navegar por las páginas del SAP-ODS y sus componentes críticos, y usar el SAP-ODS para generar y analizar evidencia sobre el progreso nacional hacia el logro del ODS 6.
+
+              </target><context-group purpose="location"><context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context><context context-type="linenumber">7</context></context-group></trans-unit></body>
   </file>
 </xliff>

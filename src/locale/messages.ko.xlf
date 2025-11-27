@@ -2200,25 +2200,6 @@ For more information and description of this component, please go to the
           <context context-type="linenumber">6</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="fd81227c7e1596c97318ab802862e04ea47c7797" datatype="html">
-        <source>The SDG-PSS is designed as an online user-friendly tool. Users are expected to learn how to use and operate the main features of the tool. However, filling the SDG-PSS with data may be time-consuming and complex for some professionals. An online course is available to provide training on how to use the tool in a systematic and effective approach manner. The online course can be accessed at the
-                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />UNU Online Learning Center<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" /><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-                On completion of this self-paced online course, participants should be able to access the SDG-PSS online, navigate through the SDG-PSS pages and its critical components, and use the SDG-PSS to generate and analyze evidence on the national progress towards the achievement of SDG 6.
-
-              </source>
-              <target>SDG-PSS는 온라인 사용자들이 사용하기 쉽게 설계되었습니다. 사용자들은 해당 도구의 주요 기능들에 대한 사용법과 작동 방법을 습득할 것으로 예상하지만, 일부 전문가들은 SDG-PSS에 데이터를 입력하는데 시간이 많이 걸리거나 복잡하게 느낄 수 있습니다. 따라서 시스템을 체계적이고 효과적으로 사용할 수 있도록 온라인 교육 과정을 제공하며, 이는
-                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />물 학습 센터<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" /><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />
-                를 클릭하여 접속할 수 있습니다.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
-            참가자들은 자기주도형 온라인 교육 과정을 마치면 SDG-PSS 웹사이트에 접속하여, SDG-PSS 페이지 및 주요 구성요소를 탐색하며, SDG-PSS를 사용해 SDG 6 달성까지의 국가적 진행 상황에 대한 근거를 생성하고 분석할 수 있습니다.
-
-              </target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context>
-          <context context-type="linenumber">7</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="4e81ade8953e33cb5c0114dde1cf637a70768fee" datatype="html">
         <source>The online course</source>
         <target>SDG-PSS온라인 코스</target>
@@ -2386,14 +2367,14 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="4b76e4106b867a76022a1de0faedcffbfc0e54a5" datatype="html">
         <source>The SDG-PSS is designed as an online user-friendly tool. Users are expected to learn how to use and operate the main features of the tool. However, filling the SDG-PSS with data may be time-consuming and complex for some professionals. An online course is available to provide training on how to use the tool in a systematic and effective approach manner. The online course can be accessed at the
-                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>UNU Online Learning Center<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />UNU Online Learning Center<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" /><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
                 On completion of this self-paced online course, participants should be able to access the SDG-PSS online, navigate through the SDG-PSS pages and its critical components, and use the SDG-PSS to generate and analyze evidence on the national progress towards the achievement of SDG 6.
 
               </source>
         <target>SDG-PSS는 사용자 친화적인 온라인 도구로 설계되었습니다. 사용자는 도구의 주요 기능을 사용하고 운영하는 방법을 배워야 합니다. 그러나 SDG-PSS에 데이터를 입력하는 것은 일부 전문가에게 시간이 많이 걸리고 복잡할 수 있습니다. 체계적이고 효과적인 방식으로 도구를 사용하는 방법에 대한 교육을 제공하는 온라인 과정이 제공됩니다. 온라인 과정은
-                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>UNU 온라인 학습 센터<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>에서 액세스할 수 있습니다.
-                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;" /><x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;" />UNU 온라인 학습 센터<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;" /><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;" />에서 액세스할 수 있습니다.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;" />
                 이 자기 주도형 온라인 과정을 완료하면 참가자는 SDG-PSS에 온라인으로 액세스하고 SDG-PSS 페이지와 중요한 구성 요소를 탐색하며 SDG-PSS를 사용하여 SDG 6 달성을 위한 국가 진행 상황에 대한 증거를 생성하고 분석할 수 있어야 합니다.
 
               </target>
@@ -2403,6 +2384,17 @@ For more information and description of this component, please go to the
         </context-group>
       </trans-unit>
 
-    </body>
+    <trans-unit id="93e7bbd5cc0ee598abb1bc52d3b5a0ba4e22b892" datatype="html"><source>The SDG-PSS is designed as an online user-friendly tool. Users are expected to learn how to use and operate the main features of the tool. However, filling the SDG-PSS with data may be time-consuming and complex for some professionals. An online course is available to provide training on how to use the tool in a systematic and effective approach manner. The online course can be accessed at the
+                &lt;x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&amp;lt;strong&amp;gt;"/&gt;UNU Online &lt;x id="START_LINK" ctype="x-a" equiv-text="&amp;lt;a&amp;gt;"/&gt;Learning Center&lt;x id="CLOSE_LINK" ctype="x-a" equiv-text="&amp;lt;/a&amp;gt;"/&gt;&lt;x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&amp;lt;/strong&amp;gt;"/&gt;.
+                &lt;x id="LINE_BREAK" ctype="lb" equiv-text="&amp;lt;br/&amp;gt;"/&gt;&lt;x id="LINE_BREAK" ctype="lb" equiv-text="&amp;lt;br/&amp;gt;"/&gt;
+                On completion of this self-paced online course, participants should be able to access the SDG-PSS online, navigate through the SDG-PSS pages and its critical components, and use the SDG-PSS to generate and analyze evidence on the national progress towards the achievement of SDG 6.
+
+              </source><target>SDG-PSS는 온라인 사용자들이 사용하기 쉽게 설계되었습니다. 사용자들은 해당 도구의 주요 기능들에 대한 사용법과 작동 방법을 습득할 것으로 예상하지만, 일부 전문가들은 SDG-PSS에 데이터를 입력하는데 시간이 많이 걸리거나 복잡하게 느낄 수 있습니다. 따라서 시스템을 체계적이고 효과적으로 사용할 수 있도록 온라인 교육 과정을 제공하며, 이는
+                <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>UNU <x id="START_LINK" ctype="x-a" equiv-text="&lt;a&gt;"/>온라인 학습 센터<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
+                를 클릭하여 접속할 수 있습니다.
+                <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
+            참가자들은 자기주도형 온라인 교육 과정을 마치면 SDG-PSS 웹사이트에 접속하여, SDG-PSS 페이지 및 주요 구성요소를 탐색하며, SDG-PSS를 사용해 SDG 6 달성까지의 국가적 진행 상황에 대한 근거를 생성하고 분석할 수 있습니다.
+
+              </target><context-group purpose="location"><context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context><context context-type="linenumber">7</context></context-group></trans-unit></body>
   </file>
 </xliff>
