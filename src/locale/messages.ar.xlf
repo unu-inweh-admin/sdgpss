@@ -2148,7 +2148,7 @@ For more information and description of this component, please go to the
       </trans-unit>
       <trans-unit id="71c77bb8cecdf11ec3eead24dd1ba506573fa9cd" datatype="html">
         <source>Submit</source>
-        <target>تعليقات</target>
+        <target>إرسال</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
           <context context-type="linenumber">32</context>
@@ -2403,6 +2403,14 @@ For more information and description of this component, please go to the
                 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
                 عند الانتهاء من هذه الدورة التدريبية عبر الإنترنت، يجب أن يكون المشاركون قادرين على الوصول إلى SAP-ODS عبر الإنترنت، والتنقل عبر صفحات SAP-ODS ومكوناته الحيوية، واستخدام SAP-ODS لتوليد وتحليل الأدلة على التقدم الوطني نحو تحقيق الهدف 6 من أهداف التنمية المستدامة.
 
-              </target><context-group purpose="location"><context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context><context context-type="linenumber">7</context></context-group></trans-unit></body>
+              </target><context-group purpose="location"><context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context><context context-type="linenumber">7</context></context-group></trans-unit>
+    <trans-unit id="25e6d67691def0f0c635eb34d2cf7e6cf468f75d" datatype="html">
+        <source>Submitting...</source>
+        <target>جارٍ الإرسال...</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+      </trans-unit></body>
   </file>
 </xliff>

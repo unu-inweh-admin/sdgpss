@@ -2111,7 +2111,7 @@ Para más información y descripción de este componente, consulte la
       </trans-unit>
       <trans-unit id="71c77bb8cecdf11ec3eead24dd1ba506573fa9cd" datatype="html">
         <source>Submit</source>
-        <target>Comentarios</target>
+        <target>Enviar</target>
         <context-group purpose="location">
           <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
           <context context-type="linenumber">32</context>
@@ -2364,6 +2364,22 @@ Para más información y descripción de este componente, consulte la
                 <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br/&gt;"/>
                 Al completar este curso en línea, los participantes deberían poder acceder al SAP-ODS en línea, navegar por las páginas del SAP-ODS y sus componentes críticos, y usar el SAP-ODS para generar y analizar evidencia sobre el progreso nacional hacia el logro del ODS 6.
 
-              </target><context-group purpose="location"><context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context><context context-type="linenumber">7</context></context-group></trans-unit></body>
+              </target><context-group purpose="location"><context context-type="sourcefile">app/introduction/ecourse/ecourse.component.ts</context><context context-type="linenumber">7</context></context-group></trans-unit>
+    <trans-unit id="2a385b95fb87d814316c694b1c4546b1aafc2c38" datatype="html">
+        <source> User Profile </source>
+        <target> Perfil de Usuario </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/profile/profile.component.ts</context>
+          <context context-type="linenumber">4</context>
+        </context-group>
+      </trans-unit>
+    <trans-unit id="25e6d67691def0f0c635eb34d2cf7e6cf468f75d" datatype="html">
+        <source>Submitting...</source>
+        <target>Enviando...</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">app/feedback/feedback.component.ts</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+      </trans-unit></body>
   </file>
 </xliff>
