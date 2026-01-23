@@ -46,7 +46,7 @@ export class AuthenticationService {
 //          console.log(res);
 //          let headers = new HttpHeaders();
 //          headers.set('X-XSRF-TOKEN', res.toString());
-        return this.http.post<any>(URL+'auth/token/create/', { username: username, password: password })
+        return this.http.post<any>(URL+'auth/token/login/', { username: username, password: password })
         .map(user => {
             console.log(user);
                 // login successful if there's a jwt token in the response
