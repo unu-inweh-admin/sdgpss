@@ -71,6 +71,11 @@ export class SdgHeaderComponent implements OnInit {
         $(".resilience-click").addClass("header_active")
         this.router.navigateByUrl('/sdg/resilience-quest')
     }
+    resourceBtnClick(){
+        $(".header_active").removeClass("header_active")
+        $(".resource-click").addClass("header_active")
+        this.router.navigateByUrl('/sdg/resource-quest')
+    }
       profileIconClick(){
     $('.dropdown-content').slideToggle(400, 'swing');
   }

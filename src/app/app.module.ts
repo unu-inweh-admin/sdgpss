@@ -62,6 +62,7 @@ import { TransparencyComponent } from './sdg/transparency/transparency.component
 import { TransparencyQuestComponent } from './sdg/transparency-quest/transparency-quest.component';
 import { TransparencyDataComponent } from './sdg/transparency-data/transparency-data.component';
 import { TransparencyReportComponent } from './sdg/transparency-report/transparency-report.component';
+import { ResourceQuestComponent } from './sdg/resource-quest/resource-quest.component';
 import { StatusReportComponent } from './sdg/status-report/status-report.component';
 import { StatusDataComponent } from './sdg/status-data/status-data.component';
 import { StatusQuestComponent } from './sdg/status-quest/status-quest.component';
@@ -145,6 +146,7 @@ import { LanguageDirectionService } from './_services/language-direction.service
         TransparencyQuestComponent,
         TransparencyDataComponent,
         TransparencyReportComponent,
+        ResourceQuestComponent,
         StatusReportComponent,
         StatusDataComponent,
         StatusQuestComponent,

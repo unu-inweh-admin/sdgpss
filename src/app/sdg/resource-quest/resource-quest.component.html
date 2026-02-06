@@ -1,0 +1,83 @@
+<!-- Resources Library Header -->
+<header class="resources-header">
+  <div class="container">
+    <div class="header-content">
+      <div class="icon-title">
+        <i class="fa fa-book"></i>
+        <h1 i18n>Resources Library</h1>
+      </div>
+      <p class="subtitle" i18n>Explore our comprehensive collection of sustainable development goals, targets, and indicators</p>
+    </div>
+  </div>
+</header>
+
+<!-- Search Section -->
+<section class="search-section">
+  <div class="container">
+    <div class="search-box">
+      <i class="fa fa-search search-icon"></i>
+      <input 
+        type="text" 
+        class="search-input" 
+        [(ngModel)]="searchText"
+        (input)="searchResources()"
+        placeholder="Search resources by target or indicator..." 
+        i18n-placeholder>
+      <button 
+        *ngIf="searchText" 
+        class="clear-btn" 
+        (click)="clearSearch()">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Resources Content -->
+<section class="resources-content">
+  <div class="container">
+    
+    <!-- No Results Message -->
+    <div *ngIf="filteredTargets.length === 0" class="no-results">
+      <i class="fa fa-search"></i>
+      <p i18n>No resources found matching your search criteria.</p>
+      <button class="btn btn-primary" (click)="clearSearch()" i18n>Clear Search</button>
+    </div>
+
+    <!-- Target Cards -->
+    <div *ngFor="let target of filteredTargets" class="target-card">
+      <div class="target-header">
+        <h3 class="target-title">
+          <span class="target-label" i18n>Target</span> {{target.id}}: {{target.name}}
+        </h3>
+        <div class="publication-year">
+          <span i18n>Year:</span> {{target.year}}
+        </div>
+      </div>
+
+      <!-- Indicators List -->
+      <div class="indicators-list">
+        <div *ngFor="let indicator of target.indicators" class="indicator-item">
+          <div class="indicator-icon">
+            <i class="fa fa-arrow-right"></i>
+          </div>
+          <div class="indicator-content">
+            <span class="indicator-id">{{indicator.id}}</span>
+            <span class="indicator-name">{{indicator.name}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer Info -->
+<section class="footer-info">
+  <div class="container">
+    <div class="info-box">
+      <i class="fa fa-info-circle"></i>
+      <p i18n>This resource library provides information about SDG 6 (Clean Water and Sanitation) targets and indicators. For more detailed information, please refer to the official UN SDG documentation.</p>
+    </div>
+  </div>
+</section>

@@ -47,6 +47,7 @@ import { TransparencyReportComponent } from './sdg/transparency-report/transpare
 //import { IntegrityQuestComponent } from './sdg/integrity-quest/integrity-quest.component';
 //import { IntegrityDataComponent } from './sdg/integrity-data/integrity-data.component';
 //import { IntegrityReportComponent } from './sdg/integrity-report/integrity-report.component';
+import { ResourceQuestComponent } from './sdg/resource-quest/resource-quest.component';
 import { StatusReportComponent } from './sdg/status-report/status-report.component';
 import { StatusDataComponent } from './sdg/status-data/status-data.component';
 import { StatusQuestComponent } from './sdg/status-quest/status-quest.component';
@@ -197,6 +198,10 @@ const appRoutes: Routes = [
 //        data: {
 //            authenticatedRole: [1,2,3]
 //        } },
+        { path: 'resource-quest', component: ResourceQuestComponent, canActivate: [RoleGuard], canDeactivate: [CanDeactivateGuard],
+        data: {
+            authenticatedRole: [1,2,3]
+        }  },
         { path: 'status-quest', component: StatusQuestComponent, canActivate: [RoleGuard], canDeactivate: [CanDeactivateGuard],
         data: {
             authenticatedRole: [1,2,3]
