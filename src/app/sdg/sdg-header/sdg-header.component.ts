@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import * as GlobalVariables from '../globals/globals';
 import * as $ from 'jquery';
 
 @Component({
@@ -9,12 +10,34 @@ import * as $ from 'jquery';
 })
 export class SdgHeaderComponent implements OnInit {
     is_country_fp = false;
+    lang = 1;
+    
+    // Navigation translations
+    navTranslations = {
+      resource: {
+        1: 'Resource',
+        2: 'Ressources',
+        3: 'Recursos',
+        4: 'Recursos',
+        5: '리소스',
+        6: 'الموارد'
+      }
+    };
+    
     constructor(private router: Router) { }
 
     ngOnInit() {
         var currentUserId = JSON.parse(localStorage.getItem('currentUserId'));
         if(currentUserId)
           this.is_country_fp = currentUserId.country_focal_point;
+        
+        // Initialize language
+        this.lang = GlobalVariables.findTranslationOptionsIndex(window);
+    }
+    
+    // Helper method to get translated navigation text
+    getNavTranslation(key: string): string {
+      return this.navTranslations[key][this.lang] || this.navTranslations[key][1];
     }
 
     logoutClick(){
