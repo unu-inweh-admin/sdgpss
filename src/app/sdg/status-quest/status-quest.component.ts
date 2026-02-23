@@ -46,6 +46,8 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
   values : Array<ValWt> = [];
   quesid_grp : Array<Array<Number>>=[[]];
   @ViewChild('f') f: any;
+  guideText: string = '';
+  guidePanelOpen: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -344,6 +346,19 @@ export class StatusQuestComponent implements OnInit, OnDestroy {
           this.loading = false;
         });
     }
+
+  openGuide(text: string) {
+    if (this.guidePanelOpen && this.guideText === (text || '')) {
+      this.guidePanelOpen = false;
+    } else {
+      this.guideText = text || '';
+      this.guidePanelOpen = true;
+    }
+  }
+
+  closeGuide() {
+    this.guidePanelOpen = false;
+  }
 
     resourcesBtnClick(){
         this.router.navigateByUrl('/sdg/status');

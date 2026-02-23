@@ -53,6 +53,8 @@ export class ResilienceQuestComponent implements OnInit, OnDestroy {
   option : Array<Array<ValWt>> = [[]];
   quesid_grp : Array<Array<Number>>=[[]];
   @ViewChild('f') f: any;
+  guideText: string = '';
+  guidePanelOpen: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -384,6 +386,19 @@ submitForm(valid){
           this.loading = false;
         });
     }
+
+  openGuide(text: string) {
+    if (this.guidePanelOpen && this.guideText === (text || '')) {
+      this.guidePanelOpen = false;
+    } else {
+      this.guideText = text || '';
+      this.guidePanelOpen = true;
+    }
+  }
+
+  closeGuide() {
+    this.guidePanelOpen = false;
+  }
 
     resourcesBtnClick(){
       this.router.navigateByUrl('/sdg/resilience')

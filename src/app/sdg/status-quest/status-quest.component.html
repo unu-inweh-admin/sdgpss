@@ -127,7 +127,7 @@
                     <p *ngIf="lang==4" [innerHTML]="ques.question_text_pt"></p>
                     <p *ngIf="lang==5" [innerHTML]="ques.question_text_ko"></p>
                     <p *ngIf="lang==6" [innerHTML]="ques.question_text_ar"></p>
-
+                    <button *ngIf="ques.description" type="button" class="guide-btn" (click)="openGuide(ques.description)">?</button>
                   </div>
                 </div>
                 <div class="col-md-4">
@@ -214,3 +214,12 @@
     </div>
   </div>
 </form>
+
+<!-- Guide Panel -->
+<div class="guide-panel" [class.guide-panel-open]="guidePanelOpen">
+  <div class="guide-panel-header">
+    <span i18n>Guide</span>
+    <button type="button" class="guide-close-btn" (click)="closeGuide()">&#x2715;</button>
+  </div>
+  <div class="guide-panel-body" [innerHTML]="guideText"></div>
+</div>

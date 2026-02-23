@@ -49,6 +49,8 @@ export class TransparencyQuestComponent implements OnInit, OnDestroy {
   option5 : Array<ValWt> = [];
   option : Array<Array<ValWt>> = [[]];
   @ViewChild('f') f: any;
+  guideText: string = '';
+  guidePanelOpen: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -332,6 +334,19 @@ ngOnDestroy() {
           this.alertService.error(error);
           this.loading = false;
       });
+  }
+
+  openGuide(text: string) {
+    if (this.guidePanelOpen && this.guideText === (text || '')) {
+      this.guidePanelOpen = false;
+    } else {
+      this.guideText = text || '';
+      this.guidePanelOpen = true;
+    }
+  }
+
+  closeGuide() {
+    this.guidePanelOpen = false;
   }
 
   transparencyBtnClick(){

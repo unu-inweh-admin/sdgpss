@@ -47,6 +47,8 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
   team_pool_questions: number;
   last_saved: any;
   @ViewChild('f') f: any;
+  guideText: string = '';
+  guidePanelOpen: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -310,6 +312,19 @@ empty_objects(objects_arrays){
           this.alertService.error(error);
           this.loading = false;
       });
+  }
+
+  openGuide(text: string) {
+    if (this.guidePanelOpen && this.guideText === (text || '')) {
+      this.guidePanelOpen = false;
+    } else {
+      this.guideText = text || '';
+      this.guidePanelOpen = true;
+    }
+  }
+
+  closeGuide() {
+    this.guidePanelOpen = false;
   }
 
     capacityBtnClick(){

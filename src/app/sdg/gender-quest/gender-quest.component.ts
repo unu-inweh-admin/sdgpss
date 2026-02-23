@@ -56,6 +56,8 @@ export class GenderQuestComponent implements OnInit, OnDestroy {
   option : Array<Array<ValWt>> = [[]];
   quesid_grp : Array<Array<Number>>=[[]];
   @ViewChild('f') f: any;
+  guideText: string = '';
+  guidePanelOpen: boolean = false;
   rad_btn_change : boolean = false;
 
   constructor(
@@ -438,6 +440,19 @@ submitForm(valid){
       this.alertService.error(error);
     });
 }
+
+  openGuide(text: string) {
+    if (this.guidePanelOpen && this.guideText === (text || '')) {
+      this.guidePanelOpen = false;
+    } else {
+      this.guideText = text || '';
+      this.guidePanelOpen = true;
+    }
+  }
+
+  closeGuide() {
+    this.guidePanelOpen = false;
+  }
 
     genderBtnClick(){
       this.router.navigateByUrl('/sdg/gender')

@@ -92,6 +92,7 @@ For more information and description of this component, please go to the
                 <div class="questions-section-alt single_que" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
               <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
               {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_pt}}} =5 {{{quecat.name_ko}}}  =6 {{{quecat.name_ar}}} other {{{quecat.name}}} }
+              <button *ngIf="quecat.description" type="button" class="guide-btn" (click)="openGuide(quecat.description)">?</button>
             </div>
               </div>
               <div  *ngIf="quecat.question_type=='RadioButtons3'" class="col-md-6 pl">
@@ -133,6 +134,7 @@ For more information and description of this component, please go to the
                   <div class="questions-alt" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
                       <a href="{{admin_url}}admin/pss_app/question/{{ques.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
                       {lang, plural, =2 {{{ques.question_text_fr}}} =3 {{{ques.question_text_es}}} =4 {{{ques.question_text_pt}}} =5 {{{ques.question_text_ko}}} =6 {{{ques.question_text_ar}}} other {{{ques.question_text}}} }
+                      <button *ngIf="ques.description" type="button" class="guide-btn" (click)="openGuide(ques.description)">?</button>
                     </div>
                 </div>
                 <div *ngIf="ques.question_type_name!='Details' && quecat.itself_question==false" class="col-md-6 pl">
@@ -217,3 +219,12 @@ For more information and description of this component, please go to the
     </div>
   </div>
 </form>
+
+<!-- Guide Panel -->
+<div class="guide-panel" [class.guide-panel-open]="guidePanelOpen">
+  <div class="guide-panel-header">
+    <span i18n>Guide</span>
+    <button type="button" class="guide-close-btn" (click)="closeGuide()">&#x2715;</button>
+  </div>
+  <div class="guide-panel-body" [innerHTML]="guideText"></div>
+</div>
