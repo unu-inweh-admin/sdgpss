@@ -83,7 +83,7 @@ For more information and description of this component, please go to the
               <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
                 <!-- {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_ko}}} other {{{quecat.name}}} } -->
                 {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_pt}}} =5 {{{quecat.name_ko}}} =6 {{{quecat.name_ar}}} other {{{quecat.name}}} }
-                <button *ngIf="quecat.description" type="button" class="guide-btn" (click)="openGuide(quecat.description)">?</button>
+                <button *ngIf="quecat.guide?.description" type="button" class="guide-btn" (click)="openGuide(quecat.guide.description)">?</button>
               </div>
 
             </div>
@@ -121,10 +121,10 @@ For more information and description of this component, please go to the
               </div>
               <div  *ngIf="quecat.question_type=='Radetail1'">
                 <div class="answers-section">
-                  <div class="column">{{option_translation(quecat.option1, lang)}}</div>
-                  <div class="column">{{option_translation(quecat.option2, lang)}}</div>
-                  <div class="column">{{option_translation(quecat.option3, lang)}}</div>
-                  <div class="column">{{option_translation(quecat.option4, lang)}}</div>
+                  <div class="column">{{option_translation(quecat.option1, lang)}}<button *ngIf="quecat.guide?.option1_description" type="button" class="guide-btn" (click)="openGuide(quecat.guide.option1_description)">?</button></div>
+                  <div class="column">{{option_translation(quecat.option2, lang)}}<button *ngIf="quecat.guide?.option2_description" type="button" class="guide-btn" (click)="openGuide(quecat.guide.option2_description)">?</button></div>
+                  <div class="column">{{option_translation(quecat.option3, lang)}}<button *ngIf="quecat.guide?.option3_description" type="button" class="guide-btn" (click)="openGuide(quecat.guide.option3_description)">?</button></div>
+                  <div class="column">{{option_translation(quecat.option4, lang)}}<button *ngIf="quecat.guide?.option4_description" type="button" class="guide-btn" (click)="openGuide(quecat.guide.option4_description)">?</button></div>
                 </div>
                 <div>
                   <mat-radio-group [(ngModel)]="values[quecat.question[0].id]" (change)="radioChange($event)" [selected]="firstName" [ngModelOptions]="{standalone: true}" class="answers answers-section">
