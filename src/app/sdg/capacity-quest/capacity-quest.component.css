@@ -82,8 +82,19 @@
   padding: 20px;
   overflow-y: auto;
   flex: 1;
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 18px;
+  line-height: 1.8;
+  scrollbar-color: rgba(180, 180, 180, 0.7) transparent;
+}
+.guide-panel-body::-webkit-scrollbar {
+  width: 10px;
+}
+.guide-panel-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+.guide-panel-body::-webkit-scrollbar-thumb {
+  background-color: rgba(180, 180, 180, 0.7);
+  border-radius: 10px;
 }
 .guide-panel-body a {
   color: #7ecfff;
@@ -116,7 +127,7 @@
 .guide-links-list a {
   color: #7ecfff;
   text-decoration: underline;
-  font-size: 13px;
+  font-size: 16px;
   word-break: break-all;
 }
 .guide-links-list a:hover {
