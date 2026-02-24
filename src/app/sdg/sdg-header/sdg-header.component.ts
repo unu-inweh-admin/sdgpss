@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import * as GlobalVariables from '../globals/globals';
 import * as $ from 'jquery';
@@ -8,9 +8,10 @@ import * as $ from 'jquery';
   templateUrl: './sdg-header.component.html',
   styleUrls: ['./sdg-header.component.css']
 })
-export class SdgHeaderComponent implements OnInit {
+export class SdgHeaderComponent implements OnInit, OnDestroy {
     is_country_fp = false;
     lang = 1;
+    private guideOffsetAnimationFrameId: number | null = null;
     
     // Navigation translations
     navTranslations = {
@@ -33,6 +34,50 @@ export class SdgHeaderComponent implements OnInit {
         
         // Initialize language
         this.lang = GlobalVariables.findTranslationOptionsIndex(window);
+        this.startGuidePanelOffsetTracking();
+    }
+
+    ngOnDestroy() {
+      if (this.guideOffsetAnimationFrameId !== null) {
+        window.cancelAnimationFrame(this.guideOffsetAnimationFrameId);
+        this.guideOffsetAnimationFrameId = null;
+      }
+    }
+
+    @HostListener('window:scroll')
+    onWindowScroll() {
+      this.updateGuidePanelOffset();
+    }
+
+    @HostListener('window:resize')
+    onWindowResize() {
+      this.updateGuidePanelOffset();
+    }
+
+    private startGuidePanelOffsetTracking() {
+      const update = () => {
+        this.updateGuidePanelOffset();
+        this.guideOffsetAnimationFrameId = window.requestAnimationFrame(update);
+      };
+
+      this.updateGuidePanelOffset();
+      if (this.guideOffsetAnimationFrameId === null) {
+        this.guideOffsetAnimationFrameId = window.requestAnimationFrame(update);
+      }
+    }
+
+    private updateGuidePanelOffset() {
+      const navbar = document.querySelector('.navbar.navbar-custom') as HTMLElement;
+      let offset = 0;
+
+      if (navbar) {
+        const navbarRect = navbar.getBoundingClientRect();
+        if (navbarRect.bottom > 0) {
+          offset = Math.ceil(navbarRect.bottom);
+        }
+      }
+
+      document.documentElement.style.setProperty('--sdg-navbar-offset', `${offset}px`);
     }
     
     // Helper method to get translated navigation text
