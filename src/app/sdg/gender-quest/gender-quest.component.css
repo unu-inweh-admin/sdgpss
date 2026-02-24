@@ -82,3 +82,33 @@
 .guide-panel-body a:hover {
   color: #fff;
 }
+
+.guide-links-section {
+  margin-top: 20px;
+  border-top: 1px solid #444;
+  padding-top: 12px;
+}
+.guide-links-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #aaa;
+  margin-bottom: 8px;
+}
+.guide-links-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.guide-links-list li {
+  margin-bottom: 6px;
+}
+.guide-links-list a {
+  color: #7ecfff;
+  text-decoration: underline;
+  font-size: 13px;
+  word-break: break-all;
+}
+.guide-links-list a:hover {
+  color: #fff;
+}

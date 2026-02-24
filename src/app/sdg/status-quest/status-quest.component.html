@@ -221,5 +221,15 @@
     <span i18n>Guide</span>
     <button type="button" class="guide-close-btn" (click)="closeGuide()">&#x2715;</button>
   </div>
-  <div class="guide-panel-body" [innerHTML]="guideText"></div>
+  <div class="guide-panel-body">
+    <div [innerHTML]="guideText"></div>
+    <div *ngIf="guideLinks.length > 0" class="guide-links-section">
+      <div class="guide-links-title">Links</div>
+      <ul class="guide-links-list">
+        <li *ngFor="let link of guideLinks">
+          <a [href]="link.url" target="_blank">{{link.label}}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
 </div>

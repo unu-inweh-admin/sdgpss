@@ -49,6 +49,7 @@ export class CapacityQuestComponent implements OnInit, OnDestroy {
   @ViewChild('f') f: any;
   guideText: string = '';
   guidePanelOpen: boolean = false;
+  guideLinks: { url: string, label: string }[] = [];
 
   constructor(
     private route: ActivatedRoute,
@@ -320,6 +321,10 @@ empty_objects(objects_arrays){
     } else {
       this.guideText = text || '';
       this.guidePanelOpen = true;
+      const div = document.createElement('div');
+      div.innerHTML = text || '';
+      const anchors = div.querySelectorAll('a');
+      this.guideLinks = Array.from(anchors).map(a => ({ url: a.href, label: a.textContent || a.href }));
     }
   }
 
