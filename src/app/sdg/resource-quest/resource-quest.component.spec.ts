@@ -1,6 +1,20 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormsModule } from '@angular/forms';
+import { Observable } from 'rxjs/Observable';
+import 'rxjs/add/observable/of';
 
 import { ResourceQuestComponent } from './resource-quest.component';
+import { ResourceService, AlertService } from '../../_services/index';
+
+class MockResourceService {
+  getAll() {
+    return Observable.of([]);
+  }
+}
+
+class MockAlertService {
+  error(_: any) { }
+}
 
 describe('ResourceQuestComponent', () => {
   let component: ResourceQuestComponent;
@@ -8,7 +22,12 @@ describe('ResourceQuestComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ResourceQuestComponent ]
+      imports: [FormsModule],
+      declarations: [ResourceQuestComponent],
+      providers: [
+        { provide: ResourceService, useClass: MockResourceService },
+        { provide: AlertService, useClass: MockAlertService }
+      ]
     })
     .compileComponents();
   }));

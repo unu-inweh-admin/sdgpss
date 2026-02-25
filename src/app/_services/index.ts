@@ -7,3 +7,4 @@ export * from './summary.service';
 export * from './add-question.service'
 export * from './feedback.service'
 export * from './team-members.service'
+export * from './resource.service'

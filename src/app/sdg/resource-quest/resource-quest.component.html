@@ -35,34 +35,46 @@
 <!-- Resources Content -->
 <section class="resources-content">
   <div class="container">
+    <div *ngIf="loading" class="no-results">
+      <i class="fa fa-spinner fa-spin"></i>
+      <p>{{getTranslation('loadingResources')}}</p>
+    </div>
     
     <!-- No Results Message -->
-    <div *ngIf="filteredTargets.length === 0" class="no-results">
+    <div *ngIf="!loading && filteredResources.length === 0" class="no-results">
       <i class="fa fa-search"></i>
       <p>{{getTranslation('noResults')}}</p>
       <button class="btn btn-primary" (click)="clearSearch()">{{getTranslation('clearSearch')}}</button>
     </div>
 
-    <!-- Target Cards -->
-    <div *ngFor="let target of filteredTargets" class="target-card">
+    <!-- Resource Cards -->
+    <div *ngFor="let resource of filteredResources" class="target-card">
       <div class="target-header">
         <h3 class="target-title">
-          <span class="target-label">{{getTranslation('target')}}</span> {{target.id}}: {{getTargetName(target)}}
+          {{getResourceName(resource)}}
         </h3>
         <div class="publication-year">
-          <span>{{getTranslation('year')}}:</span> {{target.year}}
+          <span>{{getTranslation('year')}}:</span> {{resource.year || '-'}}
         </div>
       </div>
 
-      <!-- Indicators List -->
+      <!-- Resource Link -->
       <div class="indicators-list">
-        <div *ngFor="let indicator of target.indicators" class="indicator-item">
+        <div class="indicator-item">
           <div class="indicator-icon">
-            <i class="fa fa-arrow-right"></i>
+            <span class="link-arrow-icon" aria-hidden="true">&#8594;</span>
           </div>
           <div class="indicator-content">
-            <span class="indicator-id">{{indicator.id}}</span>
-            <span class="indicator-name">{{getIndicatorName(indicator)}}</span>
+            <a
+              *ngIf="getExternalLink(resource)"
+              class="indicator-name"
+              [href]="getExternalLink(resource)"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{getResourceLinkText(resource)}}
+            </a>
+            <span *ngIf="!getExternalLink(resource)" class="indicator-name">-</span>
           </div>
         </div>
       </div>

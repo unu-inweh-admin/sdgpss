@@ -19,7 +19,7 @@ import { routing }  from './app.routing';
 import { AlertComponent } from './_directives/index';
 import { AuthGuard, RoleGuard, CanDeactivateGuard } from './_guards/index';
 import { JwtInterceptor } from './_helpers/index';
-import { AlertService, AuthenticationService, UserService, SDGComponentService, ResultService, SummaryService, AddQuestionService, FeedbackService, TeamMembersService } from './_services/index';
+import { AlertService, AuthenticationService, UserService, SDGComponentService, ResultService, SummaryService, AddQuestionService, FeedbackService, TeamMembersService, ResourceService } from './_services/index';
 import { StatusService } from './_services/status.service'
 import { HomeComponent } from './home/home.component';
 import { LoginComponent } from './login/login.component';
@@ -185,6 +185,7 @@ import { LanguageDirectionService } from './_services/language-direction.service
         StatusService,
         FeedbackService,
         TeamMembersService,
+        ResourceService,
         LanguageDirectionService,
 //        {
 //            provide: XSRFStrategy,
