@@ -127,7 +127,12 @@
                     <p *ngIf="lang==4" [innerHTML]="ques.question_text_pt"></p>
                     <p *ngIf="lang==5" [innerHTML]="ques.question_text_ko"></p>
                     <p *ngIf="lang==6" [innerHTML]="ques.question_text_ar"></p>
-                    <button *ngIf="ques.description" type="button" class="guide-btn" (click)="openGuide(ques.description)">?</button>
+                    <button *ngIf="lang==1 && ques.description" type="button" class="guide-btn" (click)="openGuide(ques.description)">?</button>
+                    <button *ngIf="lang==2 && ques.description_fr" type="button" class="guide-btn" (click)="openGuide(ques.description_fr)">?</button>
+                    <button *ngIf="lang==3 && ques.description_es" type="button" class="guide-btn" (click)="openGuide(ques.description_es)">?</button>
+                    <button *ngIf="lang==4 && ques.description_pt" type="button" class="guide-btn" (click)="openGuide(ques.description_pt)">?</button>
+                    <button *ngIf="lang==5 && ques.description_ko" type="button" class="guide-btn" (click)="openGuide(ques.description_ko)">?</button>
+                    <button *ngIf="lang==6 && ques.description_ar" type="button" class="guide-btn" (click)="openGuide(ques.description_ar)">?</button>
                   </div>
                 </div>
                 <div class="col-md-4">
