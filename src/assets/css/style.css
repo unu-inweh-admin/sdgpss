@@ -539,6 +539,7 @@ table#summaryTable tbody td
  .content-section .answers-section .column {
     text-align: center;
     padding: 10px 2px;
+    white-space: nowrap;
 }
  .content-section .answers-section3eq .column {
     text-align: center;
@@ -587,7 +588,9 @@ table#summaryTable tbody td
 .content-section .answers {
     padding: 2px 12px;
     color: #000;
-    width: 585px;
+    display: grid;
+    grid-template-columns: 25% 25% 25% 25%;
+    text-align: center;
 }
 .content-section .input-answers {
     padding: 1px 15px 1px 0;
