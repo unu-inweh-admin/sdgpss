@@ -19,17 +19,18 @@
   margin-bottom: 20px;
 }
 
-.icon-title i {
-  font-size: 56px;
+.icon-title i,
+.book-icon {
+  width: 56px;
+  height: 56px;
   opacity: 0.9;
   background: rgba(255, 255, 255, 0.2);
-  padding: 15px;
-  border-radius: 12px;
-  width: 70px;
-  height: 70px;
+  padding: 12px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: white;
 }
 
 .icon-title h1 {
@@ -321,10 +322,11 @@
     font-size: 32px;
   }
 
-  .icon-title i {
-    font-size: 36px;
-    width: 60px;
-    height: 60px;
+  .icon-title i,
+  .book-icon {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
   }
 
   .subtitle {
