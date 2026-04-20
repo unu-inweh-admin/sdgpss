@@ -149,6 +149,19 @@ export class ResourceQuestComponent implements OnInit {
     return !!(name && name.trim()) || !!(label && label.trim());
   }
 
+  isAdmin(): boolean {
+    // Check if current user is admin (role 1 = National Team Member)
+    const currentUserId = localStorage.getItem('currentUserId');
+    console.log('DEBUG - currentUserId:', currentUserId);
+    if (currentUserId) {
+      const user = JSON.parse(currentUserId);
+      console.log('DEBUG - user role:', user.role, '| isAdmin:', user.role === 1);
+      return user.role === 1;
+    }
+    console.log('DEBUG - No user found, isAdmin: false');
+    return false;
+  }
+
   // Helper method to get translated text
   getTranslation(key: string): string {
     return this.translations[key][this.lang] || this.translations[key][1];

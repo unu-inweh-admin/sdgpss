@@ -83,8 +83,8 @@
   </div>
 </section>
 
-<!-- Footer Info -->
-<section class="footer-info">
+<!-- Footer Info - Only for Admin -->
+<section class="footer-info" *ngIf="isAdmin()">
   <div class="container">
     <div class="info-box">
       <i class="fa fa-info-circle"></i>
