@@ -162,11 +162,12 @@ export class ResourceQuestComponent implements OnInit {
   }
 
   getResourceName(resource: Resource): string {
+    // Only use name fields for heading
     return this.getLocalizedValue(resource, 'name') || '-';
   }
 
   getResourceLink(resource: Resource): string {
-    return this.getLocalizedValue(resource, 'resources_link') || '';
+    return resource.resources_link || '';
   }
 
   getExternalLink(resource: Resource): string {
@@ -181,6 +182,12 @@ export class ResourceQuestComponent implements OnInit {
   }
 
   getResourceLinkText(resource: Resource): string {
+    // First check for label in current language
+    const label = this.getLocalizedValue(resource, 'label').trim();
+    if (label) {
+      return label;
+    }
+    // Fall back to name if no label
     const name = this.getResourceName(resource).trim();
     if (name && name !== '-') {
       return name;
@@ -189,20 +196,23 @@ export class ResourceQuestComponent implements OnInit {
   }
 
   private getLocalizedValue(resource: Resource, fieldName: string): string {
-    const langSuffix = {
-      1: '',
-      2: '_fr',
-      3: '_es',
-      4: '_pt',
-      5: '_ko',
-      6: '_ar'
-    };
+    // Different suffix logic for name vs label fields
+    // Names: name, name_fr, name_es... (no suffix for English)
+    // Labels: label_en, label_fr, label_es... (_en suffix for English)
+    let langSuffix: string;
+    if (fieldName === 'name') {
+      langSuffix = ['', '_fr', '_es', '_pt', '_ko', '_ar'][this.lang - 1];
+    } else {
+      langSuffix = ['_en', '_fr', '_es', '_pt', '_ko', '_ar'][this.lang - 1];
+    }
 
-    const preferredField = fieldName + langSuffix[this.lang];
+    const preferredField = fieldName + langSuffix;
     const preferredValue = (resource as any)[preferredField];
     if (preferredValue && preferredValue.trim() !== '') {
       return preferredValue;
     }
-    return (resource as any)[fieldName] || '';
+    // Fall back to English
+    const defaultField = fieldName === 'name' ? fieldName : fieldName + '_en';
+    return (resource as any)[defaultField] || '';
   }
 }
