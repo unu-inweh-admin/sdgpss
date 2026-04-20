@@ -118,7 +118,9 @@ export class ResourceQuestComponent implements OnInit {
     this.loading = true;
     this.resourceService.getAll().subscribe(
       data => {
-        this.resources = (data || []).slice().sort((a, b) => {
+        // Filter resources to only show those with content in current language
+        const filteredData = (data || []).filter(r => this.hasLanguageContent(r, this.lang));
+        this.resources = filteredData.slice().sort((a, b) => {
           const left = (a.order || 0);
           const right = (b.order || 0);
           if (left !== right) {
@@ -134,6 +136,17 @@ export class ResourceQuestComponent implements OnInit {
         this.alertService.error(error);
       }
     );
+  }
+
+  private hasLanguageContent(resource: Resource, lang: number): boolean {
+    // Check if resource has name or label for the current language
+    const nameField = lang === 1 ? 'name' : 'name_' + ['', 'fr', 'es', 'pt', 'ko', 'ar'][lang - 1];
+    const labelField = 'label_' + ['en', 'fr', 'es', 'pt', 'ko', 'ar'][lang - 1];
+    
+    const name = (resource as any)[nameField];
+    const label = (resource as any)[labelField];
+    
+    return !!(name && name.trim()) || !!(label && label.trim());
   }
 
   // Helper method to get translated text
