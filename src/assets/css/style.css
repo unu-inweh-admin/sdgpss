@@ -1200,3 +1200,12 @@ app-online-course .nav > li {
     display: block;
     float: left !important;
 }
+
+/* Guide Panel Link Styles - Global */
+.guide-panel-body a {
+    color: #96bdec;
+    text-decoration: underline;
+}
+.guide-panel-body a:hover {
+    color: rgba(150, 189, 236, 0.8);
+}

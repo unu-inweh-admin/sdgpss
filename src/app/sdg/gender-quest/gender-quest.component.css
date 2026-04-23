@@ -115,11 +115,11 @@
   margin-bottom: 6px;
 }
 .guide-links-list a {
-  color: #7ecfff;
+  color:#96bdec;
   text-decoration: underline;
   font-size: 16px;
   word-break: break-all;
 }
 .guide-links-list a:hover {
-  color: #fff;
+  color:rgba(150, 189, 236, 0.8);
 }
