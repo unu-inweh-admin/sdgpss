@@ -211,9 +211,6 @@
   border-bottom: none;
 }
 
-.indicator-item:hover {
-  background: #EFF7FB;
-}
 
 .indicator-icon {
   flex-shrink: 0;
@@ -255,7 +252,10 @@
 
 .indicator-name:hover {
   text-decoration: underline;
+  color : #2e8bc0d9
 }
+
+.indicator-name:focus { outline: none; box-shadow: none; border: none; }
 
 /* Footer Info */
 .footer-info {

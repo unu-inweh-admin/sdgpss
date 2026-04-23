@@ -1209,3 +1209,11 @@ app-online-course .nav > li {
 .guide-panel-body a:hover {
     color: rgba(150, 189, 236, 0.8);
 }
+.guide-panel-body a:focus {
+    outline: none;
+}
+
+/* Global focus outline removal for all links */
+a:focus {
+    outline: none;
+}
