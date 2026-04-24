@@ -208,17 +208,8 @@ export class ResourceQuestComponent implements OnInit {
   }
 
   getResourceLinkText(resource: Resource): string {
-    // First check for label in current language
-    const label = this.getLocalizedValue(resource, 'label').trim();
-    if (label) {
-      return label;
-    }
-    // Fall back to name if no label
-    const name = this.getResourceName(resource).trim();
-    if (name && name !== '-') {
-      return name;
-    }
-    return this.getResourceLink(resource) || this.getTranslation('openResource');
+    // Only show label if it exists in current language, otherwise empty
+    return this.getLocalizedValue(resource, 'label').trim();
   }
 
   private getLocalizedValue(resource: Resource, fieldName: string): string {
@@ -237,8 +228,12 @@ export class ResourceQuestComponent implements OnInit {
     if (preferredValue && preferredValue.trim() !== '') {
       return preferredValue;
     }
-    // Fall back to English
-    const defaultField = fieldName === 'name' ? fieldName : fieldName + '_en';
-    return (resource as any)[defaultField] || '';
+    // For names: Fall back to English
+    // For labels: Return empty (language-specific, no fallback)
+    if (fieldName === 'name') {
+      const defaultField = fieldName;
+      return (resource as any)[defaultField] || '';
+    }
+    return '';
   }
 }
