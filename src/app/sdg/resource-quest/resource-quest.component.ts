@@ -43,12 +43,12 @@ export class ResourceQuestComponent implements OnInit {
       6: 'ابحث عن الموارد حسب العنوان أو السنة أو الرابط...'
     },
     noResults: {
-      1: 'No resources found matching your search criteria.',
-      2: 'Aucune ressource trouvée correspondant à vos critères de recherche.',
-      3: 'No se encontraron recursos que coincidan con sus criterios de búsqueda.',
-      4: 'Nenhum recurso encontrado correspondente aos seus critérios de pesquisa.',
-      5: '검색 기준과 일치하는 리소스를 찾을 수 없습니다.',
-      6: 'لم يتم العثور على موارد تطابق معايير البحث الخاصة بك.'
+      1: 'No resources found.',
+      2: 'Aucune ressource trouvée.',
+      3: 'No se encontraron recursos.',
+      4: 'Nenhum recurso encontrado.',
+      5: '리소스를 찾을 수 없습니다.',
+      6: 'لم يتم العثور على موارد.'
     },
     clearSearch: {
       1: 'Clear Search',
