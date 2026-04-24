@@ -208,8 +208,24 @@ export class ResourceQuestComponent implements OnInit {
   }
 
   getResourceLinkText(resource: Resource): string {
-    // Only show label if it exists in current language, otherwise empty
-    return this.getLocalizedValue(resource, 'label').trim();
+    // First check for label in current language
+    const label = this.getLocalizedValue(resource, 'label').trim();
+    if (label) {
+      return label;
+    }
+    // If no label, show truncated link
+    const link = this.getResourceLink(resource);
+    if (link) {
+      return this.truncateLink(link);
+    }
+    return '';
+  }
+
+  private truncateLink(link: string, maxLength: number = 30): string {
+    if (link.length <= maxLength) {
+      return link;
+    }
+    return link.substring(0, maxLength) + '...';
   }
 
   private getLocalizedValue(resource: Resource, fieldName: string): string {
@@ -228,12 +244,7 @@ export class ResourceQuestComponent implements OnInit {
     if (preferredValue && preferredValue.trim() !== '') {
       return preferredValue;
     }
-    // For names: Fall back to English
-    // For labels: Return empty (language-specific, no fallback)
-    if (fieldName === 'name') {
-      const defaultField = fieldName;
-      return (resource as any)[defaultField] || '';
-    }
+    // Language-specific, no fallback
     return '';
   }
 }
