@@ -14,6 +14,8 @@
   cursor: pointer;
   vertical-align: middle;
   padding: 0;
+  position: absolute;
+  bottom: 15px;
 }
 .guide-btn:hover {
   background: #1f487c;
