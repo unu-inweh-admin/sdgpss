@@ -15,6 +15,8 @@ export class ResourceQuestComponent implements OnInit {
   loading = false;
   resources: Resource[] = [];
   filteredResources: Resource[] = [];
+  // Current sort option: 'default' keeps display order
+  sortOption: string = 'default';
 
   // Translation object for UI text
   translations = {
@@ -129,6 +131,8 @@ export class ResourceQuestComponent implements OnInit {
           return (a.id || 0) - (b.id || 0);
         });
         this.filteredResources = [...this.resources];
+        // Apply any active sort (default keeps display order)
+        this.sortResources();
         this.loading = false;
       },
       error => {
@@ -171,6 +175,7 @@ export class ResourceQuestComponent implements OnInit {
     const query = (this.searchText || '').trim().toLowerCase();
     if (!query) {
       this.filteredResources = [...this.resources];
+      this.sortResources();
       return;
     }
 
@@ -180,11 +185,41 @@ export class ResourceQuestComponent implements OnInit {
       const year = (resource.year || '').toLowerCase();
       return name.indexOf(query) > -1 || link.indexOf(query) > -1 || year.indexOf(query) > -1;
     });
+    // Apply current sort to the filtered results
+    this.sortResources();
   }
 
   clearSearch() {
     this.searchText = '';
     this.filteredResources = [...this.resources];
+    this.sortResources();
+  }
+
+  // Sort currently displayed resources according to `sortOption`.
+  sortResources() {
+    if (!this.filteredResources) {
+      return;
+    }
+
+    const list = [...this.filteredResources];
+    switch (this.sortOption) {
+      case 'title_asc':
+        this.filteredResources = list.sort((a, b) => this.getResourceName(a).localeCompare(this.getResourceName(b)));
+        break;
+      case 'title_desc':
+        this.filteredResources = list.sort((a, b) => this.getResourceName(b).localeCompare(this.getResourceName(a)));
+        break;
+      case 'newest':
+        this.filteredResources = list.sort((a, b) => (b.id || 0) - (a.id || 0));
+        break;
+      case 'oldest':
+        this.filteredResources = list.sort((a, b) => (a.id || 0) - (b.id || 0));
+        break;
+      default:
+        // 'default' or unknown: keep original display order (resources order)
+        this.filteredResources = [...this.resources].filter(r => list.find(x => x.id === r.id));
+        break;
+    }
   }
 
   getResourceName(resource: Resource): string {

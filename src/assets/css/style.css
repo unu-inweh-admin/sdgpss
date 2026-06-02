@@ -1205,6 +1205,7 @@ app-online-course .nav > li {
 .guide-panel-body a {
     color: #96bdec;
     text-decoration: underline;
+    word-wrap: break-word;
 }
 .guide-panel-body a:hover {
     color: rgba(150, 189, 236, 0.8);

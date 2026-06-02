@@ -15,19 +15,33 @@
 <section class="search-section">
   <div class="container">
     <div class="search-box">
-      <i class="fa fa-search search-icon"></i>
-      <input 
-        type="text" 
-        class="search-input" 
-        [(ngModel)]="searchText"
-        (input)="searchResources()"
-        [placeholder]="getTranslation('searchPlaceholder')">
-      <button 
-        *ngIf="searchText" 
-        class="clear-btn" 
-        (click)="clearSearch()">
-        <i class="fa fa-times"></i>
-      </button>
+      <div class="search-field">
+        <i class="fa fa-search search-icon"></i>
+        <input 
+          type="text" 
+          class="search-input" 
+          [(ngModel)]="searchText"
+          (input)="searchResources()"
+          [placeholder]="getTranslation('searchPlaceholder')">
+        <button 
+          *ngIf="searchText" 
+          class="clear-btn" 
+          (click)="clearSearch()">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Sort control (inline with search-field) -->
+      <div class="sort-controls">
+        <label class="sort-label">Sort:</label>
+        <select class="sort-select" [(ngModel)]="sortOption" (change)="sortResources()">
+          <option value="default">Display order</option>
+          <option value="title_asc">Name A → Z</option>
+          <option value="title_desc">Name Z → A</option>
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+        </select>
+      </div>
     </div>
   </div>
 </section>
