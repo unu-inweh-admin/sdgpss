@@ -1,0 +1,46 @@
+.navbar-custom .nav li a.nav-utility-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+
+.nav-utility-icon,
+.nav-utility-svg {
+  color: #fff;
+  flex-shrink: 0;
+  transition: color 0.2s ease-in-out;
+}
+
+.nav-utility-icon {
+  font-size: 0.95em;
+  line-height: 1;
+}
+
+.nav-utility-svg {
+  width: 15px;
+  height: 15px;
+}
+
+.navbar-custom .nav li a.nav-utility-link:hover,
+.navbar-custom .nav li a.nav-utility-link.header_active {
+  color: #5ab0c9;
+}
+
+.navbar-custom .nav li a.nav-utility-link:hover .nav-utility-icon,
+.navbar-custom .nav li a.nav-utility-link.header_active .nav-utility-icon,
+.navbar-custom .nav li a.nav-utility-link:hover .nav-utility-svg,
+.navbar-custom .nav li a.nav-utility-link.header_active .nav-utility-svg {
+  color: #5ab0c9;
+}
+
+.navbar-custom .nav li a.nav-component-link {
+  font-weight: 400;
+}
+
+.navbar-custom .nav li a.nav-status-link {
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
