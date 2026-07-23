@@ -15,6 +15,7 @@ export class ResourceQuestComponent implements OnInit {
   loading = false;
   resources: Resource[] = [];
   filteredResources: Resource[] = [];
+  isAdminUser = false;
   // Current sort option: 'default' keeps display order
   sortOption: string = 'default';
 
@@ -113,6 +114,10 @@ export class ResourceQuestComponent implements OnInit {
 
     // Initialize language based on current URL
     this.lang = GlobalVariables.findTranslationOptionsIndex(window);
+    const currentUserId = localStorage.getItem('currentUserId');
+    if (currentUserId) {
+      this.isAdminUser = JSON.parse(currentUserId).role === 1;
+    }
     this.loadResources();
   }
 
@@ -151,19 +156,6 @@ export class ResourceQuestComponent implements OnInit {
     const label = (resource as any)[labelField];
     
     return !!(name && name.trim()) || !!(label && label.trim());
-  }
-
-  isAdmin(): boolean {
-    // Check if current user is admin (role 1 = National Team Member)
-    const currentUserId = localStorage.getItem('currentUserId');
-    console.log('DEBUG - currentUserId:', currentUserId);
-    if (currentUserId) {
-      const user = JSON.parse(currentUserId);
-      console.log('DEBUG - user role:', user.role, '| isAdmin:', user.role === 1);
-      return user.role === 1;
-    }
-    console.log('DEBUG - No user found, isAdmin: false');
-    return false;
   }
 
   // Helper method to get translated text
