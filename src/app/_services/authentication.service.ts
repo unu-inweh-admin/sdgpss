@@ -63,14 +63,14 @@ export class AuthenticationService {
 
     }
     forgetPass(email: string) {
-        return this.http.post<any>(URL+'auth/password/reset/', { email: email })
+        return this.http.post<any>(URL+'auth/users/reset_password/', { email: email })
         .map(data => {
             console.log(data);
             return data;
         });
     }
     confirmPass(uid: string, token: string, new_password: string, re_new_password: string) {
-        return this.http.post<any>(URL+'auth/password/reset/confirm/',
+        return this.http.post<any>(URL+'auth/users/reset_password_confirm/',
             { uid: uid, token: token, new_password: new_password, re_new_password: re_new_password })
         .map(data => {
             console.log(data);
