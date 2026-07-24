@@ -604,6 +604,50 @@ table#summaryTable tbody td
     display: inline-block;
     vertical-align: top;
 }
+
+.content-section [dir="rtl"] .answers-section,
+.content-section [dir="rtl"] .answers {
+    width: 100%;
+    grid-template-columns: 25% 25% 25% 25%;
+    gap: 0 10px;
+}
+
+.content-section [dir="rtl"] .answers-section6 {
+    width: 100%;
+    grid-template-columns: 25% 25% 25% 25%;
+    gap: 0 10px;
+}
+
+.content-section [dir="rtl"] .answers-section5 {
+    width: 100%;
+    grid-template-columns: 25% 25% 25% 25%;
+    gap: 0 10px;
+}
+
+.content-section [dir="rtl"] .answers-section3eq {
+    width: 100%;
+    grid-template-columns: 25% 25% 25% 25%;
+    gap: 0 10px;
+}
+
+.content-section [dir="rtl"] .answers-section3 {
+    width: 100%;
+    grid-template-columns: 25% 25% 25% 25%;
+    gap: 0 10px;
+}
+
+.content-section [dir="rtl"] .answers-section .column {
+    padding: 10px 8px;
+}
+
+.content-section [dir="rtl"] .answers .radio-input {
+    margin: 0 auto;
+}
+
+app-policy-quest [dir="rtl"] .answers-section .column,
+app-policy-quest [dir="rtl"] .answers .radio-input {
+    float: none !important;
+}
 .download-section {
     width: 100%;
     padding: 50px 0;
@@ -1217,4 +1261,10 @@ app-online-course .nav > li {
 /* Global focus outline removal for all links */
 a:focus {
     outline: none;
+}
+@media screen and (max-width: 991px)
+{
+ .rtl-layout .col-md-6{
+ float: unset !important;
+}
 }
