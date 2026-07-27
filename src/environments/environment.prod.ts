@@ -1,7 +1,7 @@
 export const environment = {
   production: true,
   // url_django: 'https://api.sdgpss.net/',
-  url_django: 'http://127.0.0.1:8000/',
+  url_django: 'https://api.sdgpss-inweh.unu.edu/',
   component: {
     capacity: 1,
     policy: 2,
