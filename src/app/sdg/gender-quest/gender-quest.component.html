@@ -85,12 +85,21 @@ For more information and description of this component, please go to the
           <!-- If not a  pool question -->
           <div *ngIf="quecat.question_type!='Empty'">
             <div *ngIf="quecat.visible">
+            <ng-template #questionCategoryGuide>
+              <button *ngIf="(lang==1 && (quecat.guide?.description || quecat.description)) as guideText" type="button" class="guide-btn" (click)="openGuide(guideText)">?</button>
+              <button *ngIf="(lang==2 && (quecat.guide?.description_fr || quecat.description_fr)) as guideText" type="button" class="guide-btn" (click)="openGuide(guideText)">?</button>
+              <button *ngIf="(lang==3 && (quecat.guide?.description_es || quecat.description_es)) as guideText" type="button" class="guide-btn" (click)="openGuide(guideText)">?</button>
+              <button *ngIf="(lang==4 && (quecat.guide?.description_pt || quecat.description_pt)) as guideText" type="button" class="guide-btn" (click)="openGuide(guideText)">?</button>
+              <button *ngIf="(lang==5 && (quecat.guide?.description_ko || quecat.description_ko)) as guideText" type="button" class="guide-btn" (click)="openGuide(guideText)">?</button>
+              <button *ngIf="(lang==6 && (quecat.guide?.description_ar || quecat.description_ar)) as guideText" type="button" class="guide-btn" (click)="openGuide(guideText)">?</button>
+            </ng-template>
             <div class="row" appDynamicDirection *ngIf="quecat.itself_question==false">
               <div class="col-md-6 pr">
                 <div class="questions-section-alt" [class.light_blue]="k%2==1" [class.dark_blue]="k%2==0">
               <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
                   <!-- {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_ko}}} other {{{quecat.name}}} } -->
                   {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_pt}}} =5 {{{quecat.name_ko}}}  =6 {{{quecat.name_ar}}} other {{{quecat.name}}} }
+                  <ng-container *ngTemplateOutlet="questionCategoryGuide"></ng-container>
                 </div>
               </div>
               <div class="col-md-6 pl">
@@ -110,12 +119,7 @@ For more information and description of this component, please go to the
               <a href="{{admin_url}}admin/pss_app/questioncategory/{{quecat.id}}/change/" *ngIf="testmode" class="edit-link" target="_blank">edit</a>
                   <!-- {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_ko}}} other {{{quecat.name}}} } -->
                   {lang, plural, =2 {{{quecat.name_fr}}} =3 {{{quecat.name_es}}} =4 {{{quecat.name_pt}}} =5 {{{quecat.name_ko}}} =6 {{{quecat.name_ar}}} other {{{quecat.name}}} }
-                  <button *ngIf="lang==1 && quecat.guide?.description" type="button" class="guide-btn" (click)="openGuide(quecat.guide.description)">?</button>
-                  <button *ngIf="lang==2 && quecat.guide?.description_fr" type="button" class="guide-btn" (click)="openGuide(quecat.guide.description_fr)">?</button>
-                  <button *ngIf="lang==3 && quecat.guide?.description_es" type="button" class="guide-btn" (click)="openGuide(quecat.guide.description_es)">?</button>
-                  <button *ngIf="lang==4 && quecat.guide?.description_pt" type="button" class="guide-btn" (click)="openGuide(quecat.guide.description_pt)">?</button>
-                  <button *ngIf="lang==5 && quecat.guide?.description_ko" type="button" class="guide-btn" (click)="openGuide(quecat.guide.description_ko)">?</button>
-                  <button *ngIf="lang==6 && quecat.guide?.description_ar" type="button" class="guide-btn" (click)="openGuide(quecat.guide.description_ar)">?</button>
+                  <ng-container *ngTemplateOutlet="questionCategoryGuide"></ng-container>
                 </div>
               </div>
               <div  *ngIf="quecat.question_type=='RadioButtons3'" class="col-md-6 pl">
